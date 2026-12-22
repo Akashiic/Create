@@ -25,7 +25,7 @@ public record MinecartControllerUpdatePacket(int entityId, @Nullable NBTTagCompo
 			MinecartControllerUpdatePacket::new
 	);
 
-	public MinecartControllerUpdatePacket(MinecartController controller, HolderLookup.Provider registries) {
+	public MinecartControllerUpdatePacket(MinecartController controller) {
 		this(controller.cart().getId(), controller.isEmpty() ? null : controller.serializeNBT());
 	}
 

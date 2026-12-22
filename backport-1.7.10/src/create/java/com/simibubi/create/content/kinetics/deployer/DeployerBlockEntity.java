@@ -475,8 +475,8 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		if (invHandler != null)
 			invalidateCapabilities();
 	}

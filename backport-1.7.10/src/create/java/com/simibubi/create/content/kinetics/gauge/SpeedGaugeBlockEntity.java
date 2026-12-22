@@ -91,8 +91,8 @@ public class SpeedGaugeBlockEntity extends GaugeBlockEntity {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 }

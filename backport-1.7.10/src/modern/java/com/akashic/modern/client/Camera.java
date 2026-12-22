@@ -6,8 +6,10 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.Vec3;
 
 /** De onde e para onde se olha. A do mundo vem de {@code GameRenderer.getMainCamera()}. */
@@ -23,6 +25,11 @@ public class Camera {
     private float yRot;
     private Entity entity;
     private boolean detached;
+
+    /** A câmera do quadro em andamento. */
+    public static Camera main() {
+        return GameRenderer.INSTANCE.getMainCamera();
+    }
 
     /**
      * Copia a câmera do 1.7.10.
@@ -103,5 +110,13 @@ public class Camera {
 
     public Vector3f getLeftVector() {
         return left;
+    }
+
+    /** Fluido que cobre os olhos, ou o vazio. */
+    public FluidState getFluidState() {
+        if (entity == null) return FluidState.EMPTY;
+        FluidState state = entity.worldObj.getFluidState(blockPosition);
+        boolean covered = position.y < blockPosition.getY() + state.getHeight(entity.worldObj, blockPosition);
+        return covered ? state : FluidState.EMPTY;
     }
 }

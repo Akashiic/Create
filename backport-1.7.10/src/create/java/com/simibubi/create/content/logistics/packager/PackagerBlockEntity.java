@@ -151,8 +151,8 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

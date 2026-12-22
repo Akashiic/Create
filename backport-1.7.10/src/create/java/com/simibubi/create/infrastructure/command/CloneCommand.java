@@ -17,7 +17,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
 import com.akashic.modern.world.Clearable;
-import net.minecraft.world.GameRules;
+import com.akashic.modern.world.level.GameRules;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
@@ -62,7 +62,7 @@ public class CloneCommand {
 		WorldServer world = source.getLevel();
 
 		int i = sourceArea.getXSpan() * sourceArea.getYSpan() * sourceArea.getZSpan();
-		int limit = world.getGameRules().getInt(GameRules.RULE_COMMAND_MODIFICATION_BLOCK_LIMIT);
+		int limit = GameRules.of(world).getInt(GameRules.RULE_COMMAND_MODIFICATION_BLOCK_LIMIT);
 		if (i > limit)
 			throw CLONE_TOO_BIG_EXCEPTION.create(limit, i);
 

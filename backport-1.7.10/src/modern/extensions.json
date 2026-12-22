@@ -24,5 +24,10 @@
   "net.minecraft.client.gui.inventory.GuiContainer": "com.akashic.modern.ext.ContainerScreenExt",
   "net.minecraft.client.gui.GuiIngame": "com.akashic.modern.ext.HudExt",
   "net.minecraft.client.renderer.EntityRenderer": "com.akashic.modern.ext.GameRendererExt",
-  "net.minecraft.client.settings.GameSettings": "com.akashic.modern.ext.OptionsExt"
+  "net.minecraft.client.settings.GameSettings": "com.akashic.modern.ext.OptionsExt",
+  "net.minecraft.potion.Potion": "com.akashic.modern.ext.MobEffectExt",
+  "net.minecraft.potion.PotionEffect": "com.akashic.modern.ext.MobEffectInstanceExt",
+  "net.minecraft.entity.ai.attributes.IAttribute": "com.akashic.modern.ext.AttributeExt",
+  "net.minecraft.entity.ai.attributes.IAttributeInstance": "com.akashic.modern.ext.AttributeInstanceExt",
+  "net.minecraft.entity.EntityLivingBase": "com.akashic.modern.ext.LivingEntityExt"
 }

@@ -4,13 +4,14 @@ import java.util.List;
 
 import com.simibubi.create.api.effect.OpenPipeEffectHandler;
 
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 
 import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.world.effect.MobEffectInstances;
 
 public class TeaEffectHandler implements OpenPipeEffectHandler {
 	@Override
@@ -20,7 +21,7 @@ public class TeaEffectHandler implements OpenPipeEffectHandler {
 
 		List<EntityLivingBase> entities = level.getEntitiesOfClass(EntityLivingBase.class, area, EntityLivingBase::isAffectedByPotions);
 		for (EntityLivingBase entity : entities) {
-			entity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 21, 0, false, false, false));
+			entity.addEffect(MobEffectInstances.of(MobEffects.DIG_SPEED, 21, 0, false, false, false));
 		}
 	}
 }

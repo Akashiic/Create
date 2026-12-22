@@ -100,7 +100,7 @@ import com.akashic.modern.neoforge.event.tick.EntityTickEvent;
 public class CommonEvents {
 
 	@SubscribeEvent
-	public static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+	public static void onServerTick(com.akashic.modern.neoforge.event.tick.ServerTickEvent.Post event) {
 		Create.SCHEMATIC_RECEIVER.tick();
 		Create.LAGGER.tick();
 		ServerSpeedProvider.serverTick();
@@ -129,7 +129,7 @@ public class CommonEvents {
 	}
 
 	@SubscribeEvent
-	public static void onServerWorldTick(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event) {
+	public static void onServerWorldTick(com.akashic.modern.neoforge.event.tick.LevelTickEvent.Post event) {
 		World world = event.getLevel();
 		if (world.isRemote)
 			return;
@@ -207,11 +207,11 @@ public class CommonEvents {
 	}
 
 	@SubscribeEvent
-	public static void attachData(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+	public static void attachData(com.akashic.modern.neoforge.event.entity.EntityJoinLevelEvent event) {
 		CapabilityMinecartController.attach(event);
 	}
 
-	@net.neoforged.bus.api.SubscribeEvent
+	@com.akashic.modern.neoforged.bus.api.SubscribeEvent
 	public static void onEntityLeaveLevel(EntityLeaveLevelEvent event) {
 		if (!event.getEntity()
 			.isAlive())
@@ -260,12 +260,12 @@ public class CommonEvents {
 			}
 		}
 
-		@net.neoforged.bus.api.SubscribeEvent
+		@com.akashic.modern.neoforged.bus.api.SubscribeEvent
 		public static void onRegisterMapDecorationRenderers(RegisterMapDecorationRenderersEvent event) {
 			event.register(AllMapDecorationTypes.STATION_MAP_DECORATION.value(), new StationMapDecorationRenderer());
 		}
 
-		@net.neoforged.bus.api.SubscribeEvent
+		@com.akashic.modern.neoforged.bus.api.SubscribeEvent
 		public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 			ChuteBlockEntity.registerCapabilities(event);
 			SmartChuteBlockEntity.registerCapabilities(event);

@@ -645,8 +645,8 @@ public class ChainConveyorBlockEntity extends KineticBlockEntity implements Tran
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		if (level != null && level.isRemote)
 			ChainConveyorInteractionHandler.loadedChains.get(level)
 				.invalidate(worldPosition);

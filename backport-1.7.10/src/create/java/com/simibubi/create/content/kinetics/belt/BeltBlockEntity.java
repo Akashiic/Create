@@ -200,8 +200,8 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		invalidateCapabilities();
 	}
 

@@ -110,6 +110,9 @@ CLASSES = {
     'net.minecraft.world.level.block.piston.PistonHeadBlock': 'net.minecraft.block.BlockPistonExtension',
     'net.minecraft.world.Difficulty': 'net.minecraft.world.EnumDifficulty',
     'org.jetbrains.annotations.Nullable': 'javax.annotation.Nullable',
+    # O log4j do 1.7.10 tem os mesmos métodos do slf4j que o Create usa.
+    'org.slf4j.Logger': 'org.apache.logging.log4j.Logger',
+    'com.mojang.logging.LogUtils': 'org.apache.logging.log4j.LogManager',
 }
 # Imports que somem, com as anotações correspondentes.
 DROPPED = {
@@ -204,6 +207,8 @@ SKIPPED = re.compile(r"""
 MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
+    # Antes de tudo, porque pode estar no meio de um tipo que as regras de baixo procuram.
+    (r'@NotNull\s+', ''),
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
     # A classe da camada só guarda as cores; o tipo delas é o do 1.7.10.
     (r'(?<![\w.])MapColor\b(?!\.|;)', 'net.minecraft.block.material.MapColor'),
@@ -269,6 +274,7 @@ CODE = [
     (r'\bInventoryPlayer\.(getSelectionSize|isHotbarSlot)\(', r'InventoryExt.\1('),
     (r'\b(font|fontRenderer)\.lineHeight\b', r'\1.FONT_HEIGHT'),
     # Nomes que o 1.7.10 já usa para outra coisa.
+    (r'\bgetRenderBoundingBox\(\)', 'getRenderBounds()'),
     (r'\bgetBreakSound\(\)', 'breakSound()'),
     (r'\bkill\(\)', 'killEntity()'),
     (r'\bteleportTo\(', 'moveAndSync('),
@@ -296,7 +302,6 @@ CODE = [
      r'public \1'),
     (r'\bSide\.DEDICATED_SERVER\b', 'Side.SERVER'),
     (r'^\s*@(?:MethodsReturnNonnullByDefault|ParametersAreNonnullByDefault|FieldsAreNonnullByDefault)\s*\n', ''),
-    (r'@NotNull\s+', ''),
     (r'^\s*@(?:Internal|ScheduledForRemoval)(?:\([^)]*\))?\s*\n', ''),
     (r'@UnknownNullability\s+', ''),
     (r'^\s*@ApiStatus\.\w+(?:\([^)]*\))?\s*\n', ''),
@@ -461,6 +466,9 @@ def split_extended(body, imports):
 
 def port(source, path=''):
     missing, renames, extra = [], {}, set()
+    if path.endswith('BlockEntity.java'):
+        # TileEntity já tem um invalidate, que na camada é o fim da remoção.
+        source = re.sub(r'\binvalidate\(\)', 'onInvalidated()', source)
     source = strip_visuals(strip_datagen(source))
     for pattern, new in FILE_RULES.get(path, []):
         source = re.sub(pattern, new, source)

@@ -35,6 +35,11 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ResourceLocationMixin",
                 "ext.FluidMixin",
                 "ext.ItemMixin",
+                "ext.LivingEntityMixin",
+                "ext.AttributeInstanceMixin",
+                "ext.AttributeMixin",
+                "ext.MobEffectInstanceMixin",
+                "ext.MobEffectMixin",
                 "ext.ServerMixin",
                 "ext.SlotMixin",
                 "ext.ItemEntityMixin",
@@ -47,7 +52,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "WorldMixin",
                 "WorldServerMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin"));
+            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin"));
         return mixins;
     }
 

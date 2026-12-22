@@ -303,7 +303,7 @@ nether_portal minecraft:portal
 nether_quartz_ore minecraft:quartz_ore
 quartz_block minecraft:quartz_block@0
 chiseled_quartz_block minecraft:quartz_block@1
-quartz_pillar minecraft:quartz_block@2
+quartz_pillar minecraft:quartz_block@2/2-4
 stone_slab etfuturum:stone_slab@0
 smooth_stone_slab minecraft:stone_slab@0
 sandstone_slab minecraft:stone_slab@1
@@ -336,9 +336,9 @@ water minecraft:water
 flowing_water minecraft:flowing_water
 lava minecraft:lava
 flowing_lava minecraft:flowing_lava
-chipped_anvil minecraft:anvil@4
-anvil minecraft:anvil@0
-damaged_anvil minecraft:anvil@8
+chipped_anvil minecraft:anvil@6/4-7
+anvil minecraft:anvil@2/0-3
+damaged_anvil minecraft:anvil@10/8-11
 stone_button minecraft:stone_button
 sponge minecraft:sponge etfuturum:sponge@0
 wet_sponge etfuturum:sponge@1

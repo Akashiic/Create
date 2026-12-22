@@ -17,7 +17,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Vec3i;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -31,6 +31,7 @@ import com.akashic.modern.world.level.block.state.properties.BlockStatePropertie
 import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.effect.MobEffectInstances;
 
 public class BeltMovementHandler {
 
@@ -99,7 +100,7 @@ public class BeltMovementHandler {
 		// Lock entities in place
 		boolean isPlayer = entityIn instanceof EntityPlayer;
 		if (entityIn instanceof EntityLivingBase livingEntity && !isPlayer)
-			livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1, false, false));
+			livingEntity.addEffect(MobEffectInstances.of(MobEffects.MOVEMENT_SLOWDOWN, 10, 1, false, false));
 
 		final Direction beltFacing = blockState.getValue(BlockStateProperties.HORIZONTAL_FACING);
 		final BeltSlope slope = blockState.getValue(BeltBlock.SLOPE);

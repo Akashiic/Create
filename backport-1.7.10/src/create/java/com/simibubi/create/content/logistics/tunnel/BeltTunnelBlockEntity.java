@@ -76,8 +76,8 @@ public class BeltTunnelBlockEntity extends SmartBlockEntity {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		invalidateCapabilities();
 	}
 

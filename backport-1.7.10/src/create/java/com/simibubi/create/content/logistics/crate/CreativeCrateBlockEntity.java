@@ -46,8 +46,8 @@ public class CreativeCrateBlockEntity extends CrateBlockEntity implements Cleara
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		if (inv != null)
 			invalidateCapabilities();
 	}

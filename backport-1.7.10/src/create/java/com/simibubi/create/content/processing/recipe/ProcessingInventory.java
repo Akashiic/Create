@@ -55,7 +55,7 @@ public class ProcessingInventory extends ItemStackHandler {
 	}
 
 	@Override
-	public NBTTagCompound serializeNBT(HolderLookup.Provider registries) {
+	public NBTTagCompound serializeNBT() {
 		NBTTagCompound nbt = super.serializeNBT();
 		nbt.putFloat("ProcessingTime", remainingTime);
 		nbt.putFloat("RecipeTime", recipeDuration);

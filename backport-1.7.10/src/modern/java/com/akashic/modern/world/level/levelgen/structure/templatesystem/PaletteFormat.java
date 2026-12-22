@@ -6,19 +6,25 @@ import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockTorch;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.Flattening.FlatBlock;
 import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.VanillaStates;
+import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.Property;
+import com.akashic.modern.world.level.block.state.properties.SlabType;
 
 /**
  * Bloco como aparece na paleta de um arquivo de estrutura. O port lê e grava os nomes e as propriedades do jogo
@@ -38,6 +44,7 @@ final class PaletteFormat {
         "minecraft:powered_comparator", "minecraft:comparator",
         "minecraft:unlit_redstone_torch", "minecraft:redstone_torch",
         "minecraft:lit_redstone_lamp", "minecraft:redstone_lamp",
+        "minecraft:lit_redstone_ore", "minecraft:redstone_ore",
         "minecraft:lit_furnace", "minecraft:furnace",
         "minecraft:torch", "minecraft:torch");
 
@@ -60,7 +67,8 @@ final class PaletteFormat {
     static BlockState read(NBTTagCompound tag) {
         String legacy = tag.getString(LEGACY_NAME);
         BlockState state;
-        if (!legacy.isEmpty() && Block.blockRegistry.containsKey(legacy))
+        boolean exact = !legacy.isEmpty() && Block.blockRegistry.containsKey(legacy);
+        if (exact)
             state = BlockState.of((Block) Block.blockRegistry.getObject(legacy), tag.getInteger(LEGACY_META));
         else {
             state = Flattening.blockState(new ResourceLocation(tag.getString("Name")));
@@ -68,7 +76,13 @@ final class PaletteFormat {
             if (state == null) return Blocks.AIR.defaultBlockState();
         }
         NBTTagCompound properties = tag.getCompoundTag("Properties");
-        for (Property<?> p : java.util.List.copyOf(state.getProperties()))
+        // Nos blocos do 1.7.10 o metadata já diz tudo, e com mais certeza que as propriedades.
+        if (!(state.getBlock() instanceof ModernBlock)) return exact ? state
+            : VanillaStates.withNamed(
+                state,
+                p -> properties.hasKey(p.getName()) ? p.getValue(properties.getString(p.getName()))
+                    .orElse(null) : null);
+        for (Property<?> p : List.copyOf(state.getProperties()))
             if (properties.hasKey(p.getName())) state = with(state, p, properties.getString(p.getName()));
         return state;
     }
@@ -79,6 +93,18 @@ final class PaletteFormat {
     }
 
     private static String modernName(BlockState state) {
+        if (state.getBlock() instanceof ModernBlock) return plainName(state);
+        // A laje dupla é outro bloco no 1.7.10, mas no jogo moderno tem o nome da simples.
+        if (state.getOptionalValue(BlockStateProperties.SLAB_TYPE)
+            .orElse(SlabType.BOTTOM) == SlabType.DOUBLE)
+            state = state.setValue(BlockStateProperties.SLAB_TYPE, SlabType.BOTTOM);
+        String name = plainName(state);
+        boolean wallTorch = state.getBlock() instanceof BlockTorch && name.endsWith("torch")
+            && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING);
+        return wallTorch ? name.substring(0, name.length() - "torch".length()) + "wall_torch" : name;
+    }
+
+    private static String plainName(BlockState state) {
         String id = String.valueOf(Block.blockRegistry.getNameForObject(state.getBlock()));
         String merged = MERGED.get(id);
         if (merged != null) return merged;

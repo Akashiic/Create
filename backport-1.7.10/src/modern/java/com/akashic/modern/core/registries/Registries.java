@@ -1,6 +1,7 @@
 package com.akashic.modern.core.registries;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
@@ -12,6 +13,7 @@ import com.akashic.modern.core.component.DataComponentType;
 import net.minecraft.world.World;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.neoforge.common.world.BiomeModifier;
+import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
 import com.akashic.modern.world.level.levelgen.feature.Feature;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
@@ -32,6 +34,8 @@ public final class Registries {
     public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
     public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
 
+    public static final ResourceKey<Registry<net.minecraft.potion.Potion>> MOB_EFFECT = key("mob_effect");
+    public static final ResourceKey<Registry<IAttribute>> ATTRIBUTE = key("attribute");
     public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");
     public static final ResourceKey<Registry<Feature<?>>> FEATURE = key("worldgen/feature");
     public static final ResourceKey<Registry<ConfiguredFeature<?, ?>>> CONFIGURED_FEATURE = key(
@@ -42,6 +46,8 @@ public final class Registries {
     /** No jogo moderno esta chave é da NeoForge; {@code NeoForgeRegistries.Keys.BIOME_MODIFIERS} aponta para cá. */
     public static final ResourceKey<Registry<BiomeModifier>> BIOME_MODIFIER = key("neoforge/biome_modifier");
     public static final ResourceKey<Registry<MenuType<?>>> MENU = key("menu");
+
+    public static final ResourceKey<Registry<Potion>> POTION = key("potion");
 
     private Registries() {}
 

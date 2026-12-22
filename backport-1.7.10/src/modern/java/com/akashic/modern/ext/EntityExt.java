@@ -16,8 +16,13 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.neoforge.attachment.AttachmentType;
+import com.akashic.modern.neoforge.attachment.EntityAttachments;
+import com.akashic.modern.neoforge.attachment.IAttachmentHolder;
+import com.akashic.modern.neoforge.capabilities.EntityCapability;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.entity.MoverType;
 import com.akashic.modern.world.level.ClipContext;
@@ -26,7 +31,7 @@ import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
 
 /** Métodos do jogo moderno acrescentados a {@link Entity}. */
-public interface EntityExt {
+public interface EntityExt extends IAttachmentHolder {
 
     private Entity entity() {
         return (Entity) this;
@@ -479,5 +484,52 @@ public interface EntityExt {
             case FRONT_BACK -> -yaw;
             case LEFT_RIGHT -> 180 - yaw;
         };
+    }
+
+    default void moveTo(Vec3 pos) {
+        absMoveTo(pos.x, pos.y, pos.z);
+    }
+
+    default Component getName() {
+        return Component.literal(entity().getCommandSenderName());
+    }
+
+    @Override
+    default boolean hasAttachments() {
+        return EntityAttachments.of(entity())
+            .hasAttachments();
+    }
+
+    @Override
+    default boolean hasData(AttachmentType<?> type) {
+        return EntityAttachments.of(entity())
+            .hasData(type);
+    }
+
+    @Override
+    default <T> T getData(AttachmentType<T> type) {
+        return EntityAttachments.of(entity())
+            .getData(type);
+    }
+
+    @Override
+    default <T> T setData(AttachmentType<T> type, T data) {
+        return EntityAttachments.of(entity())
+            .setData(type, data);
+    }
+
+    @Override
+    default <T> T removeData(AttachmentType<T> type) {
+        return EntityAttachments.of(entity())
+            .removeData(type);
+    }
+
+    /** @return {@code null} se a entidade não oferece a capacidade */
+    default <T, C> T getCapability(EntityCapability<T, C> capability, C context) {
+        return capability.getCapability(entity(), context);
+    }
+
+    default <T> T getCapability(EntityCapability<T, Void> capability) {
+        return getCapability(capability, null);
     }
 }

@@ -4,6 +4,8 @@ import net.minecraft.tileentity.TileEntity;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.client.renderer.MultiBufferSource;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
+import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
 /** Desenha a parte animada de uma entidade de bloco. A origem da pose é o canto do bloco. */
@@ -23,5 +25,10 @@ public interface BlockEntityRenderer<T extends TileEntity> {
     default boolean shouldRender(T be, Vec3 camera) {
         return Vec3.atCenterOf(be.getBlockPos())
             .closerThan(camera, getViewDistance());
+    }
+
+    /** Caixa em que o desenho precisa caber. Fora da tela, a entidade não é desenhada. */
+    default AABB getRenderBoundingBox(T be) {
+        return be instanceof ModernBlockEntity modern ? modern.getRenderBounds() : new AABB(be.getBlockPos());
     }
 }

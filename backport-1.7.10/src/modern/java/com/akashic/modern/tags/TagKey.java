@@ -7,6 +7,8 @@ import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 /** Nome de uma tag. Chaves iguais são sempre o mesmo objeto. */
 public final class TagKey<T> {
@@ -25,6 +27,19 @@ public final class TagKey<T> {
     public static <T> TagKey<T> create(ResourceKey<? extends Registry<T>> registry, ResourceLocation location) {
         return (TagKey<T>) INTERNED
             .computeIfAbsent(registry.location() + "#" + location, k -> new TagKey<>(registry, location));
+    }
+
+    /** Nome sem o "#" na frente. */
+    public static <T> Codec<TagKey<T>> codec(ResourceKey<? extends Registry<T>> registry) {
+        return ResourceLocation.CODEC.xmap(name -> create(registry, name), TagKey::location);
+    }
+
+    /** Nome com o "#" na frente, para lugares que aceitam também um objeto. */
+    public static <T> Codec<TagKey<T>> hashedCodec(ResourceKey<? extends Registry<T>> registry) {
+        return Codec.STRING.comapFlatMap(
+            name -> name.startsWith("#") ? DataResult.success(create(registry, new ResourceLocation(name.substring(1))))
+                : DataResult.error(() -> "Não é uma tag: " + name),
+            tag -> "#" + tag.location);
     }
 
     public ResourceKey<? extends Registry<T>> registry() {

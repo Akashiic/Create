@@ -21,7 +21,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.BlockFluidFinite;
 import net.minecraftforge.fluids.IFluidBlock;
 
 import com.akashic.modern.core.BlockPos;
@@ -79,6 +79,9 @@ public final class BlockState {
 
     public static BlockState of(Block block, int meta) {
         if (block instanceof FlatBlock flat) return flat.real();
+        // O 1.7.10 tem um bloco para a água parada e outro para a que corre; no jogo moderno são o mesmo.
+        if (block == Blocks.flowing_water) block = Blocks.water;
+        else if (block == Blocks.flowing_lava) block = Blocks.lava;
         if (block instanceof ModernBlock modern) return modern.getStateDefinition().get(meta, false);
         if (meta < 0 || meta > 15) return new BlockState(block, meta, false, null);
         BlockState[] cache = PLAIN.computeIfAbsent(block, b -> new BlockState[16]);
@@ -104,7 +107,9 @@ public final class BlockState {
     }
 
     public boolean is(Block other) {
-        return other instanceof FlatBlock flat ? flat.matches(this) : block == other;
+        if (other instanceof FlatBlock flat) return flat.matches(this);
+        return block == other || block == Blocks.water && other == Blocks.flowing_water
+            || block == Blocks.lava && other == Blocks.flowing_lava;
     }
 
     public boolean is(Predicate<BlockState> test) {
@@ -210,11 +215,18 @@ public final class BlockState {
     public FluidState getFluidState() {
         if (block instanceof ModernBlock m) return m.getFluidState(this);
         if (block instanceof BlockLiquid) {
-            Fluid fluid = getMaterial() == Material.water ? Fluids.WATER : Fluids.LAVA;
-            return meta == 0 ? FluidState.source(fluid) : new FluidState(fluid, meta >= 8 ? 8 : 8 - meta, false);
+            return FluidState.ofBlockLevel(getMaterial() == Material.water ? Fluids.WATER : Fluids.LAVA, meta);
         }
-        if (block instanceof IFluidBlock f && f.getFluid() != null) return meta == 0 ? FluidState.source(f.getFluid())
-            : new FluidState(f.getFluid(), Math.max(1, 8 - meta), false);
+        if (block instanceof IFluidBlock f && f.getFluid() != null) {
+            // Os fluidos finitos do Forge contam ao contrário: o número cresce com a quantidade, e só o cheio é fonte.
+            if (block instanceof BlockFluidFinite) return meta >= 7 ? FluidState.source(f.getFluid())
+                : new FluidState(
+                    f.getFluid()
+                        .getFlowing(),
+                    meta + 1,
+                    false);
+            return FluidState.ofBlockLevel(f.getFluid(), meta);
+        }
         return FluidState.EMPTY;
     }
 

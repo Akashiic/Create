@@ -14,7 +14,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.tags.EntityTypeTags;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.EntityLivingBase;
 import com.akashic.modern.world.entity.MobCategory;
@@ -36,6 +36,7 @@ import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.event.entity.player.AttackEntityEvent;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.effect.MobEffectInstances;
 import com.akashic.modern.world.item.ItemProperties;
 
 @EventBusSubscriber
@@ -109,7 +110,7 @@ public class CardboardSwordItem extends SwordItem {
 			CatnipServices.NETWORK.sendToClient(sp, new KnockbackPacket(yRot, (float) knockbackStrength));
 
 		if ((targetType == MobCategory.MISC || targetType == MobCategory.CREATURE) && !targetIsPlayer)
-			target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 9, true, false, false));
+			target.addEffect(MobEffectInstances.of(MobEffects.MOVEMENT_SLOWDOWN, 60, 9, true, false, false));
 
 		attacker.setDeltaMovement(attacker.getDeltaMovement()
 			.multiply(0.6D, 1.0D, 0.6D));

@@ -320,7 +320,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 	}
 
 	@Override
-	public NBTTagCompound serializeNBT(HolderLookup.Provider provider) {
+	public NBTTagCompound serializeNBT() {
 		NBTTagCompound compoundNBT = new NBTTagCompound();
 
 		stallData.forEachWithContext((opt, internal) -> opt
@@ -559,13 +559,13 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		}
 
 		@Override
-		public NBTTagCompound serializeNBT(HolderLookup.Provider provider) {
+		public NBTTagCompound serializeNBT() {
 			return super.serializeNBT(provider);
 		}
 
 		@Override
 		public void deserializeNBT(NBTTagCompound nbt) {
-			super.deserializeNBT(provider, nbt);
+			super.deserializeNBT(nbt);
 		}
 
 		@Override
@@ -582,25 +582,25 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 	protected enum Type implements StringRepresentable {
 		EMPTY(new IAttachmentSerializer<>() {
 			@Override
-			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag, HolderLookup.Provider provider) {
+			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag) {
 				return MinecartController.EMPTY;
 			}
 
 			@Override
-			public NBTTagCompound write(MinecartController attachment, HolderLookup.Provider provider) {
+			public NBTTagCompound write(MinecartController attachment) {
 				return attachment.serializeNBT(provider);
 			}
 		}),
 		NORMAL(new IAttachmentSerializer<>() {
 			@Override
-			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag, HolderLookup.Provider provider) {
+			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag) {
 				MinecartController controller = new MinecartController(null);
 				controller.deserializeNBT(provider, tag);
 				return controller;
 			}
 
 			@Override
-			public @Nullable NBTTagCompound write(MinecartController attachment, HolderLookup.Provider provider) {
+			public @Nullable NBTTagCompound write(MinecartController attachment) {
 				return attachment.serializeNBT(provider);
 			}
 		});
@@ -611,12 +611,12 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 
 		private static final IAttachmentSerializer<NBTTagCompound, MinecartController> SERIALIZER = new IAttachmentSerializer<>() {
 			@Override
-			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag, HolderLookup.Provider provider) {
+			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag) {
 				return Type.valueOf(tag.getString("Type")).getSerializer().read(holder, tag, provider);
 			}
 
 			@Override
-			public @Nullable NBTTagCompound write(MinecartController attachment, HolderLookup.Provider provider) {
+			public @Nullable NBTTagCompound write(MinecartController attachment) {
 				NBTTagCompound tag = attachment.serializeNBT(provider);
 				if (tag != null) {
 					tag.putString("Type", attachment.getType().name());
