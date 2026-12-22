@@ -24,9 +24,7 @@ public final class EntityTypeRegistry extends MappedRegistry<EntityType<?>> {
 
     public EntityTypeRegistry() {
         super(Registries.ENTITY_TYPE);
-        // As duas classes se carregam uma à outra, e só funciona começando por EntityType.
-        EntityType.bootstrap();
-        LegacyEntityTypes.vanilla()
+        EntityType.vanilla()
             .forEach((name, type) -> super.add(new ResourceLocation(name), type));
     }
 

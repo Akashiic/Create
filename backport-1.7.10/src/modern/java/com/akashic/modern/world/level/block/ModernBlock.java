@@ -133,10 +133,7 @@ public class ModernBlock extends Block {
                 .allMatch(BlockState::isSolidRender);
         opaque = solid;
         // O jogo conta por bloco quantos sorteiam tique; os estados que não sorteiam são pulados em updateTick.
-        setTickRandomly(
-            stateDefinition.getPossibleStates()
-                .stream()
-                .anyMatch(this::isRandomlyTicking));
+        updateRandomTicks();
         lightOpacity = defaultState.getLightBlock() >= 15 ? 255 : defaultState.getLightBlock();
     }
 
@@ -246,6 +243,14 @@ public class ModernBlock extends Block {
 
     public void randomTick(BlockState state, WorldServer level, BlockPos pos, Random random) {
         tick(state, level, pos, random);
+    }
+
+    /** O 1.7.10 pergunta uma vez por bloco, e não por estado, se ele recebe tiques aleatórios. */
+    public final void updateRandomTicks() {
+        setTickRandomly(
+            stateDefinition.getPossibleStates()
+                .stream()
+                .anyMatch(this::isRandomlyTicking));
     }
 
     public boolean isRandomlyTicking(BlockState state) {

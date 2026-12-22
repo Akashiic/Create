@@ -12,11 +12,16 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforge.registries.datamaps.DataMapType;
+import com.akashic.modern.neoforge.registries.datamaps.DataMaps;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.world.damagesource.DamageType;
 import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.item.crafting.RecipeManager;
+import com.akashic.modern.world.item.enchantment.Enchantment;
 
 /** Escreve em arquivos o que foi lido dos dados, para comparar com o jogo original. */
 final class DataCheck {
@@ -50,6 +55,24 @@ final class DataCheck {
                         + (r.value()
                             .isIncomplete() ? " INCOMPLETA" : ""));
             }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        try (PrintWriter out = new PrintWriter("registros-lidos.txt", StandardCharsets.UTF_8)) {
+            for (Enchantment e : BuiltInRegistries.ENCHANTMENT) out.println(
+                "enchantment " + BuiltInRegistries.ENCHANTMENT.getKey(e)
+                    + " = "
+                    + e.legacy().effectId
+                    + " "
+                    + e.legacy()
+                        .getTranslatedName(1)
+                    + " custo "
+                    + e.getMinCost(1)
+                    + "-"
+                    + e.getMaxCost(1));
+            for (DamageType d : BuiltInRegistries.DAMAGE_TYPE)
+                out.println("damage_type " + BuiltInRegistries.DAMAGE_TYPE.getKey(d) + " = " + d);
+            for (DataMapType<?, ?> type : DataMaps.types()) out.println(type + " = " + DataMaps.all(type));
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }

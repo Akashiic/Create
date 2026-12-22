@@ -15,7 +15,7 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.BlockFace;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import com.akashic.modern.world.WorldlyContainer;
+import net.minecraft.inventory.ISidedInventory;
 import com.akashic.modern.world.WorldlyContainerHolder;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.ChestBlock;
@@ -76,18 +76,18 @@ public class AllInventoryIdentifiers {
 
 	private static InventoryIdentifier worldlyContainerBlock(World level, BlockState state, BlockFace face) {
 		WorldlyContainerHolder holder = (WorldlyContainerHolder) state.getBlock();
-		WorldlyContainer container = holder.getContainer(state, level, face.getPos());
+		ISidedInventory container = holder.getContainer(state, level, face.getPos());
 		return ofWorldlyContainer(container, face);
 	}
 
-	private static InventoryIdentifier ofWorldlyContainer(WorldlyContainer container, BlockFace face) {
+	private static InventoryIdentifier ofWorldlyContainer(ISidedInventory container, BlockFace face) {
 		Direction side = face.getFace();
-		int[] slots = container.getSlotsForFace(side);
+		int[] slots = container.getAccessibleSlotsFromSide(side.get3DDataValue());
 		// get all faces that have the same slots as the given one
 		Set<Direction> directions = EnumSet.of(side);
 		for (Direction direction : Iterate.directions) {
 			if (direction != side) {
-				int[] faceSlots = container.getSlotsForFace(direction);
+				int[] faceSlots = container.getAccessibleSlotsFromSide(direction.get3DDataValue());
 				if (Arrays.equals(slots, faceSlots)) {
 					directions.add(direction);
 				}
@@ -97,11 +97,11 @@ public class AllInventoryIdentifiers {
 	}
 
 	// called manually when no other Finder is found.
-	// currently just checks for WorldlyContainer BlockEntities, which would
+	// currently just checks for ISidedInventory BlockEntities, which would
 	// fill the registry with Finders pointlessly if done through a provider.
 	public static InventoryIdentifier fallback(World level, BlockState state, BlockFace face) {
 		TileEntity be = level.getBlockEntity(face.getPos());
-		if (be instanceof WorldlyContainer container) {
+		if (be instanceof ISidedInventory container) {
 			return ofWorldlyContainer(container, face);
 		}
 

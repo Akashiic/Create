@@ -140,4 +140,9 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
     protected void onLoad() {}
 
     protected void onContentsChanged(int slot) {}
+
+    /** Os espaços de verdade, para quem limpa ou copia todos de uma vez. No Create isto é um acesso por mixin. */
+    public NonNullList<ItemStack> create$getStacks() {
+        return stacks;
+    }
 }

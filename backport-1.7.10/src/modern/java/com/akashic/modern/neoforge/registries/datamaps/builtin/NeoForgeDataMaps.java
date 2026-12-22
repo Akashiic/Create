@@ -10,6 +10,10 @@ import com.akashic.modern.neoforge.registries.datamaps.DataMapType;
 import com.akashic.modern.neoforge.registries.datamaps.DataMaps;
 import com.akashic.modern.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
+import com.akashic.modern.world.item.HoneycombItem;
+import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.WeatheringCopper;
+
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /** Tabelas de dados que o próprio NeoForge declara e em que o Create escreve. */
@@ -48,5 +52,21 @@ public final class NeoForgeDataMaps {
                     .orElse(null));
             return fuel == null ? 0 : fuel.burnTime();
         });
+    }
+
+    /** Entrega ao cobre do port o que foi lido. */
+    public static void apply() {
+        WeatheringCopper.NEXT.clear();
+        DataMaps.all(OXIDIZABLES)
+            .forEach(
+                (key, value) -> WeatheringCopper.NEXT
+                    .put(BuiltInRegistries.BLOCK.get(key.location()), value.nextOxidationStage()));
+        HoneycombItem.WAXED.clear();
+        DataMaps.all(WAXABLES)
+            .forEach(
+                (key, value) -> HoneycombItem.WAXED.put(BuiltInRegistries.BLOCK.get(key.location()), value.waxed()));
+        // Quem ainda pode oxidar recebe tiques aleatórios, e o bloco foi registrado antes de a tabela ser lida.
+        for (Block block : WeatheringCopper.NEXT.keySet())
+            if (block instanceof ModernBlock modern) modern.updateRandomTicks();
     }
 }
