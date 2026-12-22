@@ -38,6 +38,8 @@ public abstract class ModernEntity extends Entity implements PortEntity {
     /** Mesmo objeto de {@code rand}, com o nome do jogo moderno. */
     protected final Random random;
     protected final SynchedEntityData entityData;
+    /** Desenha mesmo fora da tela. */
+    public boolean noCulling;
 
     public ModernEntity(EntityType<?> type, World level) {
         super(level);
@@ -49,6 +51,7 @@ public abstract class ModernEntity extends Entity implements PortEntity {
         entityData = data.build();
         state.setData(entityData);
         setPos(0, 0, 0);
+        ignoreFrustumCheck = true;
     }
 
     @Override
@@ -309,6 +312,36 @@ public abstract class ModernEntity extends Entity implements PortEntity {
     /** Manda a velocidade aos jogadores no próximo tick. */
     protected void markHurt() {
         velocityChanged = true;
+    }
+
+    // Desenho
+
+    /** O jogo só pergunta isto, porque {@code ignoreFrustumCheck} o faz pular a conta dele; o resto é do renderizador. */
+    @Override
+    public final boolean isInRangeToRender3d(double x, double y, double z) {
+        return EntityState.renderCheck.test(this, x, y, z);
+    }
+
+    @Override
+    public boolean shouldRender(double x, double y, double z) {
+        return shouldRenderAtSqrDistance(getDistanceSq(x, y, z));
+    }
+
+    @Override
+    public final boolean isInRangeToRenderDist(double distanceSquared) {
+        return shouldRenderAtSqrDistance(distanceSquared);
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distanceSquared) {
+        AABB box = getBoundingBoxAABB();
+        double range = (box.hasNaN() ? 1 : box.getSize()) * 64 * renderDistanceWeight;
+        return distanceSquared < range * range;
+    }
+
+    @Override
+    public boolean isCullingDisabled() {
+        return noCulling;
     }
 
     // Fim de vida

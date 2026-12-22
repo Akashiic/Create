@@ -188,6 +188,10 @@ public final class AABB {
         return x >= minX && x < maxX && y >= minY && y < maxY && z >= minZ && z < maxZ;
     }
 
+    public boolean hasNaN() {
+        return Double.isNaN(minX + minY + minZ + maxX + maxY + maxZ);
+    }
+
     public double getSize() {
         return (getXsize() + getYsize() + getZsize()) / 3;
     }

@@ -26,3 +26,18 @@ troca \baddFreshEntity\(projectile\) => addFreshEntity((Entity) projectile)
 
 # Danos
 herda net.minecraft.world.damagesource.DamageSource = com.akashic.modern.world.damagesource.ModernDamageSource
+
+# Modelos e renderizadores: o que o Create lê por mixin de acesso aqui é público
+remove com.simibubi.create.foundation.mixin.accessor.AgeableListModelAccessor
+remove com.simibubi.create.foundation.mixin.accessor.EntityRenderDispatcherAccessor
+remove com.simibubi.create.foundation.mixin.accessor.HumanoidArmorLayerAccessor
+troca \(\(AgeableListModelAccessor\) model\)\.create\$callHeadParts\(\) => model.headParts()
+troca \(\(AgeableListModelAccessor\) model\)\.create\$callBodyParts\(\) => model.bodyParts()
+troca \(\(EntityRenderDispatcherAccessor\) (\w+)\)\.create\$getRenderers\(\) => \1.getRenderers()
+troca HumanoidArmorLayerAccessor accessor = \(HumanoidArmorLayerAccessor\) layer; => HumanoidArmorLayer<?, ?, ?> accessor = layer;
+troca HumanoidArmorLayerAccessor\.create\$getArmorLocationCache\(\) => HumanoidArmorLayer.ARMOR_LOCATION_CACHE
+troca accessor\.create\$getInnerModel\(\) => accessor.innerModel()
+troca accessor\.create\$getOuterModel\(\) => accessor.outerModel()
+troca accessor\.create\$callSetPartVisibility\( => accessor.setPartVisibility(
+troca getItemInHandRenderer\(\)\.mainHandItem => getItemInHandRenderer().getMainHandItem()
+troca getItemInHandRenderer\(\)\.offHandItem => getItemInHandRenderer().getOffHandItem()
