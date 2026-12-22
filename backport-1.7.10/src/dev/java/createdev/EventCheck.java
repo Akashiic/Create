@@ -187,7 +187,25 @@ final class EventCheck extends EventScript {
             check("descer avisado", cow.ridingEntity == null && yes.calls == 2 && yes.last.isDismounting());
             cow.mountEntity(null);
             same("descer de nada não avisa", 2, yes.calls);
+            player.mountEntity(cart);
+            check("jogador montar avisado", player.ridingEntity == cart && yes.calls == 3 && yes.last.isMounting());
             yes.close();
+            Probe<EntityMountEvent> stay = probe(EntityMountEvent.class, e -> e.setCanceled(true));
+            player.mountEntity(null);
+            check(
+                "jogador impedido de descer",
+                player.ridingEntity == cart && cart.riddenByEntity == player
+                    && stay.calls == 1
+                    && stay.last.isDismounting());
+            stay.close();
+            Probe<EntityMountEvent> leave = probe(EntityMountEvent.class, e -> {});
+            player.mountEntity(null);
+            check(
+                "jogador descer avisado",
+                player.ridingEntity == null && cart.riddenByEntity == null
+                    && leave.calls == 1
+                    && leave.last.isDismounting());
+            leave.close();
             cow.setDead();
             cart.setDead();
         });

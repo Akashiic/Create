@@ -19,8 +19,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.entity.EntityEvent;
 import com.akashic.modern.neoforge.internal.Clicks;
+import com.akashic.modern.neoforge.internal.EntityHooks;
 import com.akashic.modern.neoforge.internal.PlayerEyes;
 import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.entity.PortEntity;
 import com.akashic.modern.world.entity.Pose;
 import com.akashic.modern.world.item.Hands;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -32,7 +34,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventBus;
 
-/** Evento de tamanho, que o jogador do 1.7.10 não tem, e o resultado do clique direito em entidades. */
+/** Eventos de tamanho e de descer, que o jogador do 1.7.10 não tem ou faz à sua maneira, e o resultado do clique direito em entidades. */
 @Mixin(EntityPlayer.class)
 public abstract class PlayerMixin extends EntityLivingBase implements PlayerEyes {
 
@@ -139,6 +141,15 @@ public abstract class PlayerMixin extends EntityLivingBase implements PlayerEyes
     @Override
     public float port$eyeOffset() {
         return create$size == null ? 0 : eyeHeight - getDefaultEyeHeight();
+    }
+
+    // Descer
+
+    /** O jogador desce sem passar por {@code Entity.mountEntity}. Dos veículos do port cuida o mixin de montaria. */
+    @Inject(method = "mountEntity", at = @At("HEAD"), cancellable = true)
+    private void create$askToDismount(Entity vehicle, CallbackInfo ci) {
+        if (vehicle != null || ridingEntity == null || ridingEntity instanceof PortEntity) return;
+        if (!EntityHooks.mayRide(this, null)) ci.cancel();
     }
 
     // Clique direito em entidades
