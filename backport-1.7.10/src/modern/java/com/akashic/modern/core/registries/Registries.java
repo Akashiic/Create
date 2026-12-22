@@ -11,6 +11,12 @@ import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
 import net.minecraft.world.World;
 import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.neoforge.common.world.BiomeModifier;
+import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
+import com.akashic.modern.world.level.levelgen.feature.Feature;
+import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
+import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
+import net.minecraft.world.biome.BiomeGenBase;
 
 /** Chaves dos registros do jogo. */
 public final class Registries {
@@ -24,6 +30,16 @@ public final class Registries {
 
     public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
     public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
+
+    public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");
+    public static final ResourceKey<Registry<Feature<?>>> FEATURE = key("worldgen/feature");
+    public static final ResourceKey<Registry<ConfiguredFeature<?, ?>>> CONFIGURED_FEATURE = key(
+        "worldgen/configured_feature");
+    public static final ResourceKey<Registry<PlacedFeature>> PLACED_FEATURE = key("worldgen/placed_feature");
+    public static final ResourceKey<Registry<PlacementModifierType<?>>> PLACEMENT_MODIFIER_TYPE = key(
+        "worldgen/placement_modifier_type");
+    /** No jogo moderno esta chave é da NeoForge; {@code NeoForgeRegistries.Keys.BIOME_MODIFIERS} aponta para cá. */
+    public static final ResourceKey<Registry<BiomeModifier>> BIOME_MODIFIER = key("neoforge/biome_modifier");
 
     private Registries() {}
 
