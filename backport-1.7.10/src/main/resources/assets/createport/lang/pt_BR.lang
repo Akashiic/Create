@@ -1,4 +1,5 @@
 commands.clone.toobig=A área é grande demais: no máximo %s blocos, e esta tem %s
+stat.create.bellRing=Sinos tocados
 block.create.dried_kelp_block.name=Bloco de Algas Secas
 block.create.dripstone_block.name=Bloco de Espeleotema
 block.create.lightning_rod.name=Para-raios
@@ -20,5 +21,4 @@ block.create.dead_horn_coral.name=Coral de Chifre Morto
 item.create.dried_kelp.name=Algas Secas
 lectern.take_book=Pegar Livro
 container.lectern=Atril
-stat.bellRing=Sinos tocados
 effect.minecraft.glowing=Brilho

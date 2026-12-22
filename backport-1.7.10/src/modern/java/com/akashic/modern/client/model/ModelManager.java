@@ -117,6 +117,7 @@ public final class ModelManager {
 
     /** Modelo do item, já escolhido pela pilha; {@code null} se o item não tiver modelo do port. */
     public BakedModel getItemModel(ItemStack stack) {
+        if (stack.isEmpty()) return null;
         BakedModel swapped = swappedItems.get(stack.getItem());
         if (swapped != null) return swapped.resolve(stack);
         String id = itemModelId(stack.getItem());

@@ -134,6 +134,11 @@ public interface PlayerExt extends LivingEntityExt {
             .openMenu(server, provider, extra);
     }
 
+    /** @param stat {@code null} para o que o 1.7.10 não conta */
+    default void awardStat(StatBase stat) {
+        if (stat != null) ((EntityPlayer) this).addStat(stat, 1);
+    }
+
     default ItemCooldowns getCooldowns() {
         return ItemCooldowns.of(player());
     }
@@ -294,10 +299,5 @@ public interface PlayerExt extends LivingEntityExt {
                 && !((EntityPlayer) this).isCurrentToolAdventureModeExempt(pos.getX(), pos.getY(), pos.getZ());
             default -> false;
         };
-    }
-
-    /** Soma um à estatística, se o 1.7.10 tiver uma igual. */
-    default void awardStat(StatBase stat) {
-        if (stat != null) ((EntityPlayer) this).addStat(stat, 1);
     }
 }

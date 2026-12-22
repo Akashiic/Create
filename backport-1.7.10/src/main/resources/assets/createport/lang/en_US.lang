@@ -1,4 +1,5 @@
 commands.clone.toobig=The area is too big: at most %s blocks, and this one has %s
+stat.create.bellRing=Bells Rung
 block.create.dried_kelp_block.name=Dried Kelp Block
 block.create.dripstone_block.name=Dripstone Block
 block.create.lightning_rod.name=Lightning Rod
@@ -20,5 +21,4 @@ block.create.dead_horn_coral.name=Dead Horn Coral
 item.create.dried_kelp.name=Dried Kelp
 lectern.take_book=Take Book
 container.lectern=Lectern
-stat.bellRing=Bells Rung
 effect.minecraft.glowing=Glowing

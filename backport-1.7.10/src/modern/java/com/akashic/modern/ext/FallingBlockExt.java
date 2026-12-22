@@ -1,6 +1,7 @@
 package com.akashic.modern.ext;
 
 import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.akashic.modern.world.level.block.state.BlockState;

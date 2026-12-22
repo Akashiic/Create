@@ -126,7 +126,10 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "neostates.WaterTicksMixin",
                 "neostates.WaterRangeMixin",
                 "entity.PigZombieMixin",
-                "entity.ServerRangeMixin"));
+                "entity.ServerRangeMixin",
+                "entity.PistonMixin",
+                "neostates.WaterBucketsMixin",
+                "neostates.WaterTicksMixin"));
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(
                 List.of(

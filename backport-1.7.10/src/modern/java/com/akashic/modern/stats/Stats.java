@@ -9,35 +9,32 @@ import net.minecraft.stats.StatBasic;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.ChatComponentTranslation;
 
-/** As estatísticas do 1.7.10 com os nomes do jogo moderno. Podem ser {@code null}: nem todo bloco e item tem uma. */
+/** As estatísticas do jogo moderno que o Create usa, guardadas nas do 1.7.10. */
 public final class Stats {
 
-    public static final StatType<Block> BLOCK_MINED = new StatType<>(b -> of(StatList.mineBlockStatArray, Block.getIdFromBlock(b)));
-    public static final StatType<Item> ITEM_USED = new StatType<>(i -> of(StatList.objectUseStats, Item.getIdFromItem(i)));
-    /** As que contam uma coisa só, e não uma por bloco ou item. */
-    public static final StatType<StatBase> CUSTOM = new StatType<>(stat -> stat);
+    /** Uma estatística para cada valor de um registro; {@code null} se o 1.7.10 não contar aquele. */
+    @FunctionalInterface
+    public interface StatType<T> {
+
+        StatBase get(T value);
+    }
+
+    public static final StatType<Item> ITEM_USED = byId(StatList.objectUseStats, Item::getIdFromItem);
+    public static final StatType<Block> BLOCK_MINED = byId(StatList.mineBlockStatArray, Block::getIdFromBlock);
+    public static final StatType<StatBase> CUSTOM = stat -> stat;
 
     public static final StatBase DEATHS = StatList.deathsStat;
     public static final StatBase BELL_RING = new StatBasic(
-        "stat.bellRing",
-        new ChatComponentTranslation("stat.bellRing")).registerStat();
+        "stat.create.bellRing",
+        new ChatComponentTranslation("stat.create.bellRing")).initIndependentStat()
+            .registerStat();
 
     private Stats() {}
 
-    private static StatBase of(StatBase[] stats, int id) {
-        return id >= 0 && id < stats.length ? stats[id] : null;
-    }
-
-    public static final class StatType<T> {
-
-        private final Function<T, StatBase> find;
-
-        private StatType(Function<T, StatBase> find) {
-            this.find = find;
-        }
-
-        public StatBase get(T object) {
-            return find.apply(object);
-        }
+    private static <T> StatType<T> byId(StatBase[] stats, Function<T, Integer> id) {
+        return value -> {
+            int i = id.apply(value);
+            return i >= 0 && i < stats.length ? stats[i] : null;
+        };
     }
 }

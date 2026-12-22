@@ -24,6 +24,8 @@ public class CreateDev {
                 .bus()
                 .register(new LegacyBlockScene());
         if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
+        if (Boolean.getBoolean("createdev.ponder") && event.getSide()
+            .isClient()) PonderScreens.registerConfigs();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
         if (Boolean.getBoolean("createdev.rails")) RailCheck.register();
         if (Boolean.getBoolean("createdev.pose")) PoseScene.register();
@@ -63,6 +65,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ScreenScene());
+        if (Boolean.getBoolean("createdev.ponder") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new PonderScreens());
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
@@ -133,9 +139,9 @@ public class CreateDev {
         if (TestMachine.ON) InventoryCheck.run(MinecraftServer.getServer());
         if (EVENTS && event.getSide()
             .isServer()) EventCheck.run(MinecraftServer.getServer());
-        if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
+        if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.rails")) RailCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.mobs") && event.getSide()
             .isServer()) MobCheck.run(MinecraftServer.getServer().worldServers[0]);

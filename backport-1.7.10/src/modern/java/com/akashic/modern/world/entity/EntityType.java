@@ -79,6 +79,9 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         .build("parrot");
 
     static {
+        ARMOR_STAND.setDefaultAttributes(
+            LivingEntityExt.createLivingAttributes()
+                .build());
         PARROT.setDefaultAttributes(
             LivingEntityExt.createLivingAttributes()
                 .add(Attributes.MAX_HEALTH, 6)

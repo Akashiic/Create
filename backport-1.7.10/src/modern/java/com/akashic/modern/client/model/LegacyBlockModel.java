@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.block.Block;
@@ -34,6 +35,10 @@ public final class LegacyBlockModel implements BakedModel {
     private static final float EDGE = 0.001F;
     // O quanto uma cor pode passar da claridade da face e ainda ser considerada sombreada por ela.
     private static final float SHADE_SLACK = 1.5F / 255;
+
+    // Jeitos de desenhar do 1.7.10 cujos modelos modernos não têm sombra em lado nenhum: plantas em cruz, tocha, fogo, pó de
+    // redstone, plantação, escada de mão, trepadeira, linha e planta de dois blocos.
+    private static final Set<Integer> UNSHADED = Set.of(1, 2, 3, 5, 6, 8, 20, 30, 40);
 
     // Sprite de cada pedacinho do atlas já procurado.
     private static final Map<Long, TextureAtlasSprite> SPRITES = new ConcurrentHashMap<>();
@@ -96,6 +101,9 @@ public final class LegacyBlockModel implements BakedModel {
     }
 
     private static Faces capture(BlockState state, IBlockAccess level, BlockPos pos) {
+        boolean unshaded = UNSHADED.contains(
+            state.getBlock()
+                .getRenderType());
         List<List<BakedQuad>> lists = new ArrayList<>();
         for (int pass = 0; pass < 2; pass++) {
             int first = lists.size();
@@ -108,17 +116,17 @@ public final class LegacyBlockModel implements BakedModel {
                 boolean flat = flat(raw, normal);
                 lists
                     .get(first + (flat && atEdge(raw, normal) ? normal.ordinal() : SIDES.length))
-                    .add(quad(raw, normal, flat));
+                    .add(quad(raw, normal, !unshaded && (flat || normal == Direction.UP)));
             }
         }
         lists.replaceAll(List::copyOf);
         return new Faces(lists);
     }
 
-    private static BakedQuad quad(int[] raw, Direction normal, boolean flat) {
+    private static BakedQuad quad(int[] raw, Direction normal, boolean canShade) {
         // O 1.7.10 grava a cor já escurecida conforme o lado; aqui a claridade volta a ser de quem desenha.
         float shade = EmptyBlockGetter.INSTANCE.getShade(normal, true);
-        boolean shaded = flat && brightest(raw) <= shade + SHADE_SLACK;
+        boolean shaded = canShade && brightest(raw) <= shade + SHADE_SLACK;
         int[] data = new int[BakedQuad.STRIDE * 4];
         float u = 0, v = 0;
         for (int i = 0; i < 4; i++) {

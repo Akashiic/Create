@@ -82,7 +82,7 @@ public final class LegacyItemModel implements BakedModel {
     }
 
     public static LegacyItemModel of(ItemStack stack) {
-        return isBlock(stack) ? BLOCK : FLAT;
+        return !stack.isEmpty() && isBlock(stack) ? BLOCK : FLAT;
     }
 
     private static boolean isBlock(ItemStack stack) {
