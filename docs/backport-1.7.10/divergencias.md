@@ -54,6 +54,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Botão do Create no menu e na pausa | Ao lado de uma linha de botões que o jogador escolhe na configuração | Igual, com as linhas que existem nos menus do 1.7.10 | Os menus têm botões diferentes |
 | Cores de texto no chat | Qualquer cor | As 16 cores do 1.7.10, a mais próxima. Nas telas, dicas e no HUD vale qualquer cor | O chat do 1.7.10 guarda a cor como um código |
 | Clicar em um texto para copiar | Copia | Põe o texto na linha de digitar do chat | O chat do 1.7.10 não tem essa ação |
+| Textos no console do servidor dedicado | Em inglês | Em inglês se o jar oficial estiver na pasta `create` do servidor; sem ele, aparecem as chaves dos textos. Quem joga não vê diferença | O idioma vem do jar oficial, que não é redistribuído |
 | Teclas combinadas com Shift, Ctrl ou Alt | Podem ser escolhidas nos controles | Uma tecla só | Os controles do 1.7.10 não têm combinações |
 | Textos em árabe e hebraico nas telas | Reordenados da direita para a esquerda | Na ordem em que foram escritos | O 1.7.10 só reordena no desenho próprio dele |
 | Narrador e mão principal esquerda | Existem | Não existem; a mão é sempre a direita | O 1.7.10 não tem |

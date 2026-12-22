@@ -9,7 +9,6 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.client.resources.IResourcePack;
@@ -17,10 +16,8 @@ import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.IMetadataSerializer;
 import net.minecraft.util.ResourceLocation;
 
-import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.server.packs.resources.ListsFiles;
 import com.google.common.collect.ImmutableSet;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -30,9 +27,6 @@ import com.google.gson.JsonParser;
  * trocar qualquer arquivo usando o caminho do 1.7.10.
  */
 public class OfficialAssetPack implements IResourcePack, ListsFiles {
-
-    /** O 1.7.10 separa as linhas do arquivo de idioma; isto guarda o lugar de uma quebra dentro do texto. */
-    public static final char NEWLINE = MutableComponent.NEWLINE;
 
     private final OfficialJar jar;
     private final Set<String> domains;
@@ -64,7 +58,7 @@ public class OfficialAssetPack implements IResourcePack, ListsFiles {
         String path = translate(location);
         InputStream in = jar.open(path);
         if (in == null) throw new FileNotFoundException(path);
-        if (path.contains("/lang/")) return convert(in, OfficialAssetPack::lang);
+        if (path.contains("/lang/")) return convert(in, LegacyLang::convert);
         if (path.endsWith("/sounds.json")) return convert(in, LegacySounds::convert);
         return in;
     }
@@ -80,29 +74,6 @@ public class OfficialAssetPack implements IResourcePack, ListsFiles {
                 .getAsJsonObject());
             return new ByteArrayInputStream(text.getBytes(StandardCharsets.UTF_8));
         }
-    }
-
-    private static String lang(JsonObject json) {
-        StringBuilder out = new StringBuilder();
-        for (Map.Entry<String, JsonElement> e : json.entrySet()) {
-            if (!e.getValue()
-                .isJsonPrimitive()) continue;
-            String key = e.getKey();
-            String value = e.getValue()
-                .getAsString()
-                .replace("\r", "")
-                .replace('\n', NEWLINE);
-            out.append(key)
-                .append('=')
-                .append(value)
-                .append('\n');
-            // O 1.7.10 acrescenta ".name" ao procurar o nome de blocos, itens e entidades.
-            if (key.startsWith("block.") || key.startsWith("item.") || key.startsWith("entity.")) out.append(key)
-                .append(".name=")
-                .append(value)
-                .append('\n');
-        }
-        return out.toString();
     }
 
     @Override

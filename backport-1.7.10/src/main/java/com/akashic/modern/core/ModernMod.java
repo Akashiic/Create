@@ -1,11 +1,15 @@
 package com.akashic.modern.core;
 
+import java.io.File;
+import java.io.IOException;
+
 import net.minecraft.block.Block;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.client.assets.LegacyLang;
 import com.akashic.modern.client.assets.ModernAssetPack;
 import com.akashic.modern.client.assets.ModernSounds;
 import com.akashic.modern.client.gui.GuiHooks;
@@ -81,9 +85,10 @@ public class ModernMod {
         }
     }
 
-    private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException {
+    private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException, IOException {
         boolean client = event.getSide() == Side.CLIENT;
         if (client) ModernClient.preInit();
+        else LegacyLang.loadOnServer(new File("."));
         MenuNetwork.init();
         LegacyBuckets.install();
         CopperTools.install();
