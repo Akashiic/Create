@@ -17,7 +17,7 @@ import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import java.util.Random;
-import com.akashic.modern.world.Difficulty;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
@@ -34,7 +34,6 @@ import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
@@ -58,7 +57,7 @@ public class CrushingWheelControllerBlock extends DirectionalBlock implements IB
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(VALID);
 		builder.add(FACING);
 		super.createBlockStateDefinition(builder);
@@ -99,7 +98,7 @@ public class CrushingWheelControllerBlock extends DirectionalBlock implements IB
 		boolean isPlayer = entityIn instanceof EntityPlayer;
 		if (isPlayer && ((EntityPlayer) entityIn).isCreative())
 			return;
-		if (isPlayer && entityIn.level().getDifficulty() == Difficulty.PEACEFUL)
+		if (isPlayer && entityIn.level().getDifficulty() == EnumDifficulty.PEACEFUL)
 			return;
 
 		be.startCrushing(entityIn);
@@ -167,9 +166,9 @@ public class CrushingWheelControllerBlock extends DirectionalBlock implements IB
 
 		if (!state.getValue(VALID))
 			return standardShape;
-		if (!(context instanceof EntityCollisionContext))
+		if (!(context instanceof CollisionContext))
 			return standardShape;
-		Entity entity = ((EntityCollisionContext) context).getEntity();
+		Entity entity = ((CollisionContext) context).getEntity();
 		if (entity == null)
 			return standardShape;
 

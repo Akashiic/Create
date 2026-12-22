@@ -35,7 +35,7 @@ public record FilterScreenPacket(Option option, @Nullable NBTTagCompound data) i
 	public void handle(EntityPlayerMP player) {
 		NBTTagCompound tag = this.data == null ? new NBTTagCompound() : this.data;
 
-		if (player.containerMenu instanceof FilterMenu c) {
+		if (player.openContainer instanceof FilterMenu c) {
 			if (this.option == Option.WHITELIST)
 				c.blacklist = false;
 			if (this.option == Option.BLACKLIST)
@@ -51,7 +51,7 @@ public record FilterScreenPacket(Option option, @Nullable NBTTagCompound data) i
 				);
 		}
 
-		if (player.containerMenu instanceof AttributeFilterMenu c) {
+		if (player.openContainer instanceof AttributeFilterMenu c) {
 			if (option == Option.WHITELIST)
 				c.whitelistMode = AttributeFilterWhitelistMode.WHITELIST_DISJ;
 			if (option == Option.WHITELIST2)
@@ -64,7 +64,7 @@ public record FilterScreenPacket(Option option, @Nullable NBTTagCompound data) i
 				c.appendSelectedAttribute(ItemAttribute.loadStatic(data), true);
 		}
 
-		if (player.containerMenu instanceof PackageFilterMenu c) {
+		if (player.openContainer instanceof PackageFilterMenu c) {
 			if (option == Option.UPDATE_ADDRESS)
 				c.address = tag.getString("Address");
 		}

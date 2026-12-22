@@ -48,7 +48,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.Enchantments;
 import net.minecraft.world.IBlockAccess;
-import com.akashic.modern.world.level.GameRules;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.BaseRailBlock;
 import com.akashic.modern.world.level.block.BedBlock;
@@ -65,7 +65,7 @@ import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.block.state.properties.IntegerProperty;
 import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.block.state.properties.SlabType;
-import com.akashic.modern.world.level.chunk.LevelChunk;
+import net.minecraft.world.chunk.Chunk;
 import com.akashic.modern.world.level.chunk.LevelChunkSection;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -156,7 +156,7 @@ public class BlockHelper {
 
 		{
 			// Try held Item first
-			int preferredSlot = player.getInventory().selected;
+			int preferredSlot = player.getInventory().currentItem;
 			ItemStack itemstack = player.getInventory()
 				.getItem(preferredSlot);
 			int count = itemstack.getCount();
@@ -278,7 +278,7 @@ public class BlockHelper {
 	}
 
 	private static void placeRailWithoutUpdate(World world, BlockState state, BlockPos target) {
-		LevelChunk chunk = world.getChunkAt(target);
+		Chunk chunk = world.getChunkAt(target);
 		int idx = chunk.getSectionIndex(target.getY());
 		LevelChunkSection chunksection = chunk.getSection(idx);
 		if (chunksection == null) {

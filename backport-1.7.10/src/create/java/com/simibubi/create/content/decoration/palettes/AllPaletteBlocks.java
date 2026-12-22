@@ -29,6 +29,7 @@ import com.akashic.modern.world.level.block.state.properties.WoodType;
 import com.akashic.modern.world.level.material.MapColor;
 
 import com.akashic.modern.neoforge.common.Tags;
+import com.akashic.modern.world.level.block.BlockTemplates;
 
 public class AllPaletteBlocks {
 	private static final CreateRegistrate REGISTRATE = Create.registrate();
@@ -40,7 +41,7 @@ public class AllPaletteBlocks {
 	// Windows and Glass
 
 	public static final BlockEntry<TransparentBlock> TILED_GLASS = REGISTRATE.block("tiled_glass", TransparentBlock::new)
-		.initialProperties(() -> Blocks.GLASS)
+		.initialProperties(() -> BlockTemplates.GLASS)
 		.addLayer(() -> RenderType::cutout)
 		.tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS, BlockTags.IMPERMEABLE)
 		.item()

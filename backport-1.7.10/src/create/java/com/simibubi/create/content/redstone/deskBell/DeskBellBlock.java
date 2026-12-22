@@ -59,7 +59,7 @@ public class DeskBellBlock extends WrenchableDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		super.createBlockStateDefinition(builder.add(POWERED, WATERLOGGED));
 	}
 

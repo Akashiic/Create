@@ -44,7 +44,7 @@ public class SmartFluidPipeBlock extends FaceAttachedHorizontalDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(FACE, FACING, WATERLOGGED);
 	}
 

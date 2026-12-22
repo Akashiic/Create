@@ -36,8 +36,8 @@ import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart.Type;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.world.entity.vehicle.AbstractMinecart.Type;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
@@ -59,7 +59,7 @@ import com.akashic.modern.world.item.ModernItem;
 @EventBusSubscriber
 public class MinecartContraptionItem extends ModernItem {
 
-	private final AbstractMinecart.Type minecartType;
+	private final EntityMinecart.Type minecartType;
 
 	public static MinecartContraptionItem rideable(Properties builder) {
 		return new MinecartContraptionItem(Type.RIDEABLE, builder);
@@ -127,7 +127,7 @@ public class MinecartContraptionItem extends ModernItem {
 				}
 			}
 
-			AbstractMinecart abstractminecartentity = AbstractMinecart.createMinecart(world, d0, d1 + d3, d2,
+			EntityMinecart abstractminecartentity = EntityMinecart.createMinecart(world, d0, d1 + d3, d2,
 				((MinecartContraptionItem) stack.getItem()).minecartType, stack, null);
 			if (stack.has(DataComponents.CUSTOM_NAME))
 				abstractminecartentity.setCustomName(stack.getHoverName());
@@ -164,8 +164,8 @@ public class MinecartContraptionItem extends ModernItem {
 					d0 = 0.5D;
 				}
 
-				AbstractMinecart abstractminecartentity =
-					AbstractMinecart.createMinecart(serverlevel, (double) blockpos.getX() + 0.5D,
+				EntityMinecart abstractminecartentity =
+					EntityMinecart.createMinecart(serverlevel, (double) blockpos.getX() + 0.5D,
 						(double) blockpos.getY() + 0.0625D + d0, (double) blockpos.getZ() + 0.5D, this.minecartType, itemstack, null);
 				if (itemstack.has(DataComponents.CUSTOM_NAME))
 					abstractminecartentity.setCustomName(itemstack.getHoverName());
@@ -180,7 +180,7 @@ public class MinecartContraptionItem extends ModernItem {
 		}
 	}
 
-	public static void addContraptionToMinecart(World world, ItemStack itemstack, AbstractMinecart cart,
+	public static void addContraptionToMinecart(World world, ItemStack itemstack, EntityMinecart cart,
 												@Nullable Direction newFacing) {
 		if (itemstack.has(AllDataComponents.MINECRAFT_CONTRAPTION_DATA)) {
 			NBTTagCompound contraptionTag = itemstack.get(AllDataComponents.MINECRAFT_CONTRAPTION_DATA);
@@ -218,7 +218,7 @@ public class MinecartContraptionItem extends ModernItem {
 			return;
 		if (entity instanceof AbstractContraptionEntity)
 			entity = entity.getVehicle();
-		if (!(entity instanceof AbstractMinecart cart))
+		if (!(entity instanceof EntityMinecart cart))
 			return;
 		if (!entity.isAlive())
 			return;

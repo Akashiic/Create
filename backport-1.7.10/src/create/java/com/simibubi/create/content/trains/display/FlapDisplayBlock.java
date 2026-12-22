@@ -80,7 +80,7 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		super.createBlockStateDefinition(builder.add(UP, DOWN, WATERLOGGED));
 	}
 

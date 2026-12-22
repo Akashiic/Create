@@ -36,7 +36,7 @@ public class ToggleLatchBlock extends AbstractDiodeBlock {
 
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(POWERED, POWERING, FACING);
 	}
 

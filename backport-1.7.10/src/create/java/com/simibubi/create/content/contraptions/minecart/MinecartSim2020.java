@@ -13,8 +13,8 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.util.Mth;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartFurnace;
 import com.akashic.modern.world.level.block.BaseRailBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.RailShape;
@@ -43,14 +43,14 @@ public class MinecartSim2020 {
 			map.put(RailShape.NORTH_EAST, Pair.of(north, east));
 		});
 
-	public static Vec3 predictNextPositionOf(AbstractMinecart cart) {
+	public static Vec3 predictNextPositionOf(EntityMinecart cart) {
 		Vec3 position = cart.position();
 		Vec3 motion = VecHelper.clamp(cart.getDeltaMovement(), 1f);
 		return position.add(motion);
 	}
 
-	public static boolean canAddMotion(AbstractMinecart c) {
-		if (c instanceof MinecartFurnace furnace)
+	public static boolean canAddMotion(EntityMinecart c) {
+		if (c instanceof EntityMinecartFurnace furnace)
 			return Mth.equal(furnace.xPush, 0)
 				&& Mth.equal(furnace.zPush, 0);
 
@@ -60,7 +60,7 @@ public class MinecartSim2020 {
 		return true;
 	}
 
-	public static void moveCartAlongTrack(AbstractMinecart cart, Vec3 forcedMovement, BlockPos cartPos,
+	public static void moveCartAlongTrack(EntityMinecart cart, Vec3 forcedMovement, BlockPos cartPos,
 		BlockState trackState) {
 
 		if (forcedMovement.equals(Vec3.ZERO))

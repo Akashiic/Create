@@ -148,7 +148,7 @@ public class CopycatStepBlock extends WaterloggedCopycatBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(HALF, FACING));
 	}
 

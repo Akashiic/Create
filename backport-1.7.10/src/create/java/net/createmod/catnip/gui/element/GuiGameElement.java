@@ -40,7 +40,7 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.LiquidBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ItemStacks;
 

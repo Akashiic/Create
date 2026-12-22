@@ -34,7 +34,7 @@ public class SchematicTableBlock extends HorizontalDirectionalBlock implements I
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(FACING);
 		super.createBlockStateDefinition(builder);
 	}

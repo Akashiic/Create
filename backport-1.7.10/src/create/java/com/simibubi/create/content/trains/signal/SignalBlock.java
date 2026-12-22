@@ -57,7 +57,7 @@ public class SignalBlock extends ModernBlock implements IBE<SignalBlockEntity>, 
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(TYPE, POWERED));
 	}
 

@@ -86,7 +86,7 @@ public class SlidingDoorBlock extends DoorBlock implements IWrenchable, IBE<Slid
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(VISIBLE));
 	}
 

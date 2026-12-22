@@ -22,18 +22,18 @@ import com.akashic.modern.world.level.ChunkPos;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.chunk.LevelChunk;
+import net.minecraft.world.chunk.Chunk;
 import com.akashic.modern.world.level.chunk.LevelChunkSection;
 import com.akashic.modern.world.level.chunk.status.ChunkStatus;
 import com.akashic.modern.world.level.levelgen.Heightmap;
 import com.akashic.modern.world.level.levelgen.structure.Structure;
 import com.akashic.modern.world.level.levelgen.structure.StructureStart;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.ticks.BlackholeTickAccess;
 import com.akashic.modern.world.ticks.TickContainerAccess;
 
-public class VirtualChunk extends LevelChunk {
+public class VirtualChunk extends Chunk {
 	public final VirtualRenderWorld world;
 
 	private final VirtualChunkSection[] sections;

@@ -21,7 +21,7 @@ public class RadialChassisBlock extends AbstractChassisBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(STICKY_NORTH, STICKY_EAST, STICKY_SOUTH, STICKY_WEST);
 		super.createBlockStateDefinition(builder);
 	}

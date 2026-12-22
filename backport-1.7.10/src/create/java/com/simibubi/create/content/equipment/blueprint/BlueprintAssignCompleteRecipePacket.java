@@ -15,7 +15,7 @@ public record BlueprintAssignCompleteRecipePacket(ResourceLocation recipeId) imp
 
 	@Override
 	public void handle(EntityPlayerMP player) {
-		if (player.containerMenu instanceof BlueprintMenu c) {
+		if (player.openContainer instanceof BlueprintMenu c) {
 			player.level()
 					.getRecipeManager()
 					.byKey(recipeId)

@@ -87,7 +87,7 @@ public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, 
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(X, Z, TOP, BOTTOM, AXIS, WATERLOGGED));
 	}
 

@@ -25,7 +25,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.item.crafting.Recipe;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;

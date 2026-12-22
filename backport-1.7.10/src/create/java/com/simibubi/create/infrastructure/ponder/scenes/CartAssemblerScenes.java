@@ -20,9 +20,9 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.entity.Entity;
-import com.akashic.modern.world.entity.vehicle.Minecart;
-import com.akashic.modern.world.entity.vehicle.MinecartChest;
-import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.entity.item.EntityMinecartEmpty;
+import net.minecraft.entity.item.EntityMinecartChest;
+import net.minecraft.entity.item.EntityMinecartFurnace;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
@@ -72,7 +72,7 @@ public class CartAssemblerScenes {
 			.placeNearTarget();
 		scene.idle(80);
 
-		ElementLink<MinecartElement> cart = scene.special().createCart(util.vector().topOf(2, 0, 4), 90, Minecart::new);
+		ElementLink<MinecartElement> cart = scene.special().createCart(util.vector().topOf(2, 0, 4), 90, EntityMinecartEmpty::new);
 		scene.world().showSection(util.select().position(assemblerPos.above()), Direction.DOWN);
 		scene.idle(10);
 		scene.special().moveCart(cart, util.vector().of(0, 0, -2), 20);
@@ -160,7 +160,7 @@ public class CartAssemblerScenes {
 		scene.idle(40);
 		scene.overlay().showText(80)
 			.attachKeyFrame()
-			.text("Using a Wrench on the Minecart will let you carry the Contraption elsewhere")
+			.text("Using a Wrench on the EntityMinecartEmpty will let you carry the Contraption elsewhere")
 			.pointAt(cartCenter)
 			.placeNearTarget();
 		scene.idle(80);
@@ -180,7 +180,7 @@ public class CartAssemblerScenes {
 
 	public static void modes(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title("cart_assembler_modes", "Orientation Settings for Minecart Contraptions");
+		scene.title("cart_assembler_modes", "Orientation Settings for EntityMinecartEmpty Contraptions");
 		scene.configureBasePlate(0, 0, 5);
 		scene.world().showSection(util.select().layer(0), Direction.UP);
 		scene.idle(5);
@@ -210,7 +210,7 @@ public class CartAssemblerScenes {
 		scene.idle(10);
 
 		ElementLink<MinecartElement> cart =
-			scene.special().createCart(util.vector().topOf(util.grid().at(4, 0, 3)), 0, Minecart::new);
+			scene.special().createCart(util.vector().topOf(util.grid().at(4, 0, 3)), 0, EntityMinecartEmpty::new);
 		scene.idle(20);
 		scene.special().moveCart(cart, util.vector().of(-1, 0, 0), 10);
 		scene.idle(10);
@@ -269,7 +269,7 @@ public class CartAssemblerScenes {
 		scene.idle(70);
 
 		contraption = scene.world().showIndependentSection(util.select().fromTo(3, 2, 3, 2, 2, 3), Direction.DOWN);
-		cart = scene.special().createCart(util.vector().topOf(util.grid().at(4, 0, 3)), 0, Minecart::new);
+		cart = scene.special().createCart(util.vector().topOf(util.grid().at(4, 0, 3)), 0, EntityMinecartEmpty::new);
 		scene.idle(10);
 		scene.special().moveCart(cart, util.vector().of(-1, 0, 0), 10);
 		scene.idle(10);
@@ -327,9 +327,9 @@ public class CartAssemblerScenes {
 		scene.world().showSection(util.select().fromTo(2, 1, 3, 2, 1, 2), Direction.SOUTH);
 		scene.idle(5);
 		ElementLink<MinecartElement> cart =
-			scene.special().createCart(util.vector().topOf(assembler1.below()), 0, Minecart::new);
+			scene.special().createCart(util.vector().topOf(assembler1.below()), 0, EntityMinecartEmpty::new);
 		ElementLink<MinecartElement> cart2 =
-			scene.special().createCart(util.vector().topOf(assembler2.below()), 0, MinecartChest::new);
+			scene.special().createCart(util.vector().topOf(assembler2.below()), 0, EntityMinecartChest::new);
 		scene.idle(15);
 		scene.world().setBlock(assembler1, AllBlocks.CART_ASSEMBLER.getDefaultState()
 			.setValue(CartAssemblerBlock.RAIL_SHAPE, RailShape.EAST_WEST)
@@ -410,7 +410,7 @@ public class CartAssemblerScenes {
 			.attachKeyFrame()
 			.pointAt(util.vector().blockSurface(util.grid().at(1, 1, 3), Direction.WEST))
 			.placeNearTarget()
-			.text("The carts will behave like those connected via Minecart Coupling");
+			.text("The carts will behave like those connected via EntityMinecartEmpty Coupling");
 		scene.idle(80);
 
 	}
@@ -445,7 +445,7 @@ public class CartAssemblerScenes {
 		scene.idle(70);
 
 		ElementLink<MinecartElement> cart = scene.special().createCart(util.vector().topOf(assembler.east(2)
-			.below()), 0, Minecart::new);
+			.below()), 0, EntityMinecartEmpty::new);
 		ElementLink<WorldSectionElement> anchor =
 			scene.world().showIndependentSection(util.select().position(assembler.south()), Direction.DOWN);
 		ElementLink<WorldSectionElement> contraption =
@@ -478,7 +478,7 @@ public class CartAssemblerScenes {
 
 		scene.world().hideIndependentSection(anchor, Direction.DOWN);
 		cart = scene.special().createCart(util.vector().topOf(assembler.east(2)
-			.below()), 0, Minecart::new);
+			.below()), 0, EntityMinecartEmpty::new);
 		anchor = scene.world().showIndependentSection(util.select().position(assembler.south()), Direction.DOWN);
 		contraption = scene.world().showIndependentSection(util.select().position(assembler.south()
 			.above()), Direction.DOWN);
@@ -506,7 +506,7 @@ public class CartAssemblerScenes {
 		scene.idle(20);
 
 		cart = scene.special().createCart(util.vector().topOf(assembler.east(2)
-			.below()), 0, MinecartFurnace::new);
+			.below()), 0, EntityMinecartFurnace::new);
 		scene.idle(10);
 		scene.overlay().showText(50)
 			.attachKeyFrame()

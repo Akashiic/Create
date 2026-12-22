@@ -114,7 +114,7 @@ public class ConfirmationScreen extends AbstractSimiScreen {
 		text.clear();
 		copy.forEach(t -> text.addAll(font.getSplitter().splitLines(t, 300, Style.EMPTY)));
 
-		textHeight = text.size() * (font.lineHeight + 1) + 4;
+		textHeight = text.size() * (font.FONT_HEIGHT + 1) + 4;
 		textWidth = 300;
 
 		if (centered) {
@@ -183,7 +183,7 @@ public class ConfirmationScreen extends AbstractSimiScreen {
 	@Override
 	protected void renderWindow(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 		textBackground.render(graphics);
-		int offset = font.lineHeight + 1;
+		int offset = font.FONT_HEIGHT + 1;
 		int lineY = y - offset;
 
 		PoseStack poseStack = graphics.pose();

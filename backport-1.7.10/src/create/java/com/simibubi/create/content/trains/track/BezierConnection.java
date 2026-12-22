@@ -31,7 +31,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import com.akashic.modern.world.level.GameRules;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;

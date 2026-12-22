@@ -33,7 +33,6 @@ import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 public class BeltFunnelBlock extends AbstractHorizontalFunnelBlock implements SpecialBlockItemRequirement {
@@ -67,7 +66,7 @@ public class BeltFunnelBlock extends AbstractHorizontalFunnelBlock implements Sp
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> p_206840_1_) {
+	protected void createBlockStateDefinition(Builder p_206840_1_) {
 		super.createBlockStateDefinition(p_206840_1_.add(SHAPE));
 	}
 
@@ -91,8 +90,8 @@ public class BeltFunnelBlock extends AbstractHorizontalFunnelBlock implements Sp
 	@Override
 	public VoxelShape getCollisionShape(BlockState p_220071_1_, IBlockAccess p_220071_2_, BlockPos p_220071_3_,
 										CollisionContext p_220071_4_) {
-		if (p_220071_4_ instanceof EntityCollisionContext
-			&& ((EntityCollisionContext) p_220071_4_).getEntity() instanceof EntityItem
+		if (p_220071_4_ instanceof CollisionContext
+			&& ((CollisionContext) p_220071_4_).getEntity() instanceof EntityItem
 			&& (p_220071_1_.getValue(SHAPE) == Shape.PULLING || p_220071_1_.getValue(SHAPE) == Shape.PUSHING))
 			return AllShapes.FUNNEL_COLLISION.get(getFacing(p_220071_1_));
 		return getShape(p_220071_1_, p_220071_2_, p_220071_3_, p_220071_4_);

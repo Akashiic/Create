@@ -185,11 +185,11 @@ public class ValueBox extends ChasingAABBOutline {
 			ms.translate(-4, -3.75, 5);
 
 			int stringWidth = font.width(text);
-			float numberScale = (float) font.lineHeight / stringWidth;
+			float numberScale = (float) font.FONT_HEIGHT / stringWidth;
 			boolean singleDigit = stringWidth < 10;
 			if (singleDigit)
 				numberScale = numberScale / 2;
-			float verticalMargin = (stringWidth - font.lineHeight) / 2f;
+			float verticalMargin = (stringWidth - font.FONT_HEIGHT) / 2f;
 
 			ms.scale(numberScale, numberScale, numberScale);
 			ms.translate(singleDigit ? stringWidth / 2 : 0, singleDigit ? -verticalMargin : verticalMargin, 0);

@@ -215,8 +215,8 @@ public class ToolboxBlockEntity extends SmartBlockEntity implements MenuProvider
 	}
 
 	private boolean isOpenInContainer(EntityPlayer player) {
-		return player.containerMenu instanceof ToolboxMenu
-			&& ((ToolboxMenu) player.containerMenu).contentHolder == this;
+		return player.openContainer instanceof ToolboxMenu
+			&& ((ToolboxMenu) player.openContainer).contentHolder == this;
 	}
 
 	public void unequipTracked() {

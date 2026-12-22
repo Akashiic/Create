@@ -55,7 +55,6 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
@@ -106,7 +105,7 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(FACE, FACING, WATERLOGGED, POWERED));
 	}
 
@@ -304,7 +303,7 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 	@Override
 	public VoxelShape getCollisionShape(BlockState pState, IBlockAccess pLevel, BlockPos pPos,
 										CollisionContext pContext) {
-		if (pContext instanceof EntityCollisionContext ecc && ecc.getEntity() == null)
+		if (pContext instanceof CollisionContext ecc && ecc.getEntity() == null)
 			return getShape(pState, pLevel, pPos, pContext);
 		return Shapes.empty();
 	}

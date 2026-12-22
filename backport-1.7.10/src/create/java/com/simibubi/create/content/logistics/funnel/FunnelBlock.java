@@ -33,7 +33,6 @@ import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.world.item.ItemStacks;
 
@@ -66,7 +65,7 @@ public abstract class FunnelBlock extends AbstractDirectionalFunnelBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		super.createBlockStateDefinition(builder.add(EXTRACTING));
 	}
 
@@ -157,8 +156,8 @@ public abstract class FunnelBlock extends AbstractDirectionalFunnelBlock {
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, IBlockAccess world, BlockPos pos, CollisionContext context) {
-		if (context instanceof EntityCollisionContext
-			&& ((EntityCollisionContext) context).getEntity() instanceof EntityItem && getFacing(state).getAxis()
+		if (context instanceof CollisionContext
+			&& ((CollisionContext) context).getEntity() instanceof EntityItem && getFacing(state).getAxis()
 				.isHorizontal())
 			return AllShapes.FUNNEL_COLLISION.get(getFacing(state));
 		return getShape(state, world, pos, context);

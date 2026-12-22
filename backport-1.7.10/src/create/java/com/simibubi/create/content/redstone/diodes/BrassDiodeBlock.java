@@ -60,7 +60,7 @@ public class BrassDiodeBlock extends AbstractDiodeBlock implements IBE<BrassDiod
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(POWERED, POWERING, FACING, INVERTED);
 		super.createBlockStateDefinition(builder);
 	}

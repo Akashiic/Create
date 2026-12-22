@@ -1,6 +1,6 @@
 package net.createmod.ponder.api.element;
 
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
 
@@ -14,6 +14,6 @@ public interface MinecartElement extends AnimatedSceneElement {
 	Vec3 getRotation();
 
 	interface MinecartConstructor {
-		AbstractMinecart create(World w, double x, double y, double z);
+		EntityMinecart create(World w, double x, double y, double z);
 	}
 }

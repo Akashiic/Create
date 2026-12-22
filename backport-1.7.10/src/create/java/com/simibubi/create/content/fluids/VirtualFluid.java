@@ -4,7 +4,7 @@ import net.minecraft.item.Item;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 
 import com.akashic.modern.neoforge.fluids.BaseFlowingFluid;

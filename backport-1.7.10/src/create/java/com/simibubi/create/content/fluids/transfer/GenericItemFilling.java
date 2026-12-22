@@ -13,7 +13,7 @@ import com.akashic.modern.world.item.MilkBucketItem;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.alchemy.Potions;
 import net.minecraft.world.World;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.fluids.FluidStack;

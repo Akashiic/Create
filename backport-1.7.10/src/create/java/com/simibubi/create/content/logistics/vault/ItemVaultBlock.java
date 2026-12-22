@@ -45,7 +45,7 @@ public class ItemVaultBlock extends ModernBlock implements IWrenchable, IBE<Item
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		pBuilder.add(HORIZONTAL_AXIS, LARGE);
 		super.createBlockStateDefinition(pBuilder);
 	}

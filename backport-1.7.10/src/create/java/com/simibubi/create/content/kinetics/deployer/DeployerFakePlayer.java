@@ -25,7 +25,7 @@ import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
 import com.akashic.modern.world.entity.Pose;
-import com.akashic.modern.world.entity.monster.Creeper;
+import net.minecraft.entity.monster.EntityCreeper;
 import com.akashic.modern.world.food.FoodProperties;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -154,7 +154,7 @@ public class DeployerFakePlayer extends FakePlayer {
 		switch (setting) {
 			case ALL -> event.setCanceled(true);
 			case CREEPERS -> {
-				if (mob instanceof Creeper)
+				if (mob instanceof EntityCreeper)
 					event.setCanceled(true);
 			}
 		}

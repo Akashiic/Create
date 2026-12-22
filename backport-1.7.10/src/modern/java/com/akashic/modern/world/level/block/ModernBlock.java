@@ -1,5 +1,7 @@
 package com.akashic.modern.world.level.block;
 
+import com.akashic.modern.util.Mth;
+import net.minecraft.block.BlockLeavesBase;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -1107,5 +1109,20 @@ public class ModernBlock extends Block {
             redstoneConductor = v;
             return this;
         }
+    }
+
+    /** Semente do sorteio de variantes do modelo. */
+    public long getSeed(BlockState state, BlockPos pos) {
+        return Mth.getSeed(pos);
+    }
+
+    /** Blocos cheios em que cercas, muros e grades não se ligam. */
+    public static boolean isExceptionForConnection(BlockState state) {
+        Block block = state.getBlock();
+        return block instanceof BlockLeavesBase || block == Blocks.pumpkin
+            || block == Blocks.lit_pumpkin
+            || block == Blocks.melon_block
+            || state.is(com.akashic.modern.world.level.block.Blocks.BARRIER)
+            || state.is(BlockTags.SHULKER_BOXES);
     }
 }

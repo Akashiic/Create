@@ -112,6 +112,9 @@ public final class SoundEvents {
     public static final SoundEvent WARDEN_TENDRIL_CLICKS = of("entity.warden.tendril_clicks");
     public static final SoundEvent WEEPING_VINES_BREAK = of("block.weeping_vines.break");
     public static final SoundEvent WOODEN_BUTTON_CLICK_OFF = of("block.wooden_button.click_off");
+    public static final SoundEvent WOODEN_BUTTON_CLICK_ON = of("block.wooden_button.click_on");
+    public static final SoundEvent WOODEN_PRESSURE_PLATE_CLICK_OFF = of("block.wooden_pressure_plate.click_off");
+    public static final SoundEvent WOODEN_PRESSURE_PLATE_CLICK_ON = of("block.wooden_pressure_plate.click_on");
     public static final SoundEvent WOODEN_DOOR_CLOSE = of("block.wooden_door.close");
     public static final SoundEvent WOODEN_DOOR_OPEN = of("block.wooden_door.open");
     public static final SoundEvent WOODEN_TRAPDOOR_CLOSE = of("block.wooden_trapdoor.close");

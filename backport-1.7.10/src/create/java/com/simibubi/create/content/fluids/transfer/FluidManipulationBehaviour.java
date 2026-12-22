@@ -30,7 +30,7 @@ import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.Vec3;
 

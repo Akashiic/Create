@@ -130,7 +130,7 @@ public class PulleyBlock extends HorizontalAxisKineticBlock implements IBE<Pulle
 		}
 
 		@Override
-		protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+		protected void createBlockStateDefinition(Builder builder) {
 			builder.add(BlockStateProperties.WATERLOGGED);
 			super.createBlockStateDefinition(builder);
 		}

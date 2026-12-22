@@ -3,7 +3,7 @@ package com.simibubi.create.api.effect;
 import com.simibubi.create.api.registry.SimpleRegistry;
 
 import net.minecraft.world.World;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.phys.AABB;
 
 import com.akashic.modern.neoforge.fluids.FluidStack;

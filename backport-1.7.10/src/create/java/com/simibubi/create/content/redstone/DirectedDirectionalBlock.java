@@ -30,7 +30,7 @@ public class DirectedDirectionalBlock extends HorizontalDirectionalBlock impleme
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(TARGET, FACING));
 	}
 

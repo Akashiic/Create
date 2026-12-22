@@ -18,7 +18,7 @@ public abstract class AbstractHorizontalFunnelBlock extends AbstractFunnelBlock 
 	}
 	
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		super.createBlockStateDefinition(builder.add(HORIZONTAL_FACING));
 	}
 

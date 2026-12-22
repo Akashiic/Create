@@ -12,7 +12,7 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import com.akashic.modern.world.entity.item.FallingBlockEntity;
+import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
@@ -95,7 +95,7 @@ public class AllPotatoProjectileBlockHitActions {
 				if (!level.isEmptyBlock(placePos.below()))
 					y = Math.max(y, placePos.getY());
 
-				FallingBlockEntity falling = FallingBlockEntityAccessor.create$callInit(level, placePos.getX() + 0.5, y,
+				EntityFallingBlock falling = FallingBlockEntityAccessor.create$callInit(level, placePos.getX() + 0.5, y,
 					placePos.getZ() + 0.5, block.value().defaultBlockState());
 				falling.time = 1;
 				level.addFreshEntity(falling);

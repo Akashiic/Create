@@ -7,7 +7,7 @@ import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResultHolder;
-import com.akashic.modern.world.entity.ExperienceOrb;
+import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -58,7 +58,7 @@ public class ExperienceNuggetItem extends ModernItem {
 			global = pPlayer.getEyePosition()
 				.add(look.scale(.5f))
 				.add(cross);
-			ExperienceOrb xp = new ExperienceOrb(pLevel, global.x, global.y, global.z, value);
+			EntityXPOrb xp = new EntityXPOrb(pLevel, global.x, global.y, global.z, value);
 			xp.setDeltaMovement(motion);
 			pLevel.addFreshEntity(xp);
 		}

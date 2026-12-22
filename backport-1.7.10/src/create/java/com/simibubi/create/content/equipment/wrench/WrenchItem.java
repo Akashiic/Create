@@ -13,7 +13,7 @@ import net.minecraft.world.WorldServer;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
@@ -84,7 +84,7 @@ public class WrenchItem extends ModernItem {
 
 	public static void wrenchInstaKillsMinecarts(AttackEntityEvent event) {
 		Entity target = event.getTarget();
-		if (!(target instanceof AbstractMinecart minecart))
+		if (!(target instanceof EntityMinecart minecart))
 			return;
 		EntityPlayer player = event.getEntity();
 		ItemStack heldItem = player.getMainHandItem();

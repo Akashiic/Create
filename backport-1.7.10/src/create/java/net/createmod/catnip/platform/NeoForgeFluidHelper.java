@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 import net.createmod.catnip.platform.services.ModFluidHelper;
 import net.minecraft.util.ResourceLocation;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import com.akashic.modern.neoforge.fluids.FluidStack;

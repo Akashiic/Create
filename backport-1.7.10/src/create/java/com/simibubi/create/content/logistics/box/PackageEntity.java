@@ -39,7 +39,7 @@ import com.akashic.modern.world.entity.ai.attributes.AttributeSupplier;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.projectile.AbstractArrow;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.SpawnEggItem;
 import net.minecraft.world.World;
@@ -339,10 +339,10 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 			return false;
 		}
 
-		boolean wasShot = source.getDirectEntity() instanceof AbstractArrow;
-		boolean shotCanPierce = wasShot && ((AbstractArrow) source.getDirectEntity()).getPierceLevel() > 0;
+		boolean wasShot = source.getDirectEntity() instanceof EntityArrow;
+		boolean shotCanPierce = wasShot && ((EntityArrow) source.getDirectEntity()).getPierceLevel() > 0;
 
-		if (source.getEntity() instanceof EntityPlayer && !((EntityPlayer) source.getEntity()).getAbilities().mayBuild)
+		if (source.getEntity() instanceof EntityPlayer && !((EntityPlayer) source.getEntity()).getAbilities().allowEdit)
 			return false;
 
 		this.destroy(source);

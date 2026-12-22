@@ -15,8 +15,8 @@ import com.akashic.modern.core.Direction.AxisDirection;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionResult;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartFurnace;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
@@ -102,12 +102,12 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 		return reversedUpdatedState;
 	}
 
-	private static void decelerateCart(BlockPos pos, AbstractMinecart cart) {
+	private static void decelerateCart(BlockPos pos, EntityMinecart cart) {
 		Vec3 diff = VecHelper.getCenterOf(pos)
 			.subtract(cart.position());
 		cart.setDeltaMovement(diff.x / 16f, 0, diff.z / 16f);
 
-		if (cart instanceof MinecartFurnace fme) {
+		if (cart instanceof EntityMinecartFurnace fme) {
 			fme.xPush = fme.zPush = 0;
 		}
 	}
@@ -136,13 +136,13 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 	}
 
 	@Override
-	public void onMinecartPass(BlockState state, World world, BlockPos pos, AbstractMinecart cart) {
+	public void onMinecartPass(BlockState state, World world, BlockPos pos, EntityMinecart cart) {
 		if (world.isRemote)
 			return;
 		Vec3 accelerationVec = Vec3.atLowerCornerOf(getAccelerationVector(state));
 		double targetSpeed = cart.getMaxSpeedWithRail() * state.getValue(POWER) / 15f;
 
-		if (cart instanceof MinecartFurnace fme) {
+		if (cart instanceof EntityMinecartFurnace fme) {
 			fme.xPush = accelerationVec.x;
 			fme.zPush = accelerationVec.z;
 		}

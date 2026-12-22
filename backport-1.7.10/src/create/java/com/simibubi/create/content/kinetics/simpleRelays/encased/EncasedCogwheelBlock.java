@@ -62,7 +62,7 @@ public class EncasedCogwheelBlock extends RotatedPillarKineticBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		super.createBlockStateDefinition(builder.add(TOP_SHAFT, BOTTOM_SHAFT));
 	}
 

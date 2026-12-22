@@ -41,7 +41,7 @@ import net.minecraft.entity.EntityLivingBase;
 import com.akashic.modern.world.entity.ai.attributes.Attribute;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.item.EntityItem;
-import com.akashic.modern.world.entity.npc.AbstractVillager;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.BlockItem;
@@ -64,7 +64,7 @@ import com.akashic.modern.world.level.block.DoublePlantBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -187,7 +187,7 @@ public class DeployerHandler {
 				if (cancelResult == null) {
 					if (entity.interact(player, hand)
 						.consumesAction()) {
-						if (entity instanceof AbstractVillager villager) {
+						if (entity instanceof EntityVillager villager) {
 							if (villager.getTradingPlayer() instanceof DeployerFakePlayer)
 								villager.setTradingPlayer(null);
 						}

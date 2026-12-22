@@ -22,7 +22,7 @@ import net.createmod.catnip.components.ComponentProcessors;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.decoration.ArmorStand;
-import com.akashic.modern.world.entity.decoration.ItemFrame;
+import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
@@ -143,7 +143,7 @@ public class ItemRequirement {
 			return specialEntity.getRequiredItems();
 		}
 
-		if (entity instanceof ItemFrame itemFrame) {
+		if (entity instanceof EntityItemFrame itemFrame) {
 			ItemStack frame = ((ItemFrameAccessor) itemFrame).create$getFrameItemStack();
 			ItemStack displayedItem = ComponentProcessors.withUnsafeComponentsDiscarded(itemFrame.getItem());
 			if (displayedItem.isEmpty())

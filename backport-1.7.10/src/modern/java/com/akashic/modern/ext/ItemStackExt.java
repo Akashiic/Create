@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -93,6 +94,15 @@ public interface ItemStackExt {
         if (stack().getItemDamage() != 0) tag.setInteger("damage", stack().getItemDamage());
         if (stack().hasTagCompound()) tag.setTag("tag", stack().getTagCompound().copy());
         return tag;
+    }
+
+    /** Igual a {@link #saveOptional()}; no 1.7.10 gravar um item não depende dos registros do mundo. */
+    default NBTBase saveOptional(HolderLookup.Provider registries) {
+        return saveOptional();
+    }
+
+    default NBTBase save(HolderLookup.Provider registries) {
+        return save();
     }
 
     default NBTBase saveOptional() {

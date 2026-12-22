@@ -35,11 +35,11 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityDimensions;
 import com.akashic.modern.world.entity.EntityType;
-import com.akashic.modern.world.entity.LightningBolt;
+import net.minecraft.entity.effect.EntityLightningBolt;
 import com.akashic.modern.world.entity.MoverType;
 import com.akashic.modern.world.entity.Pose;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.level.Explosion;
+import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.DirectionalBlock;
@@ -246,7 +246,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	@Override
-	public void thunderHit(WorldServer level, LightningBolt lightningBolt) {}
+	public void thunderHit(WorldServer level, EntityLightningBolt lightningBolt) {}
 
 	@Override
 	public void refreshDimensions() {}

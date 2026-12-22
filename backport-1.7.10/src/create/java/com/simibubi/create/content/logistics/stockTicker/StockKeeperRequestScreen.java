@@ -664,11 +664,11 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 					FormattedCharSequence sequence = split.get(i);
 					int lineWidth = font.width(sequence);
 					graphics.drawString(font, sequence, x + windowWidth / 2 - lineWidth / 2 + 1,
-						itemsY + 20 + 1 + i * (font.lineHeight + 1), new Color(0x4A2D31).setAlpha(alpha)
+						itemsY + 20 + 1 + i * (font.FONT_HEIGHT + 1), new Color(0x4A2D31).setAlpha(alpha)
 							.getRGB(),
 						false);
 					graphics.drawString(font, sequence, x + windowWidth / 2 - lineWidth / 2,
-						itemsY + 20 + i * (font.lineHeight + 1), new Color(0xF8F8EC).setAlpha(alpha)
+						itemsY + 20 + i * (font.FONT_HEIGHT + 1), new Color(0xF8F8EC).setAlpha(alpha)
 							.getRGB(),
 						false);
 				}

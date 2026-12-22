@@ -14,7 +14,7 @@ import com.akashic.modern.nbt.NbtUtils;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.item.EntityItem;
-import com.akashic.modern.world.level.GameRules;
+import net.minecraft.world.GameRules;
 import com.akashic.modern.world.level.block.AirBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

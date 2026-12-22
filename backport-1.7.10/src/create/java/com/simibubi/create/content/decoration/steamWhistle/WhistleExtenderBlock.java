@@ -152,7 +152,7 @@ public class WhistleExtenderBlock extends ModernBlock implements IWrenchable {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(SHAPE, SIZE));
 	}
 

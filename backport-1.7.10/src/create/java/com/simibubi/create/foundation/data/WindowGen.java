@@ -43,6 +43,7 @@ import com.akashic.modern.world.level.material.MapColor;
 import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
 import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.neoforge.common.Tags;
+import com.akashic.modern.world.level.block.BlockTemplates;
 
 public class WindowGen {
 	private static final CreateRegistrate REGISTRATE = Create.registrate();
@@ -106,7 +107,7 @@ public class WindowGen {
 			.onRegister(ct == null ? $ -> {
 			} : connectedTextures(() -> new HorizontalCTBehaviour(ct.get())))
 			.addLayer(renderType)
-			.initialProperties(() -> Blocks.GLASS)
+			.initialProperties(() -> BlockTemplates.GLASS)
 			.properties(WindowGen::glassProperties)
 			.properties(p -> p.mapColor(color.get()))
 			.tag(BlockTags.IMPERMEABLE)
@@ -118,7 +119,7 @@ public class WindowGen {
 		return REGISTRATE.block(name, ConnectedGlassBlock::new)
 			.onRegister(connectedTextures(behaviour))
 			.addLayer(() -> RenderType::cutout)
-			.initialProperties(() -> Blocks.GLASS)
+			.initialProperties(() -> BlockTemplates.GLASS)
 			.properties(WindowGen::glassProperties)
 				.tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS, BlockTags.IMPERMEABLE)
 			.item()
@@ -210,7 +211,7 @@ public class WindowGen {
 		ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = REGISTRATE.block(name, factory)
 			.onRegister(connectedTextures)
 			.addLayer(renderType)
-			.initialProperties(() -> Blocks.GLASS_PANE)
+			.initialProperties(() -> BlockTemplates.GLASS_PANE)
 			.properties(p -> p.mapColor(parent.get()
 				.defaultMapColor()))
 			.item();

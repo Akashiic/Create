@@ -46,7 +46,7 @@ public record SchematicUploadPacket(int code, long size, String schematic, byte[
 	@Override
 	public void handle(EntityPlayerMP player) {
 		if (this.code == BEGIN) {
-			BlockPos pos = ((SchematicTableMenu) player.containerMenu).contentHolder
+			BlockPos pos = ((SchematicTableMenu) player.openContainer).contentHolder
 					.getBlockPos();
 			Create.SCHEMATIC_RECEIVER.handleNewUpload(player, this.schematic, this.size, pos);
 		}

@@ -13,18 +13,18 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
-import com.akashic.modern.world.entity.TamableAnimal;
-import com.akashic.modern.world.entity.animal.Cat;
+import net.minecraft.entity.passive.EntityTameable;
+import net.minecraft.entity.passive.EntityOcelot;
 import com.akashic.modern.world.entity.animal.Cod;
 import com.akashic.modern.world.entity.animal.Parrot;
 import com.akashic.modern.world.entity.animal.Pufferfish;
 import com.akashic.modern.world.entity.animal.Salmon;
 import com.akashic.modern.world.entity.animal.TropicalFish;
-import com.akashic.modern.world.entity.animal.Wolf;
+import net.minecraft.entity.passive.EntityWolf;
 import com.akashic.modern.world.entity.animal.frog.Frog;
-import com.akashic.modern.world.entity.monster.Skeleton;
-import com.akashic.modern.world.entity.monster.Slime;
-import com.akashic.modern.world.entity.monster.Spider;
+import net.minecraft.entity.monster.EntitySkeleton;
+import net.minecraft.entity.monster.EntitySlime;
+import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
@@ -71,19 +71,19 @@ public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
 	}
 
 	public static double getCustomEntitySeatOffset(Entity entity) {
-		if (entity instanceof Slime)
+		if (entity instanceof EntitySlime)
 			return 0.0f;
 		if (entity instanceof Parrot)
 			return 1 / 12f;
-		if (entity instanceof Skeleton)
+		if (entity instanceof EntitySkeleton)
 			return 1 / 8f;
-		if (entity instanceof Cat)
+		if (entity instanceof EntityOcelot)
 			return 1 / 12f;
-		if (entity instanceof Wolf)
+		if (entity instanceof EntityWolf)
 			return 1 / 16f;
 		if (entity instanceof Frog)
 			return 1.5 / 16f;
-		if (entity instanceof Spider)
+		if (entity instanceof EntitySpider)
 			return 1 / 8.0;
 		if (entity instanceof PackageEntity)
 			return 3 / 32f;
@@ -123,7 +123,7 @@ public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
 	@Override
 	protected void removePassenger(Entity entity) {
 		super.removePassenger(entity);
-		if (entity instanceof TamableAnimal ta)
+		if (entity instanceof EntityTameable ta)
 			ta.setInSittingPose(false);
 	}
 

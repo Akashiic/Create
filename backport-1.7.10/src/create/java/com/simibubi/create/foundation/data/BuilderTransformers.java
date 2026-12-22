@@ -91,6 +91,7 @@ import com.akashic.modern.world.level.storage.loot.providers.number.ConstantValu
 import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
 import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.neoforge.common.Tags;
+import com.akashic.modern.world.level.block.BlockTemplates;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 @SuppressWarnings("removal") // addLayer is staying... for now
@@ -139,7 +140,7 @@ public class BuilderTransformers {
 	}
 
 	public static <B extends SlidingDoorBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> slidingDoor(String type) {
-		return b -> b.initialProperties(() -> Blocks.IRON_DOOR)
+		return b -> b.initialProperties(() -> BlockTemplates.IRON_DOOR)
 			.properties(p -> p.requiresCorrectToolForDrops()
 				.strength(3.0F, 6.0F))
 			.addLayer(() -> RenderType::cutoutMipped)
@@ -198,7 +199,7 @@ public class BuilderTransformers {
 
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> ladder(String name,
 																					   Supplier<DataIngredient> ingredient, MapColor color) {
-		return b -> b.initialProperties(() -> Blocks.LADDER)
+		return b -> b.initialProperties(() -> BlockTemplates.LADDER)
 			.properties(p -> p.mapColor(color))
 			.addLayer(() -> RenderType::cutout)
 			.properties(p -> p.sound(SoundType.COPPER))
@@ -211,7 +212,7 @@ public class BuilderTransformers {
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> scaffold(String name,
 																						 Supplier<DataIngredient> ingredient, MapColor color, CTSpriteShiftEntry scaffoldShift,
 																						 CTSpriteShiftEntry scaffoldInsideShift, CTSpriteShiftEntry casingShift) {
-		return b -> b.initialProperties(() -> Blocks.SCAFFOLDING)
+		return b -> b.initialProperties(() -> BlockTemplates.SCAFFOLDING)
 			.properties(p -> p.sound(SoundType.COPPER)
 				.mapColor(color))
 			.addLayer(() -> RenderType::cutout)

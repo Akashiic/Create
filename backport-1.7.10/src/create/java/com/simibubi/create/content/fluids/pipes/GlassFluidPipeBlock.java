@@ -34,7 +34,7 @@ public class GlassFluidPipeBlock extends AxisPipeBlock implements IBE<StraightPi
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> p_206840_1_) {
+	protected void createBlockStateDefinition(Builder p_206840_1_) {
 		super.createBlockStateDefinition(p_206840_1_.add(ALT, BlockStateProperties.WATERLOGGED));
 	}
 

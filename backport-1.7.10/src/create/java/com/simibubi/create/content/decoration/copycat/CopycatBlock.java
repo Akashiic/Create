@@ -26,7 +26,7 @@ import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
-import com.akashic.modern.world.level.Explosion;
+import net.minecraft.world.Explosion;
 import com.akashic.modern.world.level.GrassColor;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;

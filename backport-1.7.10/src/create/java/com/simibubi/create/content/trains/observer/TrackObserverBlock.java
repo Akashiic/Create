@@ -26,7 +26,7 @@ public class TrackObserverBlock extends ModernBlock implements IBE<TrackObserver
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(POWERED));
 	}
 

@@ -315,6 +315,7 @@ import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
 import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.neoforge.common.util.DeferredSoundType;
+import com.akashic.modern.world.level.block.BlockTemplates;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 @SuppressWarnings("removal")
@@ -329,7 +330,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<SchematicannonBlock> SCHEMATICANNON =
 		REGISTRATE.block("schematicannon", SchematicannonBlock::new)
-			.initialProperties(() -> Blocks.DISPENSER)
+			.initialProperties(() -> BlockTemplates.DISPENSER)
 			.properties(p -> p.mapColor(MapColor.COLOR_GRAY))
 			.transform(pickaxeOnly())
 			.item()
@@ -338,7 +339,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<SchematicTableBlock> SCHEMATIC_TABLE =
 		REGISTRATE.block("schematic_table", SchematicTableBlock::new)
-			.initialProperties(() -> Blocks.LECTERN)
+			.initialProperties(() -> BlockTemplates.LECTERN)
 			.properties(p -> p.mapColor(MapColor.PODZOL)
 				.forceSolidOn())
 			.transform(axeOrPickaxe())
@@ -995,7 +996,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<PistonExtensionPoleBlock> PISTON_EXTENSION_POLE =
 		REGISTRATE.block("piston_extension_pole", PistonExtensionPoleBlock::new)
-			.initialProperties(() -> Blocks.PISTON_HEAD)
+			.initialProperties(() -> BlockTemplates.PISTON_HEAD)
 			.properties(p -> p.sound(SoundType.SCAFFOLDING)
 				.mapColor(MapColor.DIRT)
 				.forceSolidOn())
@@ -1005,7 +1006,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<MechanicalPistonHeadBlock> MECHANICAL_PISTON_HEAD =
 		REGISTRATE.block("mechanical_piston_head", MechanicalPistonHeadBlock::new)
-			.initialProperties(() -> Blocks.PISTON_HEAD)
+			.initialProperties(() -> BlockTemplates.PISTON_HEAD)
 			.properties(p -> p.mapColor(MapColor.DIRT))
 			.transform(axeOrPickaxe())
 			.register();
@@ -1110,7 +1111,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<ControllerRailBlock> CONTROLLER_RAIL =
 		REGISTRATE.block("controller_rail", ControllerRailBlock::new)
-			.initialProperties(() -> Blocks.POWERED_RAIL)
+			.initialProperties(() -> BlockTemplates.POWERED_RAIL)
 			.transform(pickaxeOnly())
 			.addLayer(() -> RenderType::cutoutMipped)
 			.color(() -> () -> (state, world, pos, layer) -> RedStoneWireBlock
@@ -1796,7 +1797,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<RoseQuartzLampBlock> ROSE_QUARTZ_LAMP =
 		REGISTRATE.block("rose_quartz_lamp", RoseQuartzLampBlock::new)
-			.initialProperties(() -> Blocks.REDSTONE_LAMP)
+			.initialProperties(() -> BlockTemplates.REDSTONE_LAMP)
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 				.lightLevel(s -> s.getValue(RoseQuartzLampBlock.POWERING) ? 15 : 0))
 			.transform(pickaxeOnly())
@@ -1817,7 +1818,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<AnalogLeverBlock> ANALOG_LEVER =
 		REGISTRATE.block("analog_lever", AnalogLeverBlock::new)
-			.initialProperties(() -> Blocks.LEVER)
+			.initialProperties(() -> BlockTemplates.LEVER)
 			.transform(axeOrPickaxe())
 			.tag(AllBlockTags.SAFE_NBT.tag)
 			.onRegister(ItemUseOverrides::addBlock)
@@ -1835,7 +1836,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<BrassDiodeBlock> PULSE_REPEATER =
 		REGISTRATE.block("pulse_repeater", BrassDiodeBlock::new)
-			.initialProperties(() -> Blocks.REPEATER)
+			.initialProperties(() -> BlockTemplates.REPEATER)
 			.tag(AllBlockTags.SAFE_NBT.tag)
 			.addLayer(() -> RenderType::cutoutMipped)
 			.item()
@@ -1844,7 +1845,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<BrassDiodeBlock> PULSE_EXTENDER =
 		REGISTRATE.block("pulse_extender", BrassDiodeBlock::new)
-			.initialProperties(() -> Blocks.REPEATER)
+			.initialProperties(() -> BlockTemplates.REPEATER)
 			.tag(AllBlockTags.SAFE_NBT.tag)
 			.addLayer(() -> RenderType::cutoutMipped)
 			.item()
@@ -1852,7 +1853,7 @@ public class AllBlocks {
 			.register();
 
 	public static final BlockEntry<BrassDiodeBlock> PULSE_TIMER = REGISTRATE.block("pulse_timer", BrassDiodeBlock::new)
-		.initialProperties(() -> Blocks.REPEATER)
+		.initialProperties(() -> BlockTemplates.REPEATER)
 		.tag(AllBlockTags.SAFE_NBT.tag)
 		.addLayer(() -> RenderType::cutoutMipped)
 		.item()
@@ -1861,14 +1862,14 @@ public class AllBlocks {
 
 	public static final BlockEntry<PoweredLatchBlock> POWERED_LATCH =
 		REGISTRATE.block("powered_latch", PoweredLatchBlock::new)
-			.initialProperties(() -> Blocks.REPEATER)
+			.initialProperties(() -> BlockTemplates.REPEATER)
 			.addLayer(() -> RenderType::cutoutMipped)
 			.simpleItem()
 			.register();
 
 	public static final BlockEntry<ToggleLatchBlock> POWERED_TOGGLE_LATCH =
 		REGISTRATE.block("powered_toggle_latch", ToggleLatchBlock::new)
-			.initialProperties(() -> Blocks.REPEATER)
+			.initialProperties(() -> BlockTemplates.REPEATER)
 			.addLayer(() -> RenderType::cutoutMipped)
 			.item()
 			.build()
@@ -1876,7 +1877,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<LecternControllerBlock> LECTERN_CONTROLLER =
 		REGISTRATE.block("lectern_controller", LecternControllerBlock::new)
-			.initialProperties(() -> Blocks.LECTERN)
+			.initialProperties(() -> BlockTemplates.LECTERN)
 			.transform(axeOnly())
 			.register();
 
@@ -2117,7 +2118,7 @@ public class AllBlocks {
 			.register();
 
 	public static final BlockEntry<Block> ZINC_ORE = REGISTRATE.block("zinc_ore", ModernBlock::new)
-		.initialProperties(() -> Blocks.GOLD_ORE)
+		.initialProperties(() -> BlockTemplates.GOLD_ORE)
 		.properties(p -> p.mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops()
 			.sound(SoundType.STONE))
@@ -2133,7 +2134,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<Block> DEEPSLATE_ZINC_ORE = REGISTRATE.block("deepslate_zinc_ore", ModernBlock::new)
-		.initialProperties(() -> Blocks.DEEPSLATE_GOLD_ORE)
+		.initialProperties(() -> BlockTemplates.DEEPSLATE_GOLD_ORE)
 		.properties(p -> p.mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops()
 			.sound(SoundType.DEEPSLATE))
@@ -2149,7 +2150,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<Block> RAW_ZINC_BLOCK = REGISTRATE.block("raw_zinc_block", ModernBlock::new)
-		.initialProperties(() -> Blocks.RAW_GOLD_BLOCK)
+		.initialProperties(() -> BlockTemplates.RAW_GOLD_BLOCK)
 		.properties(p -> p.mapColor(MapColor.GLOW_LICHEN)
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
@@ -2162,7 +2163,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<Block> ZINC_BLOCK = REGISTRATE.block("zinc_block", ModernBlock::new)
-		.initialProperties(() -> Blocks.IRON_BLOCK)
+		.initialProperties(() -> BlockTemplates.IRON_BLOCK)
 		.properties(p -> p.mapColor(MapColor.GLOW_LICHEN)
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
@@ -2176,7 +2177,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<Block> ANDESITE_ALLOY_BLOCK = REGISTRATE.block("andesite_alloy_block", ModernBlock::new)
-		.initialProperties(() -> Blocks.ANDESITE)
+		.initialProperties(() -> BlockTemplates.ANDESITE)
 		.properties(p -> p.mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
@@ -2198,7 +2199,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<Block> BRASS_BLOCK = REGISTRATE.block("brass_block", ModernBlock::new)
-		.initialProperties(() -> Blocks.IRON_BLOCK)
+		.initialProperties(() -> BlockTemplates.IRON_BLOCK)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW)
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
@@ -2213,7 +2214,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<CardboardBlock> CARDBOARD_BLOCK =
 		REGISTRATE.block("cardboard_block", CardboardBlock::new)
-			.initialProperties(() -> Blocks.MUSHROOM_STEM)
+			.initialProperties(() -> BlockTemplates.MUSHROOM_STEM)
 			.properties(p -> p.mapColor(MapColor.COLOR_BROWN)
 				.sound(SoundType.CHISELED_BOOKSHELF)
 				.ignitedByLava())
@@ -2230,7 +2231,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<CardboardBlock> BOUND_CARDBOARD_BLOCK =
 		REGISTRATE.block("bound_cardboard_block", CardboardBlock::new)
-			.initialProperties(() -> Blocks.MUSHROOM_STEM)
+			.initialProperties(() -> BlockTemplates.MUSHROOM_STEM)
 			.properties(p -> p.mapColor(MapColor.COLOR_BROWN)
 				.sound(SoundType.CHISELED_BOOKSHELF)
 				.ignitedByLava())
@@ -2262,7 +2263,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<RotatedPillarBlock> ROSE_QUARTZ_BLOCK =
 		REGISTRATE.block("rose_quartz_block", RotatedPillarBlock::new)
-			.initialProperties(() -> Blocks.AMETHYST_BLOCK)
+			.initialProperties(() -> BlockTemplates.AMETHYST_BLOCK)
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 				.requiresCorrectToolForDrops()
 				.sound(SoundType.DEEPSLATE))
@@ -2272,7 +2273,7 @@ public class AllBlocks {
 			.register();
 
 	public static final BlockEntry<Block> ROSE_QUARTZ_TILES = REGISTRATE.block("rose_quartz_tiles", ModernBlock::new)
-		.initialProperties(() -> Blocks.DEEPSLATE)
+		.initialProperties(() -> BlockTemplates.DEEPSLATE)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 			.requiresCorrectToolForDrops())
 		.transform(pickaxeOnly())
@@ -2281,7 +2282,7 @@ public class AllBlocks {
 
 	public static final BlockEntry<Block> SMALL_ROSE_QUARTZ_TILES =
 		REGISTRATE.block("small_rose_quartz_tiles", ModernBlock::new)
-			.initialProperties(() -> Blocks.DEEPSLATE)
+			.initialProperties(() -> BlockTemplates.DEEPSLATE)
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 				.requiresCorrectToolForDrops())
 			.transform(pickaxeOnly())

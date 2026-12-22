@@ -39,7 +39,7 @@ public class MechanicalPistonHeadBlock extends WrenchableDirectionalBlock implem
     }
 
     @Override
-    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(Builder builder) {
         builder.add(TYPE, BlockStateProperties.WATERLOGGED);
         super.createBlockStateDefinition(builder);
     }

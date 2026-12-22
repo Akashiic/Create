@@ -47,6 +47,7 @@ import com.akashic.modern.world.level.levelgen.structure.templatesystem.Structur
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.ext.InventoryExt;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 
@@ -321,12 +322,12 @@ public class SchematicHandler implements LayeredDraw.Layer {
 			return null;
 
 		activeSchematicItem = stack;
-		activeHotbarSlot = player.getInventory().selected;
+		activeHotbarSlot = player.getInventory().currentItem;
 		return stack;
 	}
 
 	private boolean itemLost(EntityPlayer player) {
-		for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++) {
+		for (int i = 0; i < InventoryExt.getSelectionSize(); i++) {
 			if (player.getInventory()
 				.getItem(i)
 				.is(activeSchematicItem.getItem()))

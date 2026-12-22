@@ -19,7 +19,7 @@ import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
-import com.akashic.modern.world.entity.TamableAnimal;
+import net.minecraft.entity.passive.EntityTameable;
 import com.akashic.modern.world.entity.monster.Shulker;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.DyeColor;
@@ -37,7 +37,6 @@ import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import com.akashic.modern.neoforge.common.util.FakePlayer;
@@ -53,7 +52,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(WATERLOGGED));
 	}
 
@@ -117,7 +116,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	@Override
 	public VoxelShape getCollisionShape(BlockState p_220071_1_, IBlockAccess p_220071_2_, BlockPos p_220071_3_,
 										CollisionContext ctx) {
-		if (ctx instanceof EntityCollisionContext ecc && ecc.getEntity() instanceof EntityPlayer player)
+		if (ctx instanceof CollisionContext ecc && ecc.getEntity() instanceof EntityPlayer player)
 			return AllShapes.SEAT_COLLISION_PLAYERS;
 		return AllShapes.SEAT_COLLISION;
 	}
@@ -191,7 +190,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 		seat.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
 		level.addFreshEntity(seat);
 		entity.startRiding(seat, true);
-		if (entity instanceof TamableAnimal ta)
+		if (entity instanceof EntityTameable ta)
 			ta.setInSittingPose(true);
 	}
 

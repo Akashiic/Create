@@ -13,7 +13,6 @@ import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
 
 public enum MountedItemStorageFallbackProvider implements SimpleRegistry.Provider<Block, MountedItemStorageType<?>> {
-	INSTANCE;
 
 	@Override
 	@Nullable

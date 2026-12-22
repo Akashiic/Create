@@ -49,7 +49,6 @@ public class ServerSpeedProvider {
 	}
 
 	public enum Packet implements ClientboundPacketPayload {
-		INSTANCE;
 
 		public static final StreamCodec<ByteBuf, Packet> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 

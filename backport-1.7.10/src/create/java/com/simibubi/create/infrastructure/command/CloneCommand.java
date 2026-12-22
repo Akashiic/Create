@@ -17,7 +17,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
 import com.akashic.modern.world.Clearable;
-import com.akashic.modern.world.level.GameRules;
+import net.minecraft.world.GameRules;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;

@@ -45,7 +45,7 @@ public class CurvedTrackSelectionPacket extends BlockEntityConfigurationPacket<T
 
 	@Override
 	protected void applySettings(EntityPlayerMP player, TrackBlockEntity be) {
-		if (player.getInventory().selected != slot)
+		if (player.getInventory().currentItem != slot)
 			return;
 		ItemStack stack = player.getInventory()
 			.getItem(slot);

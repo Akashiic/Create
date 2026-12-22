@@ -39,6 +39,7 @@ import com.akashic.modern.neoforge.client.event.RenderLevelStageEvent.Stage;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.event.level.BlockEvent.BreakEvent;
 import com.akashic.modern.neoforge.event.level.BlockEvent.EntityPlaceEvent;
+import com.akashic.modern.ext.InventoryExt;
 
 @EventBusSubscriber
 public class SymmetryHandler {
@@ -54,7 +55,7 @@ public class SymmetryHandler {
 			return;
 
 		InventoryPlayer inv = player.getInventory();
-		for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++)
+		for (int i = 0; i < InventoryExt.getSelectionSize(); i++)
 			if (AllItems.WAND_OF_SYMMETRY.isIn(inv.getItem(i)))
 				SymmetryWandItem.apply(player.level(), inv.getItem(i), player, event.getPos(), event.getPlacedBlock());
 	}
@@ -67,7 +68,7 @@ public class SymmetryHandler {
 
 		EntityPlayer player = event.getPlayer();
 		InventoryPlayer inv = player.getInventory();
-		for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++)
+		for (int i = 0; i < InventoryExt.getSelectionSize(); i++)
 			if (AllItems.WAND_OF_SYMMETRY.isIn(inv.getItem(i)))
 				SymmetryWandItem.remove(player.level(), inv.getItem(i), player, event.getPos());
 	}
@@ -82,7 +83,7 @@ public class SymmetryHandler {
 		EntityClientPlayerMP player = mc.thePlayer;
 		Random random = new Random();
 
-		for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++) {
+		for (int i = 0; i < InventoryExt.getSelectionSize(); i++) {
 			ItemStack stackInSlot = player.getInventory()
 				.getItem(i);
 			if (!AllItems.WAND_OF_SYMMETRY.isIn(stackInSlot))
@@ -137,7 +138,7 @@ public class SymmetryHandler {
 		tickCounter++;
 
 		if (tickCounter % 10 == 0) {
-			for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++) {
+			for (int i = 0; i < InventoryExt.getSelectionSize(); i++) {
 				ItemStack stackInSlot = player.getInventory()
 					.getItem(i);
 

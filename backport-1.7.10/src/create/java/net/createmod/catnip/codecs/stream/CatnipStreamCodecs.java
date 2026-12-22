@@ -20,7 +20,7 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;

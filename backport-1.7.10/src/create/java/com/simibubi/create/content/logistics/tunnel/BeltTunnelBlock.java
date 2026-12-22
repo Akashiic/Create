@@ -226,7 +226,7 @@ public class BeltTunnelBlock extends ModernBlock implements IBE<BeltTunnelBlockE
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(HORIZONTAL_AXIS, SHAPE);
 		super.createBlockStateDefinition(builder);
 	}

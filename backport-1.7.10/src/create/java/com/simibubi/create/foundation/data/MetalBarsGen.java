@@ -23,6 +23,7 @@ import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.material.MapColor;
 
 import com.akashic.modern.neoforge.client.model.generators.ModelFile;
+import com.akashic.modern.world.level.block.BlockTemplates;
 
 public class MetalBarsGen {
 
@@ -124,7 +125,7 @@ public class MetalBarsGen {
 													   Supplier<DataIngredient> ingredient, MapColor color) {
 		return Create.registrate().block(name + "_bars", IronBarsBlock::new)
 			.addLayer(() -> RenderType::cutoutMipped)
-			.initialProperties(() -> Blocks.IRON_BARS)
+			.initialProperties(() -> BlockTemplates.IRON_BARS)
 			.properties(p -> p.sound(SoundType.COPPER)
 				.mapColor(color))
 			.tag(AllBlockTags.WRENCH_PICKUP.tag)

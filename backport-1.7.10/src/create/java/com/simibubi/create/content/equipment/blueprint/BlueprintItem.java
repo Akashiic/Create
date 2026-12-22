@@ -19,7 +19,7 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.tags.ItemTags;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.entity.EntityType;
-import com.akashic.modern.world.entity.decoration.HangingEntity;
+import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -56,7 +56,7 @@ public class BlueprintItem extends ModernItem {
 			return InteractionResult.FAIL;
 
 		World world = ctx.getLevel();
-		HangingEntity hangingentity = new BlueprintEntity(world, pos, face, face.getAxis()
+		EntityHanging hangingentity = new BlueprintEntity(world, pos, face, face.getAxis()
 			.isHorizontal() ? Direction.DOWN : ctx.getHorizontalDirection());
 		CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
 

@@ -21,7 +21,7 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.data.WorldAttached;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import com.akashic.modern.world.level.ChunkPos;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
@@ -37,7 +37,7 @@ public class CapabilityMinecartController {
 
 	public static WorldAttached<Map<UUID, MinecartController>> loadedMinecartsByUUID;
 	public static WorldAttached<Set<UUID>> loadedMinecartsWithCoupling;
-	static WorldAttached<List<AbstractMinecart>> queuedAdditions;
+	static WorldAttached<List<EntityMinecart>> queuedAdditions;
 	static WorldAttached<List<UUID>> queuedUnloads;
 
 	static {
@@ -49,7 +49,7 @@ public class CapabilityMinecartController {
 
 	public static void tick(World world) {
 		Map<UUID, MinecartController> carts = loadedMinecartsByUUID.get(world);
-		List<AbstractMinecart> queued = queuedAdditions.get(world);
+		List<EntityMinecart> queued = queuedAdditions.get(world);
 		List<UUID> queuedRemovals = queuedUnloads.get(world);
 		Set<UUID> cartsWithCoupling = loadedMinecartsWithCoupling.get(world);
 		Set<UUID> keySet = carts.keySet();
@@ -59,13 +59,13 @@ public class CapabilityMinecartController {
 			cartsWithCoupling.remove(removal);
 		}
 
-		for (AbstractMinecart cart : queued) {
+		for (EntityMinecart cart : queued) {
 			UUID uniqueID = cart.getUUID();
 
 			if (world.isRemote && carts.containsKey(uniqueID)) {
 				MinecartController minecartController = carts.get(uniqueID);
 				if (minecartController != null) {
-					AbstractMinecart minecartEntity = minecartController.cart();
+					EntityMinecart minecartEntity = minecartController.cart();
 					if (minecartEntity != null && minecartEntity.getId() != cart.getId())
 						continue; // Away with you, Fake Entities!
 				}
@@ -103,7 +103,7 @@ public class CapabilityMinecartController {
 
 	public static void entityTick(EntityTickEvent event) {
 		Entity entity = event.getEntity();
-		if (!(entity instanceof AbstractMinecart))
+		if (!(entity instanceof EntityMinecart))
 			return;
 		MinecartController data = entity.getData(AllAttachmentTypes.MINECART_CONTROLLER);
 		if (data != MinecartController.EMPTY)
@@ -119,7 +119,7 @@ public class CapabilityMinecartController {
 				continue;
 			if (!minecartController.isPresent())
 				continue;
-			AbstractMinecart cart = minecartController.cart();
+			EntityMinecart cart = minecartController.cart();
 			if (cart.chunkPosition()
 				.equals(chunkPos))
 				queuedUnloads.get(event.getLevel())
@@ -127,7 +127,7 @@ public class CapabilityMinecartController {
 		}
 	}
 
-	protected static void onCartRemoved(World world, AbstractMinecart entity) {
+	protected static void onCartRemoved(World world, EntityMinecart entity) {
 		entity.removeData(AllAttachmentTypes.MINECART_CONTROLLER);
 
 		Map<UUID, MinecartController> carts = loadedMinecartsByUUID.get(world);
@@ -151,7 +151,7 @@ public class CapabilityMinecartController {
 			next.removeConnection(!forward);
 			if (controller.hasContraptionCoupling(forward))
 				continue;
-			AbstractMinecart cart = next.cart();
+			EntityMinecart cart = next.cart();
 			if (cart == null)
 				continue;
 
@@ -179,7 +179,7 @@ public class CapabilityMinecartController {
 
 	public static void attach(EntityJoinLevelEvent event) {
 		Entity entity = event.getEntity();
-		if (!(entity instanceof AbstractMinecart abstractMinecart))
+		if (!(entity instanceof EntityMinecart abstractMinecart))
 			return;
 		if (event.loadedFromDisk())
 			return;
@@ -191,13 +191,13 @@ public class CapabilityMinecartController {
 	}
 
 	public static void onEntityDeath(EntityLeaveLevelEvent event) {
-		if (event.getEntity() instanceof AbstractMinecart abstractMinecart)
+		if (event.getEntity() instanceof EntityMinecart abstractMinecart)
 			onCartRemoved(event.getLevel(), abstractMinecart);
 	}
 
 	public static void startTracking(PlayerEvent.StartTracking event) {
 		Entity entity = event.getTarget();
-		if (!(entity instanceof AbstractMinecart abstractMinecart))
+		if (!(entity instanceof EntityMinecart abstractMinecart))
 			return;
 
 		MinecartController controller = entity.getData(AllAttachmentTypes.MINECART_CONTROLLER);

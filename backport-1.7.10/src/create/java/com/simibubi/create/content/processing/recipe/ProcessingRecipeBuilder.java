@@ -20,7 +20,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
 import com.akashic.modern.world.level.material.FlowingFluid;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.neoforge.common.conditions.ICondition;
 import com.akashic.modern.neoforge.common.conditions.ModLoadedCondition;

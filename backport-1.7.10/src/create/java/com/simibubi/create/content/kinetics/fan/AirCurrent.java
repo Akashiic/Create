@@ -129,7 +129,7 @@ public class AirCurrent {
 
 	public static boolean isPlayerCreativeFlying(Entity entity) {
 		if (entity instanceof EntityPlayer player) {
-			return player.isCreative() && player.getAbilities().flying;
+			return player.isCreative() && player.getAbilities().isFlying;
 		}
 		return false;
 	}

@@ -39,7 +39,6 @@ import com.akashic.modern.world.level.block.state.properties.DirectionProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import com.akashic.modern.neoforge.capabilities.Capabilities;
@@ -61,7 +60,7 @@ public class BasinBlock extends ModernBlock implements IBE<BasinBlockEntity>, IW
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> p_206840_1_) {
+	protected void createBlockStateDefinition(Builder p_206840_1_) {
 		super.createBlockStateDefinition(p_206840_1_.add(FACING));
 	}
 
@@ -163,7 +162,7 @@ public class BasinBlock extends ModernBlock implements IBE<BasinBlockEntity>, IW
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, IBlockAccess reader, BlockPos pos, CollisionContext ctx) {
-		if (ctx instanceof EntityCollisionContext && ((EntityCollisionContext) ctx).getEntity() instanceof EntityItem)
+		if (ctx instanceof CollisionContext && ((CollisionContext) ctx).getEntity() instanceof EntityItem)
 			return AllShapes.BASIN_COLLISION_SHAPE;
 		return getShape(state, reader, pos, ctx);
 	}

@@ -15,7 +15,7 @@ import net.minecraft.item.Item;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.StateHolder;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 /**
  * A simple registry mapping between objects with identity semantics.

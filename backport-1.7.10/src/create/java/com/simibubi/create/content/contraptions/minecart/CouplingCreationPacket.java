@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 
 public record CouplingCreationPacket(int id1, int id2) implements ServerboundPacketPayload {
 	public static final StreamCodec<ByteBuf, CouplingCreationPacket> STREAM_CODEC = StreamCodec.composite(
@@ -15,7 +15,7 @@ public record CouplingCreationPacket(int id1, int id2) implements ServerboundPac
 			CouplingCreationPacket::new
 	);
 
-	public CouplingCreationPacket(AbstractMinecart cart1, AbstractMinecart cart2) {
+	public CouplingCreationPacket(EntityMinecart cart1, EntityMinecart cart2) {
 		this(cart1.getId(), cart2.getId());
 	}
 

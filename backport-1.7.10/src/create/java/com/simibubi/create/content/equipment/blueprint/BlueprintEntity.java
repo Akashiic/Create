@@ -40,7 +40,7 @@ import com.akashic.modern.world.entity.EntityDimensions;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.entity.Pose;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
-import com.akashic.modern.world.entity.decoration.HangingEntity;
+import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
@@ -51,7 +51,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.CraftingRecipe;
 import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.item.crafting.RecipeType;
-import com.akashic.modern.world.level.GameRules;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.DiodeBlock;
@@ -72,7 +72,7 @@ import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.BlockLogic;
 
-public class BlueprintEntity extends HangingEntity
+public class BlueprintEntity extends EntityHanging
 	implements IEntityWithComplexSpawn, SpecialEntityItemRequirement, ISyncPersistentData, IInteractionChecker {
 
 	protected int size;
@@ -80,7 +80,7 @@ public class BlueprintEntity extends HangingEntity
 
 	@SuppressWarnings("unchecked")
 	public BlueprintEntity(EntityType<?> p_i50221_1_, World p_i50221_2_) {
-		super((EntityType<? extends HangingEntity>) p_i50221_1_, p_i50221_2_);
+		super((EntityType<? extends EntityHanging>) p_i50221_1_, p_i50221_2_);
 		size = 1;
 	}
 
@@ -294,7 +294,7 @@ public class BlueprintEntity extends HangingEntity
 
 		playSound(SoundEvents.PAINTING_BREAK, 1.0F, 1.0F);
 		if (p_110128_1_ instanceof EntityPlayer playerentity) {
-			if (playerentity.getAbilities().instabuild)
+			if (playerentity.getAbilities().isCreativeMode)
 				return;
 		}
 

@@ -15,7 +15,7 @@ import com.akashic.modern.core.Direction;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.inventory.InventoryMenu;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

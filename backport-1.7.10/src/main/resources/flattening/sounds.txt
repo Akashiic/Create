@@ -7,6 +7,9 @@ block.lever.click random.click
 block.stone_button.click_on random.click
 block.stone_button.click_off random.click
 block.wooden_button.click_off random.click
+block.wooden_button.click_on random.click
+block.wooden_pressure_plate.click_off random.click
+block.wooden_pressure_plate.click_on random.click
 block.metal_pressure_plate.click_on random.click
 block.metal_pressure_plate.click_off random.click
 block.iron_door.open random.door_open

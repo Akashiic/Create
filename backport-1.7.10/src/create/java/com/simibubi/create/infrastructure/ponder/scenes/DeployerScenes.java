@@ -22,7 +22,7 @@ import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.entity.WalkAnimationState;
-import com.akashic.modern.world.entity.animal.Sheep;
+import net.minecraft.entity.passive.EntitySheep;
 import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
@@ -180,7 +180,7 @@ public class DeployerScenes {
 		scene.idle(70);
 
 		ElementLink<EntityElement> sheep = scene.world().createEntity(w -> {
-			Sheep entity = EntityType.SHEEP.create(w);
+			EntitySheep entity = EntityType.SHEEP.create(w);
 			entity.setColor(DyeColor.PINK);
 			Vec3 p = util.vector().topOf(util.grid().at(1, 0, 2));
 			entity.setPos(p.x, p.y, p.z);
@@ -212,7 +212,7 @@ public class DeployerScenes {
 		scene.idle(70);
 		scene.world().moveDeployer(deployerPos, 1, 25);
 		scene.idle(26);
-		scene.world().modifyEntity(sheep, e -> ((Sheep) e).setSheared(true));
+		scene.world().modifyEntity(sheep, e -> ((EntitySheep) e).setSheared(true));
 		scene.effects().emitParticles(util.vector().topOf(deployerPos.west(2))
 						.add(0, -.25, 0),
 				scene.effects().particleEmitterWithinBlockSpace(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PINK_WOOL.defaultBlockState()),

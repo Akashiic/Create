@@ -55,7 +55,7 @@ public class TextStencilElement extends DelegatedStencilElement {
 			x = width / 2f - font.width(component) / 2f;
 
 		if (centerVertically)
-			y = height / 2f - (font.lineHeight - 1) / 2f;
+			y = height / 2f - (font.FONT_HEIGHT - 1) / 2f;
 
 		graphics.drawString(font, component, Math.round(x), Math.round(y), Color.BLACK.getRGB(), false);
 		graphics.flush();
@@ -68,12 +68,12 @@ public class TextStencilElement extends DelegatedStencilElement {
 			x = width / 2f - font.width(component) / 2f;
 
 		if (centerVertically)
-			y = height / 2f - (font.lineHeight - 1) / 2f;
+			y = height / 2f - (font.FONT_HEIGHT - 1) / 2f;
 
 		PoseStack poseStack = graphics.pose();
 		poseStack.pushPose();
 		poseStack.translate(x, y, 0);
-		element.render(graphics, font.width(component), font.lineHeight + 2, alpha);
+		element.render(graphics, font.width(component), font.FONT_HEIGHT + 2, alpha);
 		poseStack.popPose();
 	}
 

@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -109,5 +110,24 @@ public interface CompoundTagExt {
 
     default boolean isEmpty() {
         return tag().hasNoTags();
+    }
+
+    default void putIntArray(String key, List<Integer> value) {
+        putIntArray(
+            key,
+            value.stream()
+                .mapToInt(Integer::intValue)
+                .toArray());
+    }
+
+    /** Copia tudo de {@code other}, juntando os compostos que os dois têm. */
+    default NBTTagCompound merge(NBTTagCompound other) {
+        NBTTagCompound self = (NBTTagCompound) this;
+        for (String key : other.getAllKeys()) {
+            NBTBase value = other.getTag(key);
+            if (value instanceof NBTTagCompound inner && self.getTag(key) instanceof NBTTagCompound own) own.merge(inner);
+            else self.setTag(key, value.copy());
+        }
+        return self;
     }
 }

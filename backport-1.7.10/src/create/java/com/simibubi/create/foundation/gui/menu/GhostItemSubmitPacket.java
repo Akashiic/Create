@@ -21,12 +21,12 @@ public record GhostItemSubmitPacket(ItemStack item, int slot) implements Serverb
 
 	@Override
 	public void handle(EntityPlayerMP player) {
-		if (player.containerMenu instanceof GhostItemMenu<?> menu) {
+		if (player.openContainer instanceof GhostItemMenu<?> menu) {
 			menu.ghostInventory.setStackInSlot(slot, item);
 			menu.getSlot(36 + slot)
 					.setChanged();
 			}
-			if (player.containerMenu instanceof StockKeeperCategoryMenu menu
+			if (player.openContainer instanceof StockKeeperCategoryMenu menu
 				&& (item.isEmpty() || item.getItem() instanceof FilterItem)) {
 				menu.proxyInventory.setStackInSlot(slot, item);
 				menu.getSlot(36 + slot)

@@ -84,7 +84,6 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
@@ -187,7 +186,7 @@ public class BeltBlock extends HorizontalKineticBlock
 		if (entityIn instanceof EntityPlayer player) {
 			if (player.isShiftKeyDown() && !AllItems.CARDBOARD_BOOTS.isIn(player.getItemBySlot(EquipmentSlot.FEET)))
 				return;
-			if (player.getAbilities().flying)
+			if (player.getAbilities().isFlying)
 				return;
 		}
 
@@ -365,7 +364,7 @@ public class BeltBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(SLOPE, PART, CASING, WATERLOGGED);
 		super.createBlockStateDefinition(builder);
 	}
@@ -386,11 +385,11 @@ public class BeltBlock extends HorizontalKineticBlock
 			return Shapes.empty();
 
 		VoxelShape shape = getShape(state, worldIn, pos, context);
-		if (!(context instanceof EntityCollisionContext))
+		if (!(context instanceof CollisionContext))
 			return shape;
 
 		return getBlockEntityOptional(worldIn, pos).map(be -> {
-				Entity entity = ((EntityCollisionContext) context).getEntity();
+				Entity entity = ((CollisionContext) context).getEntity();
 				if (entity == null)
 					return shape;
 

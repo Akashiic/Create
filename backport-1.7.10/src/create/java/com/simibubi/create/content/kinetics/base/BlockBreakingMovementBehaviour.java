@@ -18,7 +18,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.FallingBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -63,7 +63,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
 				continue;
 			if (entity.isPassengerOfSameVehicle(context.contraption.entity))
 				continue;
-			if (entity instanceof AbstractMinecart)
+			if (entity instanceof EntityMinecart)
 				for (Entity passenger : entity.getIndirectPassengers())
 					if (passenger instanceof AbstractContraptionEntity
 						&& ((AbstractContraptionEntity) passenger).getContraption() == context.contraption)

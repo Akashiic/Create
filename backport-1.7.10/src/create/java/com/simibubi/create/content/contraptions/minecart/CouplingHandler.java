@@ -20,7 +20,7 @@ import net.createmod.catnip.data.Iterate;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
@@ -70,9 +70,9 @@ public class CouplingHandler {
 		Entity entity1 = world.getEntity(cartId1);
 		Entity entity2 = world.getEntity(cartId2);
 
-		if (!(entity1 instanceof AbstractMinecart cart1))
+		if (!(entity1 instanceof EntityMinecart cart1))
 			return false;
-		if (!(entity2 instanceof AbstractMinecart cart2))
+		if (!(entity2 instanceof EntityMinecart cart2))
 			return false;
 
 		String tooMany = "two_couplings_max";

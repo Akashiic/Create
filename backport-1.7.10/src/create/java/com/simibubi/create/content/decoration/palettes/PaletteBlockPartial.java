@@ -206,7 +206,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 		@Override
 		protected BlockBuilder<SlabBlock, CreateRegistrate> transformBlock(
 			BlockBuilder<SlabBlock, CreateRegistrate> builder, String variantName, PaletteBlockPattern pattern) {
-			builder;
 			return super.transformBlock(builder, variantName, pattern);
 		}
 
@@ -227,7 +226,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 		protected ItemBuilder<BlockItem, BlockBuilder<WallBlock, CreateRegistrate>> transformItem(
 			ItemBuilder<BlockItem, BlockBuilder<WallBlock, CreateRegistrate>> builder, String variantName,
 			PaletteBlockPattern pattern) {
-			builder;
 			return super.transformItem(builder, variantName, pattern);
 		}
 

@@ -243,7 +243,7 @@ public class LinkedControllerClientHandler {
 			Palette.ALL_GRAY));
 
 		int width = 0;
-		int height = list.size() * mc.fontRenderer.lineHeight;
+		int height = list.size() * mc.fontRenderer.FONT_HEIGHT;
 		for (Component iTextComponent : list)
 			width = Math.max(width, mc.fontRenderer.width(iTextComponent));
 		int x = (width1 / 3) - width / 2;

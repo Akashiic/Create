@@ -24,7 +24,7 @@ public abstract class DirectionalAxisKineticBlock extends DirectionalKineticBloc
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(AXIS_ALONG_FIRST_COORDINATE);
 		super.createBlockStateDefinition(builder);
 	}

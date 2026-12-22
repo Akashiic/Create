@@ -39,8 +39,8 @@ import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartFurnace;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.crafting.Ingredient;
@@ -268,7 +268,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
 		boolean isOnCoupling = false;
 		UUID couplingId = getCouplingId();
-		isOnCoupling = couplingId != null && riding instanceof AbstractMinecart;
+		isOnCoupling = couplingId != null && riding instanceof EntityMinecart;
 
 		if (!attachedExtraInventories) {
 			attachInventoriesFromRidingCarts(riding, isOnCoupling, couplingId);
@@ -361,12 +361,12 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		Vec3 movementVector = riding.getDeltaMovement();
 		Vec3 locationDiff = riding.position()
 			.subtract(riding.prevPosX, riding.prevPosY, riding.prevPosZ);
-		if (!(riding instanceof AbstractMinecart))
+		if (!(riding instanceof EntityMinecart))
 			movementVector = locationDiff;
 		Vec3 motion = movementVector.normalize();
 
 		if (!rotationLock) {
-			if (riding instanceof AbstractMinecart minecartEntity) {
+			if (riding instanceof EntityMinecart minecartEntity) {
 				BlockPos railPosition = minecartEntity.getCurrentRailPosition();
 				BlockState blockState = level().getBlockState(railPosition);
 				if (blockState.getBlock() instanceof BaseRailBlock abstractRailBlock) {
@@ -399,7 +399,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 	}
 
 	protected void powerFurnaceCartWithFuelFromStorage(Entity riding) {
-		if (!(riding instanceof MinecartFurnace furnaceCart))
+		if (!(riding instanceof EntityMinecartFurnace furnaceCart))
 			return;
 		if (!(riding instanceof MinecartFurnaceAccessor furnaceCartAccessor))
 			return;
@@ -521,10 +521,10 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		matrixStack.translate(-.5f, 0, -.5f);
 
 		Entity ridingEntity = getVehicle();
-		if (ridingEntity instanceof AbstractMinecart)
+		if (ridingEntity instanceof EntityMinecart)
 			repositionOnCart(matrixStack, partialTicks, ridingEntity);
 		else if (ridingEntity instanceof AbstractContraptionEntity) {
-			if (ridingEntity.getVehicle() instanceof AbstractMinecart)
+			if (ridingEntity.getVehicle() instanceof EntityMinecart)
 				repositionOnCart(matrixStack, partialTicks, ridingEntity.getVehicle());
 			else
 				repositionOnContraption(matrixStack, partialTicks, ridingEntity);
@@ -573,7 +573,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
 	@SideOnly(Side.CLIENT)
 	private Vec3 getCartOffset(float partialTicks, Entity ridingEntity) {
-		AbstractMinecart cart = (AbstractMinecart) ridingEntity;
+		EntityMinecart cart = (EntityMinecart) ridingEntity;
 		double cartX = Mth.lerp(partialTicks, cart.lastTickPosX, cart.getX());
 		double cartY = Mth.lerp(partialTicks, cart.lastTickPosY, cart.getY());
 		double cartZ = Mth.lerp(partialTicks, cart.lastTickPosZ, cart.getZ());

@@ -16,7 +16,7 @@ import com.akashic.modern.server.packs.resources.ResourceManagerReloadListener;
 import com.akashic.modern.util.GsonHelper;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
-import com.akashic.modern.world.entity.animal.SnowGolem;
+import net.minecraft.entity.monster.EntitySnowman;
 import com.akashic.modern.world.phys.Vec3;
 
 public class TrainHatInfoReloadListener {
@@ -50,7 +50,7 @@ public class TrainHatInfoReloadListener {
 
 	public static TrainHatInfo getHatInfoFor(Entity entity) {
 		// Manual override for snow golems, they are a special case when they have a pumpkin on their head
-		if (entity instanceof SnowGolem snowGolem && snowGolem.hasPumpkin()) {
+		if (entity instanceof EntitySnowman snowGolem && snowGolem.hasPumpkin()) {
 			return new TrainHatInfo("", 0, new Vec3(0.0F, -3.0F, 0.0F), 1.18F);
 		}
 

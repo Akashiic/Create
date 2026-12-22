@@ -38,9 +38,9 @@ import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
-import com.akashic.modern.world.entity.animal.horse.Horse;
+import net.minecraft.entity.passive.EntityHorse;
 import com.akashic.modern.world.entity.animal.horse.SkeletonHorse;
-import com.akashic.modern.world.entity.monster.EnderMan;
+import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.AbstractCookingRecipe;
 import com.akashic.modern.world.item.crafting.BlastingRecipe;
@@ -256,7 +256,7 @@ public class AllFanProcessingTypes {
 		@Override
 		public void affectEntity(Entity entity, World level) {
 			if (level.isRemote) {
-				if (entity instanceof Horse) {
+				if (entity instanceof EntityHorse) {
 					Vec3 p = entity.getPositionAt(0);
 					Vec3 v = p.add(0, 0.5f, 0)
 						.add(VecHelper.offsetRandomly(Vec3.ZERO, level.rand, 1)
@@ -275,7 +275,7 @@ public class AllFanProcessingTypes {
 				livingEntity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
 				livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1, false, false));
 			}
-			if (entity instanceof Horse horse) {
+			if (entity instanceof EntityHorse horse) {
 				int progress = horse.getPersistentData()
 					.getInt("CreateHaunting");
 				if (progress < 100) {
@@ -437,7 +437,7 @@ public class AllFanProcessingTypes {
 			if (level.isRemote)
 				return;
 
-			if (entity instanceof EnderMan || entity.getType() == EntityType.SNOW_GOLEM
+			if (entity instanceof EntityEnderman || entity.getType() == EntityType.SNOW_GOLEM
 				|| entity.getType() == EntityType.BLAZE) {
 				entity.hurt(entity.damageSources().drown(), 2);
 			}

@@ -73,4 +73,10 @@ public final class BlockStateProperties {
             && s != RailShape.SOUTH_WEST);
 
     private BlockStateProperties() {}
+
+    public static final EnumProperty<WallSide> EAST_WALL = EnumProperty.create("east", WallSide.class);
+    public static final EnumProperty<WallSide> NORTH_WALL = EnumProperty.create("north", WallSide.class);
+    public static final EnumProperty<WallSide> SOUTH_WALL = EnumProperty.create("south", WallSide.class);
+    public static final EnumProperty<WallSide> WEST_WALL = EnumProperty.create("west", WallSide.class);
+    public static final EnumProperty<PistonType> PISTON_TYPE = EnumProperty.create("type", PistonType.class);
 }

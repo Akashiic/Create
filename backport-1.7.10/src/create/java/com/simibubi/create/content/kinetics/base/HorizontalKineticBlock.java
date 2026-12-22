@@ -20,7 +20,7 @@ public abstract class HorizontalKineticBlock extends KineticBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(HORIZONTAL_FACING);
 		super.createBlockStateDefinition(builder);
 	}

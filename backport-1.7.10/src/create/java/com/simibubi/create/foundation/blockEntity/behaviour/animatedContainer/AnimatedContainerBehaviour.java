@@ -63,8 +63,8 @@ public class AnimatedContainerBehaviour<M extends MenuBase<? extends SmartBlockE
 		openCount = 0;
 
 		for (EntityPlayer playerentity : level.getEntitiesOfClass(EntityPlayer.class, new AABB(getPos()).inflate(8)))
-			if (menuClass.isInstance(playerentity.containerMenu)
-				&& menuClass.cast(playerentity.containerMenu).contentHolder == blockEntity)
+			if (menuClass.isInstance(playerentity.openContainer)
+				&& menuClass.cast(playerentity.openContainer).contentHolder == blockEntity)
 				openCount++;
 
 		if (prevOpenCount != openCount) {

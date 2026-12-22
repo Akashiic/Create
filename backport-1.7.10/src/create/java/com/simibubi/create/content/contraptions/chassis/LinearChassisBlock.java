@@ -32,7 +32,7 @@ public class LinearChassisBlock extends AbstractChassisBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(STICKY_TOP, STICKY_BOTTOM);
 		super.createBlockStateDefinition(builder);
 	}

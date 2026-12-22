@@ -21,7 +21,7 @@ public class WrenchableDirectionalBlock extends DirectionalBlock implements IWre
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(FACING);
 		super.createBlockStateDefinition(builder);
 	}

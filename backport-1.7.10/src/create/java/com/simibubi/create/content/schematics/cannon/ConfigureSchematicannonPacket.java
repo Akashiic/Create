@@ -24,10 +24,10 @@ public record ConfigureSchematicannonPacket(Option option, boolean set) implemen
 
 	@Override
 	public void handle(EntityPlayerMP player) {
-		if (player == null || !(player.containerMenu instanceof SchematicannonMenu))
+		if (player == null || !(player.openContainer instanceof SchematicannonMenu))
 			return;
 
-		SchematicannonBlockEntity be = ((SchematicannonMenu) player.containerMenu).contentHolder;
+		SchematicannonBlockEntity be = ((SchematicannonMenu) player.openContainer).contentHolder;
 		switch (this.option) {
 			case DONT_REPLACE:
 			case REPLACE_ANY:

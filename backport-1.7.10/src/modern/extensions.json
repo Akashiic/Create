@@ -13,5 +13,11 @@
   "net.minecraft.item.Item": "com.akashic.modern.ext.ItemExt",
   "net.minecraft.nbt.NBTBase": "com.akashic.modern.ext.TagExt",
   "net.minecraft.nbt.NBTTagList": "com.akashic.modern.ext.ListTagExt",
-  "net.minecraft.client.Minecraft": "com.akashic.modern.ext.MinecraftExt"
+  "net.minecraft.client.Minecraft": "com.akashic.modern.ext.MinecraftExt",
+  "net.minecraft.entity.player.InventoryPlayer": "com.akashic.modern.ext.InventoryExt",
+  "net.minecraft.entity.item.EntityItem": "com.akashic.modern.ext.ItemEntityExt",
+  "net.minecraft.inventory.Slot": "com.akashic.modern.ext.SlotExt",
+  "net.minecraft.client.gui.FontRenderer": "com.akashic.modern.ext.FontExt",
+  "net.minecraft.client.settings.KeyBinding": "com.akashic.modern.ext.KeyMappingExt",
+  "net.minecraft.server.MinecraftServer": "com.akashic.modern.ext.ServerExt"
 }

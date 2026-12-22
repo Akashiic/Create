@@ -17,7 +17,7 @@ public class BuildersTeaItem extends ModernItem {
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, World level, EntityLivingBase livingEntity) {
 		ItemStack eatResult = super.finishUsingItem(stack, level, livingEntity);
-		if (livingEntity instanceof EntityPlayer player && !player.getAbilities().instabuild) {
+		if (livingEntity instanceof EntityPlayer player && !player.getAbilities().isCreativeMode) {
 			if (eatResult.isEmpty()) {
 				return Items.GLASS_BOTTLE.getDefaultInstance();
 			} else {

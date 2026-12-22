@@ -24,7 +24,7 @@ public abstract class HorizontalAxisKineticBlock extends KineticBlock {
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(HORIZONTAL_AXIS);
 		super.createBlockStateDefinition(builder);
 	}

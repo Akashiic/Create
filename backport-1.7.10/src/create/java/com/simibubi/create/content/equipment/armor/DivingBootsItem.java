@@ -82,7 +82,7 @@ public class DivingBootsItem extends BaseArmorItem {
 		if (entity.getPose() == Pose.SWIMMING)
 			return false;
 		if (entity instanceof EntityPlayer playerEntity) {
-			if (playerEntity.getAbilities().flying)
+			if (playerEntity.getAbilities().isFlying)
 				return false;
 		}
 		return true;

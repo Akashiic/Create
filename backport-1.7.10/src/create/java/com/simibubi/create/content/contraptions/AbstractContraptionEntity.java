@@ -58,12 +58,12 @@ import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
 import com.akashic.modern.world.entity.MoverType;
-import com.akashic.modern.world.entity.TamableAnimal;
+import net.minecraft.entity.passive.EntityTameable;
 import com.akashic.modern.world.entity.decoration.ArmorStand;
-import com.akashic.modern.world.entity.decoration.HangingEntity;
+import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.entity.projectile.Projectile;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
@@ -154,7 +154,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			}
 		}
 		passenger.startRiding(this, true);
-		if (passenger instanceof TamableAnimal ta)
+		if (passenger instanceof EntityTameable ta)
 			ta.setInSittingPose(true);
 		if (level().isRemote)
 			return;
@@ -168,7 +168,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 	protected void removePassenger(Entity passenger) {
 		Vec3 transformedVector = getPassengerPosition(passenger, 1);
 		super.removePassenger(passenger);
-		if (passenger instanceof TamableAnimal ta)
+		if (passenger instanceof EntityTameable ta)
 			ta.setInSittingPose(false);
 		if (level().isRemote)
 			return;
@@ -835,9 +835,9 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			return false;
 		if (e.noClip)
 			return false;
-		if (e instanceof HangingEntity)
+		if (e instanceof EntityHanging)
 			return false;
-		if (e instanceof AbstractMinecart)
+		if (e instanceof EntityMinecart)
 			return !(contraption instanceof MountedContraption);
 		if (e instanceof SuperGlueEntity)
 			return false;

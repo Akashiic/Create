@@ -12,7 +12,7 @@ import com.akashic.modern.commands.arguments.EntityArgument;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.protocol.game.ClientboundPlayerAbilitiesPacket;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.akashic.modern.world.entity.player.Abilities;
+import net.minecraft.entity.player.PlayerCapabilities;
 
 public class FlySpeedCommand {
 
@@ -35,7 +35,7 @@ public class FlySpeedCommand {
 	}
 
 	private static int sendFlySpeedUpdate(CommandContext<CommandSourceStack> ctx, EntityPlayerMP player, float speed) {
-		Abilities abilities = player.getAbilities();
+		PlayerCapabilities abilities = player.getAbilities();
 		abilities.setFlyingSpeed(speed);
 		player.connection.send(new ClientboundPlayerAbilitiesPacket(abilities));
 		ctx.getSource().sendSuccess(() ->

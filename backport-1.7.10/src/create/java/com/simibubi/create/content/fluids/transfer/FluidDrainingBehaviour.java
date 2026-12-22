@@ -27,7 +27,7 @@ import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 

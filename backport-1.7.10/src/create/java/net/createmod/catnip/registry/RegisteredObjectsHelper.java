@@ -15,7 +15,7 @@ import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 public class RegisteredObjectsHelper {
 	public static <V> ResourceLocation getKeyOrThrow(Registry<V> registry, V value) {

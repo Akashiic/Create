@@ -446,4 +446,11 @@ public interface LevelExt {
 
     /** O jogo moderno guarda as capacidades dos blocos; o port pergunta de novo a cada vez. */
     default void invalidateCapabilities(BlockPos pos) {}
+
+    default void neighborChanged(BlockState state, BlockPos pos, Block block, BlockPos from, boolean isMoving) {
+        if (state.getBlock() instanceof ModernBlock modern)
+            modern.neighborChanged(state, (World) this, pos, block, from, isMoving);
+        else state.getBlock()
+            .onNeighborBlockChange((World) this, pos.getX(), pos.getY(), pos.getZ(), block);
+    }
 }

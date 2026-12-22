@@ -395,7 +395,7 @@ public class PackageItem extends ModernItem {
 			SoundSource.NEUTRAL, 0.5F, 0.5F);
 
 		ItemStack copy = stack.copy();
-		if (!player.getAbilities().instabuild)
+		if (!player.getAbilities().isCreativeMode)
 			stack.shrink(1);
 
 		Vec3 vec = new Vec3(entity.getX(), entity.getY() + entity.getBoundingBoxAABB()

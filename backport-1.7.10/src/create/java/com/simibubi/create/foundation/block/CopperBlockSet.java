@@ -131,9 +131,7 @@ public class CopperBlockSet {
 			.simpleItem();
 
 		if (variant == BlockVariant.INSTANCE && state == WeatherState.UNAFFECTED && !waxed) {
-			builder;
 		} else {
-			builder;
 		}
 
 		if (variant == StairVariant.INSTANCE)

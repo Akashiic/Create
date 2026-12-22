@@ -47,6 +47,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.common.util.BlockSnapshot;
 import com.akashic.modern.neoforge.event.EventHooks;
+import com.akashic.modern.ext.InventoryExt;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ModernItem;
 import com.akashic.modern.world.level.block.BlockLogic;
@@ -306,7 +307,7 @@ public class SymmetryWandItem extends ModernItem {
 
 	public static boolean presentInHotbar(EntityPlayer player) {
 		InventoryPlayer inv = player.getInventory();
-		for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++)
+		for (int i = 0; i < InventoryExt.getSelectionSize(); i++)
 			if (AllItems.WAND_OF_SYMMETRY.isIn(inv.getItem(i)))
 				return true;
 		return false;

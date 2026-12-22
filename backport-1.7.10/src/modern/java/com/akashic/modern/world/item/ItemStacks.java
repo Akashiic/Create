@@ -1,5 +1,6 @@
 package com.akashic.modern.world.item;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -66,6 +67,10 @@ public final class ItemStacks {
 
     public static ItemStack of(Holder<Item> item, int count) {
         return of(item.value(), count);
+    }
+
+    public static ItemStack parseOptional(HolderLookup.Provider registries, NBTTagCompound tag) {
+        return parseOptional(tag);
     }
 
     public static ItemStack parseOptional(NBTTagCompound tag) {

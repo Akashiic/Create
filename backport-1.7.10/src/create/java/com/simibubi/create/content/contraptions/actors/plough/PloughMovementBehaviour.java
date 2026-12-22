@@ -14,7 +14,7 @@ import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.world.WorldServer;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.Entity;
-import com.akashic.modern.world.entity.item.FallingBlockEntity;
+import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
@@ -74,7 +74,7 @@ public class PloughMovementBehaviour extends BlockBreakingMovementBehaviour {
 	@Override
 	protected void throwEntity(MovementContext context, Entity entity) {
 		super.throwEntity(context, entity);
-		if (!(entity instanceof FallingBlockEntity fbe))
+		if (!(entity instanceof EntityFallingBlock fbe))
 			return;
 		if (!(fbe.getBlockState()
 			.getBlock() instanceof AnvilBlock))

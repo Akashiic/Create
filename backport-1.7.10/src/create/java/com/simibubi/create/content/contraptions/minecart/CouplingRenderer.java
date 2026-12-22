@@ -24,7 +24,7 @@ import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
@@ -45,7 +45,7 @@ public class CouplingRenderer {
 			CouplingHandler.forEachLoadedCoupling(Minecraft.getMinecraft().theWorld, CouplingRenderer::doDebugRender);
 	}
 
-	public static void renderCoupling(PoseStack ms, MultiBufferSource buffer, Vec3 camera, Couple<AbstractMinecart> carts) {
+	public static void renderCoupling(PoseStack ms, MultiBufferSource buffer, Vec3 camera, Couple<EntityMinecart> carts) {
 		WorldClient world = Minecraft.getMinecraft().theWorld;
 
 		if (carts.getFirst() == null || carts.getSecond() == null)
@@ -109,7 +109,7 @@ public class CouplingRenderer {
 		ms.popPose();
 	}
 
-	private static CartEndpoint getSuitableCartEndpoint(AbstractMinecart cart, Vec3 centerOfCoupling) {
+	private static CartEndpoint getSuitableCartEndpoint(EntityMinecart cart, Vec3 centerOfCoupling) {
 		long i = cart.getId() * 493286711L;
 		i = i * i * 4392167121L + i * 98761L;
 		double x = (((float) (i >> 16 & 7L) + 0.5F) / 8.0F - 0.5F) * 0.004F;
@@ -216,7 +216,7 @@ public class CouplingRenderer {
 	public static void doDebugRender(Couple<MinecartController> c) {
 		int yOffset = 1;
 		MinecartController first = c.getFirst();
-		AbstractMinecart mainCart = first.cart();
+		EntityMinecart mainCart = first.cart();
 		Vec3 mainCenter = mainCart.position()
 			.add(0, yOffset, 0);
 		Vec3 connectedCenter = c.getSecond()

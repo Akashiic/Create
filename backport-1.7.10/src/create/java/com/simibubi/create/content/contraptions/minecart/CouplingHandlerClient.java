@@ -14,14 +14,14 @@ import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleTypes;
 import java.util.Random;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
 public class CouplingHandlerClient {
 
-	static AbstractMinecart selectedCart;
+	static EntityMinecart selectedCart;
 	static Random r = new Random();
 
 	public static void tick() {
@@ -36,7 +36,7 @@ public class CouplingHandlerClient {
 		selectedCart = null;
 	}
 
-	static void onCartClicked(EntityPlayer player, AbstractMinecart entity) {
+	static void onCartClicked(EntityPlayer player, EntityMinecart entity) {
 		if (Minecraft.getMinecraft().thePlayer != player)
 			return;
 		if (selectedCart == null || selectedCart == entity) {

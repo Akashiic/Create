@@ -109,7 +109,7 @@ public class CardboardArmorHandler {
 			return false;
 		if (entity.getPose() != Pose.CROUCHING)
 			return false;
-		if (entity instanceof EntityPlayer player && player.getAbilities().flying)
+		if (entity instanceof EntityPlayer player && player.getAbilities().isFlying)
 			return false;
 		if (!isCardboardArmor(entity.getItemBySlot(EquipmentSlot.HEAD)))
 			return false;

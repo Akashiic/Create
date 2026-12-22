@@ -55,6 +55,7 @@ public final class BlockTags {
     public static final TagKey<Block> STAIRS = tag("stairs");
     public static final TagKey<Block> STONE_ORE_REPLACEABLES = tag("stone_ore_replaceables");
     public static final TagKey<Block> TRAPDOORS = tag("trapdoors");
+    public static final TagKey<Block> SHULKER_BOXES = tag("shulker_boxes");
     public static final TagKey<Block> WALLS = tag("walls");
     public static final TagKey<Block> WART_BLOCKS = tag("wart_blocks");
     public static final TagKey<Block> WOODEN_DOORS = tag("wooden_doors");
@@ -62,6 +63,8 @@ public final class BlockTags {
     public static final TagKey<Block> WOOL = tag("wool");
 
     private BlockTags() {}
+
+    public static final TagKey<Block> WALL_POST_OVERRIDE = tag("wall_post_override");
 
     private static TagKey<Block> tag(String name) {
         return TagKey.create(Registries.BLOCK, new ResourceLocation(name));

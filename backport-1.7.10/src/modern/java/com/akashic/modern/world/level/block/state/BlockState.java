@@ -526,6 +526,6 @@ public final class BlockState {
 
     /** Semente dos sorteios de modelo nesta posição. */
     public long getSeed(BlockPos pos) {
-        return Mth.getSeed(pos);
+        return block instanceof ModernBlock modern ? modern.getSeed(this, pos) : Mth.getSeed(pos);
     }
 }

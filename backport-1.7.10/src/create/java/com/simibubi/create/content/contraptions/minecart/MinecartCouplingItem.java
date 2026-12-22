@@ -9,7 +9,7 @@ import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -34,7 +34,7 @@ public class MinecartCouplingItem extends ModernItem {
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void handleInteractionWithMinecart(PlayerInteractEvent.EntityInteract event) {
 		Entity interacted = event.getTarget();
-		if (!(interacted instanceof AbstractMinecart minecart))
+		if (!(interacted instanceof EntityMinecart minecart))
 			return;
 		EntityPlayer player = event.getEntity();
 		if (player == null)
@@ -59,7 +59,7 @@ public class MinecartCouplingItem extends ModernItem {
 	}
 
 	protected static boolean onCouplingInteractOnMinecart(PlayerInteractEvent.EntityInteract event,
-														  AbstractMinecart minecart, EntityPlayer player, MinecartController controller) {
+														  EntityMinecart minecart, EntityPlayer player, MinecartController controller) {
 		World world = event.getLevel();
 		if (controller.isFullyCoupled()) {
 			if (!world.isRemote)
@@ -71,7 +71,7 @@ public class MinecartCouplingItem extends ModernItem {
 		return true;
 	}
 
-	private static boolean onWrenchInteractOnMinecart(EntityInteract event, AbstractMinecart minecart, EntityPlayer player,
+	private static boolean onWrenchInteractOnMinecart(EntityInteract event, EntityMinecart minecart, EntityPlayer player,
 													  MinecartController controller) {
 		int couplings = (controller.isConnectedToCoupling() ? 1 : 0) + (controller.isLeadingCoupling() ? 1 : 0);
 		if (couplings == 0)
@@ -93,7 +93,7 @@ public class MinecartCouplingItem extends ModernItem {
 	}
 
 	@SideOnly(Side.CLIENT)
-	private static void cartClicked(EntityPlayer player, AbstractMinecart interacted) {
+	private static void cartClicked(EntityPlayer player, EntityMinecart interacted) {
 		CouplingHandlerClient.onCartClicked(player, interacted);
 	}
 

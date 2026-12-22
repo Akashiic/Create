@@ -160,7 +160,6 @@ public class AllPotatoProjectileEntityHitActions {
 	}
 
 	public enum CureZombieVillager implements PotatoProjectileEntityHitAction {
-		INSTANCE;
 
 		private static final FoodEffects EFFECT = new FoodEffects(Foods.GOLDEN_APPLE, false);
 		private static final GameProfile ZOMBIE_CONVERTER_NAME =
@@ -188,7 +187,6 @@ public class AllPotatoProjectileEntityHitActions {
 	}
 
 	public enum SuspiciousStew implements PotatoProjectileEntityHitAction {
-		INSTANCE;
 
 
 		@Override

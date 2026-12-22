@@ -57,7 +57,6 @@ public class ConfigAnnotations {
 	 * Indicates to the player that changing this value will require them to relog to take full effect
 	 */
 	public enum RequiresRelog implements ConfigAnnotation {
-		TRUE;
 
 		@Override
 		public String getName() {

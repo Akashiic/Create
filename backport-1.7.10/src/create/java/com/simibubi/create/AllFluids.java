@@ -37,7 +37,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.DispenserBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.MapColor;
 

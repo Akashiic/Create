@@ -88,7 +88,7 @@ public class WhistleBlock extends ModernBlock implements IBE<WhistleBlockEntity>
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(FACING, POWERED, SIZE, WALL));
 	}
 

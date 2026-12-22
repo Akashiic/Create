@@ -19,11 +19,11 @@ import java.util.Random;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.entity.MobSpawnType;
-import com.akashic.modern.world.entity.item.PrimedTnt;
-import com.akashic.modern.world.entity.projectile.FireworkRocketEntity;
+import net.minecraft.entity.item.EntityTNTPrimed;
+import net.minecraft.entity.item.EntityFireworkRocket;
 import com.akashic.modern.world.entity.projectile.Projectile;
-import com.akashic.modern.world.entity.projectile.SmallFireball;
-import com.akashic.modern.world.entity.projectile.ThrownPotion;
+import net.minecraft.entity.projectile.EntitySmallFireball;
+import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.SpawnEggItem;
@@ -65,7 +65,7 @@ public class AllMountedDispenseItemBehaviors {
 			double x = pos.getX() + facing.x * .7 + .5;
 			double y = pos.getY() + facing.y * .7 + .5;
 			double z = pos.getZ() + facing.z * .7 + .5;
-			PrimedTnt tnt = new PrimedTnt(context.world, x, y, z, null);
+			EntityTNTPrimed tnt = new EntityTNTPrimed(context.world, x, y, z, null);
 			tnt.push(context.motion.x, context.motion.y, context.motion.z);
 			context.world.addFreshEntity(tnt);
 			context.world.playSound(null, tnt.getX(), tnt.getY(), tnt.getZ(), SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1, 1);
@@ -79,7 +79,7 @@ public class AllMountedDispenseItemBehaviors {
 			double x = pos.getX() + facing.x * .7 + .5;
 			double y = pos.getY() + facing.y * .7 + .5;
 			double z = pos.getZ() + facing.z * .7 + .5;
-			FireworkRocketEntity firework = new FireworkRocketEntity(context.world, stack, x, y, z, true);
+			EntityFireworkRocket firework = new EntityFireworkRocket(context.world, stack, x, y, z, true);
 			firework.shoot(facing.x, facing.y, facing.z, 0.5F, 1.0F);
 			context.world.addFreshEntity(firework);
 			stack.shrink(1);
@@ -98,7 +98,7 @@ public class AllMountedDispenseItemBehaviors {
 			double x = pos.getX() + facing.x * .7 + .5;
 			double y = pos.getY() + facing.y * .7 + .5;
 			double z = pos.getZ() + facing.z * .7 + .5;
-			SmallFireball fireball = new SmallFireball(
+			EntitySmallFireball fireball = new EntitySmallFireball(
 				context.world,
 				x, y, z,
 				new Vec3(random.nextGaussian() * 0.05 + facing.x + context.motion.x,
@@ -134,7 +134,7 @@ public class AllMountedDispenseItemBehaviors {
 	private static final MountedDispenseBehavior POTIONS = new MountedProjectileDispenseBehavior() {
 		@Override
 		protected Projectile getProjectile(World level, double x, double y, double z, ItemStack stack, Direction facing) {
-			ThrownPotion potion = new ThrownPotion(level, x, y, z);
+			EntityPotion potion = new EntityPotion(level, x, y, z);
 			potion.setItem(stack); // copies item
 			return potion;
 		}

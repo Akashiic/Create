@@ -21,7 +21,7 @@ import com.akashic.modern.commands.arguments.EntityArgument;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 
 public class CouplingCommand {
 
@@ -52,11 +52,11 @@ public class CouplingCommand {
 					.then(Commands.argument("cart2", EntityArgument.entity())
 						.executes(ctx -> {
 							Entity cart1 = EntityArgument.getEntity(ctx, "cart1");
-							if (!(cart1 instanceof AbstractMinecart))
+							if (!(cart1 instanceof EntityMinecart))
 								throw ONLY_MINECARTS_ALLOWED.create();
 
 							Entity cart2 = EntityArgument.getEntity(ctx, "cart2");
-							if (!(cart2 instanceof AbstractMinecart))
+							if (!(cart2 instanceof EntityMinecart))
 								throw ONLY_MINECARTS_ALLOWED.create();
 
 							if (!cart1.getCommandSenderWorld()
@@ -80,11 +80,11 @@ public class CouplingCommand {
 
 						ArrayList<? extends Entity> eList = Lists.newArrayList(entities);
 						Entity cart1 = eList.get(0);
-						if (!(cart1 instanceof AbstractMinecart))
+						if (!(cart1 instanceof EntityMinecart))
 							throw ONLY_MINECARTS_ALLOWED.create();
 
 						Entity cart2 = eList.get(1);
-						if (!(cart2 instanceof AbstractMinecart))
+						if (!(cart2 instanceof EntityMinecart))
 							throw ONLY_MINECARTS_ALLOWED.create();
 
 						if (!cart1.getCommandSenderWorld()
@@ -104,11 +104,11 @@ public class CouplingCommand {
 					.then(Commands.argument("cart2", EntityArgument.entity())
 						.executes(ctx -> {
 							Entity cart1 = EntityArgument.getEntity(ctx, "cart1");
-							if (!(cart1 instanceof AbstractMinecart))
+							if (!(cart1 instanceof EntityMinecart))
 								throw ONLY_MINECARTS_ALLOWED.create();
 
 							Entity cart2 = EntityArgument.getEntity(ctx, "cart2");
-							if (!(cart2 instanceof AbstractMinecart))
+							if (!(cart2 instanceof EntityMinecart))
 								throw ONLY_MINECARTS_ALLOWED.create();
 
 							MinecartController cart1Capability = cart1.getData(AllAttachmentTypes.MINECART_CONTROLLER);
@@ -159,7 +159,7 @@ public class CouplingCommand {
 				.then(Commands.argument("cart", EntityArgument.entity())
 					.executes(ctx -> {
 						Entity cart = EntityArgument.getEntity(ctx, "cart");
-						if (!(cart instanceof AbstractMinecart))
+						if (!(cart instanceof EntityMinecart))
 							throw ONLY_MINECARTS_ALLOWED.create();
 
 						MinecartController capability = cart.getData(AllAttachmentTypes.MINECART_CONTROLLER);

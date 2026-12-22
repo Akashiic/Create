@@ -42,7 +42,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.block.state.properties.EnumProperty;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
@@ -106,7 +106,7 @@ public class FluidTankBlock extends ModernBlock implements IWrenchable, IBE<Flui
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> p_206840_1_) {
+	protected void createBlockStateDefinition(Builder p_206840_1_) {
 		p_206840_1_.add(TOP, BOTTOM, SHAPE);
 	}
 

@@ -27,7 +27,7 @@ import net.minecraft.entity.EntityLivingBase;
 import com.akashic.modern.world.entity.ai.attributes.Attribute;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
-import com.akashic.modern.world.entity.decoration.ItemFrame;
+import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.entity.projectile.ProjectileUtil;
 import net.minecraft.item.Item;
@@ -170,7 +170,7 @@ public class ExtendoGripItem extends ModernItem {
 			double d2 = Vector3d.distanceToSqr(Vector3d3);
 			if (d2 < d0 * d0 || mc.getHitResult() == null || mc.getHitResult().getType() == Type.MISS) {
 				mc.getHitResult() = entityraytraceresult;
-				if (entity1 instanceof EntityLivingBase || entity1 instanceof ItemFrame)
+				if (entity1 instanceof EntityLivingBase || entity1 instanceof EntityItemFrame)
 					mc.crosshairPickEntity = entity1;
 			}
 		}

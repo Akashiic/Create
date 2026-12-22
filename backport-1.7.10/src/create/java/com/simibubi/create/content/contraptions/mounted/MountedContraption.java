@@ -23,7 +23,7 @@ import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.Entity;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -37,7 +37,7 @@ import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
 public class MountedContraption extends Contraption {
 
 	public CartMovementMode rotationMode;
-	public AbstractMinecart connectedCart;
+	public EntityMinecart connectedCart;
 
 	public MountedContraption() {
 		this(CartMovementMode.ROTATE);
@@ -92,7 +92,7 @@ public class MountedContraption extends Contraption {
 		for (Axis axis : Iterate.axes) {
 			if (axis.isVertical() || !VecHelper.onSameAxis(anchor, pos, axis))
 				continue;
-			for (AbstractMinecart abstractMinecartEntity : world.getEntitiesOfClass(AbstractMinecart.class,
+			for (EntityMinecart abstractMinecartEntity : world.getEntitiesOfClass(EntityMinecart.class,
 				new AABB(pos))) {
 				if (!CartAssemblerBlock.canAssembleTo(abstractMinecartEntity))
 					break;
@@ -115,7 +115,7 @@ public class MountedContraption extends Contraption {
 		for (Axis axis : Iterate.axes) {
 			if (axis.isVertical() || !VecHelper.onSameAxis(anchor, pos, axis))
 				continue;
-			for (AbstractMinecart abstractMinecartEntity : world.getEntitiesOfClass(AbstractMinecart.class,
+			for (EntityMinecart abstractMinecartEntity : world.getEntitiesOfClass(EntityMinecart.class,
 				new AABB(pos))) {
 				if (!CartAssemblerBlock.canAssembleTo(abstractMinecartEntity))
 					break;

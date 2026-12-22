@@ -121,7 +121,7 @@ public class TrackBlock extends ModernBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> p_49915_) {
+	protected void createBlockStateDefinition(Builder p_49915_) {
 		super.createBlockStateDefinition(p_49915_.add(SHAPE, HAS_BE, WATERLOGGED));
 	}
 

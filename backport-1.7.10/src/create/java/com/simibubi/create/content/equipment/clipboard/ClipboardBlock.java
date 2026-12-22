@@ -70,7 +70,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(WRITTEN, FACE, FACING, WATERLOGGED));
 	}
 
@@ -116,7 +116,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 	@SideOnly(Side.CLIENT)
 	private void openScreen(EntityPlayer player, DataComponentMap components, BlockPos pos) {
 		if (Minecraft.getMinecraft().thePlayer == player)
-			ScreenOpener.open(new ClipboardScreen(player.getInventory().selected, components, pos));
+			ScreenOpener.open(new ClipboardScreen(player.getInventory().currentItem, components, pos));
 	}
 
 	@Override
@@ -135,7 +135,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 			InventoryPlayer inv = pPlayer.getInventory();
 			ItemStack selected = inv.getSelected();
 			if (selected.isEmpty()) {
-				inv.setItem(inv.selected, cloneItemStack);
+				inv.setItem(inv.currentItem, cloneItemStack);
 			} else {
 				inv.placeItemBackInInventory(cloneItemStack);
 			}

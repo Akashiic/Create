@@ -21,7 +21,7 @@ public class RepackagerBlock extends PackagerBlock {
 	}
 	
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(FACING, POWERED);
 	}
 

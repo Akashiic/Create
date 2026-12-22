@@ -5,6 +5,11 @@ import net.minecraft.entity.Entity;
 /** Quem está colidindo. {@code entity} é nulo quando não há ninguém (contorno, consultas de forma). */
 public record CollisionContext(Entity entity) {
 
+    /** Mesmo que {@link #entity}, com o nome do jogo moderno. */
+    public Entity getEntity() {
+        return entity;
+    }
+
     private static final CollisionContext EMPTY = new CollisionContext(null);
 
     public static CollisionContext empty() {

@@ -27,9 +27,9 @@ import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.MinecartChest;
-import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartChest;
+import net.minecraft.entity.item.EntityMinecartFurnace;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
@@ -55,7 +55,6 @@ import com.akashic.modern.world.level.storage.loot.parameters.LootContextParams;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.ext.LevelExt;
@@ -106,7 +105,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(RAIL_SHAPE, POWERED, RAIL_TYPE, BACKWARDS, WATERLOGGED);
 		super.createBlockStateDefinition(builder);
 	}
@@ -118,7 +117,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 
 	@Override
 	public void onMinecartPass(BlockState state, World world, BlockPos pos,
-		AbstractMinecart cart) {
+		EntityMinecart cart) {
 		if (!canAssembleTo(cart))
 			return;
 		if (world.isRemote)
@@ -139,7 +138,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 		}
 	}
 
-	public static CartAssemblerAction getActionForCart(BlockState state, AbstractMinecart cart) {
+	public static CartAssemblerAction getActionForCart(BlockState state, EntityMinecart cart) {
 		CartAssembleRailType type = state.getValue(RAIL_TYPE);
 		boolean powered = state.getValue(POWERED);
 		switch (type) {
@@ -160,8 +159,8 @@ public class CartAssemblerBlock extends BaseRailBlock
 		}
 	}
 
-	public static boolean canAssembleTo(AbstractMinecart cart) {
-		return cart.canBeRidden() || cart instanceof MinecartFurnace || cart instanceof MinecartChest;
+	public static boolean canAssembleTo(EntityMinecart cart) {
+		return cart.canBeRidden() || cart instanceof EntityMinecartFurnace || cart instanceof EntityMinecartChest;
 	}
 
 	@Override
@@ -219,9 +218,9 @@ public class CartAssemblerBlock extends BaseRailBlock
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, IBlockAccess worldIn, BlockPos pos,
 		CollisionContext context) {
-		if (context instanceof EntityCollisionContext) {
-			Entity entity = ((EntityCollisionContext) context).getEntity();
-			if (entity instanceof AbstractMinecart)
+		if (context instanceof CollisionContext) {
+			Entity entity = ((CollisionContext) context).getEntity();
+			if (entity instanceof EntityMinecart)
 				return Shapes.empty();
 			if (entity instanceof EntityPlayer)
 				return AllShapes.CART_ASSEMBLER_PLAYER_COLLISION.get(getRailAxis(state));
@@ -299,7 +298,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 		}
 
 		@Override
-		protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+		protected void createBlockStateDefinition(Builder builder) {
 			builder.add(BlockStateProperties.HORIZONTAL_AXIS);
 			super.createBlockStateDefinition(builder);
 		}

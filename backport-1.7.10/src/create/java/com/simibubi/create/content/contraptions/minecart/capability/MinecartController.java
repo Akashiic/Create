@@ -31,8 +31,8 @@ import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.entity.Entity;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.Minecart;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartEmpty;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.PoweredRailBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -52,7 +52,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 	public static final IAttachmentSerializer<NBTTagCompound, MinecartController> SERIALIZER = Type.SERIALIZER;
 
 	private boolean needsEntryRefresh;
-	private WeakReference<AbstractMinecart> weakRef;
+	private WeakReference<EntityMinecart> weakRef;
 
 	/*
 	 * Stall information, <Internal (waiting couplings), External (stalled
@@ -66,7 +66,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 	 */
 	private Couple<Optional<CouplingData>> couplings;
 
-	public MinecartController(AbstractMinecart minecart) {
+	public MinecartController(EntityMinecart minecart) {
 		weakRef = new WeakReference<>(minecart);
 		stallData = Couple.create(Optional::empty);
 		couplings = Couple.create(Optional::empty);
@@ -82,7 +82,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 	}
 
 	public void tick() {
-		AbstractMinecart cart = cart();
+		EntityMinecart cart = cart();
 		World world = getWorld();
 
 		if (cart == null || world == null)
@@ -110,8 +110,8 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		}
 	}
 
-	private void disassemble(AbstractMinecart cart) {
-		if (cart instanceof Minecart) {
+	private void disassemble(EntityMinecart cart) {
+		if (cart instanceof EntityMinecartEmpty) {
 			return;
 		}
 		List<Entity> passengers = cart.getPassengers();
@@ -286,7 +286,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		if (isStalled(internal) == stall)
 			return;
 
-		@Nullable AbstractMinecart cart = cart();
+		@Nullable EntityMinecart cart = cart();
 		if (cart == null)
 			return;
 
@@ -308,7 +308,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		sendData(null);
 	}
 
-	public void sendData(@Nullable AbstractMinecart cart) {
+	public void sendData(@Nullable EntityMinecart cart) {
 		if (cart != null) {
 			this.weakRef = new WeakReference<>(cart);
 			needsEntryRefresh = true;
@@ -356,7 +356,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		return weakRef.get() != null && cart().isAlive();
 	}
 
-	public AbstractMinecart cart() {
+	public EntityMinecart cart() {
 		return weakRef.get();
 	}
 
@@ -417,7 +417,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		private StallData() {
 		}
 
-		StallData(AbstractMinecart entity) {
+		StallData(EntityMinecart entity) {
 			position = entity.position();
 			motion = entity.getDeltaMovement();
 			yaw = entity.getYRot();
@@ -425,14 +425,14 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 			tick(entity);
 		}
 
-		void tick(AbstractMinecart entity) {
+		void tick(EntityMinecart entity) {
 //			entity.setPos(position.x, position.y, position.z);
 			entity.setDeltaMovement(Vec3.ZERO);
 			entity.setYRot(yaw);
 			entity.setXRot(pitch);
 		}
 
-		void release(AbstractMinecart entity) {
+		void release(EntityMinecart entity) {
 			entity.setDeltaMovement(motion);
 		}
 
@@ -461,7 +461,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 			super(null);
 		}
 
-		public Empty(AbstractMinecart minecart) {
+		public Empty(EntityMinecart minecart) {
 			super(minecart);
 		}
 
@@ -574,7 +574,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		}
 
 		@Override
-		public AbstractMinecart cart() {
+		public EntityMinecart cart() {
 			return super.cart();
 		}
 	}

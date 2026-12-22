@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.neoforged.bus.api.Event;
 
 /**

@@ -20,7 +20,6 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.item.ItemStacks;
 
 public enum CrafterUnpackingHandler implements UnpackingHandler {
-	INSTANCE;
 
 	@Override
 	public boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, @Nullable PackageOrderWithCrafts orderContext, boolean simulate) {

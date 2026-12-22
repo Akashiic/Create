@@ -36,7 +36,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.item.EntityItem;
-import com.akashic.modern.world.entity.monster.Blaze;
+import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
@@ -446,7 +446,7 @@ public class ProcessingScenes {
 		scene.overlay().showText(80)
 			.pointAt(basinSide.subtract(0, 1, 0))
 			.placeNearTarget()
-			.text("Some of those recipes may require the heat of a Blaze Burner");
+			.text("Some of those recipes may require the heat of a EntityBlaze Burner");
 		scene.idle(40);
 
 		scene.rotateCameraY(30);
@@ -545,7 +545,7 @@ public class ProcessingScenes {
 		scene.overlay().showText(80)
 			.pointAt(basinSide.subtract(0, 1, 0))
 			.placeNearTarget()
-			.text("Some of those recipes may require the heat of a Blaze Burner");
+			.text("Some of those recipes may require the heat of a EntityBlaze Burner");
 		scene.idle(40);
 
 		scene.rotateCameraY(30);
@@ -562,14 +562,14 @@ public class ProcessingScenes {
 	}
 
 	public static void emptyBlazeBurner(SceneBuilder scene, SceneBuildingUtil util) {
-		scene.title("empty_blaze_burner", "Using Empty Blaze Burners");
+		scene.title("empty_blaze_burner", "Using Empty EntityBlaze Burners");
 		scene.configureBasePlate(0, 0, 5);
 		scene.world().showSection(util.select().layer(0), Direction.UP);
 		scene.idle(10);
 		BlockPos center = util.grid().at(2, 0, 2);
 
 		scene.world().createEntity(w -> {
-			Blaze blazeEntity = EntityType.BLAZE.create(w);
+			EntityBlaze blazeEntity = EntityType.BLAZE.create(w);
 			Vec3 v = util.vector().topOf(center);
 			blazeEntity.setPosRaw(v.x, v.y, v.z);
 			blazeEntity.setYRot(blazeEntity.prevRotationYaw = 180);
@@ -581,13 +581,13 @@ public class ProcessingScenes {
 				.withItem(AllItems.EMPTY_BLAZE_BURNER.asStack());
 		scene.idle(10);
 		scene.overlay().showText(60)
-			.text("Right-click a Blaze with the empty burner to capture it")
+			.text("Right-click a EntityBlaze with the empty burner to capture it")
 			.attachKeyFrame()
 			.pointAt(util.vector().blockSurface(center.above(2), Direction.WEST))
 			.placeNearTarget();
 		scene.idle(50);
 
-		scene.world().modifyEntities(Blaze.class, Entity::discard);
+		scene.world().modifyEntities(EntityBlaze.class, Entity::discard);
 		scene.idle(20);
 
 		scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
@@ -624,7 +624,7 @@ public class ProcessingScenes {
 		scene.world().setBlock(util.grid().at(3, 1, 2), AllBlocks.LIT_BLAZE_BURNER.getDefaultState(), false);
 		scene.idle(10);
 		scene.overlay().showText(70)
-			.text("For Aesthetic purposes, Empty Blaze Burners can also be lit using Flint and Steel")
+			.text("For Aesthetic purposes, Empty EntityBlaze Burners can also be lit using Flint and Steel")
 			.attachKeyFrame()
 			.pointAt(util.vector().blockSurface(center.east()
 				.above(), Direction.UP))
@@ -651,7 +651,7 @@ public class ProcessingScenes {
 	}
 
 	public static void blazeBurner(SceneBuilder scene, SceneBuildingUtil util) {
-		scene.title("blaze_burner", "Feeding Blaze Burners");
+		scene.title("blaze_burner", "Feeding EntityBlaze Burners");
 		scene.configureBasePlate(0, 0, 5);
 		scene.showBasePlate();
 		scene.idle(10);
@@ -664,7 +664,7 @@ public class ProcessingScenes {
 
 		scene.overlay().showText(70)
 			.attachKeyFrame()
-			.text("Blaze Burners can provide Heat to Items processed in a Basin")
+			.text("EntityBlaze Burners can provide Heat to Items processed in a Basin")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(80);
@@ -680,7 +680,7 @@ public class ProcessingScenes {
 
 		scene.overlay().showText(70)
 			.attachKeyFrame()
-			.text("For this, the Blaze has to be fed with flammable items")
+			.text("For this, the EntityBlaze has to be fed with flammable items")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(80);
@@ -695,7 +695,7 @@ public class ProcessingScenes {
 		scene.overlay().showText(80)
 			.attachKeyFrame()
 			.colored(PonderPalette.MEDIUM)
-			.text("With a Blaze Cake, the Burner can reach an even stronger level of heat")
+			.text("With a EntityBlaze Cake, the Burner can reach an even stronger level of heat")
 			.pointAt(util.vector().blockSurface(burner, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(90);

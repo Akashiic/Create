@@ -35,7 +35,7 @@ public class DepotBlock extends ModernBlock implements IBE<DepotBlockEntity>, IW
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(WATERLOGGED));
 	}
 

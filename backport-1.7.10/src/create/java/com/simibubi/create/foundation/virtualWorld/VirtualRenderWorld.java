@@ -36,15 +36,14 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.chunk.ChunkAccess;
+import net.minecraft.world.chunk.Chunk;
 import com.akashic.modern.world.level.chunk.ChunkSource;
-import com.akashic.modern.world.level.chunk.LevelChunk;
 import com.akashic.modern.world.level.chunk.status.ChunkStatus;
 import com.akashic.modern.world.level.entity.LevelEntityGetter;
 import com.akashic.modern.world.level.gameevent.GameEvent;
 import com.akashic.modern.world.level.gameevent.GameEvent.Context;
 import com.akashic.modern.world.level.lighting.LevelLightEngine;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.saveddata.maps.MapId;
@@ -170,12 +169,12 @@ public class VirtualRenderWorld extends World implements VisualizationLevel {
 	// MEANINGFUL OVERRIDES
 
 	@Override
-	public LevelChunk getChunk(int chunkX, int chunkZ) {
-		return (LevelChunk) getChunk(chunkX, chunkZ, ChunkStatus.FULL);
+	public Chunk getChunk(int chunkX, int chunkZ) {
+		return (Chunk) getChunk(chunkX, chunkZ, ChunkStatus.FULL);
 	}
 
 	@Override
-	public ChunkAccess getChunk(BlockPos pos) {
+	public Chunk getChunk(BlockPos pos) {
 		return getChunk(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
 	}
 
@@ -468,11 +467,11 @@ public class VirtualRenderWorld extends World implements VisualizationLevel {
 
 	// Override Starlight's ExtendedWorld interface methods:
 
-	public LevelChunk getChunkAtImmediately(final int chunkX, final int chunkZ) {
+	public Chunk getChunkAtImmediately(final int chunkX, final int chunkZ) {
 		return chunkSource.getChunk(chunkX, chunkZ, false);
 	}
 
-	public ChunkAccess getAnyChunkImmediately(final int chunkX, final int chunkZ) {
+	public Chunk getAnyChunkImmediately(final int chunkX, final int chunkZ) {
 		return chunkSource.getChunk(chunkX, chunkZ);
 	}
 

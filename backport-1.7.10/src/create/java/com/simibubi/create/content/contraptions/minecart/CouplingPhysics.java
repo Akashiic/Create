@@ -11,7 +11,7 @@ import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.TickRateManager;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.MoverType;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.BaseRailBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -25,7 +25,7 @@ public class CouplingPhysics {
 	}
 
 	public static void tickCoupling(World world, Couple<MinecartController> c) {
-		Couple<AbstractMinecart> carts = c.map(MinecartController::cart);
+		Couple<EntityMinecart> carts = c.map(MinecartController::cart);
 
 		TickRateManager trm = world.tickRateManager();
 		if (trm.isEntityFrozen(carts.getFirst()) && trm.isEntityFrozen(carts.getSecond())) {
@@ -40,16 +40,16 @@ public class CouplingPhysics {
 		hardCollisionStep(world, carts, couplingLength);
 	}
 
-	public static void hardCollisionStep(World world, Couple<AbstractMinecart> carts, double couplingLength) {
+	public static void hardCollisionStep(World world, Couple<EntityMinecart> carts, double couplingLength) {
 		if (!MinecartSim2020.canAddMotion(carts.get(false)) && MinecartSim2020.canAddMotion(carts.get(true)))
 			carts = carts.swap();
 
 		Couple<Vec3> corrections = Couple.create(null, null);
-		Couple<Float> maxSpeed = carts.map(AbstractMinecart::getMaxCartSpeedOnRail);
+		Couple<Float> maxSpeed = carts.map(EntityMinecart::getMaxCartSpeedOnRail);
 		boolean firstLoop = true;
 		for (boolean current : new boolean[]{true, false, true}) {
-			AbstractMinecart cart = carts.get(current);
-			AbstractMinecart otherCart = carts.get(!current);
+			EntityMinecart cart = carts.get(current);
+			EntityMinecart otherCart = carts.get(!current);
 
 			float stress = (float) (couplingLength - cart.position()
 				.distanceTo(otherCart.position()));
@@ -96,8 +96,8 @@ public class CouplingPhysics {
 		}
 	}
 
-	public static void softCollisionStep(World world, Couple<AbstractMinecart> carts, double couplingLength) {
-		Couple<Float> maxSpeed = carts.map(AbstractMinecart::getMaxCartSpeedOnRail);
+	public static void softCollisionStep(World world, Couple<EntityMinecart> carts, double couplingLength) {
+		Couple<Float> maxSpeed = carts.map(EntityMinecart::getMaxCartSpeedOnRail);
 		Couple<Boolean> canAddmotion = carts.map(MinecartSim2020::canAddMotion);
 
 		// Assuming Minecarts will never move faster than 1 block/tick

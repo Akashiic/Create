@@ -11,8 +11,8 @@ import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.entity.projectile.Projectile;
-import com.akashic.modern.world.entity.projectile.ThrownEgg;
-import com.akashic.modern.world.entity.projectile.ThrownPotion;
+import net.minecraft.entity.projectile.EntityEgg;
+import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.item.alchemy.PotionContents;
@@ -39,7 +39,7 @@ public class BlazeBurnerHandler {
 
 	public static void thrownEggsGetEatenByBurner(ProjectileImpactEvent event) {
 		Projectile projectile = event.getProjectile();
-		if (!(projectile instanceof ThrownEgg))
+		if (!(projectile instanceof EntityEgg))
 			return;
 
 		if (event.getRayTraceResult()
@@ -78,7 +78,7 @@ public class BlazeBurnerHandler {
 		Projectile projectile = event.getProjectile();
 		if (projectile.level().isRemote)
 			return;
-		if (!(projectile instanceof ThrownPotion entity))
+		if (!(projectile instanceof EntityPotion entity))
 			return;
 
 		if (event.getRayTraceResult()

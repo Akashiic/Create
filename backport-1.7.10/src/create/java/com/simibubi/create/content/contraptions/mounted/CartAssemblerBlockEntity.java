@@ -33,8 +33,8 @@ import com.akashic.modern.core.Vec3i;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.Entity;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
-import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartFurnace;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -47,7 +47,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 	protected ScrollOptionBehaviour<CartMovementMode> movementMode;
 	private int ticksSinceMinecartUpdate;
 	protected AssemblyException lastException;
-	protected AbstractMinecart cartToAssemble;
+	protected EntityMinecart cartToAssemble;
 
 	public CartAssemblerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -65,7 +65,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 		cartToAssemble = null;
 	}
 
-	public void tryAssemble(AbstractMinecart cart) {
+	public void tryAssemble(EntityMinecart cart) {
 		if (cart == null)
 			return;
 
@@ -113,7 +113,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 		}
 	}
 
-	protected void assemble(World world, BlockPos pos, AbstractMinecart cart) {
+	protected void assemble(World world, BlockPos pos, EntityMinecart cart) {
 		if (!cart.getPassengers().isEmpty())
 			return;
 
@@ -163,7 +163,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 		world.addFreshEntity(entity);
 		entity.startRiding(cart);
 
-		if (cart instanceof MinecartFurnace) {
+		if (cart instanceof EntityMinecartFurnace) {
 			NBTTagCompound nbt = new NBTTagCompound();
 			if (cart.save(nbt)) {
 				nbt.putDouble("PushZ", 0);
@@ -176,7 +176,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 			award(AllAdvancements.CONTRAPTION_ACTORS);
 	}
 
-	protected void disassemble(World world, BlockPos pos, AbstractMinecart cart) {
+	protected void disassemble(World world, BlockPos pos, EntityMinecart cart) {
 		if (cart.getPassengers()
 			.isEmpty())
 			return;
@@ -218,9 +218,9 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 		disassembleCart(cart);
 	}
 
-	protected void disassembleCart(AbstractMinecart cart) {
+	protected void disassembleCart(EntityMinecart cart) {
 		cart.ejectPassengers();
-		if (cart instanceof MinecartFurnace) {
+		if (cart instanceof EntityMinecartFurnace) {
 			NBTTagCompound nbt = new NBTTagCompound();
 			cart.saveAsPassenger(nbt);
 			nbt.putDouble("PushZ", cart.getDeltaMovement().x);
@@ -310,7 +310,7 @@ public class CartAssemblerBlockEntity extends SmartBlockEntity implements IDispl
 		ticksSinceMinecartUpdate = 0;
 	}
 
-	public void assembleNextTick(AbstractMinecart cart) {
+	public void assembleNextTick(EntityMinecart cart) {
 		if (cartToAssemble == null)
 			cartToAssemble = cart;
 	}

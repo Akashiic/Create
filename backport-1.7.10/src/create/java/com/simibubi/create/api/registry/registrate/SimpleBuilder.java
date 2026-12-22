@@ -20,7 +20,7 @@ import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 
 public class SimpleBuilder<R, T extends R, P> extends AbstractBuilder<R, T, P, SimpleBuilder<R, T, P>> {
 	private final Supplier<T> value;

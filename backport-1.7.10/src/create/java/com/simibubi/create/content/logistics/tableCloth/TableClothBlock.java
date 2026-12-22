@@ -62,7 +62,7 @@ public class TableClothBlock extends ModernBlock implements IHaveBigOutline, IWr
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(HAS_BE));
 	}
 

@@ -64,14 +64,14 @@ public class SuperGlueSelectionHelper {
 	}
 
 	public static boolean collectGlueFromInventory(EntityPlayer player, int requiredAmount, boolean simulate) {
-		if (player.getAbilities().instabuild)
+		if (player.getAbilities().isCreativeMode)
 			return true;
 		if (requiredAmount == 0)
 			return true;
 
 		NonNullList<ItemStack> items = player.getInventory().items;
 		for (int i = -1; i < items.size(); i++) {
-			int slot = i == -1 ? player.getInventory().selected : i;
+			int slot = i == -1 ? player.getInventory().currentItem : i;
 			ItemStack stack = items.get(slot);
 			if (stack.isEmpty())
 				continue;

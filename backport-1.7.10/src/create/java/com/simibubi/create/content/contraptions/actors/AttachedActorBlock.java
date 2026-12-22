@@ -40,7 +40,7 @@ public abstract class AttachedActorBlock extends HorizontalDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+	protected void createBlockStateDefinition(Builder builder) {
 		builder.add(FACING, WATERLOGGED);
 		super.createBlockStateDefinition(builder);
 	}

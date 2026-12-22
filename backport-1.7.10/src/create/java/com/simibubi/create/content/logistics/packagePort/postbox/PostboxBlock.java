@@ -77,7 +77,7 @@ public class PostboxBlock extends HorizontalDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(FACING, OPEN, WATERLOGGED));
 	}
 

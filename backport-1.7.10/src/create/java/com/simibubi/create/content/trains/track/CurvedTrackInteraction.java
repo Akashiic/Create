@@ -39,7 +39,7 @@ public class CurvedTrackInteraction {
 		EntityClientPlayerMP player = mc.thePlayer;
 		WorldClient level = mc.theWorld;
 
-		if (!player.getAbilities().mayBuild)
+		if (!player.getAbilities().allowEdit)
 			return;
 
 		if (mc.gameSettings.keyAttack.isDown() && result != null) {
@@ -59,7 +59,7 @@ public class CurvedTrackInteraction {
 						level.rand, BlockPos.containing(result.vec())));
 			}
 
-			boolean creative = player.getAbilities().instabuild;
+			boolean creative = player.getAbilities().isCreativeMode;
 
 			breakTicks++;
 			breakTimeout = 2;

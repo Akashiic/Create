@@ -8,9 +8,8 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import com.akashic.modern.world.level.ChunkPos;
 import net.minecraft.world.World;
-import com.akashic.modern.world.level.chunk.ChunkAccess;
+import net.minecraft.world.chunk.Chunk;
 import com.akashic.modern.world.level.chunk.ChunkSource;
-import com.akashic.modern.world.level.chunk.LevelChunk;
 import com.akashic.modern.world.level.chunk.status.ChunkStatus;
 import com.akashic.modern.world.level.lighting.LevelLightEngine;
 
@@ -27,19 +26,19 @@ public class VirtualChunkSource extends ChunkSource {
 		return world;
 	}
 
-	public ChunkAccess getChunk(int x, int z) {
+	public Chunk getChunk(int x, int z) {
 		return chunks.computeIfAbsent(ChunkPos.asLong(x, z), packedPos -> new VirtualChunk(world, ChunkPos.getX(packedPos), ChunkPos.getZ(packedPos)));
 	}
 
 	@Override
 	@Nullable
-	public LevelChunk getChunk(int x, int z, boolean load) {
+	public Chunk getChunk(int x, int z, boolean load) {
 		return null;
 	}
 
 	@Override
 	@Nullable
-	public ChunkAccess getChunk(int x, int z, ChunkStatus status, boolean load) {
+	public Chunk getChunk(int x, int z, ChunkStatus status, boolean load) {
 		return getChunk(x, z);
 	}
 

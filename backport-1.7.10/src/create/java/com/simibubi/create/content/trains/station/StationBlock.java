@@ -53,7 +53,7 @@ public class StationBlock extends ModernBlock implements IBE<StationBlockEntity>
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(ASSEMBLING, WATERLOGGED));
 	}
 

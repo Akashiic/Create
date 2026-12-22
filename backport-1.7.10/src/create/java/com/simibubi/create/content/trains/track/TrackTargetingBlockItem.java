@@ -186,7 +186,7 @@ public class TrackTargetingBlockItem extends BlockItem {
 			.dot(selection.direction()) < 0;
 
 		CatnipServices.NETWORK.sendToServer(new CurvedTrackSelectionPacket(be.getBlockPos(), loc.curveTarget(),
-			front, loc.segment(), player.getInventory().selected));
+			front, loc.segment(), player.getInventory().currentItem));
 		return true;
 	}
 

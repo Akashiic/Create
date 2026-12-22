@@ -22,7 +22,7 @@ import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
-import com.akashic.modern.world.entity.decoration.HangingEntity;
+import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
@@ -202,7 +202,7 @@ public class BeltMovementHandler {
 	}
 
 	public static boolean shouldIgnoreBlocking(Entity me, Entity other) {
-		if (other instanceof HangingEntity)
+		if (other instanceof EntityHanging)
 			return true;
 		if (other.getPistonPushReaction() == PushReaction.IGNORE)
 			return true;

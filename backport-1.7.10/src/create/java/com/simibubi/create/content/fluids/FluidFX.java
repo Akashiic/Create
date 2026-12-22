@@ -13,7 +13,7 @@ import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleTypes;
 import java.util.Random;
 import net.minecraft.world.World;
-import com.akashic.modern.world.level.material.Fluid;
+import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.Vec3;

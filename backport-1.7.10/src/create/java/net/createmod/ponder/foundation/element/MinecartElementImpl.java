@@ -14,7 +14,7 @@ import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
 import com.akashic.modern.util.Mth;
-import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.entity.item.EntityMinecart;
 import com.akashic.modern.world.phys.Vec3;
 
 public class MinecartElementImpl extends AnimatedSceneElementBase implements MinecartElement {
@@ -22,7 +22,7 @@ public class MinecartElementImpl extends AnimatedSceneElementBase implements Min
 	private final Vec3 location;
 	private final LerpedFloat rotation;
 	@Nullable
-	private AbstractMinecart entity;
+	private EntityMinecart entity;
 	private final MinecartConstructor constructor;
 	private final float initialRotation;
 

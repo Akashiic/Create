@@ -45,6 +45,7 @@ import com.akashic.modern.neoforge.common.Tags.Items;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.ext.InventoryExt;
 
 public class ItemHatchBlock extends HorizontalDirectionalBlock
 	implements IBE<ItemHatchBlockEntity>, IWrenchable, ProperWaterloggedBlock {
@@ -58,7 +59,7 @@ public class ItemHatchBlock extends HorizontalDirectionalBlock
 	}
 
 	@Override
-	protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {
+	protected void createBlockStateDefinition(Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(OPEN, FACING, WATERLOGGED));
 	}
 
@@ -116,9 +117,9 @@ public class ItemHatchBlock extends HorizontalDirectionalBlock
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		for (int i = 0; i < inventory.items.size(); i++) {
-			if (InventoryPlayer.isHotbarSlot(i) != depositItemInHand)
+			if (InventoryExt.isHotbarSlot(i) != depositItemInHand)
 				continue;
-			if (depositItemInHand && i != inventory.selected)
+			if (depositItemInHand && i != inventory.currentItem)
 				continue;
 			ItemStack item = inventory.getItem(i);
 			if (item.isEmpty())
