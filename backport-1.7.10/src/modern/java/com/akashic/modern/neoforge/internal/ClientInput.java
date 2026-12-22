@@ -14,9 +14,6 @@ import com.akashic.modern.neoforged.bus.api.Event;
 /** Conta aos mods o que o teclado e o mouse fizeram, lendo o evento atual do LWJGL. */
 public final class ClientInput {
 
-    /** Quanto a roda do mouse anda por clique. */
-    private static final double WHEEL_STEP = 120;
-
     private ClientInput() {}
 
     /** @return {@code null} se o mouse só andou */
@@ -27,7 +24,7 @@ public final class ClientInput {
         if (wheel == 0 || Minecraft.getMinecraft().currentScreen != null) return null;
         return new InputEvent.MouseScrollingEvent(
             0,
-            wheel / WHEEL_STEP,
+            wheel,
             Mouse.isButtonDown(InputConstants.MOUSE_BUTTON_LEFT),
             Mouse.isButtonDown(InputConstants.MOUSE_BUTTON_MIDDLE),
             Mouse.isButtonDown(InputConstants.MOUSE_BUTTON_RIGHT),

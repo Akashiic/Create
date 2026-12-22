@@ -40,10 +40,7 @@ public class OfficialAssetPack implements IResourcePack, ListsFiles {
     public OfficialAssetPack(OfficialJar jar) {
         this.jar = jar;
         ImmutableSet.Builder<String> found = ImmutableSet.builder();
-        for (String name : jar.list("assets/")) {
-            String domain = name.split("/", 3)[1];
-            if (!domain.equals("minecraft")) found.add(domain);
-        }
+        for (String name : jar.list("assets/")) found.add(name.split("/", 3)[1]);
         domains = found.build();
     }
 
