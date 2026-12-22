@@ -401,15 +401,16 @@ public abstract class ModernLivingEntity extends EntityLivingBase implements Por
         return state.removalReason();
     }
 
+    /** O {@code kill()} do jogo moderno, com o nome que a conversão dá a ele. */
     @Override
-    public void kill() {
-        // O jogo chama isto quando a entidade cai do mundo, e o moderno tem um método só para esse caso.
-        if (!state.belowWorld) hurt(DamageSource.outOfWorld, Float.MAX_VALUE);
+    public void killEntity() {
+        hurt(DamageSource.outOfWorld, Float.MAX_VALUE);
     }
 
+    /** O jogo chama isto quando a entidade cai do mundo, e o moderno tem um método só para esse caso. */
     @Override
-    public final void killEntity() {
-        kill();
+    public final void kill() {
+        if (!state.belowWorld) killEntity();
     }
 
     @Override
