@@ -13,7 +13,7 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import com.akashic.modern.world.inventory.MenuType;
-import net.minecraft.inventory.Slot;
+import com.akashic.modern.world.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
 import com.akashic.modern.neoforge.items.IItemHandler;

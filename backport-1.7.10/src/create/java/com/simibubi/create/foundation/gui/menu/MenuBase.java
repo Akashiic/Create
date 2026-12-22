@@ -7,12 +7,13 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import com.akashic.modern.world.inventory.MenuType;
-import net.minecraft.inventory.Slot;
+import com.akashic.modern.world.inventory.Slot;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.inventory.ModernMenu;
 
-public abstract class MenuBase<T> extends Container {
+public abstract class MenuBase<T> extends ModernMenu {
 	public EntityPlayer player;
 	public InventoryPlayer playerInventory;
 	public T contentHolder;

@@ -4,6 +4,7 @@ import com.akashic.modern.blaze3d.platform.InputConstants;
 
 import net.createmod.catnip.platform.services.ModClientHooksHelper;
 import net.minecraft.client.settings.KeyBinding;
+import com.akashic.modern.client.ModernKeyMapping;
 
 /**
  * Marker class for a {@link KeyBinding} that is not registered to {@link KeyBinding#MAP} on Fabric.
@@ -18,7 +19,7 @@ import net.minecraft.client.settings.KeyBinding;
  */
 // TODO: Port - Remove in 1.21.9+
 @SuppressWarnings("JavadocReference")
-public class ConflictSafeKeyMapping extends KeyBinding {
+public class ConflictSafeKeyMapping extends ModernKeyMapping {
 	public ConflictSafeKeyMapping(String description, int defaultKey, String category) {
 		super(description, defaultKey, category);
 	}

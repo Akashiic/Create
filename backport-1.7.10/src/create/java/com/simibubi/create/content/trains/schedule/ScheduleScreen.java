@@ -60,7 +60,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.FormattedCharSequence;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.Slot;
+import com.akashic.modern.world.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.Vec3;

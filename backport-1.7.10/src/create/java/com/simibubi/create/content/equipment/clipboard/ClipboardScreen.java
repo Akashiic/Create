@@ -54,6 +54,7 @@ import com.akashic.modern.util.StringUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
 public class ClipboardScreen extends AbstractSimiScreen {
 	public ClipboardContent content;
@@ -412,16 +413,16 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	}
 
 	private boolean keyPressedWhileEditing(int pKeyCode, int pScanCode, int pModifiers) {
-		if (GuiScreen.isSelectAll(pKeyCode)) {
+		if (ModernScreen.isSelectAll(pKeyCode)) {
 			editContext.selectAll();
 			return true;
-		} else if (GuiScreen.isCopy(pKeyCode)) {
+		} else if (ModernScreen.isCopy(pKeyCode)) {
 			editContext.copy();
 			return true;
-		} else if (GuiScreen.isPaste(pKeyCode)) {
+		} else if (ModernScreen.isPaste(pKeyCode)) {
 			editContext.paste();
 			return true;
-		} else if (GuiScreen.isCut(pKeyCode)) {
+		} else if (ModernScreen.isCut(pKeyCode)) {
 			editContext.cut();
 			return true;
 		} else {
@@ -475,17 +476,17 @@ public class ClipboardScreen extends AbstractSimiScreen {
 				return true;
 			case 262:
 				if (hasControlDown()) {
-					editContext.moveByWords(1, GuiScreen.hasShiftDown());
+					editContext.moveByWords(1, ModernScreen.hasShiftDown());
 					return true;
 				}
-				editContext.moveByChars(1, GuiScreen.hasShiftDown());
+				editContext.moveByChars(1, ModernScreen.hasShiftDown());
 				return true;
 			case 263:
 				if (hasControlDown()) {
-					editContext.moveByWords(-1, GuiScreen.hasShiftDown());
+					editContext.moveByWords(-1, ModernScreen.hasShiftDown());
 					return true;
 				}
-				editContext.moveByChars(-1, GuiScreen.hasShiftDown());
+				editContext.moveByChars(-1, ModernScreen.hasShiftDown());
 				return true;
 			case 264:
 				keyDown();
@@ -516,20 +517,20 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	private void changeLine(int pYChange) {
 		int i = editContext.getCursorPos();
 		int j = getDisplayCache().changeLine(i, pYChange);
-		editContext.setCursorPos(j, GuiScreen.hasShiftDown());
+		editContext.setCursorPos(j, ModernScreen.hasShiftDown());
 	}
 
 	private void keyHome() {
 		int i = editContext.getCursorPos();
 		int j = getDisplayCache().findLineStart(i);
-		editContext.setCursorPos(j, GuiScreen.hasShiftDown());
+		editContext.setCursorPos(j, ModernScreen.hasShiftDown());
 	}
 
 	private void keyEnd() {
 		DisplayCache cache = getDisplayCache();
 		int i = editContext.getCursorPos();
 		int j = cache.findLineEnd(i);
-		editContext.setCursorPos(j, GuiScreen.hasShiftDown());
+		editContext.setCursorPos(j, ModernScreen.hasShiftDown());
 	}
 
 	private void renderCursor(GuiGraphics graphics, Pos2i pCursorPos, boolean pIsEndOfText) {
@@ -641,7 +642,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 					editContext.selectAll();
 				}
 			} else {
-				editContext.setCursorPos(j, GuiScreen.hasShiftDown());
+				editContext.setCursorPos(j, ModernScreen.hasShiftDown());
 			}
 
 			clearDisplayCache();

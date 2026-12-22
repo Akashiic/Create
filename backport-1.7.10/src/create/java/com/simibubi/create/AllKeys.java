@@ -2,7 +2,7 @@ package com.simibubi.create;
 
 import java.util.function.BiConsumer;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.platform.InputConstants;
 
@@ -15,6 +15,7 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.akashic.modern.neoforge.client.settings.KeyModifier;
+import com.akashic.modern.client.ModernKeyMapping;
 
 @EventBusSubscriber(Side.CLIENT)
 public enum AllKeys {
@@ -63,7 +64,7 @@ public enum AllKeys {
 			if (key.conflictSafe) {
 				key.keybind = new ConflictSafeKeyMapping(key.description, key.key, Create.NAME);
 			} else {
-				key.keybind = new KeyBinding(key.description, key.key, Create.NAME);
+				key.keybind = new ModernKeyMapping(key.description, key.key, Create.NAME);
 			}
 			if (!key.modifiable)
 				continue;

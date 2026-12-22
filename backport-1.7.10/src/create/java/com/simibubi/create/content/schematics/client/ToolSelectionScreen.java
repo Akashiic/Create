@@ -15,8 +15,9 @@ import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
-public class ToolSelectionScreen extends GuiScreen {
+public class ToolSelectionScreen extends ModernScreen {
 
 	public final String scrollToCycle = CreateLang.translateDirect("gui.toolmenu.cycle")
 		.getString();

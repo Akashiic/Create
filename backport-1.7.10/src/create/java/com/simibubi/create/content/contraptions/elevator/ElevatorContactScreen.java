@@ -1,6 +1,6 @@
 package com.simibubi.create.content.contraptions.elevator;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.google.common.collect.ImmutableList;
 import com.simibubi.create.AllBlocks;

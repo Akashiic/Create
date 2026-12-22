@@ -1,6 +1,6 @@
 package com.simibubi.create.content.logistics.filter;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.logistics.AddressEditBox;
