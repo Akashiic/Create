@@ -15,7 +15,7 @@ import net.minecraft.client.particle.EntityFX;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.particle.ParticleRenderType;
 import com.akashic.modern.client.renderer.LightTexture;
-import com.akashic.modern.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureManager;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.phys.Vec3;

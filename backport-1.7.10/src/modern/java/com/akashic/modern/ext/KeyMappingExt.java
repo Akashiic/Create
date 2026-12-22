@@ -1,7 +1,8 @@
 package com.akashic.modern.ext;
 
+import com.akashic.modern.blaze3d.platform.InputConstants;
+import com.akashic.modern.neoforge.client.settings.KeyModifier;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import org.lwjgl.input.Keyboard;
@@ -38,9 +39,24 @@ public interface KeyMappingExt {
         return self().isPressed();
     }
 
-    /** Compara com a tecla de um evento: {@code key} é o código do LWJGL 2, igual ao que o 1.7.10 guarda. */
+    /** A tecla ou o botão escolhido pelo jogador, com o código do GLFW. */
+    default InputConstants.Key getKey() {
+        return InputConstants.ofLegacyBinding(self().getKeyCode());
+    }
+
+    default InputConstants.Key getDefaultKey() {
+        return InputConstants.ofLegacyBinding(self().getKeyCodeDefault());
+    }
+
+    /** O 1.7.10 não tem combinações com Shift, Ctrl e Alt. */
+    default KeyModifier getKeyModifier() {
+        return KeyModifier.NONE;
+    }
+
+    /** Compara com a tecla de um evento de tela, que vem com o código do GLFW. */
     default boolean matches(int key, int scanCode) {
-        return key != 0 && self().getKeyCode() == key;
+        int legacy = InputConstants.toLegacy(key);
+        return legacy != 0 && self().getKeyCode() == legacy;
     }
 
     default boolean matchesMouse(int button) {
@@ -55,7 +71,7 @@ public interface KeyMappingExt {
         return "key." + self().getKeyCode();
     }
 
-    default boolean isActiveAndMatches(int key) {
-        return Minecraft.getMinecraft().currentScreen == null && matches(key, 0);
+    default boolean isActiveAndMatches(InputConstants.Key key) {
+        return key != InputConstants.UNKNOWN && getKey() == key;
     }
 }

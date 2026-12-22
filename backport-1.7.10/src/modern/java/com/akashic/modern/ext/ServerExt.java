@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import com.akashic.modern.commands.Commands;
 import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.Dimensions;
@@ -40,5 +41,9 @@ public interface ServerExt {
 
     default int getTickCount() {
         return self().getTickCounter();
+    }
+
+    default Commands getCommands() {
+        return Commands.server();
     }
 }

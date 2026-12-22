@@ -176,7 +176,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
 				applyOnBasin();
 
 			if (level.getBlockState(worldPosition.below(2))
-				.getSoundType() == SoundType.WOOL)
+				.getSoundType() == com.akashic.modern.world.level.block.SoundType.WOOL)
 				AllSoundEvents.MECHANICAL_PRESS_ACTIVATION_ON_BELT.playOnServer(level, worldPosition);
 			else
 				AllSoundEvents.MECHANICAL_PRESS_ACTIVATION.playOnServer(level, worldPosition, .5f,

@@ -107,6 +107,7 @@ CLASSES = {
     'net.minecraft.world.level.material.Fluid': 'net.minecraftforge.fluids.Fluid',
     'net.minecraft.world.phys.shapes.EntityCollisionContext':
         'com.akashic.modern.world.phys.shapes.CollisionContext',
+    'net.minecraft.world.level.block.piston.PistonHeadBlock': 'net.minecraft.block.BlockPistonExtension',
     'net.minecraft.world.Difficulty': 'net.minecraft.world.EnumDifficulty',
     'org.jetbrains.annotations.Nullable': 'javax.annotation.Nullable',
 }
@@ -157,7 +158,7 @@ IMPORTS = {
 DATAGEN_CALLS = ['blockstate', 'loot', 'recipe', 'model', 'setData', 'addMiscData', 'visual', 'defaultModel',
                  'defaultBlockstate', 'defaultLoot', 'defaultLang']
 # Tipos que só existem durante a geração de dados. Todo método, construtor ou classe interna que os declara é retirado.
-DATAGEN_TYPES = ('CachedOutput|ConfiguredModel|DataGenContext|DataProvider|ModelFile|PackOutput|RecipeOutput|Registrate(?:Block'
+DATAGEN_TYPES = ('CachedOutput|ConfiguredModel|CreateTag(?:Appender|sProvider)|DataGenContext|DataProvider|ModelFile|PackOutput|RecipeOutput|Registrate(?:Block'
                  'LootTables|Blockstate|ItemModel|Recipe|Tags)\\w*|TagAppender')
 # Trocas que só valem para um arquivo.
 FILE_RULES = {
@@ -168,6 +169,11 @@ FILE_RULES = {
         (r'\n\tpublic CopperBlockSet\([^)]*mainBlockRecipe\) \{[^}]*\}\n', ''),
         (r'NonNullBiConsumer<DataGenContext<Block, \?>, RegistrateRecipeProvider> mainBlockRecipe, ', ''),
         (r'variants, (?:mainBlockRecipe|NonNullBiConsumer\.noop\(\)), ', 'variants, '),
+    ],
+    'com/simibubi/create/AllShapes.java': [
+        # Cabeça de pistão curta virada para cima; o bloco do 1.7.10 não tem estados.
+        (r'Blocks\.PISTON_HEAD\.defaultBlockState\(\)[^,]*, UP\)\s*\.setValue\(PistonHeadBlock\.SHORT, true\)\s*\.getShape\(null, null\)',
+         'shape(0, 12, 0, 16, 16, 16).add(6, 0, 6, 10, 12, 10).build()'),
     ],
     'com/simibubi/create/AllBlocks.java': [
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
@@ -180,7 +186,7 @@ SKIPPED = re.compile(r"""
       | compat/trainmap/(?:FTB|Xaero)
       | foundation/(?:mixin|pack)/
       | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen
-            |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen|VirtualFluid)
+            |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen)
       | infrastructure/(?:data|gametest)/
       | api/data/(?:TrainHatInfoProvider|recipe/)
       | content/.*Generator\.java$
@@ -201,6 +207,8 @@ CODE = [
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
     # A classe da camada só guarda as cores; o tipo delas é o do 1.7.10.
     (r'(?<![\w.])MapColor\b(?!\.|;)', 'net.minecraft.block.material.MapColor'),
+    # Block já tem uma classe interna com esse nome, que nas subclasses ganharia do import.
+    (r'(?<![\w.])SoundType\b', 'com.akashic.modern.world.level.block.SoundType'),
     (r'\bResourceLocation\.(?:parse|tryParse|withDefaultNamespace)\(', 'new ResourceLocation('),
     (r'\.isClientSide\(\)', '.isRemote'),
     (r'\.isClientSide\b', '.isRemote'),
@@ -261,6 +269,7 @@ CODE = [
     (r'\bInventoryPlayer\.(getSelectionSize|isHotbarSlot)\(', r'InventoryExt.\1('),
     (r'\b(font|fontRenderer)\.lineHeight\b', r'\1.FONT_HEIGHT'),
     # Nomes que o 1.7.10 já usa para outra coisa.
+    (r'\bgetBreakSound\(\)', 'breakSound()'),
     (r'\bkill\(\)', 'killEntity()'),
     (r'\bteleportTo\(', 'moveAndSync('),
     (r'\bgetPosition\((?=[^)])', 'getPositionAt('),
@@ -291,7 +300,9 @@ CODE = [
     (r'^\s*@(?:Internal|ScheduledForRemoval)(?:\([^)]*\))?\s*\n', ''),
     (r'@UnknownNullability\s+', ''),
     (r'^\s*@ApiStatus\.\w+(?:\([^)]*\))?\s*\n', ''),
-    # Codec de bloco: existe só para o formato de dados moderno.
+]
+# Codec de bloco: existe só para o formato de dados moderno. Os outros MapCodec leem receitas, filtros e entidades.
+BLOCK_CODEC = [
     (r'\n[ \t]*public static final MapCodec<[^;]*;\n', '\n'),
     (r'\n[ \t]*@Override\n[ \t]*(?:protected|public)[^\n]*MapCodec<[^{]*codec\(\)\s*\{[^}]*\}\n', '\n'),
 ]
@@ -392,7 +403,7 @@ def strip_datagen(source):
     return source
 
 
-def strip_datagen_members(source):
+def strip_datagen_members(source, types=DATAGEN_TYPES):
     """Tira os membros cuja declaração menciona um tipo da geração de dados."""
     source = re.sub(r' implements DataProvider(?= \{)', '', source)
     prefix = r'\n(?:[ \t]*(?:/\*\*(?:(?!\*/)[\s\S])*\*/|@\w+(?:\([^)\n]*\))?)[ \t]*\n)*[ \t]+'
@@ -402,9 +413,9 @@ def strip_datagen_members(source):
         pos = 0
         while m := pattern.search(source, pos):
             header = m.group(0)
-            named = re.search(rf'\b(?:{DATAGEN_TYPES})\b[^,()]*\s\w+\s*(?:,|$)', m.group('args')) if pattern is method \
-                else re.search(rf'\b(?:{DATAGEN_TYPES})\b', m.group('args'))
-            returned = pattern is method and re.search(rf'\b(?:{DATAGEN_TYPES})\b[^(]*\(', header.split('*/')[-1])
+            named = re.search(rf'\b(?:{types})\b[^,()]*\s\w+\s*(?:,|$)', m.group('args')) if pattern is method \
+                else re.search(rf'\b(?:{types})\b', m.group('args'))
+            returned = pattern is method and re.search(rf'\b(?:{types})\b[^(]*\(', header.split('*/')[-1])
             if '->' in header or not (named or returned):
                 pos = m.end() - 1
                 continue
@@ -453,7 +464,8 @@ def port(source, path=''):
     source = strip_visuals(strip_datagen(source))
     for pattern, new in FILE_RULES.get(path, []):
         source = re.sub(pattern, new, source)
-    source = strip_datagen_members(source)
+    # A geração de mundo do port chama os bootstrap; o resto dos registros vem dos JSON.
+    source = strip_datagen_members(source, DATAGEN_TYPES if '/worldgen/' in path else DATAGEN_TYPES + '|BootstrapContext')
     first = re.search(r'^import ', source, re.M)
     if first:
         cut = [m for m in re.finditer(r'^import .*\n', source, re.M)][-1].end()
@@ -462,7 +474,7 @@ def port(source, path=''):
     def on_import(m):
         static, fqn = m.group(1) or '', m.group(2)
         if fqn in DROPPED or fqn.startswith(('com.tterrag.registrate.providers', 'com.simibubi.create.foundation.data.ModelGen',
-                'com.simibubi.create.foundation.data.AssetLookup', 'com.simibubi.create.foundation.data.BlockStateGen')):
+                'com.simibubi.create.foundation.data.AssetLookup', 'com.simibubi.create.foundation.data.BlockStateGen')) or fqn.endswith(('.BracketGenerator', '.BlockBehaviour')):
             return ''
         if fqn in IMPORTS:
             return f'import {static}{IMPORTS[fqn]};\n'
@@ -502,7 +514,8 @@ def port(source, path=''):
     imports, body = out[:cut], out[cut:]
     for old, new in sorted(renames.items(), key=lambda kv: -len(kv[0])):
         body = re.sub(rf'(?<![\w.]){old}\b(?!\s*\()|(?<=new ){old}\b', new, body)
-    for pattern, new in CODE:
+    rules = CODE + BLOCK_CODEC if re.search(r'\b(?:simpleCodec\(|propertiesCodec\(\))', body) else CODE
+    for pattern, new in rules:
         body = re.sub(pattern, new, body, flags=re.M)
     # Item.Properties chega por herança nas subclasses de Item; na camada ela é uma classe solta.
     if re.search(r'\bclass \w+[^{;]*? extends \w*Item\b', body) and not re.search(r'^import .*\.Properties;', imports, re.M):

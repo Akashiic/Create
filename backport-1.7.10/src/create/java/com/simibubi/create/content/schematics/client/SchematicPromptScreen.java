@@ -1,6 +1,6 @@
 package com.simibubi.create.content.schematics.client;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.CreateClient;

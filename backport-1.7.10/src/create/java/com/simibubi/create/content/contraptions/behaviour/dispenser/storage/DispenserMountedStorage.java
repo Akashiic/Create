@@ -21,6 +21,7 @@ import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 public class DispenserMountedStorage extends SimpleMountedStorage {
+	public static final MapCodec<DispenserMountedStorage> CODEC = SimpleMountedStorage.codec(DispenserMountedStorage::new);
 
 	protected DispenserMountedStorage(MountedItemStorageType<?> type, IItemHandler handler) {
 		super(type, handler);

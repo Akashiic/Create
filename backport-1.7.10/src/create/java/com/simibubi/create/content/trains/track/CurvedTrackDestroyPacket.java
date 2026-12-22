@@ -64,11 +64,11 @@ public class CurvedTrackDestroyPacket extends BlockEntityConfigurationPacket<Tra
 			bezierConnection.spawnItems(level);
 
 		bezierConnection.spawnDestroyParticles(level);
-		SoundType soundtype = blockState.getSoundType(level, pos, player);
+		com.akashic.modern.world.level.block.SoundType soundtype = blockState.getSoundType(level, pos, player);
 		if (soundtype == null)
 			return;
 
-		level.playSound(null, soundSource, soundtype.getBreakSound(), SoundSource.BLOCKS,
+		level.playSound(null, soundSource, soundtype.breakSound(), SoundSource.BLOCKS,
 			(soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
 	}
 

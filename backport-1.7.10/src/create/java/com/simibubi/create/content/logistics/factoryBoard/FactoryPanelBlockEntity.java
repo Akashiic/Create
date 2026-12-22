@@ -140,7 +140,7 @@ public class FactoryPanelBlockEntity extends SmartBlockEntity {
 			lastShape = null;
 
 			if (activePanels() > 1) {
-				SoundType soundType = getBlockState().getSoundType();
+				com.akashic.modern.world.level.block.SoundType soundType = getBlockState().getSoundType();
 				level.playSound(null, worldPosition, soundType.getPlaceSound(), SoundSource.BLOCKS,
 					(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
 			}
@@ -158,8 +158,8 @@ public class FactoryPanelBlockEntity extends SmartBlockEntity {
 			lastShape = null;
 
 			if (activePanels() > 0) {
-				SoundType soundType = getBlockState().getSoundType();
-				level.playSound(null, worldPosition, soundType.getBreakSound(), SoundSource.BLOCKS,
+				com.akashic.modern.world.level.block.SoundType soundType = getBlockState().getSoundType();
+				level.playSound(null, worldPosition, soundType.breakSound(), SoundSource.BLOCKS,
 					(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
 			}
 

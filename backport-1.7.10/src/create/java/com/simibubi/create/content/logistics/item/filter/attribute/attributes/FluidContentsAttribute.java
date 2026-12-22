@@ -23,6 +23,9 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandlerItem;
 
 public record FluidContentsAttribute(@Nullable Fluid fluid) implements ItemAttribute {
+	public static final MapCodec<FluidContentsAttribute> CODEC = BuiltInRegistries.FLUID.byNameCodec()
+			.xmap(FluidContentsAttribute::new, FluidContentsAttribute::fluid)
+			.fieldOf("value");
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, FluidContentsAttribute> STREAM_CODEC = CatnipStreamCodecBuilders.nullable(CatnipStreamCodecs.FLUID)
 		.map(FluidContentsAttribute::new, FluidContentsAttribute::fluid);
@@ -81,6 +84,10 @@ public record FluidContentsAttribute(@Nullable Fluid fluid) implements ItemAttri
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

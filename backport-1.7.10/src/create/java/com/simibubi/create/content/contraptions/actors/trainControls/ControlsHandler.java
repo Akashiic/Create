@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 
 import javax.annotation.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.platform.InputConstants;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;

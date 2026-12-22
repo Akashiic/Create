@@ -25,6 +25,10 @@ import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.templates.FluidTank;
 
 public class FluidTankMountedStorage extends WrapperMountedFluidStorage<Handler> implements SyncedMountedStorage {
+	public static final MapCodec<FluidTankMountedStorage> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+		ExtraCodecs.NON_NEGATIVE_INT.fieldOf("capacity").forGetter(FluidTankMountedStorage::getCapacity),
+		FluidStack.OPTIONAL_CODEC.fieldOf("fluid").forGetter(FluidTankMountedStorage::getFluid)
+	).apply(i, FluidTankMountedStorage::new));
 
 	private boolean dirty;
 

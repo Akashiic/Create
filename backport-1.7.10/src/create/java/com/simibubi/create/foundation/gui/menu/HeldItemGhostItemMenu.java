@@ -5,7 +5,7 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.inventory.ClickType;
 import com.akashic.modern.world.inventory.MenuType;
-import net.minecraft.inventory.Slot;
+import com.akashic.modern.world.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.relauncher.Side;

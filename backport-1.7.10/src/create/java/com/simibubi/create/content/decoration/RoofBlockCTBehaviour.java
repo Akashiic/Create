@@ -111,7 +111,7 @@ public class RoofBlockCTBehaviour extends ConnectedTextureBehaviour.Base {
 	protected boolean connects(IBlockAccess reader, BlockPos pos, BlockState state, BlockState other) {
 		double top = state.getCollisionShape(reader, pos)
 			.max(Axis.Y);
-		double topOther = other.getSoundType() != SoundType.COPPER ? 0
+		double topOther = other.getSoundType() != com.akashic.modern.world.level.block.SoundType.COPPER ? 0
 			: other.getCollisionShape(reader, pos)
 				.max(Axis.Y);
 		return Mth.equal(top, topOther);

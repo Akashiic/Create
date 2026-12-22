@@ -60,6 +60,10 @@ public final class SingletonItemAttribute implements ItemAttribute {
 			return List.of();
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return Codec.unit(attribute).fieldOf("value");
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

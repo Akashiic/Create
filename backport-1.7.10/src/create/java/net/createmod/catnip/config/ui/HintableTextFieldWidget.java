@@ -2,7 +2,7 @@ package net.createmod.catnip.config.ui;
 
 import javax.annotation.Nullable;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import net.createmod.catnip.gui.UIRenderHelper;
 import net.minecraft.client.Minecraft;

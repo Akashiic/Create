@@ -11,7 +11,7 @@ import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.electronwill.nightconfig.core.AbstractConfig;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
@@ -48,6 +48,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.neoforged.fml.config.ModConfig;
 import com.akashic.modern.neoforge.common.ModConfigSpec;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
 public class SubMenuConfigScreen extends ConfigScreen {
 
@@ -408,7 +409,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 		if (super.keyPressed(keyCode, scanCode, modifiers))
 			return true;
 
-		if (search != null && GuiScreen.hasControlDown()) {
+		if (search != null && ModernScreen.hasControlDown()) {
 			if (keyCode == GLFW.GLFW_KEY_F) {
 				search.setFocused(true);
 			}

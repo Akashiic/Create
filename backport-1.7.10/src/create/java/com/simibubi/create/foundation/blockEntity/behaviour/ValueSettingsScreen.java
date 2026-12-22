@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.blockEntity.behaviour;
 
 import java.util.function.Consumer;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.platform.Window;
 import com.akashic.modern.blaze3d.systems.RenderSystem;

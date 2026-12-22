@@ -148,7 +148,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
 			Item item = playEvent.getItem();
 			if (item instanceof BlockItem) {
 				Block block = ((BlockItem) item).getBlock();
-				isWood = block.getSoundType(block.defaultBlockState(), level, worldPosition, null) == SoundType.WOOD;
+				isWood = block.getSoundType(block.defaultBlockState(), level, worldPosition, null) == com.akashic.modern.world.level.block.SoundType.WOOD;
 			}
 			spawnEventParticles(playEvent);
 			playEvent = ItemStacks.EMPTY;

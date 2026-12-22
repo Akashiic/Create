@@ -34,6 +34,7 @@ import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
  * Mounted storage that handles opening a combined GUI for double chests.
  */
 public class ChestMountedStorage extends SimpleMountedStorage {
+	public static final MapCodec<ChestMountedStorage> CODEC = SimpleMountedStorage.codec(ChestMountedStorage::new);
 
 	protected ChestMountedStorage(MountedItemStorageType<?> type, IItemHandler handler) {
 		super(type, handler);

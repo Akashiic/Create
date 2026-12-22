@@ -20,6 +20,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class AirFlowParticleData implements ParticleOptions, ICustomParticleDataWithSprite<AirFlowParticleData> {
 
+	public static final MapCodec<AirFlowParticleData> CODEC = RecordCodecBuilder.mapCodec(i ->
+		i.group(
+				Codec.INT.fieldOf("x").forGetter(p -> p.posX),
+				Codec.INT.fieldOf("y").forGetter(p -> p.posY),
+				Codec.INT.fieldOf("z").forGetter(p -> p.posZ))
+			.apply(i, AirFlowParticleData::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, AirFlowParticleData> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.INT, p -> p.posX,

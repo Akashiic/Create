@@ -18,6 +18,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public record BookAuthorAttribute(String author) implements ItemAttribute {
+	public static final MapCodec<BookAuthorAttribute> CODEC = Codec.STRING
+			.xmap(BookAuthorAttribute::new, BookAuthorAttribute::author)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, BookAuthorAttribute> STREAM_CODEC = ByteBufCodecs.STRING_UTF8
 		.map(BookAuthorAttribute::new, BookAuthorAttribute::author);
@@ -68,6 +71,10 @@ public record BookAuthorAttribute(String author) implements ItemAttribute {
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

@@ -4,8 +4,6 @@ import java.util.List;
 
 import org.joml.Matrix4f;
 
-import com.simibubi.create.foundation.mixin.accessor.FontAccessor;
-
 import com.akashic.modern.client.StringSplitter;
 import net.minecraft.client.gui.FontRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
@@ -18,7 +16,7 @@ public class NoShadowFontWrapper extends FontRenderer {
 	private FontRenderer wrapped;
 
 	public NoShadowFontWrapper(FontRenderer wrapped) {
-		super(((FontAccessor) wrapped).create$getFonts(), false);
+		super(net.minecraft.client.Minecraft.getMinecraft().gameSettings, new net.minecraft.util.ResourceLocation("textures/font/ascii.png"), net.minecraft.client.Minecraft.getMinecraft().getTextureManager(), false);
 		this.wrapped = wrapped;
 	}
 

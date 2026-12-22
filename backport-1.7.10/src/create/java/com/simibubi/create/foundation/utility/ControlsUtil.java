@@ -8,7 +8,7 @@ import com.simibubi.create.AllKeys;
 
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
-import com.akashic.modern.client.Options;
+import net.minecraft.client.settings.GameSettings;
 
 public class ControlsUtil {
 
@@ -16,7 +16,7 @@ public class ControlsUtil {
 
 	public static List<KeyBinding> getControls() {
 		if (standardControls == null) {
-			Options gameSettings = Minecraft.getMinecraft().gameSettings;
+			GameSettings gameSettings = Minecraft.getMinecraft().gameSettings;
 			standardControls = new ArrayList<>(6);
 			standardControls.add(gameSettings.keyUp);
 			standardControls.add(gameSettings.keyDown);

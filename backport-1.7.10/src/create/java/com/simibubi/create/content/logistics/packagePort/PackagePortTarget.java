@@ -66,6 +66,12 @@ public abstract class PackagePortTarget {
 	}
 
 	public static class ChainConveyorFrogportTarget extends PackagePortTarget {
+		public static final MapCodec<ChainConveyorFrogportTarget> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			BlockPos.CODEC.fieldOf("relative_pos").forGetter(i -> i.relativePos),
+			Codec.FLOAT.fieldOf("chain_pos").forGetter(i -> i.chainPos),
+			BlockPos.CODEC.optionalFieldOf("connection").forGetter(i -> Optional.ofNullable(i.connection)),
+			Codec.BOOL.fieldOf("flipped").forGetter(i -> i.flipped)
+		).apply(instance, ChainConveyorFrogportTarget::new));
 
 		public static final StreamCodec<ByteBuf, ChainConveyorFrogportTarget> STREAM_CODEC = StreamCodec.composite(
 		    BlockPos.STREAM_CODEC, i -> i.relativePos,
@@ -183,6 +189,10 @@ public abstract class PackagePortTarget {
 		}
 
 		public static class Type implements PackagePortTargetType {
+			@Override
+			public MapCodec<ChainConveyorFrogportTarget> codec() {
+				return CODEC;
+			}
 
 			@Override
 			public StreamCodec<ByteBuf, ChainConveyorFrogportTarget> streamCodec() {
@@ -246,6 +256,10 @@ public abstract class PackagePortTarget {
 		}
 
 		public static class Type implements PackagePortTargetType {
+			@Override
+			public MapCodec<TrainStationFrogportTarget> codec() {
+				return CODEC;
+			}
 
 			@Override
 			public StreamCodec<ByteBuf, TrainStationFrogportTarget> streamCodec() {

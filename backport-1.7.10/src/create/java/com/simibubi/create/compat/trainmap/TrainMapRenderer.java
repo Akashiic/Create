@@ -22,7 +22,7 @@ import com.akashic.modern.client.renderer.MultiBufferSource.BufferSource;
 import com.akashic.modern.client.renderer.Rect2i;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.texture.DynamicTexture;
-import com.akashic.modern.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureManager;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.FastColor;

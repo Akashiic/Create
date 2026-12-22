@@ -11,6 +11,7 @@ import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
 
 public class ConfigPlacementFilter extends PlacementFilter {
 	public static final ConfigPlacementFilter INSTANCE = new ConfigPlacementFilter();
+	public static final MapCodec<ConfigPlacementFilter> CODEC = MapCodec.unit(() -> INSTANCE);
 
 	@Override
 	protected boolean shouldPlace(PlacementContext context, Random random, BlockPos pos) {

@@ -130,7 +130,7 @@ public class WhistleBlock extends ModernBlock implements IBE<WhistleBlockEntity>
 		if (!base.hasProperty(SIZE))
 			return;
 		WhistleSize size = base.getValue(SIZE);
-		SoundType soundtype = base.getSoundType();
+		com.akashic.modern.world.level.block.SoundType soundtype = base.getSoundType();
 		BlockPos currentPos = pPos.above();
 
 		for (int i = 1; i <= 6; i++) {

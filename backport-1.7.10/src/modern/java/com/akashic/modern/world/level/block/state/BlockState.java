@@ -9,7 +9,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.Block.SoundType;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.BlockStairs;
@@ -40,7 +39,9 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.block.Mirror;
+import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.RenderShape;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
@@ -115,7 +116,8 @@ public final class BlockState {
     }
 
     public boolean isAir() {
-        return block.getMaterial() == Material.air;
+        return block.getMaterial() == Material.air || block instanceof ModernBlock m && m.getProperties()
+            .isAir();
     }
 
     public Material getMaterial() {
@@ -222,7 +224,7 @@ public final class BlockState {
     }
 
     public SoundType getSoundType() {
-        return block.stepSound;
+        return SoundType.of(block.stepSound);
     }
 
     public PushReaction getPistonPushReaction() {
@@ -418,7 +420,7 @@ public final class BlockState {
     }
 
     public boolean isRandomlyTicking() {
-        return block.getTickRandomly();
+        return block instanceof ModernBlock m ? m.isRandomlyTicking(this) : block.getTickRandomly();
     }
 
     public void entityInside(World level, BlockPos pos, Entity entity) {
@@ -482,7 +484,7 @@ public final class BlockState {
     }
 
     public SoundType getSoundType(World level, BlockPos pos, Entity entity) {
-        return block instanceof ModernBlock m ? m.getSoundType(this, level, pos, entity) : block.stepSound;
+        return block instanceof ModernBlock m ? m.getSoundType(this, level, pos, entity) : SoundType.of(block.stepSound);
     }
 
     public int getLightEmission(IBlockAccess level, BlockPos pos) {
@@ -501,7 +503,12 @@ public final class BlockState {
         return block instanceof ModernBlock m ? m.canBeReplaced(this, context) : canBeReplaced();
     }
 
-    public boolean isValidSpawn(IBlockAccess level, BlockPos pos, Object type) {
+    public boolean isSuffocating(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m ? m.isSuffocating(this, level, pos) : block.isNormalCube();
+    }
+
+    public boolean isValidSpawn(IBlockAccess level, BlockPos pos, EntityType<?> type) {
+        if (block instanceof ModernBlock m) return m.isValidSpawn(this, level, pos, type);
         return block.canCreatureSpawn(
             net.minecraft.entity.EnumCreatureType.monster,
             level,

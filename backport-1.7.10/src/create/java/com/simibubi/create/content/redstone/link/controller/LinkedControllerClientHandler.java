@@ -7,7 +7,7 @@ import java.util.List;
 
 import net.createmod.catnip.platform.CatnipServices;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.platform.InputConstants;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
@@ -35,6 +35,7 @@ import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
 public class LinkedControllerClientHandler {
 
@@ -224,7 +225,7 @@ public class LinkedControllerClientHandler {
 
 		PoseStack poseStack = guiGraphics.pose();
 		poseStack.pushPose();
-		GuiScreen tooltipScreen = new GuiScreen(CommonComponents.EMPTY) {
+		GuiScreen tooltipScreen = new ModernScreen(CommonComponents.EMPTY) {
 		};
 		tooltipScreen.init(mc, width1, height1);
 

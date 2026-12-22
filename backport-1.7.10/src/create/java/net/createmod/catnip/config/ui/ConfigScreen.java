@@ -23,7 +23,7 @@ import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiScreen;
-import com.akashic.modern.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.GuiMainMenu;
 import com.akashic.modern.client.renderer.PanoramaRenderer;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -43,7 +43,7 @@ public abstract class ConfigScreen extends AbstractSimiScreen {
 		(graphics, x, y, alpha) -> graphics.fill(-200, -200, 200, 200, 0x60_000000)
 	);
 
-	private static final PanoramaRenderer vanillaPanorama = new PanoramaRenderer(TitleScreen.CUBE_MAP);
+	private static final PanoramaRenderer vanillaPanorama = new PanoramaRenderer(GuiMainMenu.CUBE_MAP);
 
 	public ConfigScreen(@Nullable GuiScreen parent) {
 		this.parent = parent;

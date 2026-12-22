@@ -6,7 +6,7 @@ import java.util.function.UnaryOperator;
 
 import javax.annotation.Nullable;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.catnip.gui.UIRenderHelper;

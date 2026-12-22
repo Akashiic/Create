@@ -20,6 +20,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public record ItemNameAttribute(String itemName) implements ItemAttribute {
+	public static final MapCodec<ItemNameAttribute> CODEC = Codec.STRING
+			.xmap(ItemNameAttribute::new, ItemNameAttribute::itemName)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, ItemNameAttribute> STREAM_CODEC = ByteBufCodecs.STRING_UTF8
 		.map(ItemNameAttribute::new, ItemNameAttribute::itemName);
@@ -76,6 +79,10 @@ public record ItemNameAttribute(String itemName) implements ItemAttribute {
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

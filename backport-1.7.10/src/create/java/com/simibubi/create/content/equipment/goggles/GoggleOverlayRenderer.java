@@ -19,7 +19,6 @@ import com.simibubi.create.content.contraptions.piston.PistonExtensionPoleBlock;
 import com.simibubi.create.content.trains.entity.TrainRelocator;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBox;
 import com.simibubi.create.foundation.gui.RemovedGuiUtils;
-import com.simibubi.create.foundation.mixin.accessor.MouseHandlerAccessor;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import com.simibubi.create.infrastructure.config.CClient;
@@ -241,14 +240,14 @@ public class GoggleOverlayRenderer {
 		double guiScale = window.getGuiScale();
 		double cursorX = mouseHandler.xpos();
 		double cursorY = mouseHandler.ypos();
-		((MouseHandlerAccessor) mouseHandler).create$setXPos(Math.round(cursorX / guiScale) * guiScale);
-		((MouseHandlerAccessor) mouseHandler).create$setYPos(Math.round(cursorY / guiScale) * guiScale);
+		mouseHandler.setXPos(Math.round(cursorX / guiScale) * guiScale);
+		mouseHandler.setYPos(Math.round(cursorY / guiScale) * guiScale);
 
 		RemovedGuiUtils.drawHoveringText(guiGraphics, tooltip, posX, posY, width, height, -1, colorBackground.getRGB(),
 			colorBorderTop.getRGB(), colorBorderBot.getRGB(), mc.fontRenderer);
 
-		((MouseHandlerAccessor) mouseHandler).create$setXPos(cursorX);
-		((MouseHandlerAccessor) mouseHandler).create$setYPos(cursorY);
+		mouseHandler.setXPos(cursorX);
+		mouseHandler.setYPos(cursorY);
 		poseStack.popPose();
 
 	}

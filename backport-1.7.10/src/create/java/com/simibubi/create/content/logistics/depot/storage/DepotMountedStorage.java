@@ -25,6 +25,9 @@ import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class DepotMountedStorage extends WrapperMountedItemStorage<Handler> implements SyncedMountedStorage {
+	public static final MapCodec<DepotMountedStorage> CODEC = ItemStack.OPTIONAL_CODEC.xmap(
+		DepotMountedStorage::new, DepotMountedStorage::getItem
+	).fieldOf("value");
 
 	private boolean dirty;
 

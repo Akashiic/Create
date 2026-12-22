@@ -9,6 +9,7 @@ import net.minecraft.world.World;
 
 import org.joml.Matrix4f;
 
+import com.akashic.modern.client.color.item.ItemColors;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 import com.akashic.modern.client.model.LegacyItemModel;
@@ -81,8 +82,7 @@ public final class ItemRenderer {
         int light, int overlay) {
         PoseStack.Pose pose = poseStack.last();
         for (BakedQuad quad : quads) {
-            int color = quad.isTinted() && !stack.isEmpty() ? stack.getItem()
-                .getColorFromItemStack(stack, quad.getTintIndex()) : 0xFFFFFF;
+            int color = quad.isTinted() && !stack.isEmpty() ? ItemColors.INSTANCE.getColor(stack, quad.getTintIndex()) : 0xFFFFFF;
             consumer.putBulkData(
                 pose,
                 quad,

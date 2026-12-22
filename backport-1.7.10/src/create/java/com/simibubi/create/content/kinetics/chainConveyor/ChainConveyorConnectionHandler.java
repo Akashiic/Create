@@ -104,7 +104,7 @@ public class ChainConveyorConnectionHandler {
 			return;
 		}
 
-		SoundType soundtype = Blocks.CHAIN.defaultBlockState()
+		com.akashic.modern.world.level.block.SoundType soundtype = Blocks.CHAIN.defaultBlockState()
 			.getSoundType();
 		if (soundtype != null)
 			level.playSound(player, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,

@@ -19,6 +19,10 @@ public interface ICustomParticleDataWithSprite<T extends ParticleOptions> extend
 	default ParticleType<T> createType() {
 		return new ParticleType<>(false) {
 
+			@Override
+			public MapCodec<T> codec() {
+				return ICustomParticleDataWithSprite.this.getCodec(this);
+			}
 
 			@Override
 			public StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec() {

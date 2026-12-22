@@ -102,7 +102,14 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+// Receitas, tags, drops e geração de mundo do Create, que são MIT. As estruturas de teste vão para o mod de teste.
+def createData = { spec ->
+    spec.include 'data/**'
+    spec.exclude '**/.wiki/**', 'data/create/structure/gametest/**'
+}
 processResources {
+    from('../src/generated/resources', createData)
+    from('../src/main/resources', createData)
     def expanded = [version: project.version.toString()]
     inputs.properties expanded
     filesMatching('mcmod.info') { expand expanded }
@@ -146,6 +153,9 @@ sourceSets {
     dev {
         compileClasspath += main.compileClasspath + main.output
     }
+}
+tasks.named('processDevResources') {
+    from('../src/main/resources') { include 'data/create/structure/gametest/**' }
 }
 def devJar = tasks.register('devJar', Jar) {
     from sourceSets.dev.output
