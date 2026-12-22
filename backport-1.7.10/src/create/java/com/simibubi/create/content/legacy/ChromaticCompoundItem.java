@@ -146,7 +146,7 @@ public class ChromaticCompoundItem extends ModernItem {
 				if (!(be instanceof BeaconBlockEntity bte))
 					break;
 
-				if (!bte.beamSections.isEmpty())
+				if (!bte.isBeamBlocked())
 					isOverBeacon = true;
 
 				break;

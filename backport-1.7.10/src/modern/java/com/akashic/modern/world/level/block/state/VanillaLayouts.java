@@ -7,14 +7,30 @@ import static com.akashic.modern.core.Direction.SOUTH;
 import static com.akashic.modern.core.Direction.UP;
 import static com.akashic.modern.core.Direction.WEST;
 
+import java.util.Arrays;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import net.minecraft.block.*;
 import net.minecraft.init.Blocks;
 import net.minecraftforge.fluids.BlockFluidFinite;
 
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.world.level.block.AmethystClusterBlock;
+import com.akashic.modern.world.level.block.BambooStalkBlock;
+import com.akashic.modern.world.level.block.BarrelBlock;
+import com.akashic.modern.world.level.block.BeehiveBlock;
+import com.akashic.modern.world.level.block.ChainBlock;
+import com.akashic.modern.world.level.block.ChorusFlowerBlock;
+import com.akashic.modern.world.level.block.ComposterBlock;
+import com.akashic.modern.world.level.block.EndRodBlock;
+import com.akashic.modern.world.level.block.GlazedTerracottaBlock;
+import com.akashic.modern.world.level.block.LanternBlock;
 import com.akashic.modern.world.level.block.LiquidBlock;
+import com.akashic.modern.world.level.block.LoomBlock;
+import com.akashic.modern.world.level.block.ObserverBlock;
+import com.akashic.modern.world.level.block.StonecutterBlock;
+import com.akashic.modern.world.level.block.SweetBerryBushBlock;
 import com.akashic.modern.world.level.block.state.properties.AttachFace;
 import com.akashic.modern.world.level.block.state.properties.BedPart;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
@@ -102,7 +118,7 @@ final class VanillaLayouts {
             .with(BlockStateProperties.MODE_COMPARATOR, 4, ComparatorMode.COMPARE, ComparatorMode.SUBTRACT)
             .flag(BlockStateProperties.POWERED, 8);
         if (b instanceof BlockRailBase rail) return rail.isPowered() ? new MetaLayout(0)
-            .with(BlockStateProperties.RAIL_SHAPE_STRAIGHT, 7, java.util.Arrays.copyOf(RailShape.values(), 6))
+            .with(BlockStateProperties.RAIL_SHAPE_STRAIGHT, 7, Arrays.copyOf(RailShape.values(), 6))
             .flag(BlockStateProperties.POWERED, 8)
             : new MetaLayout(0).with(BlockStateProperties.RAIL_SHAPE, 15, RailShape.values());
         if (b instanceof BlockPistonBase) return new MetaLayout(2).with(BlockStateProperties.FACING, 7, BY_INDEX)
@@ -191,6 +207,8 @@ final class VanillaLayouts {
             b == Blocks.lit_redstone_lamp,
             15,
             () -> b == Blocks.lit_redstone_lamp ? Blocks.redstone_lamp : Blocks.lit_redstone_lamp);
+        MetaLayout added = etFuturum(b);
+        if (added != null) return added;
         if (b instanceof BlockRedstoneOre) return new MetaLayout(0).other(
             BlockStateProperties.LIT,
             b == Blocks.lit_redstone_ore,
@@ -235,6 +253,39 @@ final class VanillaLayouts {
                 .with(BlockStateProperties.LEVEL_HONEY, 15, 0, 0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5);
             default -> null;
         };
+    }
+
+    /** Os blocos que o Et Futurum acrescenta e que não herdam de um parecido do jogo. */
+    private static MetaLayout etFuturum(Block b) {
+        if (b instanceof BeehiveBlock) return new MetaLayout(2)
+            .with(BlockStateProperties.HORIZONTAL_FACING, 15, twice(WALL_BY_INDEX))
+            .with(BlockStateProperties.LEVEL_HONEY, 15, 0, 0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5);
+        if (b instanceof ComposterBlock) return new MetaLayout(0).number(BlockStateProperties.LEVEL_COMPOSTER, 15, 0);
+        if (b instanceof LanternBlock) return new MetaLayout(0).flag(BlockStateProperties.HANGING, 1);
+        if (b instanceof ChainBlock) return new MetaLayout(0)
+            .with(BlockStateProperties.AXIS, 3, Direction.Axis.Y, Direction.Axis.X, Direction.Axis.Z);
+        if (b instanceof ObserverBlock) return new MetaLayout(3).with(BlockStateProperties.FACING, 7, BY_INDEX)
+            .flag(BlockStateProperties.POWERED, 8);
+        if (b instanceof BarrelBlock) return new MetaLayout(2).with(BlockStateProperties.FACING, 7, BY_INDEX)
+            .flag(BlockStateProperties.OPEN, 8);
+        if (b instanceof EndRodBlock) return new MetaLayout(1).with(BlockStateProperties.FACING, 7, BY_INDEX);
+        // Cada bloco tem dois tamanhos, um em cada seis metadatas.
+        if (b instanceof AmethystClusterBlock) return new MetaLayout(1).inGroupsOf(6)
+            .with(BlockStateProperties.FACING, 15, twice(BY_INDEX));
+        if (b instanceof GlazedTerracottaBlock) return new MetaLayout(2)
+            .with(BlockStateProperties.HORIZONTAL_FACING, 3, BY_YAW);
+        if (b instanceof LoomBlock || b instanceof StonecutterBlock) return new MetaLayout(0)
+            .with(BlockStateProperties.HORIZONTAL_FACING, 3, NORTH, SOUTH, WEST, EAST);
+        if (b instanceof SweetBerryBushBlock) return new MetaLayout(0).number(BlockStateProperties.AGE_3, 3, 0);
+        if (b instanceof ChorusFlowerBlock) return new MetaLayout(0).number(BlockStateProperties.AGE_5, 7, 0);
+        if (b instanceof BambooStalkBlock) return new MetaLayout(0).number(BlockStateProperties.AGE_1, 1, 0)
+            .number(BlockStateProperties.STAGE, 8, 0);
+        return null;
+    }
+
+    private static Direction[] twice(Direction[] table) {
+        return Stream.concat(Arrays.stream(table), Arrays.stream(table))
+            .toArray(Direction[]::new);
     }
 
     private static MetaLayout facingWall() {

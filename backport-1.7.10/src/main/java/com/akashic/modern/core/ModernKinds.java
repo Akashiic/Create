@@ -12,14 +12,16 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.ClassNode;
 
 /**
- * Faz os blocos e itens do jogo responderem ao {@code instanceof} com o nome moderno: acrescenta à classe do 1.7.10 a
- * interface da camada que faz o papel da classe do 1.21. As interfaces só têm constantes e métodos prontos, então a
- * classe não ganha código nenhum. É uma tabela em vez de um mixin vazio para cada classe.
+ * Faz os blocos, itens e blocos de entidade do jogo responderem ao {@code instanceof} com o nome moderno: acrescenta à
+ * classe do 1.7.10 a interface da camada que faz o papel da classe do 1.21. As interfaces só têm constantes, métodos
+ * prontos e métodos que a classe já tinha, então ela não ganha código nenhum. É uma tabela em vez de um mixin vazio para
+ * cada classe.
  */
 public class ModernKinds implements IClassTransformer {
 
     private static final String BLOCKS = "com/akashic/modern/world/level/block/";
     private static final String ITEMS = "com/akashic/modern/world/item/";
+    private static final String BLOCK_ENTITIES = BLOCKS + "entity/";
 
     /**
      * Uma linha por classe: o nome dela e os papéis que recebe. Os que começam com {@code kind/} são os que a camada
@@ -75,10 +77,21 @@ public class ModernKinds implements IClassTransformer {
         BlockFluidBase LiquidBlock
         """, parse("net.minecraft.item.", ITEMS, """
         ItemBucket BucketItem
+        """, parse("net.minecraft.tileentity.", BLOCK_ENTITIES, """
+        TileEntityBeacon BeaconBlockEntity
+        """, parse("net.minecraft.block.", BLOCK_ENTITIES, """
+        BlockJukebox$TileEntityJukebox JukeboxBlockEntity
+        """, parse("ganymedes01.etfuturum.tileentities.", BLOCK_ENTITIES, """
+        TileEntityBanner BannerBlockEntity
+        TileEntityBeeHive BeehiveBlockEntity
+        TileEntityShulkerBox ShulkerBoxBlockEntity
         """, parse("ganymedes01.etfuturum.blocks.", BLOCKS, """
         BaseCaveVines GrowingPlantBlock
+        BlockAmethystCluster AmethystClusterBlock
         BlockBamboo BambooStalkBlock
         BlockBanner AbstractBannerBlock
+        BlockBarrel BarrelBlock
+        BlockBeeHive BeehiveBlock
         BlockBerryBush SweetBerryBushBlock
         BlockBubbleColumn BubbleColumnBlock
         BlockChain ChainBlock
@@ -86,14 +99,18 @@ public class ModernKinds implements IClassTransformer {
         BlockChorusPlant ChorusPlantBlock
         BlockComposter ComposterBlock
         BlockDirtPath DirtPathBlock
+        BlockEndRod EndRodBlock
+        BlockGlazedTerracotta GlazedTerracottaBlock
         BlockLantern LanternBlock
+        BlockLoom LoomBlock
         BlockMossCarpet WoolCarpetBlock
         BlockObserver ObserverBlock
         BlockShulkerBox ShulkerBoxBlock
         BlockSlime SlimeBlock
+        BlockStonecutter StonecutterBlock
         BlockTwistingVines GrowingPlantBlock
         BlockWeepingVines GrowingPlantBlock
-        """, Map.of()))));
+        """, Map.of())))))));
 
     private static Map<String, List<String>> parse(String owner, String layer, String table,
         Map<String, List<String>> others) {

@@ -3,7 +3,7 @@ package com.simibubi.create.content.equipment.zapper;
 import java.util.List;
 import java.util.function.Predicate;
 
-import com.google.common.base.Predicates;
+import com.akashic.modern.util.Predicates;
 import com.mojang.serialization.Codec;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.foundation.gui.AllIcons;

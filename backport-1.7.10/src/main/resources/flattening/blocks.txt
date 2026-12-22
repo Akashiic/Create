@@ -441,10 +441,10 @@ waxed_oxidized_chiseled_copper etfuturum:chiseled_copper@7
 waxed_oxidized_copper_bulb etfuturum:copper_bulb@11
 waxed_oxidized_copper_door etfuturum:waxed_oxidized_copper_door
 waxed_oxidized_copper_trapdoor etfuturum:waxed_oxidized_copper_trapdoor
-amethyst_cluster etfuturum:amethyst_cluster_2@6
-large_amethyst_bud etfuturum:amethyst_cluster_2@0
-medium_amethyst_bud etfuturum:amethyst_cluster_1@6
-small_amethyst_bud etfuturum:amethyst_cluster_1@0
+amethyst_cluster etfuturum:amethyst_cluster_2@7/6-11
+large_amethyst_bud etfuturum:amethyst_cluster_2@1/0-5
+medium_amethyst_bud etfuturum:amethyst_cluster_1@7/6-11
+small_amethyst_bud etfuturum:amethyst_cluster_1@1/0-5
 potatoes minecraft:potatoes
 carrots minecraft:carrots
 beetroots etfuturum:beetroots

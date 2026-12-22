@@ -16,6 +16,7 @@ import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.storage.loot.LootParams;

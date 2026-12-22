@@ -134,7 +134,7 @@ public class AllMountedDispenseItemBehaviors {
 	private static final MountedDispenseBehavior POTIONS = new MountedProjectileDispenseBehavior() {
 		@Override
 		protected Projectile getProjectile(World level, double x, double y, double z, ItemStack stack, Direction facing) {
-			EntityPotion potion = new EntityPotion(level, x, y, z);
+			EntityPotion potion = new EntityPotion(level, x, y, z, stack);
 			potion.setItem(stack); // copies item
 			return potion;
 		}

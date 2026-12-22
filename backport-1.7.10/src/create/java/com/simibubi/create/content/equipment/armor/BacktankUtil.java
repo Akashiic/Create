@@ -21,9 +21,6 @@ import com.akashic.modern.core.Holder;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import com.akashic.modern.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import com.akashic.modern.network.protocol.game.ClientboundSetTitleTextPacket;
-import com.akashic.modern.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.EntityLivingBase;
@@ -31,6 +28,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.ItemEnchantments;
+import com.akashic.modern.world.ScreenTitles;
 
 public class BacktankUtil {
 
@@ -97,11 +95,11 @@ public class BacktankUtil {
 		AllSoundEvents.DENY.play(player.level(), null, player.blockPosition(), 1, 1.25f);
 		AllSoundEvents.STEAM.play(player.level(), null, player.blockPosition(), .5f, .5f);
 
-		player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 40, 10));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(
+		ScreenTitles.send(player, new ScreenTitles.Times(10, 40, 10));
+		ScreenTitles.send(player, new ScreenTitles.Subtitle(
 			Component.literal("\u26A0 ").withStyle(depleted ? EnumChatFormatting.RED : EnumChatFormatting.GOLD)
 				.append(component.withStyle(EnumChatFormatting.GRAY))));
-		player.connection.send(new ClientboundSetTitleTextPacket(CommonComponents.EMPTY));
+		ScreenTitles.send(player, new ScreenTitles.Title(CommonComponents.EMPTY));
 	}
 
 	public static int maxAir(ItemStack backtank) {

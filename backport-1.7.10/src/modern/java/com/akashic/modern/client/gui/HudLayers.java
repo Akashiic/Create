@@ -63,6 +63,7 @@ public final class HudLayers {
     static {
         // Só a mira avisa os mods; ninguém no port escuta as outras partes do 1.7.10.
         LAYERS.add(new Entry(VanillaGuiLayers.CROSSHAIR, ElementType.CROSSHAIRS, null));
+        LAYERS.add(new Entry(VanillaGuiLayers.TITLE, ElementType.TEXT, Titles.INSTANCE::render));
     }
 
     /** A próxima camada a sair neste quadro. */
