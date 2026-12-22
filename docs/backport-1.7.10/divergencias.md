@@ -91,3 +91,4 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Instrumentos do bloco musical | Os 16 e as cabeças | Os que o bloco musical deste mundo toca | O som vem do próprio bloco |
 | Nadar deitado nos fluidos | Existe | Quem cai no mel ou no chocolate nada em pé | O 1.7.10 não tem essa pose |
 | Ovo de tartaruga, âncora de renascimento, velas, pepino-do-mar, blocos e leques de coral | O Create os cita em listas de blocos | Não existem; nada do Create precisa deles para ser feito | Nem o 1.7.10 nem o Et Futurum os têm |
+| Contagem de mortes no painel | O objetivo do placar se chama `create_auto_deaths` | Chama-se `create_deaths` | No 1.7.10 um nome com mais de 16 letras derruba quem o recebe |

@@ -120,6 +120,7 @@ public class CreateDev {
         if (TestMachine.ON) InventoryCheck.run(MinecraftServer.getServer());
         if (EVENTS && event.getSide()
             .isServer()) EventCheck.run(MinecraftServer.getServer());
+        if (Boolean.getBoolean("createdev.machines")) CreateMachineCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
