@@ -19,6 +19,7 @@ import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.color.item.ItemColors;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 import com.akashic.modern.client.resources.model.BakedModel;
@@ -155,20 +156,7 @@ public class ItemModelRenderer implements IItemRenderer {
         GL11.glDepthMask(false);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_ALPHA_TEST);
-        GL11.glBlendFunc(GL11.GL_SRC_COLOR, GL11.GL_ONE);
-        GL11.glColor4f(0.38F, 0.19F, 0.608F, 1);
-        GL11.glMatrixMode(GL11.GL_TEXTURE);
-        for (int pass = 0; pass < 2; pass++) {
-            long period = pass == 0 ? 3000 : 4873;
-            float shift = Minecraft.getSystemTime() % period / (float) period;
-            GL11.glPushMatrix();
-            GL11.glScalef(0.125F, 0.125F, 0.125F);
-            GL11.glTranslatef(pass == 0 ? shift * 8 : -shift * 8, 0, 0);
-            GL11.glRotatef(pass == 0 ? -50 : 10, 0, 0, 1);
-            drawQuads(stack, model, frontOnly, true);
-            GL11.glPopMatrix();
-        }
-        GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        RenderType.drawGlint(1 / 8F, () -> drawQuads(stack, model, frontOnly, true));
         GL11.glDepthMask(true);
         GL11.glDepthFunc(GL11.GL_LEQUAL);
     }

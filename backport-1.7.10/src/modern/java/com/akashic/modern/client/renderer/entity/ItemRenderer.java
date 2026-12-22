@@ -12,6 +12,7 @@ import org.joml.Matrix4f;
 import com.akashic.modern.client.color.item.ItemColors;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
+import com.akashic.modern.blaze3d.vertex.VertexMultiConsumer;
 import com.akashic.modern.client.model.LegacyItemModel;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.MultiBufferSource;
@@ -100,9 +101,11 @@ public final class ItemRenderer {
         return getFoilBufferDirect(buffer, type, item, foil);
     }
 
-    /** O brilho de encantamento sobre modelos ainda não é desenhado; ver o plano do port. */
     public static VertexConsumer getFoilBufferDirect(MultiBufferSource buffer, RenderType type, boolean item,
         boolean foil) {
-        return buffer.getBuffer(type);
+        if (!foil) return buffer.getBuffer(type);
+        // Primeiro a forma: nas telas, pedir outro tipo desenha o que já estava escrito.
+        VertexConsumer shape = buffer.getBuffer(type);
+        return new VertexMultiConsumer(shape, buffer.getBuffer(RenderType.glint()));
     }
 }

@@ -32,6 +32,10 @@ public final class RenderType {
         .noCull()
         .fullBright()
         .build();
+    private static final RenderType ENTITY_GLINT = builder("entity_glint").glint(1)
+        .build();
+    private static final RenderType GLINT = builder("glint").glint(8)
+        .build();
     private static final RenderType GUI = gui("gui").build();
     private static final RenderType GUI_OVERLAY = gui("gui_overlay").noDepthTest()
         .noDepthWrite()
@@ -57,6 +61,7 @@ public final class RenderType {
     private final boolean polygonOffset;
     private final boolean colorWrite;
     private final boolean invert;
+    private final float glint;
 
     private RenderType(Builder b) {
         name = b.name;
@@ -74,6 +79,7 @@ public final class RenderType {
         polygonOffset = b.polygonOffset;
         colorWrite = b.colorWrite;
         invert = b.invert;
+        glint = b.glint;
     }
 
     // Os quatro de bloco usam o atlas e esperam que as cores já venham com o sombreamento aplicado.
@@ -153,6 +159,25 @@ public final class RenderType {
                 .build());
     }
 
+    /** Armadura. A do jogo moderno só difere por desenhar um pouco à frente do corpo, que aqui é menor que ela. */
+    public static RenderType armorCutoutNoCull(ResourceLocation texture) {
+        return entityCutoutNoCull(texture);
+    }
+
+    /** O brilho de encantado, por cima do que já foi desenhado com a mesma forma. */
+    public static RenderType entityGlint() {
+        return ENTITY_GLINT;
+    }
+
+    public static RenderType armorEntityGlint() {
+        return ENTITY_GLINT;
+    }
+
+    /** O mesmo, para modelos com a textura no atlas, em que cada desenho ocupa um pedaço pequeno. */
+    public static RenderType glint() {
+        return GLINT;
+    }
+
     public static RenderType entityTranslucent(ResourceLocation texture) {
         return BY_TEXTURE.computeIfAbsent(
             "entity_translucent:" + texture,
@@ -228,6 +253,47 @@ public final class RenderType {
 
     boolean usesLight() {
         return light;
+    }
+
+    boolean isGlint() {
+        return glint != 0;
+    }
+
+    void glint(Runnable draw) {
+        drawGlint(glint, draw);
+    }
+
+    /**
+     * Desenha duas vezes, com a textura do brilho correndo em sentidos diferentes. A textura e o resto do estado já
+     * devem estar postos.
+     *
+     * @param scale 1 para o movimento das armaduras; outro valor para o dos itens, que é quantas vezes a textura do
+     *              brilho se repete na do modelo
+     */
+    public static void drawGlint(float scale, Runnable draw) {
+        float time = Minecraft.getSystemTime() % 1_000_000 / 50F;
+        GL11.glBlendFunc(GL11.GL_SRC_COLOR, GL11.GL_ONE);
+        GL11.glColor4f(0.38F, 0.19F, 0.608F, 1);
+        for (int pass = 0; pass < 2; pass++) {
+            GL11.glMatrixMode(GL11.GL_TEXTURE);
+            GL11.glPushMatrix();
+            GL11.glLoadIdentity();
+            if (scale == 1) {
+                GL11.glScalef(1 / 3F, 1 / 3F, 1 / 3F);
+                GL11.glRotatef(30 - pass * 60, 0, 0, 1);
+                GL11.glTranslatef(0, time * (0.001F + pass * 0.003F) * 20, 0);
+            } else {
+                GL11.glTranslatef(pass == 0 ? time / 60 : -time / 97.46F, 0, 0);
+                GL11.glRotatef(pass == 0 ? -50 : 10, 0, 0, 1);
+                GL11.glScalef(scale, scale, scale);
+            }
+            GL11.glMatrixMode(GL11.GL_MODELVIEW);
+            draw.run();
+            GL11.glMatrixMode(GL11.GL_TEXTURE);
+            GL11.glPopMatrix();
+            GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        }
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
     }
 
     int mode() {
@@ -335,6 +401,7 @@ public final class RenderType {
         private boolean polygonOffset;
         private boolean invert;
         private boolean colorWrite = true;
+        private float glint;
 
         private Builder(String name) {
             this.name = name;
@@ -420,6 +487,19 @@ public final class RenderType {
         public Builder polygonOffset() {
             polygonOffset = true;
             return this;
+        }
+
+        /**
+         * Cor e movimento do brilho de encantado; só pinta onde a mesma forma já está.
+         *
+         * @param scale quantas vezes a textura do brilho se repete na do modelo; 1 é o de armadura
+         */
+        Builder glint(float scale) {
+            glint = scale;
+            return texture(new ResourceLocation("textures/misc/enchanted_item_glint.png")).translucent().noCull()
+                .fullBright()
+                .noDepthWrite()
+                .depthFunc(GL11.GL_EQUAL);
         }
 
         Builder invert() {

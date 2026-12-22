@@ -81,3 +81,6 @@ troca \n\tstatic <T> [^\n]*\{\n\t\treturn \w+\(codec, RegistryOps\.create\(NbtOp
 
 # Tipo herdado não pode ser importado pela classe que o herda.
 net.minecraft.world.item.ArmorItem.Type = com.akashic.modern.world.item.ArmorSlots.Type
+
+# No original um mixin procura esta interface; no port quem a chama é a camada de armadura.
+troca \bpublic interface CustomRenderedArmorItem \{ => public interface CustomRenderedArmorItem extends HumanoidArmorLayer.SelfDrawn {

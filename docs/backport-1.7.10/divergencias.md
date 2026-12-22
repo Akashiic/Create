@@ -65,3 +65,4 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Som de vestir armadura | Em qualquer jeito de vestir | Só ao vestir com o botão direito | O inventário do 1.7.10 não avisa quando algo é vestido |
 | Encantamentos que só o jogo moderno tem | Maldições, Passos Profundos e outros | Não existem; Remendo e Passos Gélidos funcionam se o Et Futurum estiver instalado | O 1.7.10 não tem esses encantamentos |
 | Espinhos e outros na mesa de encantar | A mesa só os oferece a parte dos itens que os aceitam | Igual nos itens do Create; os outros itens seguem o 1.7.10 | A regra do 1.7.10 é por classe de item |
+| Brilho de encantado | Desenho e velocidade do jogo moderno | Igual ao de qualquer item encantado do 1.7.10, nos itens e nas armaduras do Create | Um brilho diferente destoaria dos outros itens do modpack |
