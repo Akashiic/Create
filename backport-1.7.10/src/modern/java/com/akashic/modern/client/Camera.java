@@ -30,7 +30,8 @@ public class Camera {
     public Vec3 getPosition() {
         EntityLivingBase viewer = Minecraft.getMinecraft().renderViewEntity;
         if (viewer == null) return Vec3.ZERO;
-        return Vec3.of(ActiveRenderInfo.projectViewFromEntity(viewer, Minecraft.getMinecraft().timer.renderPartialTicks));
+        return Vec3.of(ActiveRenderInfo.projectViewFromEntity(viewer,
+            Minecraft.getMinecraft().getTimer().getGameTimeDeltaPartialTick(true)));
     }
 
     public BlockPos getBlockPosition() {
