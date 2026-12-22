@@ -14,6 +14,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.DataWatcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.item.EntityXPOrb;
@@ -106,6 +107,22 @@ public interface EntityExt extends IAttachmentHolder {
 
     private Entity entity() {
         return (Entity) this;
+    }
+
+    /** O bit que o jogo moderno usa para isto, e que o 1.7.10 deixa livre. */
+    int GLOWING = 1 << 6;
+
+    /** Se o contorno dela aparece através das paredes. Vale dos dois lados. */
+    default boolean isCurrentlyGlowing() {
+        return (entity().getDataWatcher()
+            .getWatchableObjectByte(0) & GLOWING) != 0;
+    }
+
+    /** Liga ou desliga o contorno e avisa quem a vê. */
+    default void setGlowing(boolean glowing) {
+        DataWatcher data = entity().getDataWatcher();
+        int flags = data.getWatchableObjectByte(0);
+        data.updateObject(0, (byte) (glowing ? flags | GLOWING : flags & ~GLOWING));
     }
 
     default World level() {

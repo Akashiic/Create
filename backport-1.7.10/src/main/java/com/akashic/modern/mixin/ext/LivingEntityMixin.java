@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.effect.MobEffects;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
@@ -65,6 +66,13 @@ public abstract class LivingEntityMixin implements LivingEntityExt {
             .filter(PotionEffect::isVisible)
             .toList();
         return visible.isEmpty() ? 0 : original.call(visible);
+    }
+
+    /** O cliente não recebe os efeitos dos outros, só esta marca. */
+    @Inject(method = "updatePotionEffects", at = @At("RETURN"))
+    private void create$markGlowing(CallbackInfo ci) {
+        EntityLivingBase self = (EntityLivingBase) (Object) this;
+        if (!self.worldObj.isRemote) self.setGlowing(self.hasEffect(MobEffects.GLOWING));
     }
 
     /** O rastro roxo entre o lugar de antes e o de agora, que o 1.7.10 não desenha para quem não é enderman. */

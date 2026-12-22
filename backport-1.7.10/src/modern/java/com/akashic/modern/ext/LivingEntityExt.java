@@ -38,7 +38,6 @@ import com.akashic.modern.neoforge.event.entity.living.LivingKnockBackEvent;
 import com.akashic.modern.neoforge.internal.EntityHooks;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.effect.MobEffects;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.entity.ai.attributes.AttributeMap;
@@ -362,10 +361,6 @@ public interface LivingEntityExt extends EntityExt {
 
     default boolean hasLineOfSight(Entity target) {
         return living().canEntityBeSeen(target);
-    }
-
-    default boolean isCurrentlyGlowing() {
-        return hasEffect(MobEffects.GLOWING);
     }
 
     default SoundEvent getEatingSound(ItemStack stack) {

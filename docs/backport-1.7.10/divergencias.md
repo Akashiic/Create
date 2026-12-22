@@ -7,7 +7,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Desenho das máquinas | Flywheel (instancing) ou desenho comum | Só o desenho comum | O Flywheel não existe no 1.7.10; os dois caminhos mostram a mesma imagem |
 | Altura do mundo | −64 a 319 | 0 a 255 | Limite do 1.7.10 |
 | Efeitos escondidos (`showIcon` falso) | Não aparecem no canto da tela | O 1.7.10 não mostra efeitos no canto da tela; o inventário mostra todos | O jogo não tem esse desenho |
-| Efeito Glowing | Efeito do jogo | Efeito do port, no maior número livre; o contorno ainda não é desenhado | O 1.7.10 não tem o efeito |
+| Efeito Glowing | Efeito do jogo; o contorno de cada criatura tem a cor do time dela | Efeito do port, no maior número livre até 255, com o mesmo contorno. Criaturas sem dono ficam sempre com o contorno branco | O 1.7.10 não tem o efeito, e só jogadores e animais domados podem ter time |
 | Zinco e camadas de pedra, altura | Sorteados entre −64 e 319 | O trecho de −64 a 63 é comprimido em 0 a 63 no mundo normal; acima do mar e no Nether nada muda | Limite do 1.7.10. Mantém a quantidade por chunk e a ordem de profundidade |
 | Zinco e camadas de pedra, mundos antigos | Só chunks novos recebem | Igual; os chunks de antes do mod são reconhecidos pela falta da marca `create:features` | O 1.7.10 não guarda a etapa de geração de um chunk |
 | Zinco e camadas de pedra, onde | Biomas das tags `is_overworld` e `is_nether` | Dimensões 0 e −1; nada em mundo plano | O 1.7.10 não tem essas tags; no moderno o mundo plano não gera minérios |

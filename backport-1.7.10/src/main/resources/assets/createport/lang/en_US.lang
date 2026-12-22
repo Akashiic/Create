@@ -1,1 +1,2 @@
 commands.clone.toobig=The area is too big: at most %s blocks, and this one has %s
+effect.minecraft.glowing=Glowing

@@ -62,6 +62,14 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new PoseScene());
+        if (Boolean.getBoolean("createdev.glow") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new GlowScene());
+        if (Boolean.getBoolean("createdev.reach") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ReachScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
