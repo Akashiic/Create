@@ -62,7 +62,7 @@ public class CardboardArmorHandlerClient {
 		ms.translate(0, -renderOffset.y, 0);
 
 		float movement = (float) player.position()
-			.subtract(player.prevPosX, player.prevPosY, player.prevPosZ)
+			.subtract(player.prevPosX, player.getPreviousY(), player.prevPosZ)
 			.length();
 
 		if (player.onGround())

@@ -30,6 +30,14 @@ public abstract class LivingEntityMixin implements LivingEntityExt {
     @Shadow
     protected int entityAge;
 
+    @Shadow
+    protected boolean isJumping;
+
+    @Override
+    public boolean isJumping() {
+        return isJumping;
+    }
+
     @Override
     public void setLastHurtByPlayer(EntityPlayer player) {
         attackingPlayer = player;

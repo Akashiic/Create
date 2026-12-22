@@ -172,7 +172,7 @@ public class ExtendoGripItem extends ModernItem {
 			if (d2 < d0 * d0 || mc.getHitResult() == null || mc.getHitResult().getType() == Type.MISS) {
 				mc.getHitResult() = entityraytraceresult;
 				if (entity1 instanceof EntityLivingBase || entity1 instanceof EntityItemFrame)
-					mc.crosshairPickEntity = entity1;
+					mc.pointedEntity = entity1;
 			}
 		}
 	}

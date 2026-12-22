@@ -10,10 +10,7 @@ import com.akashic.modern.world.entity.EntityDimensions;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
-import com.akashic.modern.world.entity.NeutralMob;
 import com.akashic.modern.world.entity.Pose;
-import com.akashic.modern.world.entity.ai.goal.WrappedGoal;
-import com.akashic.modern.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
@@ -23,6 +20,7 @@ import com.akashic.modern.neoforge.event.entity.EntityEvent;
 import com.akashic.modern.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import com.akashic.modern.neoforge.event.entity.living.LivingEvent;
 import com.akashic.modern.neoforge.event.tick.EntityTickEvent;
+import com.akashic.modern.world.entity.ai.MobTargets;
 
 @EventBusSubscriber
 public class CardboardArmorHandler {
@@ -85,18 +83,10 @@ public class CardboardArmorHandler {
 
 		if (testForStealth(mob.getTarget())) {
 			mob.setTarget(null);
-			if (mob.targetSelector != null)
-				for (WrappedGoal goal : mob.targetSelector.getAvailableGoals()) {
-					if (goal.isRunning() && goal.getGoal() instanceof TargetGoal tg)
-						tg.stop();
-				}
+			MobTargets.stopSeeking(mob);
 		}
 
-		if (entity instanceof NeutralMob nMob && entity.level() instanceof WorldServer sl) {
-			UUID uuid = nMob.getPersistentAngerTarget();
-			if (uuid != null && testForStealth(sl.getEntity(uuid)))
-				nMob.stopBeingAngry();
-		}
+		MobTargets.calmDown(mob, CardboardArmorHandler::testForStealth);
 
 		if (testForStealth(mob.getLastHurtByMob())) {
 			mob.setLastHurtByMob(null);

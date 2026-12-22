@@ -308,6 +308,11 @@ public interface LivingEntityExt extends EntityExt {
         living().moveEntityWithHeading((float) input.x, (float) input.z);
     }
 
+    /** Se quer pular, ou subir dentro de um líquido. */
+    default boolean isJumping() {
+        throw new AssertionError();
+    }
+
     default float getSpeed() {
         return living().getAIMoveSpeed();
     }

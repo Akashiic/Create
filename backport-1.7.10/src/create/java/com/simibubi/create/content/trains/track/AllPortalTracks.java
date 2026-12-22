@@ -119,7 +119,7 @@ public class AllPortalTracks {
 		ResourceKey<World> resourceKey = level.dimension() == secondDimension ? firstDimension : secondDimension;
 
 		MinecraftServer minecraftServer = level.getServer();
-		WorldServer otherLevel = minecraftServer.getLevel(resourceKey);
+		WorldServer otherLevel = minecraftServer.loadLevel(resourceKey);
 
 		if (otherLevel == null)
 			return null;

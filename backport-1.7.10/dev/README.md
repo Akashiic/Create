@@ -22,6 +22,16 @@ Preparar uma máquina nova (Ubuntu, com Java 8, 17 e 21 instalados pelo próprio
 | `dev/menus.sh` | Entra com um cliente no servidor dedicado e mexe em um baú, conferindo os itens dos dois lados. |
 | `dev/entrar.sh` | Sobe o servidor dedicado e um cliente que entra nele, usa a bancada, veste e bebe; os dois lados conferem. Usa a porta 25565 e não pode rodar junto com os outros. |
 
+## Rodar com o Create de verdade
+
+    dev/portar-tudo.sh && dev/erros.py com -n 500   # reconverte e lista o que ainda não compila
+    ./gradlew reobfCreateJar                        # monta o jar com a camada e o Create
+    CREATE=1 dev/servidor.sh                        # ou CREATE=1 dev/cena.sh no cliente
+
+Sem `CREATE=1` os scripts usam o jar só com a camada e o catálogo de amostra de `src/dev`. O que não compila não impede o
+jar: o método com erro só falha quando alguém o chama, com `Unresolved compilation problem` no log. Um import que não
+existe, ou um erro em campo ou construtor, derruba a classe inteira; tire-o com `remove` em `dev/regras/<frente>.txt`.
+
 `FICAR` é quantos segundos o servidor fica no ar depois de carregar.
 
 `cena.sh` e `servidor.sh` levam de 30 a 80 segundos e podem rodar juntos.

@@ -341,7 +341,7 @@ public class TrackBlock extends ModernBlock
 													   boolean linear, TrackNodeLocation connectedTo) {
 		Collection<DiscoveredLocation> list;
 		IBlockAccess world = connectedTo != null && worldIn instanceof WorldServer sl ? sl.getServer()
-			.getLevel(connectedTo.dimension) : worldIn;
+			.loadLevel(connectedTo.dimension) : worldIn;
 
 		if (getTrackAxes(world, pos, state).size() > 1) {
 			Vec3 center = Vec3.atBottomCenterOf(pos)

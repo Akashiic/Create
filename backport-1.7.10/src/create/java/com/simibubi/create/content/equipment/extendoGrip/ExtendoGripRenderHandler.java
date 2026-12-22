@@ -67,7 +67,7 @@ public class ExtendoGripRenderHandler {
 		PoseStack ms = event.getPoseStack();
 		var msr = TransformStack.of(ms);
 		AbstractClientPlayer abstractclientplayerentity = mc.thePlayer;
-		RenderSystem.setShaderTexture(0, abstractclientplayerentity.getSkin().texture());
+		RenderSystem.setShaderTexture(0, abstractclientplayerentity.getLocationSkin());
 
 		float flip = rightHand ? 1.0F : -1.0F;
 		float swingProgress = event.getSwingProgress();

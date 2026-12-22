@@ -422,6 +422,11 @@ public interface EntityExt extends IAttachmentHolder {
         return entity().isSneaking();
     }
 
+    /** Machuca pela queda, na proporção {@code multiplier}. O começo da queda, que não machuca, não entra na conta. */
+    default boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        throw new AssertionError();
+    }
+
     default boolean isSuppressingBounce() {
         return entity().isSneaking();
     }

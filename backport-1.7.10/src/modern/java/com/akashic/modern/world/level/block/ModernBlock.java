@@ -29,6 +29,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -347,7 +348,10 @@ public class ModernBlock extends Block {
 
     public void stepOn(World level, BlockPos pos, BlockState state, Entity entity) {}
 
-    public void fallOn(World level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {}
+    /** Alguém caiu aqui. Só quem chama {@code causeFallDamage} machuca. */
+    public void fallOn(World level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
+        entity.causeFallDamage(fallDistance, 1, DamageSource.fall);
+    }
 
     // Redstone. `side` segue o jogo moderno e o 1.7.10, que coincidem: aponta de quem lê para quem emite.
 
@@ -740,11 +744,9 @@ public class ModernBlock extends Block {
         stepOn(level, pos, level.getBlockState(pos), entity);
     }
 
+    /** O 1.7.10 avisa o bloco e machuca à parte; aqui os dois são {@link #fallOn}, chamado na hora do dano. */
     @Override
-    public final void onFallenUpon(World level, int x, int y, int z, Entity entity, float distance) {
-        BlockPos pos = new BlockPos(x, y, z);
-        fallOn(level, level.getBlockState(pos), pos, entity, distance);
-    }
+    public final void onFallenUpon(World level, int x, int y, int z, Entity entity, float distance) {}
 
     @Override
     public final void addCollisionBoxesToList(World level, int x, int y, int z, AxisAlignedBB mask, List list,

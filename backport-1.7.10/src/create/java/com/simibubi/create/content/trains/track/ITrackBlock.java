@@ -58,7 +58,7 @@ public interface ITrackBlock {
 	public static Collection<DiscoveredLocation> walkConnectedTracks(IBlockAccess worldIn, TrackNodeLocation location,
 																	 boolean linear) {
 		IBlockAccess world = location != null && worldIn instanceof WorldServer sl ? sl.getServer()
-			.getLevel(location.dimension) : worldIn;
+			.loadLevel(location.dimension) : worldIn;
 		List<DiscoveredLocation> list = new ArrayList<>();
 		for (BlockPos blockPos : location.allAdjacent()) {
 			BlockState blockState = world.getBlockState(blockPos);
@@ -71,7 +71,7 @@ public interface ITrackBlock {
 	public default Collection<DiscoveredLocation> getConnected(IBlockAccess worldIn, BlockPos pos, BlockState state,
 															   boolean linear, TrackNodeLocation connectedTo) {
 		IBlockAccess world = connectedTo != null && worldIn instanceof WorldServer sl ? sl.getServer()
-			.getLevel(connectedTo.dimension) : worldIn;
+			.loadLevel(connectedTo.dimension) : worldIn;
 		Vec3 center = Vec3.atBottomCenterOf(pos)
 			.add(0, getElevationAtCenter(world, pos, state), 0);
 		List<DiscoveredLocation> list = new ArrayList<>();

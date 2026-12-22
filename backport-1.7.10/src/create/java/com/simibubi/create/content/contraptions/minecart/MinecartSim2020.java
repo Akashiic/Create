@@ -51,8 +51,8 @@ public class MinecartSim2020 {
 
 	public static boolean canAddMotion(EntityMinecart c) {
 		if (c instanceof EntityMinecartFurnace furnace)
-			return Mth.equal(furnace.xPush, 0)
-				&& Mth.equal(furnace.zPush, 0);
+			return Mth.equal(furnace.pushX, 0)
+				&& Mth.equal(furnace.pushZ, 0);
 
 		MinecartController controller = c.getData(AllAttachmentTypes.MINECART_CONTROLLER);
 		if (controller.isPresent())

@@ -166,7 +166,7 @@ public class SuperGlueEntity extends ModernEntity implements IEntityWithComplexS
 	public void tick() {
 		prevRotationPitch = getXRot();
 		prevRotationYaw = getYRot();
-		walkDistO = walkDist;
+		prevDistanceWalkedModified = distanceWalkedModified;
 		prevPosX = getX();
 		prevPosY = getY();
 		prevPosZ = getZ();

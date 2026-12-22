@@ -64,3 +64,11 @@ importa MobTargets = com.akashic.modern.world.entity.ai.MobTargets
 remove net.minecraft.world.entity.NeutralMob
 remove net.minecraft.world.entity.ai.goal.WrappedGoal
 remove net.minecraft.world.entity.ai.goal.target.TargetGoal
+# Movimento e rede de quem joga
+troca \.verticalCollision\b => .isCollidedVertically
+troca \b(entity|livingEntity)\.zza\b => \1.moveForward
+troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing
+troca \bentity\.jumping\b => entity.isJumping()
+troca \bNetHandlerPlayClient handler = (.+)\.connection; => NetHandlerPlayClient handler = \1.sendQueue;
+troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList
+troca \bmc\.crosshairPickEntity = => mc.pointedEntity =

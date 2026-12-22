@@ -15,6 +15,7 @@ import com.akashic.modern.world.level.ItemLike;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.VanillaStates;
 import net.minecraft.block.material.MapColor;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
@@ -113,6 +114,7 @@ public interface BlockExt extends ItemLike {
 
     default void fallOn(World level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
         ((Block) this).onFallenUpon(level, pos.getX(), pos.getY(), pos.getZ(), entity, fallDistance);
+        entity.causeFallDamage(fallDistance, 1, DamageSource.fall);
     }
 
     /** Depois que o bloco saiu do mundo pelas mãos de um jogador. */

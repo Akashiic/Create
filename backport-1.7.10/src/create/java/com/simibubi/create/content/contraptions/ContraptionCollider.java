@@ -343,7 +343,7 @@ public class ContraptionCollider {
 		double motion = contraptionMotion.subtract(entity.getDeltaMovement()).y;
 		double trend = Math.signum(currentDiff - prevDiff);
 
-		NetHandlerPlayClient handler = entity.connection;
+		NetHandlerPlayClient handler = entity.sendQueue;
 		if (handler.playerInfoList
 			.size() > 1) {
 			if (packetCooldown > 0)
