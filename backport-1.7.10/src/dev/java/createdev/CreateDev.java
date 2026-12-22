@@ -32,6 +32,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ClientScene());
+        if (Boolean.getBoolean("createdev.sounds") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new SoundScene());
     }
 
     @Mod.EventHandler

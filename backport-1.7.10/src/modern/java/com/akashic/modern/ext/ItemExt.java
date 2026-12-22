@@ -13,6 +13,8 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.enchantment.Enchantment;
@@ -49,6 +51,14 @@ public interface ItemExt extends ItemLike {
 
     default boolean canFitInsideContainerItems() {
         return true;
+    }
+
+    default SoundEvent getEatingSound() {
+        return SoundEvents.GENERIC_EAT;
+    }
+
+    default SoundEvent getDrinkingSound() {
+        return SoundEvents.GENERIC_DRINK;
     }
 
     default int getDefaultMaxStackSize() {

@@ -5,6 +5,7 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.item.ItemStacks;
@@ -385,5 +386,15 @@ public interface ItemStackExt {
     /** Tira da pilha, menos para quem está no criativo. */
     default void consume(int amount, EntityLivingBase owner) {
         if (!(owner instanceof EntityPlayer p && p.capabilities.isCreativeMode)) stack().shrink(amount);
+    }
+
+    default SoundEvent getEatingSound() {
+        return stack().getItem()
+            .getEatingSound();
+    }
+
+    default SoundEvent getDrinkingSound() {
+        return stack().getItem()
+            .getDrinkingSound();
     }
 }

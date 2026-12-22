@@ -318,6 +318,14 @@ public interface LivingEntityExt extends EntityExt {
         return hasEffect(MobEffects.GLOWING);
     }
 
+    default SoundEvent getEatingSound(ItemStack stack) {
+        return stack.getEatingSound();
+    }
+
+    default SoundEvent getDrinkingSound(ItemStack stack) {
+        return stack.getDrinkingSound();
+    }
+
     /** @return o que fica na mão depois de comer */
     default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
         return Eating.eat(living(), level, stack, food);

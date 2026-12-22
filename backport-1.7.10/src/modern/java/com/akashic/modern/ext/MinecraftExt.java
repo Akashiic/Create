@@ -28,6 +28,7 @@ import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
 import com.akashic.modern.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.sounds.SoundManager;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -43,6 +44,10 @@ public interface MinecraftExt {
     /** Implementado no mixin, porque o relógio é privado. */
     default DeltaTracker getTimer() {
         throw new AssertionError();
+    }
+
+    default SoundManager getSoundManager() {
+        return SoundManager.of(((Minecraft) this).getSoundHandler());
     }
 
     default boolean isPaused() {

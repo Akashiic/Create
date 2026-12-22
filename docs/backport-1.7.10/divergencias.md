@@ -18,3 +18,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` só encontra alguém se outro mod criar esse modo | O 1.7.10 não tem esses sistemas |
 | Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
 | Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |
+| Legendas dos sons | Aparecem no canto da tela, se ligadas | Não aparecem | O 1.7.10 não tem legendas |
+| Sons do jogo moderno | Vêm com o jogo | O Et Futurum os baixa da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, toca o som mais parecido do 1.7.10 | O 1.7.10 não os tem e não podem ir no nosso jar |
+| Variação de um som sorteado | Todos os jogadores por perto ouvem a mesma | Cada cliente sorteia a sua | O motor de som do 1.7.10 sorteia sozinho |
+| Amontoado de entidades vivas do port | Limite pela regra `maxEntityCramming` | Sempre 24, o valor normal da regra | O 1.7.10 não tem a regra |

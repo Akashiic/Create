@@ -29,6 +29,8 @@ import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundPacket;
+import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.TickRateManager;
 import com.akashic.modern.world.item.crafting.RecipeManager;
@@ -428,22 +430,64 @@ public interface LevelExt {
 
     default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
         float pitch) {
-        playSound(except, pos, sound.id(), volume, pitch);
+        playSound(except, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, source, volume, pitch);
+    }
+
+    default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source) {
+        playSound(except, pos, sound, source, 1, 1);
+    }
+
+    /** Só um jogador pode ter ouvido o som antes dos outros; vindo de qualquer outra entidade, todos ouvem. */
+    default void playSound(Entity except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
+        float pitch) {
+        playSound(except instanceof EntityPlayer player ? player : null, pos, sound, source, volume, pitch);
     }
 
     default void playSound(EntityPlayer except, double x, double y, double z, SoundEvent sound, SoundSource source,
         float volume, float pitch) {
-        playSound(except, x, y, z, sound.id(), volume, pitch);
+        playSeededSound(except, x, y, z, sound, source, volume, pitch, 0);
     }
 
+    default void playSound(EntityPlayer except, double x, double y, double z, Holder<SoundEvent> sound,
+        SoundSource source, float volume, float pitch) {
+        playSeededSound(except, x, y, z, sound, source, volume, pitch, 0);
+    }
+
+    /** O som acompanha a entidade. */
     default void playSound(EntityPlayer except, Entity entity, SoundEvent sound, SoundSource source, float volume,
         float pitch) {
-        playSound(except, entity.getX(), entity.getY(), entity.getZ(), sound.id(), volume, pitch);
+        playSeededSound(except, entity, sound, source, volume, pitch, 0);
     }
 
+    /**
+     * No servidor todos por perto ouvem, menos {@code except}. No cliente só soa se {@code except} é quem está jogando.
+     *
+     * @param seed no jogo moderno faz todos ouvirem a mesma variação do som; no 1.7.10 cada cliente sorteia a sua
+     */
+    default void playSeededSound(EntityPlayer except, double x, double y, double z, Holder<SoundEvent> sound,
+        SoundSource source, float volume, float pitch, long seed) {
+        World world = self();
+        if (!world.isRemote) SoundPacket.send(world, except, x, y, z, sound.value(), source, volume, pitch);
+        else if (SoundPlayer.get()
+            .isLocalPlayer(except))
+            SoundPlayer.get()
+                .play(world, x, y, z, sound.value(), source, volume, pitch, false);
+    }
+
+    default void playSeededSound(EntityPlayer except, Entity entity, Holder<SoundEvent> sound, SoundSource source,
+        float volume, float pitch, long seed) {
+        if (!self().isRemote) SoundPacket.send(except, entity, sound.value(), source, volume, pitch);
+        else if (SoundPlayer.get()
+            .isLocalPlayer(except))
+            SoundPlayer.get()
+                .play(entity, sound.value(), source, volume, pitch);
+    }
+
+    /** Só soa no cliente. */
     default void playLocalSound(double x, double y, double z, SoundEvent sound, SoundSource source, float volume,
         float pitch, boolean distanceDelay) {
-        playLocalSound(x, y, z, sound.id(), volume, pitch, distanceDelay);
+        SoundPlayer.get()
+            .play(self(), x, y, z, sound, source, volume, pitch, distanceDelay);
     }
 
     default void playLocalSound(BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch,
@@ -452,7 +496,8 @@ public interface LevelExt {
             pos.getX() + 0.5,
             pos.getY() + 0.5,
             pos.getZ() + 0.5,
-            sound.id(),
+            sound,
+            source,
             volume,
             pitch,
             distanceDelay);
