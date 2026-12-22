@@ -21,3 +21,4 @@ item.create.dried_kelp.name=Dried Kelp
 lectern.take_book=Take Book
 container.lectern=Lectern
 stat.bellRing=Bells Rung
+effect.minecraft.glowing=Glowing

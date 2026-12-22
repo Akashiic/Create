@@ -26,6 +26,7 @@ public class CreateDev {
         if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
         if (Boolean.getBoolean("createdev.rails")) RailCheck.register();
+        if (Boolean.getBoolean("createdev.pose")) PoseScene.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
     }
@@ -93,6 +94,18 @@ public class CreateDev {
             .register(
                 event.getSide()
                     .isClient() ? new JoinScene() : new JoinCheck());
+        if (Boolean.getBoolean("createdev.pose") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new PoseScene());
+        if (Boolean.getBoolean("createdev.glow") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new GlowScene());
+        if (Boolean.getBoolean("createdev.reach") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ReachScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
@@ -124,5 +137,7 @@ public class CreateDev {
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.rails")) RailCheck.run(MinecraftServer.getServer().worldServers[0]);
+        if (Boolean.getBoolean("createdev.mobs") && event.getSide()
+            .isServer()) MobCheck.run(MinecraftServer.getServer().worldServers[0]);
     }
 }

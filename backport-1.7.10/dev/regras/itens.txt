@@ -90,7 +90,6 @@ troca \bBlockItem\.BY_BLOCK\.containsKey\(block\.getBlock\(\)\) => (com.akashic.
 troca \bBlockItem\.BY_BLOCK\.getOrDefault\(blockState\.getBlock\(\), Items\.AIR\) => java.util.Objects.requireNonNullElse(com.akashic.modern.world.item.BlockItems.get(blockState.getBlock()), Items.AIR)
 troca \.getLanguageManager\(\)\s*\.getSelected\(\) => .getLanguageManager().getCurrentLanguage().getLanguageCode()
 troca \bJsonParser\.parseString\( => new JsonParser().parse(
-troca \bentity\.jumping\b => ((com.akashic.modern.mixin.accessor.JumpingAccessor) entity).modern$isJumping()
 troca \bentity\.verticalCollision\b => entity.isCollidedVertically
 troca \b(entity|livingEntity)\.zza\b => \1.moveForward
 troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing

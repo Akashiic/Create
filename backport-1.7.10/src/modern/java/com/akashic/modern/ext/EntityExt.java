@@ -1,5 +1,11 @@
 package com.akashic.modern.ext;
 
+import com.akashic.modern.core.RegistryAccess;
+import com.akashic.modern.world.item.ItemStacks;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.entity.ai.EntityMinecartMobSpawner;
+import net.minecraft.entity.EntityMinecartCommandBlock;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -8,6 +14,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.DataWatcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.item.EntityXPOrb;
@@ -100,6 +107,22 @@ public interface EntityExt extends IAttachmentHolder {
 
     private Entity entity() {
         return (Entity) this;
+    }
+
+    /** O bit que o jogo moderno usa para isto, e que o 1.7.10 deixa livre. */
+    int GLOWING = 1 << 6;
+
+    /** Se o contorno dela aparece através das paredes. Vale dos dois lados. */
+    default boolean isCurrentlyGlowing() {
+        return (entity().getDataWatcher()
+            .getWatchableObjectByte(0) & GLOWING) != 0;
+    }
+
+    /** Liga ou desliga o contorno e avisa quem a vê. */
+    default void setGlowing(boolean glowing) {
+        DataWatcher data = entity().getDataWatcher();
+        int flags = data.getWatchableObjectByte(0);
+        data.updateObject(0, (byte) (glowing ? flags | GLOWING : flags & ~GLOWING));
     }
 
     default World level() {
@@ -1009,5 +1032,53 @@ public interface EntityExt extends IAttachmentHolder {
     /** Muda o identificador, que no 1.7.10 é um campo protegido; veja o mixin. */
     default void setUUID(UUID id) {
         throw new AssertionError();
+    }
+
+    /** Machuca por uma queda, como se a entidade tivesse acabado de tocar o chão. */
+    default boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        throw new AssertionError();
+    }
+
+    /** Muda de lugar e de rotação de uma vez, sem que o desenho mostre o caminho. */
+    default void absMoveTo(double x, double y, double z, float yaw, float pitch) {
+        absMoveTo(x, y, z);
+        absRotateTo(yaw, pitch);
+    }
+
+    default boolean isInvulnerable() {
+        return entity().isEntityInvulnerable();
+    }
+
+    default void setInvulnerable(boolean value) {
+        throw new AssertionError();
+    }
+
+    /** Se só um operador pode criar esta entidade com dados prontos, porque ela executa ou cria outras coisas. */
+    default boolean onlyOpCanSetNbt() {
+        Entity e = entity();
+        return e instanceof EntityMinecartCommandBlock || e instanceof EntityMinecartMobSpawner
+            || e instanceof EntityFallingBlock;
+    }
+
+    default NBTTagCompound serializeNBT() {
+        return serializeNBT(null);
+    }
+
+    default void deserializeNBT(NBTTagCompound tag) {
+        load(tag);
+    }
+
+    /** O item que o botão do meio do mouse dá. */
+    default ItemStack getPickedResult(HitResult target) {
+        return ItemStacks.wrap(entity().getPickedResult(new MovingObjectPosition(entity())));
+    }
+
+    /** Impede que um portal pegue a entidade de novo logo em seguida. */
+    default void setPortalCooldown() {
+        entity().timeUntilPortal = entity().getPortalCooldown();
+    }
+
+    default RegistryAccess registryAccess() {
+        return level().registryAccess();
     }
 }

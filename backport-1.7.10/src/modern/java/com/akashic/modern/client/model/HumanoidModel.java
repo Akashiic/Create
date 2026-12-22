@@ -119,7 +119,9 @@ public class HumanoidModel<T extends EntityLivingBase> extends AgeableListModel<
         EMPTY(0),
         ITEM(1),
         BLOCK(3),
-        BOW_AND_ARROW(1);
+        BOW_AND_ARROW(1),
+        /** Os dois braços à frente, apontando para onde a cabeça olha. Veja {@link ArmPoseItem}. */
+        CROSSBOW_HOLD(1);
 
         private final int legacy;
 
@@ -133,7 +135,7 @@ public class HumanoidModel<T extends EntityLivingBase> extends AgeableListModel<
         }
 
         public boolean isTwoHanded() {
-            return this == BOW_AND_ARROW;
+            return this == BOW_AND_ARROW || this == CROSSBOW_HOLD;
         }
     }
 }

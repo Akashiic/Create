@@ -68,7 +68,6 @@ remove net.minecraft.world.entity.ai.goal.target.TargetGoal
 troca \.verticalCollision\b => .isCollidedVertically
 troca \b(entity|livingEntity)\.zza\b => \1.moveForward
 troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing
-troca \bentity\.jumping\b => entity.isJumping()
 troca \bNetHandlerPlayClient handler = (.+)\.connection; => NetHandlerPlayClient handler = \1.sendQueue;
 troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList
 troca \bmc\.crosshairPickEntity = => mc.pointedEntity =

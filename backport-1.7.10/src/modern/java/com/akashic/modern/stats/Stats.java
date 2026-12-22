@@ -14,7 +14,10 @@ public final class Stats {
 
     public static final StatType<Block> BLOCK_MINED = new StatType<>(b -> of(StatList.mineBlockStatArray, Block.getIdFromBlock(b)));
     public static final StatType<Item> ITEM_USED = new StatType<>(i -> of(StatList.objectUseStats, Item.getIdFromItem(i)));
+    /** As que contam uma coisa só, e não uma por bloco ou item. */
+    public static final StatType<StatBase> CUSTOM = new StatType<>(stat -> stat);
 
+    public static final StatBase DEATHS = StatList.deathsStat;
     public static final StatBase BELL_RING = new StatBasic(
         "stat.bellRing",
         new ChatComponentTranslation("stat.bellRing")).registerStat();

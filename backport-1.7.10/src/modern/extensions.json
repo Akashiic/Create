@@ -50,6 +50,9 @@
   "net.minecraft.client.particle.EffectRenderer": "com.akashic.modern.ext.ParticleEngineExt",
   "net.minecraft.entity.item.EntityMinecart": "com.akashic.modern.ext.MinecartExt",
   "net.minecraft.entity.item.EntityMinecartFurnace": "com.akashic.modern.ext.MinecartFurnaceExt",
-  "net.minecraft.client.renderer.texture.TextureMap": "com.akashic.modern.ext.TextureMapExt",
-  "net.minecraft.entity.item.EntityFireworkRocket": "com.akashic.modern.ext.FireworkRocketExt"
+  "net.minecraft.entity.EntityLiving": "com.akashic.modern.ext.MobExt",
+  "net.minecraft.entity.passive.EntityHorse": "com.akashic.modern.ext.HorseExt",
+  "net.minecraft.entity.item.EntityFireworkRocket": "com.akashic.modern.ext.FireworkExt",
+  "net.minecraft.server.management.ServerConfigurationManager": "com.akashic.modern.ext.PlayerListExt",
+  "net.minecraft.client.renderer.texture.TextureMap": "com.akashic.modern.ext.TextureMapExt"
 }

@@ -22,7 +22,7 @@ net.minecraft.world.entity.projectile.AbstractHurtingProjectile = com.akashic.mo
 # No 1.7.10 canBeCollidedWith quer dizer "o mouse acerta", que no moderno é isPickable.
 troca \bcanBeCollidedWith\( => isSolidForOthers(
 # Um projétil é uma interface aqui, e o mundo recebe a entidade.
-troca \baddFreshEntity\(projectile\) => addFreshEntity((Entity) projectile)
+troca \baddFreshEntity\(projectile\) => addFreshEntity((net.minecraft.entity.Entity) projectile)
 
 # Danos
 herda net.minecraft.world.damagesource.DamageSource = com.akashic.modern.world.damagesource.ModernDamageSource
@@ -54,7 +54,6 @@ troca \bLivingEntity\.Fallsounds\b => com.akashic.modern.ext.LivingEntityExt.Fal
 net.minecraft.client.player.AbstractClientPlayer = net.minecraft.client.entity.AbstractClientPlayer
 net.minecraft.client.player.RemotePlayer = net.minecraft.client.entity.EntityOtherPlayerMP
 net.minecraft.client.multiplayer.ClientPacketListener = net.minecraft.client.network.NetHandlerPlayClient
-net.minecraft.server.level.ServerPlayerGameMode = net.minecraft.server.management.ItemInWorldManager
 
 # As legendas de som não existem no 1.7.10; quem as recebe é um objeto que não mostra nada.
 troca \(\(GuiAccessor\) Minecraft\.getMinecraft\(\)\.gui\)\.create\$getSubtitleOverlay\(\) => com.akashic.modern.client.gui.Gui.INSTANCE.getSubtitleOverlay()
@@ -99,3 +98,100 @@ troca \.zPush\b => .pushZ
 # Nos carrinhos e no jogador do cliente estes campos não contam dos pés; nas entidades do port contam.
 troca \b(riding|player)\.prevPosY\b => \1.getPreviousY()
 troca \bcart\.lastTickPosY\b => cart.getLastTickY()
+
+# Métodos que no 1.7.10 já existem com outro nome
+troca \.setInSittingPose\( => .setSitting(
+troca \bsnowGolem\.hasPumpkin\(\) => com.akashic.modern.ext.LivingEntityExt.hasPumpkin(snowGolem)
+troca \(\(EntityWither\) target\)\.isPowered\(\) => ((EntityWither) target).isArmored()
+troca \bentity\.setColor\((DyeColor\.\w+)\) => entity.setFleeceColor(\1.getId())
+troca \bvillager\.getTradingPlayer\(\) => villager.getCustomer()
+troca \bvillager\.setTradingPlayer\( => villager.setCustomer(
+troca \.getSkin\(\)\.texture\(\) => .getLocationSkin()
+troca \bmc\.crosshairPickEntity\b => mc.pointedEntity
+troca \bmc\.(?:hitResult|getHitResult\(\)) = entityraytraceresult; => mc.setHitResult(entityraytraceresult);
+troca \bnewDoubleList\( => newDoubleNBTList(
+troca \.walkAnimation\b => .walkAnimation()
+troca \bitemFrame\.getItem\(\) => ItemStacks.wrap(itemFrame.getDisplayedItem())
+troca \(\(ItemFrameAccessor\) itemFrame\)\.create\$getFrameItemStack\(\) => ItemStacks.of(net.minecraft.init.Items.item_frame, 1)
+importa ItemStacks = com.akashic.modern.world.item.ItemStacks
+com.simibubi.create.foundation.mixin.accessor.LivingEntityAccessor = com.akashic.modern.ext.LivingEntityExt
+troca \bLivingEntityAccessor\b => LivingEntityExt
+troca \bplayer\.getStats\(\)\s*\.getValue\( => player.func_147099_x().writeStat(
+troca \bpassengers\.get\(0\)\.getDisplayName\(\) => passengers.get(0).getDisplayComponent()
+troca \bitemEntity\.addAdditionalSaveData\(nbt\); => nbt.setInteger("PickupDelay", itemEntity.delayBeforeCanPickup);
+# Nenhuma flecha do 1.7.10 atravessa quem acerta.
+troca \bboolean shotCanPierce = [^;]+; => boolean shotCanPierce = false;
+# Aqui ninguém pergunta se a entidade saiu do mundo ao mudar a posição dela.
+troca (\n)\s*entity\.removalReason = [^;]+; => \1
+
+# Jogador falso e entidades com nome próprio: getDisplayName do 1.7.10 devolve um texto.
+troca \bpublic Component getDisplayName\(\)( \{\s*return CreateLang\.translateDirect\("block\.deployer) => public Component getDisplayComponent()\1
+troca \bpublic Component getDisplayName\(\)( \{\s*if \(carriage == null\)) => public Component getDisplayComponent()\1
+troca \bpublic OptionalInt openMenu\((MenuProvider menuProvider\) \{\s*)return OptionalInt\.empty\(\); => public java.util.OptionalInt openMenu(\1return java.util.OptionalInt.empty();
+net.minecraft.server.level.ServerPlayerGameMode = com.akashic.modern.server.level.ServerPlayerGameMode
+
+# Quem se esconde na armadura de papelão
+troca \bmob\.targetSelector != null\)\s*for \(WrappedGoal goal : mob\.targetSelector\.getAvailableGoals\(\)\) \{[^}]*\} => mob.targetTasks != null)\n\t\t\t\tmob.stopTargetGoals();\n\t\t\tmob.stopBeingAngry();
+troca (\n)\s*if \(entity instanceof NeutralMob nMob[^{]*\{[^}]*\}\n => \1
+
+# Criaturas que o 1.7.10 não tem, ou que são um caso de outra classe
+troca \bpassenger instanceof Shulker\b => passenger.getType() == com.akashic.modern.world.entity.EntityType.SHULKER
+troca \s*if \(entity instanceof (?:Frog|Cod|TropicalFish|Pufferfish|Salmon)\)\s*return [^;]+;(\n) => \1
+remove net.minecraft.world.entity.animal.Cod
+remove net.minecraft.world.entity.animal.Pufferfish
+remove net.minecraft.world.entity.animal.Salmon
+remove net.minecraft.world.entity.animal.TropicalFish
+remove net.minecraft.world.entity.animal.frog.Frog
+remove net.minecraft.world.entity.animal.Fox
+remove net.minecraft.world.entity.monster.Shulker
+remove net.minecraft.world.entity.monster.ZombieVillager
+troca \blivingEntity instanceof Fox \? SoundEvents\.FOX_TELEPORT : => com.akashic.modern.ext.LivingEntityExt.isFox(livingEntity) ? SoundEvents.FOX_TELEPORT :
+troca !\(entity instanceof ZombieVillager zombieVillager\) => !(entity instanceof net.minecraft.entity.monster.EntityZombie zombieVillager) || !zombieVillager.isVillager()
+troca \bzombieVillager\.mobInteract\(dummy, InteractionHand\.MAIN_HAND\) => zombieVillager.interact(dummy, InteractionHand.MAIN_HAND)
+# O que se pendura na parede: o do jogo e o do port não têm classe em comum.
+troca \b(e|other) instanceof EntityHanging\) => com.akashic.modern.world.entity.ModernHangingEntity.isHanging(\1))
+
+# Cavalo assombrado: no 1.7.10 todos os cavalos são da mesma classe.
+troca \bentity instanceof EntityHorse horse\) => entity instanceof EntityHorse horse && horse.isPlainHorse())
+troca \bSkeletonHorse skeletonHorse\b => EntityHorse skeletonHorse
+remove net.minecraft.world.entity.animal.horse.SkeletonHorse
+troca \bskeletonHorse\.deserializeNBT\(serializeNBT\) => skeletonHorse.deserializeNBT(com.akashic.modern.ext.HorseExt.asSkeleton(serializeNBT))
+
+# O que os ejetores das geringonças atiram
+troca \bnew EntityFireworkRocket\(context\.world, stack, x, y, z, true\) => com.akashic.modern.ext.FireworkExt.shotAtAngle(context.world, stack, x, y, z)
+troca \bnew EntitySmallFireball\(\s*context\.world,\s*x, y, z, => com.akashic.modern.world.entity.projectile.Projectile.smallFireball(context.world, x, y, z,
+troca (\n)\s*fireball\.setItem\(stack\);[^\n]* => \1
+
+# Blocos caindo
+com.simibubi.create.foundation.mixin.accessor.FallingBlockEntityAccessor = com.akashic.modern.ext.FallingBlockExt
+troca \bFallingBlock(?:EntityAccessor|Ext)\.create\$callInit\( => FallingBlockExt.create(
+troca \bfalling\.time\b => falling.field_145812_b
+
+# O que a criatura quer fazer
+troca \.xxa\b => .moveStrafing
+troca \.zza\b => .moveForward
+troca \b(entity)\.jumping\b => \1.port$isJumping()
+
+remove net.minecraft.world.entity.NeutralMob
+remove net.minecraft.world.entity.ai.goal.WrappedGoal
+remove net.minecraft.world.entity.ai.goal.target.TargetGoal
+remove com.simibubi.create.foundation.mixin.accessor.ItemFrameAccessor
+
+# No 1.7.10 toda entidade que está no mundo recebe tique.
+remove com.simibubi.create.foundation.mixin.accessor.ServerLevelAccessor
+troca \blevel\(\) instanceof ServerLevelAccessor sl\b => level() instanceof net.minecraft.world.WorldServer sl
+troca \bsl\.create\$getEntityTickList\(\)\s*\.contains\(entity\) => entity.isAddedToLevel()
+troca \bbuf\.readNbt\(NbtAccounter\.unlimitedHeap\(\)\) => buf.readNbt()
+
+# O aviso de que a flecha acertou um jogador, que toca um som para quem atirou
+net.minecraft.network.protocol.game.ClientboundGameEventPacket = net.minecraft.network.play.server.S2BPacketChangeGameState
+troca \(\(EntityPlayerMP\) owner\)\.connection\s*\.send\(new \w+\((?:\w+\.)ARROW_HIT_PLAYER, 0\.0F\)\) => ((EntityPlayerMP) owner).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0))
+troca \bNetHandlerPlayClient handler = entity\.connection; => NetHandlerPlayClient handler = entity.sendQueue;
+
+# Planar com élitros, arremessado pelo ejetor
+troca \bSynchedEntityData data = e\.getEntityData\(\);\s*data\.set\(DATA_SHARED_FLAGS_ID[^;]*; => if (e instanceof net.minecraft.entity.EntityLivingBase flyer) flyer.startFallFlying();
+
+# Quem segura o canhão de batatas e as pistolas aponta com os dois braços.
+troca \binterface CustomArmPoseItem \{ => interface CustomArmPoseItem extends com.akashic.modern.client.model.ArmPoseItem {
+troca \.verticalCollision\b => .isCollidedVertically
+troca \.horizontalCollision\b => .isCollidedHorizontally

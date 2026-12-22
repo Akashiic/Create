@@ -7,7 +7,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Desenho das máquinas | Flywheel (instancing) ou desenho comum | Só o desenho comum | O Flywheel não existe no 1.7.10; os dois caminhos mostram a mesma imagem |
 | Altura do mundo | −64 a 319 | 0 a 255 | Limite do 1.7.10 |
 | Efeitos escondidos (`showIcon` falso) | Não aparecem no canto da tela | O 1.7.10 não mostra efeitos no canto da tela; o inventário mostra todos | O jogo não tem esse desenho |
-| Efeito Glowing | Efeito do jogo | Efeito do port, no maior número livre; o contorno ainda não é desenhado | O 1.7.10 não tem o efeito |
+| Efeito Glowing | Efeito do jogo; o contorno de cada criatura tem a cor do time dela | Efeito do port, no maior número livre até 255, com o mesmo contorno. Criaturas sem dono ficam sempre com o contorno branco | O 1.7.10 não tem o efeito, e só jogadores e animais domados podem ter time |
 | Zinco e camadas de pedra, altura | Sorteados entre −64 e 319 | O trecho de −64 a 63 é comprimido em 0 a 63 no mundo normal; acima do mar e no Nether nada muda | Limite do 1.7.10. Mantém a quantidade por chunk e a ordem de profundidade |
 | Zinco e camadas de pedra, mundos antigos | Só chunks novos recebem | Igual; os chunks de antes do mod são reconhecidos pela falta da marca `create:features` | O 1.7.10 não guarda a etapa de geração de um chunk |
 | Zinco e camadas de pedra, onde | Biomas das tags `is_overworld` e `is_nether` | Dimensões 0 e −1; nada em mundo plano | O 1.7.10 não tem essas tags; no moderno o mundo plano não gera minérios |
@@ -91,3 +91,6 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Instrumentos do bloco musical | Os 16 e as cabeças | Os que o bloco musical deste mundo toca | O som vem do próprio bloco |
 | Nadar deitado nos fluidos | Existe | Quem cai no mel ou no chocolate nada em pé | O 1.7.10 não tem essa pose |
 | Ovo de tartaruga, âncora de renascimento, velas, pepino-do-mar, blocos e leques de coral | O Create os cita em listas de blocos | Não existem; nada do Create precisa deles para ser feito | Nem o 1.7.10 nem o Et Futurum os têm |
+| Cavalo assombrado pelo ventilador, com armadura | A armadura cai no chão e uma cópia continua no cavalo-esqueleto | Só cai no chão | A cópia duplicaria o item |
+| Fogos soltos de lado por uma geringonça | O desenho do foguete deita na direção do voo, e ele estoura ao bater em algo | Voa igual, mas o desenho fica de frente para quem olha e ele só estoura no fim do tempo | São o desenho e o foguete do 1.7.10 |
+| Espada de papelão, golpe no meio da espera entre ataques | Empurra menos | Todo golpe sai inteiro | O 1.7.10 não tem espera entre ataques |

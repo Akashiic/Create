@@ -259,7 +259,7 @@ FILE_RULES = {
         (r'\n\t/\*\*(?:(?!\*/)[\s\S])*\*/\n\tpublic static Model [\s\S]*?\n\t\}\n', ''),
     ],
     'com/simibubi/create/AllMountedDispenseItemBehaviors.java': [
-        (r'new FireworkRocketEntity\((context\.world, stack, x, y, z), true\)', r'com.akashic.modern.ext.FireworkRocketExt.angled(\1)'),
+        (r'new FireworkRocketEntity\((context\.world, stack, x, y, z), true\)', r'com.akashic.modern.ext.FireworkExt.shotAtAngle(\1)'),
         # A bola de fogo do 1.7.10 já normaliza a direção, e o desenho dela é sempre o da carga de fogo.
         (r'(new SmallFireball\([^;]*?)new Vec3\(([^;]*)\)\.normalize\(\)', r'\1\2'),
         (r'\n[ \t]*fireball\.setItem\(stack\);[^\n]*', ''),

@@ -125,6 +125,11 @@ final class VanillaParticles {
         one(engine, ParticleTypes.FLASH, List.of(mc("flash")), (l, x, y, z, a, b, c) -> new Flash(l, x, y, z));
         set(
             engine,
+            ParticleTypes.WAX_ON,
+            List.of(mc("glow")),
+            s -> (o, l, x, y, z, a, b, c) -> new Glow(l, x, y, z, a / 2, b, c / 2, s, 0xE88C14));
+        set(
+            engine,
             ParticleTypes.WAX_OFF,
             List.of(mc("glow")),
             s -> (o, l, x, y, z, a, b, c) -> new Glow(l, x, y, z, a / 2, b, c / 2, s, 0xFFE6FF));

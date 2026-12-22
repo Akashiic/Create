@@ -1,5 +1,6 @@
 package com.akashic.modern.mixin.ext;
 
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
@@ -11,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.akashic.modern.ext.PlayerExt;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.world.entity.PlayerRange;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -23,6 +25,18 @@ public abstract class PlayerMixin implements PlayerExt {
     private void create$registerRange(CallbackInfo ci) {
         ((EntityPlayer) (Object) this).getAttributeMap()
             .registerAttribute(Attributes.BLOCK_INTERACTION_RANGE.value());
+    }
+
+    /** No criativo a mão alcança meio bloco a mais. */
+    @Inject(method = "onUpdate", at = @At("HEAD"))
+    private void create$creativeRange(CallbackInfo ci) {
+        EntityPlayer self = (EntityPlayer) (Object) this;
+        if (self.worldObj.isRemote) return;
+        IAttributeInstance range = self.getEntityAttribute(Attributes.BLOCK_INTERACTION_RANGE.value());
+        boolean has = range.hasModifier(PlayerRange.CREATIVE.id());
+        if (has == self.capabilities.isCreativeMode) return;
+        if (has) range.removeModifier(PlayerRange.CREATIVE.id());
+        else range.addTransientModifier(PlayerRange.CREATIVE);
     }
 
     @ModifyExpressionValue(

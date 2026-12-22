@@ -164,4 +164,12 @@ public interface MinecraftExt {
             .split("_", 2);
         return parts.length == 1 ? new Locale(parts[0]) : new Locale(parts[0], parts[1]);
     }
+
+    /** Troca o que o jogador está mirando até o próximo quadro. */
+    default void setHitResult(EntityHitResult hit) {
+        ((Minecraft) this).objectMouseOver = new MovingObjectPosition(
+            hit.getEntity(),
+            hit.getLocation()
+                .toLegacy());
+    }
 }

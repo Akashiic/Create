@@ -21,3 +21,4 @@ item.create.dried_kelp.name=Algas Secas
 lectern.take_book=Pegar Livro
 container.lectern=Atril
 stat.bellRing=Sinos tocados
+effect.minecraft.glowing=Brilho

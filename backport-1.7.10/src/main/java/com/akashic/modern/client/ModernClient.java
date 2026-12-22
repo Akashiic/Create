@@ -65,6 +65,7 @@ public final class ModernClient {
         SoundPlayer.install(new ClientSoundPlayer());
         ParticleSpawner.install(new ClientParticleSpawner());
         MinecraftForge.EVENT_BUS.register(ParticleEngine.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(EntityOutline.INSTANCE);
         EntityState.mounted = ModernClient::showDismountHint;
         AngelicaBounds.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
