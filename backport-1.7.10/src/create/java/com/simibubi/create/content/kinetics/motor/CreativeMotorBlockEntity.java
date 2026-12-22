@@ -113,8 +113,8 @@ public class CreativeMotorBlockEntity extends GeneratingKineticBlockEntity {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

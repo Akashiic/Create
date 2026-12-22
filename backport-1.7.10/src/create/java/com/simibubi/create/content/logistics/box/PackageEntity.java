@@ -54,6 +54,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.neoforge.common.CommonHooks;
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PackageEntity extends EntityLivingBase implements IEntityWithComplexSpawn {
@@ -115,7 +116,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	}
 
 	public static AttributeSupplier.Builder createPackageAttributes() {
-		return EntityLivingBase.createLivingAttributes()
+		return LivingEntityExt.createLivingAttributes()
 			.add(Attributes.MAX_HEALTH, 5f)
 			.add(Attributes.MOVEMENT_SPEED, 1f);
 	}

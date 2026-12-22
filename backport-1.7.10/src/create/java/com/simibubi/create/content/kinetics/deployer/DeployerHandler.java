@@ -38,7 +38,7 @@ import com.akashic.modern.world.InteractionResultHolder;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import com.akashic.modern.world.entity.ai.attributes.Attribute;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityVillager;
@@ -140,7 +140,7 @@ public class DeployerHandler {
 	}
 
 	static void activate(DeployerFakePlayer player, Vec3 vec, BlockPos clickedPos, Vec3 extensionVector, Mode mode) {
-		HashMultimap<Holder<Attribute>, AttributeModifier> attributeModifiers = HashMultimap.create();
+		HashMultimap<Holder<IAttribute>, AttributeModifier> attributeModifiers = HashMultimap.create();
 		ItemStack mainHandItem = player.getMainHandItem();
 		mainHandItem
 			.getAttributeModifiers()
@@ -269,7 +269,7 @@ public class DeployerHandler {
 				.getHitSound(), SoundSource.NEUTRAL, .25f, 1);
 
 			if (progress >= 1) {
-				tryHarvestBlock(player, player.gameMode, clickedPos);
+				tryHarvestBlock(player, player.gameMode(), clickedPos);
 				level.destroyBlockProgress(player.getId(), clickedPos, -1);
 				player.blockBreakingProgress = null;
 				return;

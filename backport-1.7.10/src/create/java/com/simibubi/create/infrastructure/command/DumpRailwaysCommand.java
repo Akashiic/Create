@@ -28,10 +28,11 @@ import com.akashic.modern.util.Mth;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.network.chat.TextColor;
 
 public class DumpRailwaysCommand {
 
-	private static final int white = EnumChatFormatting.WHITE.getColor();
+	private static final int white = TextColor.fromLegacyFormat(EnumChatFormatting.WHITE).getValue();
 	private static final int blue = 0xaac8e0;
 	//private static final int blue = 0xD3DEDC;
 	private static final int darkBlue = 0x88a5b7;

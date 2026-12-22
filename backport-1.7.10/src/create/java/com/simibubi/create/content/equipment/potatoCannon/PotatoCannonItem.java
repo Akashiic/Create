@@ -53,6 +53,7 @@ import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.world.item.ItemProperties;
 
 public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmPoseItem {
@@ -156,7 +157,7 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 		}
 
 		if (!BacktankUtil.canAbsorbDamage(player, maxUses()))
-			heldStack.hurtAndBreak(1, player, EntityLivingBase.getSlotForHand(hand));
+			heldStack.hurtAndBreak(1, player, LivingEntityExt.getSlotForHand(hand));
 
 		ShootableGadgetItemMethods.applyCooldown(player, heldStack, hand, s -> s.getItem() instanceof PotatoCannonItem, projectileType.reloadTicks());
 		ShootableGadgetItemMethods.sendPackets(player,

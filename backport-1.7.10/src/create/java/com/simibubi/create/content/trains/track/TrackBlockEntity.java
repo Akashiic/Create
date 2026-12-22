@@ -245,7 +245,7 @@ public class TrackBlockEntity extends SmartBlockEntity implements TransformableB
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public AABB getRenderBoundingBox() {
+	public AABB getRenderBounds() {
 		return AABB.INFINITE;
 	}
 
@@ -315,8 +315,8 @@ public class TrackBlockEntity extends SmartBlockEntity implements TransformableB
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		if (level.isRemote)
 			removeFromCurveInteraction();
 	}

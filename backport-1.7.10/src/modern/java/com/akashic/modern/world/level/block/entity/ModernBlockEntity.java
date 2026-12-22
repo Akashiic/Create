@@ -1,5 +1,6 @@
 package com.akashic.modern.world.level.block.entity;
 
+import java.util.function.Function;
 import java.util.function.ToIntFunction;
 
 import net.minecraft.block.Block;
@@ -31,6 +32,8 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     /** Até que distância, em blocos, cada entidade é desenhada. Definido pelo cliente. */
     public static ToIntFunction<ModernBlockEntity> renderDistance = be -> 64;
+    /** Caixa do desenho de cada entidade. Definido pelo cliente, porque o renderizador pode querer outra. */
+    public static Function<ModernBlockEntity, AABB> renderBounds = ModernBlockEntity::getRenderBounds;
 
     private final BlockEntityType<?> type;
     protected World level;
@@ -42,6 +45,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     private BlockEntityTicker<TileEntity> ticker;
     private Block tickerBlock;
     private boolean loaded;
+    private AABB renderBoundingBox;
 
     protected ModernBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         this.type = type;
@@ -51,6 +55,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     private void moveTo(BlockPos pos) {
         worldPosition = pos.immutable();
+        renderBoundingBox = null;
         xCoord = pos.getX();
         yCoord = pos.getY();
         zCoord = pos.getZ();
@@ -80,7 +85,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     public BlockPos getBlockPos() {
         // Outros mods mexem nas coordenadas direto quando movem blocos.
         if (worldPosition.getX() != xCoord || worldPosition.getY() != yCoord || worldPosition.getZ() != zCoord)
-            worldPosition = new BlockPos(xCoord, yCoord, zCoord);
+            moveTo(new BlockPos(xCoord, yCoord, zCoord));
         return worldPosition;
     }
 
@@ -208,15 +213,15 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
         loadWithComponents(tag);
     }
 
-    /** Falso para entidades que só mandam dados junto com o chunk. */
+    /** Verdadeiro para as que avisam o cliente mesmo quando não sobrou dado nenhum para mandar. */
     protected boolean sendsUpdates() {
-        return true;
+        return false;
     }
 
     @Override
     public final Packet getDescriptionPacket() {
         NBTTagCompound tag = getUpdateTag();
-        if (tag == null || tag.hasNoTags()) return null;
+        if (tag == null || tag.hasNoTags() && !sendsUpdates()) return null;
         BlockPos pos = getBlockPos();
         return new S35PacketUpdateTileEntity(pos.getX(), pos.getY(), pos.getZ(), 0, tag);
     }
@@ -323,9 +328,32 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
         setLevel(world);
     }
 
-    /** Caixa em que o desenho precisa caber para não ser cortado. */
+    /** Caixa em que o desenho precisa caber para não ser cortado. Fica guardada até {@link #invalidateRenderBoundingBox}. */
     public AABB getRenderBounds() {
+        getBlockPos();
+        AABB box = renderBoundingBox;
+        if (box == null) renderBoundingBox = box = createRenderBoundingBox();
+        return box;
+    }
+
+    protected AABB createRenderBoundingBox() {
         return new AABB(getBlockPos());
+    }
+
+    protected void invalidateRenderBoundingBox() {
+        renderBoundingBox = null;
+    }
+
+    /** Verdadeiro se a classe calcula a própria caixa, que então pode mudar ou passar do bloco. */
+    public static boolean hasOwnRenderBounds(Class<?> type) {
+        for (Class<?> c = type; c != null && c != ModernBlockEntity.class; c = c.getSuperclass())
+            for (var method : c.getDeclaredMethods()) if (method.getParameterCount() == 0 && !method.isSynthetic()
+                && (method.getName()
+                    .equals("createRenderBoundingBox")
+                    || method.getName()
+                        .equals("getRenderBounds")))
+                return true;
+        return false;
     }
 
     @Override
@@ -338,6 +366,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     @Override
     @SideOnly(Side.CLIENT)
     public final AxisAlignedBB getRenderBoundingBox() {
-        return getRenderBounds().toLegacy();
+        return renderBounds.apply(this)
+            .toLegacy();
     }
 }

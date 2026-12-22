@@ -48,7 +48,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.Enchantments;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.GameRules;
+import com.akashic.modern.world.level.GameRules;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.BaseRailBlock;
 import com.akashic.modern.world.level.block.BedBlock;
@@ -232,8 +232,7 @@ public class BlockHelper {
 			player.awardStat(Stats.BLOCK_MINED.get(state.getBlock()));
 		}
 
-		if (level instanceof WorldServer serverLevel && level.getGameRules()
-			.getBoolean(GameRules.RULE_DOBLOCKDROPS) && !level.restoringBlockSnapshots
+		if (level instanceof WorldServer serverLevel && GameRules.of(level).getBoolean(GameRules.RULE_DOBLOCKDROPS) && !level.restoringBlockSnapshots
 			&& (player == null || !player.isCreative())) {
 			List<ItemStack> drops = BlockLogic.getDrops(state, serverLevel, pos, blockEntity, player, usedTool);
 

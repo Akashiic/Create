@@ -1,5 +1,6 @@
 package com.akashic.modern.commands.arguments.selector;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -20,10 +21,10 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.scoreboard.Score;
 import net.minecraft.scoreboard.ScoreObjective;
 import net.minecraft.scoreboard.Scoreboard;
-import net.minecraft.world.WorldSettings.GameType;
 
 import com.akashic.modern.ext.ListAccess;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.world.level.GameType;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
@@ -270,17 +271,21 @@ public final class EntitySelectorParser {
             }
             case "gamemode" -> {
                 String mode = reader.readUnquotedString();
-                // O modo espectador não existe no 1.7.10: é um nome válido que ninguém tem.
-                if (!Set.of("survival", "creative", "adventure", "spectator")
-                    .contains(mode)) {
+                GameType wanted = Arrays.stream(GameType.values())
+                    .filter(
+                        t -> t.getName()
+                            .equals(mode))
+                    .findFirst()
+                    .orElse(null);
+                if (wanted == null) {
                     reader.setCursor(start);
                     throw ERROR_GAME_MODE.createWithContext(reader, mode);
                 }
-                GameType wanted = mode.equals("spectator") ? null : GameType.getByName(mode);
                 result.playersOnly = true;
                 // Só jogadores têm modo de jogo, então a negação também deixa as outras entidades de fora.
                 filter(false, e -> e instanceof EntityPlayerMP p
-                    && (p.theItemInWorldManager.getGameType() == wanted) != negated);
+                    && (p.gameMode()
+                        .getGameModeForPlayer() == wanted) != negated);
             }
             case "team" -> {
                 String wanted = reader.readUnquotedString();

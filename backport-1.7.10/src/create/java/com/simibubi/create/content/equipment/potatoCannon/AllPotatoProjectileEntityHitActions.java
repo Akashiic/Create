@@ -23,8 +23,8 @@ import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.ExtraCodecs;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.effect.MobEffect;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -44,6 +44,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.event.entity.EntityTeleportEvent;
+import com.akashic.modern.world.effect.MobEffectInstances;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class AllPotatoProjectileEntityHitActions {
@@ -86,7 +87,7 @@ public class AllPotatoProjectileEntityHitActions {
 		}
 	}
 
-	public record PotionEffect(Holder<MobEffect> effect, int level, int ticks,
+	public record PotionEffect(Holder<Potion> effect, int level, int ticks,
 							   boolean recoverable) implements PotatoProjectileEntityHitAction {
 		public static final MapCodec<PotionEffect> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			BuiltInRegistries.MOB_EFFECT.holderByNameCodec().fieldOf("effect").forGetter(PotionEffect::effect),
@@ -101,7 +102,7 @@ public class AllPotatoProjectileEntityHitActions {
 			if (entity.level().isRemote)
 				return true;
 			if (entity instanceof EntityLivingBase livingEntity)
-				applyEffect(livingEntity, new MobEffectInstance(effect, ticks, level - 1));
+				applyEffect(livingEntity, MobEffectInstances.of(effect, ticks, level - 1));
 			return !recoverable;
 		}
 
@@ -246,7 +247,7 @@ public class AllPotatoProjectileEntityHitActions {
 		}
 	}
 
-	private static void applyEffect(EntityLivingBase entity, MobEffectInstance effect) {
+	private static void applyEffect(EntityLivingBase entity, net.minecraft.potion.PotionEffect effect) {
 		if (effect.getEffect().value().isInstantenous()) {
 			effect.getEffect().value()
 				.applyInstantenousEffect(null, null, entity, effect.getDuration(), 1.0);

@@ -132,13 +132,13 @@ public class ElevatorContactBlockEntity extends SmartBlockEntity {
 	}
 
 	@Override
-	public void invalidate() {
+	public void onInvalidated() {
 		if (columnCoords != null) {
 			ElevatorColumn column = ElevatorColumn.get(level, columnCoords);
 			if (column != null)
 				column.remove(worldPosition);
 		}
-		super.invalidate();
+		super.onInvalidated();
 	}
 
 	public void updateName(String shortName, String longName) {

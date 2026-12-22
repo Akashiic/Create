@@ -17,10 +17,10 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import com.akashic.modern.world.effect.MobEffect;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffectUtil;
-import com.akashic.modern.world.entity.ai.attributes.Attribute;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
 import com.akashic.modern.world.item.BucketItem;
 import net.minecraft.item.Item;
@@ -109,15 +109,15 @@ public class PotionFluidHandler {
 	@SideOnly(Side.CLIENT)
 	public static void addPotionTooltip(FluidStack fs, Consumer<Component> tooltipAdder, float durationFactor) {
 		PotionContents contents = fs.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-		Iterable<MobEffectInstance> effects = contents.getAllEffects();
+		Iterable<PotionEffect> effects = contents.getAllEffects();
 
-		List<Pair<Holder<Attribute>, AttributeModifier>> list = Lists.newArrayList();
+		List<Pair<Holder<IAttribute>, AttributeModifier>> list = Lists.newArrayList();
 
 		boolean flag = true;
-		for (MobEffectInstance mobeffectinstance : effects) {
+		for (PotionEffect mobeffectinstance : effects) {
 			flag = false;
 			MutableComponent mutablecomponent = Component.translatable(mobeffectinstance.getDescriptionId());
-			Holder<MobEffect> holder = mobeffectinstance.getEffect();
+			Holder<Potion> holder = mobeffectinstance.getEffect();
 			holder.value().createModifiers(mobeffectinstance.getAmplifier(),
 				(h, m) -> list.add(Pair.of(h, m)));
 			if (mobeffectinstance.getAmplifier() > 0) {
@@ -141,7 +141,7 @@ public class PotionFluidHandler {
 			tooltipAdder.accept(CommonComponents.EMPTY);
 			tooltipAdder.accept((Component.translatable("potion.whenDrank")).withStyle(EnumChatFormatting.DARK_PURPLE));
 
-			for (Pair<Holder<Attribute>, AttributeModifier> pair : list) {
+			for (Pair<Holder<IAttribute>, AttributeModifier> pair : list) {
 				AttributeModifier attributemodifier = pair.getSecond();
 				double d1 = attributemodifier.amount();
 				double d0;

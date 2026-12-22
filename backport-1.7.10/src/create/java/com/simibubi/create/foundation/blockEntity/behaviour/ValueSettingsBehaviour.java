@@ -53,7 +53,7 @@ public interface ValueSettingsBehaviour extends ClipboardCloneable {
 	}
 
 	@Override
-	default boolean writeToClipboard(HolderLookup.Provider registries, NBTTagCompound tag, Direction side) {
+	default boolean writeToClipboard(NBTTagCompound tag, Direction side) {
 		if (!acceptsValueSettings())
 			return false;
 		ValueSettings valueSettings = getValueSettings();
@@ -63,7 +63,7 @@ public interface ValueSettingsBehaviour extends ClipboardCloneable {
 	}
 
 	@Override
-	default boolean readFromClipboard(HolderLookup.Provider registries, NBTTagCompound tag, EntityPlayer player, Direction side, boolean simulate) {
+	default boolean readFromClipboard(NBTTagCompound tag, EntityPlayer player, Direction side, boolean simulate) {
 		if (!acceptsValueSettings())
 			return false;
 		if (!tag.contains("Value") || !tag.contains("Row"))

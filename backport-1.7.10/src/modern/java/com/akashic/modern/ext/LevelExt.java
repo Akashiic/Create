@@ -471,4 +471,17 @@ public interface LevelExt {
         else state.getBlock()
             .onNeighborBlockChange((World) this, pos.getX(), pos.getY(), pos.getZ(), block);
     }
+
+    /** Como no original, os cantos têm de vir em ordem: com eles trocados nenhum chunk é conferido. */
+    default boolean hasChunksAt(BlockPos from, BlockPos to) {
+        if (to.getY() < 0 || from.getY() >= 256) return false;
+        for (int x = from.getX() >> 4; x <= to.getX() >> 4; x++)
+            for (int z = from.getZ() >> 4; z <= to.getZ() >> 4; z++) if (!hasChunk(x, z)) return false;
+        return true;
+    }
+
+    /** Avisa os vizinhos de um bloco. Só o servidor faz isso. */
+    default void blockUpdated(BlockPos pos, Block block) {
+        if (!self().isRemote) updateNeighborsAt(pos, block);
+    }
 }

@@ -176,8 +176,8 @@ public class HosePulleyBlockEntity extends KineticBlockEntity {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		invalidateCapabilities();
 	}
 

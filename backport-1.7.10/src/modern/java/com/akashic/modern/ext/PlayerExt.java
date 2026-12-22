@@ -2,6 +2,7 @@ package com.akashic.modern.ext;
 
 import java.util.function.Consumer;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -12,6 +13,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.play.server.S0BPacketAnimation;
 import net.minecraft.world.WorldServer;
 
+import com.akashic.modern.server.level.ServerPlayerGameMode;
+import com.akashic.modern.server.level.PlayerTeleporter;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
@@ -178,5 +181,24 @@ public interface PlayerExt extends LivingEntityExt {
 
     default WorldServer serverLevel() {
         return (WorldServer) player().worldObj;
+    }
+
+    /** Só no servidor. Muda de mundo se for preciso. */
+    default void moveAndSync(WorldServer level, double x, double y, double z, float yaw, float pitch) {
+        PlayerTeleporter.teleport((EntityPlayerMP) player(), level, x, y, z, yaw, pitch);
+    }
+
+    /** Só no servidor. */
+    default ServerPlayerGameMode gameMode() {
+        return new ServerPlayerGameMode((EntityPlayerMP) player());
+    }
+
+    /** O método do 1.7.10 que muda isto só existe no cliente, então a mudança passa pelos dados salvos. */
+    default void setFlyingSpeed(float speed) {
+        NBTTagCompound tag = new NBTTagCompound();
+        player().capabilities.writeCapabilitiesToNBT(tag);
+        tag.getCompoundTag("abilities")
+            .setFloat("flySpeed", speed);
+        player().capabilities.readCapabilitiesFromNBT(tag);
     }
 }

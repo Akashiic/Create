@@ -60,6 +60,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
+import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.world.item.ItemStacks;
 public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<BlazeBurnerBlockEntity>, IWrenchable, SpecialBlockItemRequirement {
 
@@ -146,7 +147,7 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 					level.rand.nextFloat() * 0.4F + 0.8F);
 				if (level.isRemote)
 					return ItemInteractionResult.SUCCESS;
-				stack.hurtAndBreak(1, player, EntityLivingBase.getSlotForHand(hand));
+				stack.hurtAndBreak(1, player, LivingEntityExt.getSlotForHand(hand));
 				level.setBlockAndUpdate(pos, AllBlocks.LIT_BLAZE_BURNER.getDefaultState());
 				return ItemInteractionResult.SUCCESS;
 			}

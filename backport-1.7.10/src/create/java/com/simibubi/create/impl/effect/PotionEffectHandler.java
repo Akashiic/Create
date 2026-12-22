@@ -6,8 +6,8 @@ import com.simibubi.create.api.effect.OpenPipeEffectHandler;
 import com.simibubi.create.content.fluids.potion.PotionFluidHandler;
 
 import com.akashic.modern.core.component.DataComponents;
-import com.akashic.modern.world.effect.MobEffect;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
@@ -16,6 +16,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 
 import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.world.effect.MobEffectInstances;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PotionEffectHandler implements OpenPipeEffectHandler {
@@ -28,11 +29,11 @@ public class PotionEffectHandler implements OpenPipeEffectHandler {
 		List<EntityLivingBase> entities = level.getEntitiesOfClass(EntityLivingBase.class, area, EntityLivingBase::isAffectedByPotions);
 		for (EntityLivingBase entity : entities) {
 			contents.forEachEffect(effectInstance -> {
-				MobEffect effect = effectInstance.getEffect().value();
+				Potion effect = effectInstance.getEffect().value();
 				if (effect.isInstantenous()) {
 					effect.applyInstantenousEffect(null, null, entity, effectInstance.getAmplifier(), 0.5D);
 				} else {
-					entity.addEffect(new MobEffectInstance(effectInstance));
+					entity.addEffect(MobEffectInstances.of(effectInstance));
 				}
 			});
 		}

@@ -14,7 +14,7 @@ import com.akashic.modern.nbt.NbtUtils;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraft.world.GameRules;
+import com.akashic.modern.world.level.GameRules;
 import com.akashic.modern.world.level.block.AirBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -76,8 +76,8 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		if (!level.isRemote && destroyProgress != 0)
 			level.destroyBlockProgress(breakerId, breakingPos, -1);
 	}
@@ -141,8 +141,7 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
 		BlockHelper.destroyBlock(level, breakingPos, 1f, (stack) -> {
 			if (stack.isEmpty())
 				return;
-			if (!level.getGameRules()
-				.getBoolean(GameRules.RULE_DOBLOCKDROPS))
+			if (!GameRules.of(level).getBoolean(GameRules.RULE_DOBLOCKDROPS))
 				return;
 			if (level.restoringBlockSnapshots)
 				return;

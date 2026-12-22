@@ -103,8 +103,8 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 	}
 
 	@Override

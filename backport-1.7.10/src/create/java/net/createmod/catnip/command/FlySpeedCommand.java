@@ -10,7 +10,6 @@ import com.akashic.modern.commands.CommandSourceStack;
 import com.akashic.modern.commands.Commands;
 import com.akashic.modern.commands.arguments.EntityArgument;
 import com.akashic.modern.network.chat.Component;
-import com.akashic.modern.network.protocol.game.ClientboundPlayerAbilitiesPacket;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.PlayerCapabilities;
 
@@ -36,8 +35,8 @@ public class FlySpeedCommand {
 
 	private static int sendFlySpeedUpdate(CommandContext<CommandSourceStack> ctx, EntityPlayerMP player, float speed) {
 		PlayerCapabilities abilities = player.getAbilities();
-		abilities.setFlyingSpeed(speed);
-		player.connection.send(new ClientboundPlayerAbilitiesPacket(abilities));
+		player.setFlyingSpeed(speed);
+		player.onUpdateAbilities();
 		ctx.getSource().sendSuccess(() ->
 				Component.literal("[Catnip]: ").withStyle(EnumChatFormatting.YELLOW).append(Component.translatable("catnip.util.fly_speed_set.message", player.getName().copy(), speed).withStyle(EnumChatFormatting.WHITE)),
 			true

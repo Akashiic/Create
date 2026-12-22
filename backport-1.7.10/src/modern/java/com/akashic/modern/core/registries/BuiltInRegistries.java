@@ -16,6 +16,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.RegistryAliases;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.effect.MobEffectRegistry;
 import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
@@ -75,6 +76,7 @@ public final class BuiltInRegistries {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
+        private final RegistryAliases aliases = new RegistryAliases();
 
         Legacy(ResourceKey<Registry<T>> key, RegistryNamespaced registry) {
             this.key = key;
@@ -96,12 +98,21 @@ public final class BuiltInRegistries {
         @SuppressWarnings("unchecked")
         public T get(ResourceLocation name) {
             // O registro de blocos responde ar para nomes desconhecidos.
-            return containsKey(name) ? (T) registry.getObject(name.toString()) : null;
+            return containsKey(name) ? (T) registry.getObject(resolve(name).toString()) : null;
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return registry.containsKey(name.toString());
+            return registry.containsKey(resolve(name).toString());
+        }
+
+        private ResourceLocation resolve(ResourceLocation name) {
+            return aliases.resolve(name, n -> registry.containsKey(n.toString()));
+        }
+
+        @Override
+        public void addAlias(ResourceLocation from, ResourceLocation to) {
+            aliases.add(from, to);
         }
 
         @Override
@@ -143,6 +154,13 @@ public final class BuiltInRegistries {
         private static final ResourceLocation EMPTY = new ResourceLocation("empty");
         private static final String FLOWING = "flowing_";
 
+        private final RegistryAliases aliases = new RegistryAliases();
+
+        @Override
+        public void addAlias(ResourceLocation from, ResourceLocation to) {
+            aliases.add(from, to);
+        }
+
         @Override
         public ResourceKey<Registry<Fluid>> key() {
             return Registries.FLUID;
@@ -165,6 +183,10 @@ public final class BuiltInRegistries {
         @Override
         public Fluid get(ResourceLocation name) {
             if (name.equals(EMPTY)) return com.akashic.modern.world.level.material.Fluids.EMPTY;
+            return find(aliases.resolve(name, n -> find(n) != null));
+        }
+
+        private static Fluid find(ResourceLocation name) {
             Fluid found = FluidRegistry.getFluid(raw(name));
             String path = name.getResourcePath();
             if (found != null || !path.startsWith(FLOWING)) return found;
