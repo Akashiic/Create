@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiIngameMenu;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
@@ -20,6 +21,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.ScreenShotHelper;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.WorldType;
+
+import org.lwjgl.input.Mouse;
 
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.HudLayers;
@@ -37,6 +40,7 @@ import com.akashic.modern.neoforge.client.gui.VanillaGuiLayers;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.Style;
+import com.akashic.modern.world.ScreenTitles;
 import com.akashic.modern.world.SimpleMenuProvider;
 import com.akashic.modern.world.inventory.ChestMenu;
 import com.akashic.modern.world.inventory.DispenserMenu;
@@ -140,6 +144,7 @@ public class ScreenScene {
                     (id, inventory, player) -> new ChestMenu(MenuType.GENERIC_9x3, id, inventory, CHEST, 3),
                     Component.literal("Baú de teste")));
         }
+        if (tick == 105) hover(mc, 176, 168, 80, 36);
         if (tick == 110) shot("bau");
         // Clique normal nas maçãs, solta no quinto espaço, e manda a engrenagem para o inventário com Shift.
         if (tick == 111) click(mc, 0, 0, 0);
@@ -166,8 +171,24 @@ public class ScreenScene {
             System.out.println("CREATEDEV nível de comandos 2: " + mc.thePlayer.hasPermissions(2));
             System.out.println("CREATEDEV menu do servidor depois de fechar: " + server().openContainer);
         }
-        if (tick == 160) FMLCommonHandler.instance()
+        if (tick == 156) {
+            ScreenTitles.send(server(), new ScreenTitles.Times(5, 40, 5));
+            ScreenTitles.send(server(), new ScreenTitles.Subtitle(Component.literal("Subtítulo menor").withStyle(EnumChatFormatting.GRAY)));
+            ScreenTitles.send(server(), new ScreenTitles.Title(Component.literal("Título grande")));
+        }
+        if (tick == 175) shot("titulo");
+        if (tick == 215) shot("titulo-sumiu");
+        if (tick == 220) FMLCommonHandler.instance()
             .exitJava(0, false);
+    }
+
+    /** Leva o mouse até um ponto de uma janela centralizada, para a dica do item aparecer. */
+    private static void hover(Minecraft mc, int width, int height, int x, int y) {
+        ScaledResolution size = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+        int left = (size.getScaledWidth() - width) / 2 + x + 8;
+        int top = (size.getScaledHeight() - height) / 2 + y + 8;
+        // No lwjgl3ify a altura aqui é contada de cima para baixo, ao contrário do Mouse.getY.
+        Mouse.setCursorPosition(left * size.getScaleFactor(), top * size.getScaleFactor());
     }
 
     private static void click(Minecraft mc, int slot, int button, int mode) {

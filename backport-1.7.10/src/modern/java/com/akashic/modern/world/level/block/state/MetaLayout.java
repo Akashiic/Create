@@ -65,10 +65,17 @@ final class MetaLayout implements VanillaStates.Adapter {
     private final List<List<Property<?>>> properties = new ArrayList<>();
     /** Bits que não pertencem a nenhuma propriedade, como o tipo da madeira. */
     private int hidden = METAS - 1;
+    private int groupSize = METAS;
 
     /** @param defaultMeta metadata do estado que o jogo moderno usa como padrão */
     MetaLayout(int defaultMeta) {
         this.defaultMeta = defaultMeta;
+    }
+
+    /** Para o tipo do bloco que é uma faixa de metadatas, e não alguns bits: gravar nunca sai da faixa. */
+    MetaLayout inGroupsOf(int size) {
+        groupSize = size;
+        return this;
     }
 
     private MetaLayout add(int mask, Field field) {
@@ -228,7 +235,7 @@ final class MetaLayout implements VanillaStates.Adapter {
     private int find(int meta, Map<Field, Object> wanted, boolean all) {
         int best = meta, bestScore = 0;
         for (int m = 0; m < METAS; m++) {
-            if (((m ^ meta) & hidden) != 0) continue;
+            if (((m ^ meta) & hidden) != 0 || m / groupSize != meta / groupSize) continue;
             int hits = 0, kept = 0;
             boolean missed = false, turned = false;
             for (Field f : fields) {

@@ -35,7 +35,10 @@ import com.akashic.modern.neoforge.capabilities.EntityCapability;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
+import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.tags.FluidTags;
+import com.akashic.modern.world.level.material.FluidState;
+import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
@@ -777,6 +780,16 @@ public interface EntityExt extends IAttachmentHolder {
     default boolean isEyeInFluid(TagKey<Fluid> fluid) {
         if (fluid == FluidTags.WATER) return entity().isInsideOfMaterial(Material.water);
         return fluid == FluidTags.LAVA && entity().isInsideOfMaterial(Material.lava);
+    }
+
+    /** O fluido em que os olhos estão, ou o vazio. */
+    default FluidType getEyeInFluidType() {
+        Entity entity = entity();
+        double y = entity.posY + entity.getEyeHeight();
+        BlockPos pos = BlockPos.containing(entity.posX, y, entity.posZ);
+        FluidState state = entity.worldObj.getFluidState(pos);
+        return !state.isEmpty() && y < pos.getY() + state.getHeight(entity.worldObj, pos) ? state.getFluidType()
+            : Fluids.EMPTY.getFluidType();
     }
 
     // Nome

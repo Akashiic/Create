@@ -1091,7 +1091,6 @@ public abstract class Contraption {
 						.execute(() -> {
 							serverWorld.getPoiManager()
 								.add(add, poiType);
-							DebugPackets.sendPoiAddedPacket(serverWorld, add);
 						});
 				});
 

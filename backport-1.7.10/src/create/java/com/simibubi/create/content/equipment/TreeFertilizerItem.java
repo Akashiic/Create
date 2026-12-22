@@ -10,7 +10,7 @@ import net.minecraft.item.Item;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
-import com.akashic.modern.world.level.block.BonemealableBlock;
+import net.minecraft.block.IGrowable;
 import com.akashic.modern.world.level.block.MangrovePropaguleBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
@@ -28,7 +28,7 @@ public class TreeFertilizerItem extends ModernItem {
 		BlockState state = context.getLevel()
 			.getBlockState(context.getClickedPos());
 		Block block = state.getBlock();
-		if (block instanceof BonemealableBlock bonemealableBlock && state.is(BlockTags.SAPLINGS)) {
+		if (block instanceof IGrowable bonemealableBlock && state.is(BlockTags.SAPLINGS)) {
 
 			if (state.getOptionalValue(MangrovePropaguleBlock.HANGING)
 				.orElse(false))

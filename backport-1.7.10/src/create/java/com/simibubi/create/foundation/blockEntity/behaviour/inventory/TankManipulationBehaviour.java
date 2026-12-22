@@ -8,7 +8,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import com.google.common.base.Predicates;
+import com.akashic.modern.util.Predicates;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;

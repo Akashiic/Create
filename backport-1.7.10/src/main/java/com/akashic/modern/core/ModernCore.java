@@ -35,6 +35,8 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ResourceLocationMixin",
                 "ext.FluidMixin",
                 "ext.ItemMixin",
+                "ext.PotionEntityMixin",
+                "ext.SignMixin",
                 "ext.DamageSourceMixin",
                 "ext.FishingHookMixin",
                 "ext.FireballMixin",
@@ -77,7 +79,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "event.GameModeMixin",
                 "event.ServerConnectionMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("ext.TextureManagerMixin", "client.RenderItemMixin", "client.TextureAtlasSpriteMixin", "ext.ParticleEngineMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "client.SoundManagerMixin", "client.SoundHandlerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "ext.GameModeMixin"));
+            .isClient()) mixins.addAll(List.of("client.SoundManagerMixin", "client.SoundHandlerMixin", "ext.ParticleEngineMixin", "ext.TextureManagerMixin", "client.RenderItemMixin", "client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "ext.GameModeMixin"));
         return mixins;
     }
 

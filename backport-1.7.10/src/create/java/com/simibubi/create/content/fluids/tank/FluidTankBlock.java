@@ -53,6 +53,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.common.util.DeferredSoundType;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class FluidTankBlock extends ModernBlock implements IWrenchable, IBE<FluidTankBlockEntity> {
@@ -101,7 +102,7 @@ public class FluidTankBlock extends ModernBlock implements IWrenchable, IBE<Flui
 		// in com.akashic.modern.neoforge.common.CommonHooks#onPlaceItemIntoWorld from doing anything
 		BlockState newState = world.getBlockState(pos);
 		if (state != newState && newState.getBlock() == this) {
-			world.markAndNotifyBlock(pos, world.getChunkAt(pos), oldState, newState, UPDATE_ALL_IMMEDIATE, 512);
+			world.markAndNotifyBlock(pos, world.getChunkAt(pos), oldState, newState, LevelExt.UPDATE_ALL_IMMEDIATE, 512);
 		}
 	}
 

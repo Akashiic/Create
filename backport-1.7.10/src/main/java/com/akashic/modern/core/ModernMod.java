@@ -8,6 +8,7 @@ import org.apache.logging.log4j.Logger;
 import com.akashic.modern.client.ModernClient;
 import com.akashic.modern.client.assets.ModernSounds;
 import com.akashic.modern.client.gui.GuiHooks;
+import com.akashic.modern.compat.nei.NeiTooltips;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.internal.CommonModLoader;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
@@ -21,6 +22,7 @@ import com.akashic.modern.world.level.block.ModernBlock;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -107,6 +109,7 @@ public class ModernMod {
     public void complete(FMLLoadCompleteEvent event) {
         ServerData.load();
         CommonModLoader.complete();
+        if (event.getSide() == Side.CLIENT && Loader.isModLoaded("NotEnoughItems")) NeiTooltips.init();
     }
 
     @Mod.EventHandler

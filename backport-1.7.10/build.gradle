@@ -129,8 +129,6 @@ processResources {
 jar {
     from({ configurations.embedded.collect { zipTree(it) } }) {
         exclude 'META-INF/**'
-        // Da DataFixerUpper só interessam os codecs; o conversor de mundos antigos não é usado.
-        exclude 'com/mojang/datafixers/schemas/**'
     }
     from('../LICENSE.md') { rename { 'LICENSE-Create.md' } }
     from('licencas') { into 'licencas' }

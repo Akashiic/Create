@@ -266,12 +266,12 @@ public class VecHelper {
 				float f1 = -(walkDist_modified + f * partialTicks);
 				float f2 = Mth.lerp(partialTicks, playerEntity.oBob, playerEntity.bob);
 				Quaternionf q2 =
-					com.mojang.math.Axis.XP.rotationDegrees(Math.abs(Mth.cos(f1 * (float) Math.PI - 0.2F) * f2) * 5.0F);
+					com.akashic.modern.math.Axis.XP.rotationDegrees(Math.abs(Mth.cos(f1 * (float) Math.PI - 0.2F) * f2) * 5.0F);
 				q2.conjugate();
 				result3f.rotate(q2);
 
 				Quaternionf q1 =
-					com.mojang.math.Axis.ZP.rotationDegrees(Mth.sin(f1 * (float) Math.PI) * f2 * 3.0F);
+					com.akashic.modern.math.Axis.ZP.rotationDegrees(Mth.sin(f1 * (float) Math.PI) * f2 * 3.0F);
 				q1.conjugate();
 				result3f.rotate(q1);
 

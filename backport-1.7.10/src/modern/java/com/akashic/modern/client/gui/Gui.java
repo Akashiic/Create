@@ -36,6 +36,22 @@ public class Gui {
         hud().func_110326_a(text.getLegacy(), animateColor);
     }
 
+    public void setTimes(int fadeIn, int stay, int fadeOut) {
+        Titles.INSTANCE.setTimes(fadeIn, stay, fadeOut);
+    }
+
+    public void setSubtitle(Component text) {
+        Titles.INSTANCE.setSubtitle(text);
+    }
+
+    public void setTitle(Component text) {
+        Titles.INSTANCE.setTitle(text);
+    }
+
+    public void clear() {
+        Titles.INSTANCE.clear();
+    }
+
     /** Quanto falta para sumir o nome do item escolhido, em ticks. */
     public int getToolHighlightTimer() {
         return hud().modern$getToolHighlightTimer();

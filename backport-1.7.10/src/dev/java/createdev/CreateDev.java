@@ -39,18 +39,18 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ClientScene());
-        if (Boolean.getBoolean("createdev.sounds") && event.getSide()
-            .isClient()) FMLCommonHandler.instance()
-                .bus()
-                .register(new SoundScene());
-        if (Boolean.getBoolean("createdev.particles") && event.getSide()
-            .isClient()) FMLCommonHandler.instance()
-                .bus()
-                .register(new ParticleScene());
         if (Boolean.getBoolean("createdev.screens") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ScreenScene());
+        if (Boolean.getBoolean("createdev.particles") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ParticleScene());
+        if (Boolean.getBoolean("createdev.sounds") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new SoundScene());
     }
 
     @Mod.EventHandler
