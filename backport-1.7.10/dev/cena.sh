@@ -1,7 +1,8 @@
 #!/bin/bash
 # Monta uma cena no cliente de teste, fotografa e mostra o que deu errado. Rode antes: ./gradlew assemble reobfDevJar
 # CENA escolhe outra cena: particles (painel com todas as partículas), riding (montar, andar, sair e voltar ao mundo),
-# parrot (o papagaio do Ponder; com -Dcreatedev.modernJar=<jar 1.21.1> não precisa baixar as texturas).
+# parrot (o papagaio do Ponder; com -Dcreatedev.modernJar=<jar 1.21.1> não precisa baixar as texturas),
+# pose (os braços de quem mira com as duas mãos e o rastro do teleporte).
 # Uso: [CENA=particles] dev/cena.sh [-Dcreatedev.blocks=shaft,cogwheel...] [outras opções da JVM]
 # Fotos: $CREATE_DEV/cliente/game/screenshots; registro: $CREATE_DEV/cliente/run.log
 . "$(dirname "$0")/comum.sh"

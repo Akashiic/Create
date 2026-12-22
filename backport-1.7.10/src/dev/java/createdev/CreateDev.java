@@ -19,6 +19,7 @@ public class CreateDev {
         ProvaFluidos.registrar();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
         if (Boolean.getBoolean("createdev.rails")) RailCheck.register();
+        if (Boolean.getBoolean("createdev.pose")) PoseScene.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
     }
@@ -57,6 +58,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ParrotScene());
+        if (Boolean.getBoolean("createdev.pose") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new PoseScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
