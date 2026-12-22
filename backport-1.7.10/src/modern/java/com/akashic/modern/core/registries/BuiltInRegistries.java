@@ -26,6 +26,7 @@ import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.effect.MobEffectRegistry;
 import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
 import com.akashic.modern.world.item.alchemy.Potion;
+import com.akashic.modern.world.level.levelgen.feature.Feature;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.material.FlowingTwin;
 
@@ -60,6 +61,7 @@ public final class BuiltInRegistries {
 
     public static final Registry<net.minecraft.potion.Potion> MOB_EFFECT = register(new MobEffectRegistry());
     public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
+    public static final Registry<Feature<?>> FEATURE = get(Registries.FEATURE);
 
     private BuiltInRegistries() {}
 
