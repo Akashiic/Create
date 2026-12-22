@@ -101,7 +101,8 @@ public final class Flattening {
         }
         for (Target t : blockTargets(name.getResourcePath())) {
             Block block = findBlock(t.id);
-            if (block != null) return BlockState.of(block, t.meta);
+            // Sem metadata na tabela, vale o estado que o jogo moderno usa como padrão.
+            if (block != null) return t.hi == Integer.MAX_VALUE ? block.defaultBlockState() : BlockState.of(block, t.meta);
         }
         return null;
     }
