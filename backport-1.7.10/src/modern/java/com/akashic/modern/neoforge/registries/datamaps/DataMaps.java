@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.akashic.modern.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import com.akashic.modern.neoforged.fml.ModLoader;
 import com.akashic.modern.resources.ResourceKey;
 
@@ -18,7 +19,10 @@ public final class DataMaps {
 
     /** Pergunta aos mods quais tabelas existem. */
     public static void init() {
-        ModLoader.postEvent(new RegisterDataMapTypesEvent());
+        RegisterDataMapTypesEvent event = new RegisterDataMapTypesEvent();
+        NeoForgeDataMaps.register(event);
+        ModLoader.postEvent(event);
+        NeoForgeDataMaps.useInFurnaces();
     }
 
     static void register(DataMapType<?, ?> type) {

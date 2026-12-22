@@ -1,54 +1,20 @@
 package com.akashic.modern.server.packs.resources;
 
-import java.io.ByteArrayInputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 import net.minecraft.util.ResourceLocation;
 
-import com.akashic.modern.server.packs.DataFiles;
-
-/** Arquivos do jogo e dos mods, pelo nome. */
+/** Arquivos dos recursos, no cliente, ou dos dados, no servidor. */
 public interface ResourceManager {
 
-    /** Os arquivos de {@code data}. Só os JSON, que são os que o Create lê por aqui. */
-    ResourceManager DATA = new ResourceManager() {
+    /** O arquivo que vale, que é o do pacote de cima. */
+    Optional<Resource> getResource(ResourceLocation location);
 
-        @Override
-        public Optional<Resource> getResource(ResourceLocation name) {
-            String path = name.getResourcePath();
-            int slash = path.indexOf('/');
-            if (slash < 0) return Optional.empty();
-            return Optional.ofNullable(listResources(path.substring(0, slash), name::equals).get(name));
-        }
+    /** Todos os arquivos com este nome, do pacote de baixo ao de cima. */
+    List<Resource> getResourceStack(ResourceLocation location);
 
-        @Override
-        public Map<ResourceLocation, Resource> listResources(String folder, Predicate<ResourceLocation> filter) {
-            Map<ResourceLocation, Resource> found = new LinkedHashMap<>();
-            for (DataFiles.DataFile file : DataFiles.top(folder)) {
-                ResourceLocation name = new ResourceLocation(
-                    file.name()
-                        .getResourceDomain(),
-                    folder + "/"
-                        + file.name()
-                            .getResourcePath()
-                        + ".json");
-                if (filter.test(name)) found.put(
-                    name,
-                    () -> new ByteArrayInputStream(
-                        file.json()
-                            .toString()
-                            .getBytes(StandardCharsets.UTF_8)));
-            }
-            return found;
-        }
-    };
-
-    Optional<Resource> getResource(ResourceLocation name);
-
-    /** @param folder pasta dentro de cada domínio, com tudo o que há abaixo dela */
-    Map<ResourceLocation, Resource> listResources(String folder, Predicate<ResourceLocation> filter);
+    Map<ResourceLocation, Resource> listResources(String path, Predicate<ResourceLocation> filter);
 }
