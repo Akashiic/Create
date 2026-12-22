@@ -2,9 +2,10 @@ package com.akashic.modern.world.level.block.state;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 import net.minecraft.block.Block;
 import net.minecraft.util.AxisAlignedBB;
@@ -19,8 +20,9 @@ import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 /**
- * Leitura de blocos que não são do port (do jogo ou de outros mods) como estados com propriedades. Sem um
- * {@link Adapter} registrado, o bloco simplesmente não tem propriedades.
+ * Leitura de blocos que não são do port (do jogo ou de outros mods) como estados com propriedades. Vale o
+ * {@link Adapter} registrado para o bloco; na falta dele, o {@link VanillaLayouts} da classe do bloco. Sem nenhum dos
+ * dois, o bloco simplesmente não tem propriedades.
  */
 public final class VanillaStates {
 
@@ -29,10 +31,35 @@ public final class VanillaStates {
 
         Collection<Property<?>> properties(BlockState state);
 
+        /** Metadata do estado que o jogo moderno usa como padrão. */
+        default int defaultMeta() {
+            return 0;
+        }
+
+        /** Se a propriedade existe em algum metadata do bloco, mesmo que não neste. */
+        default boolean knows(BlockState state, Property<?> property) {
+            return properties(state).contains(property);
+        }
+
         Object read(BlockState state, Property<?> property);
 
         /** Metadata com o valor trocado. */
         int write(BlockState state, Property<?> property, Object value);
+
+        /** O estado com o valor trocado, que pode ser de outro bloco. */
+        default BlockState with(BlockState state, Property<?> property, Object value) {
+            return BlockState.of(state.getBlock(), write(state, property, value));
+        }
+
+        /** Troca vários valores de uma vez. O que o 1.7.10 não tem como guardar fica de fora. */
+        default BlockState withNamed(BlockState state, Function<Property<?>, Object> values) {
+            BlockState result = state;
+            for (Property<?> property : List.copyOf(properties(state))) {
+                Object value = values.apply(property);
+                if (value != null) result = with(result, property, value);
+            }
+            return result;
+        }
 
         default BlockState rotate(BlockState state, Rotation rotation) {
             return state;
@@ -43,7 +70,26 @@ public final class VanillaStates {
         }
     }
 
-    private static final Map<Block, Adapter> ADAPTERS = new IdentityHashMap<>();
+    /** Para os blocos sem propriedades. */
+    private static final Adapter NONE = new Adapter() {
+
+        @Override
+        public Collection<Property<?>> properties(BlockState state) {
+            return List.of();
+        }
+
+        @Override
+        public Object read(BlockState state, Property<?> property) {
+            throw missing(state, property);
+        }
+
+        @Override
+        public int write(BlockState state, Property<?> property, Object value) {
+            return state.getMeta();
+        }
+    };
+
+    private static final Map<Block, Adapter> ADAPTERS = new ConcurrentHashMap<>();
 
     private VanillaStates() {}
 
@@ -51,9 +97,28 @@ public final class VanillaStates {
         ADAPTERS.put(block, adapter);
     }
 
+    private static Adapter adapter(Block block) {
+        return ADAPTERS.computeIfAbsent(block, b -> {
+            Adapter known = VanillaLayouts.of(b);
+            return known != null ? known : NONE;
+        });
+    }
+
+    /** O estado com que o jogo moderno criaria este bloco. */
+    public static BlockState defaultState(Block block) {
+        return BlockState.of(block, adapter(block).defaultMeta());
+    }
+
+    /**
+     * Troca de uma vez os valores que {@code values} der para as propriedades do bloco; {@code null} deixa como está. É
+     * o jeito de montar um estado lido de arquivo, porque no 1.7.10 uma propriedade pode só existir junto de outra.
+     */
+    public static BlockState withNamed(BlockState state, Function<Property<?>, Object> values) {
+        return adapter(state.getBlock()).withNamed(state, values);
+    }
+
     static Collection<Property<?>> properties(BlockState state) {
-        Adapter adapter = ADAPTERS.get(state.getBlock());
-        return adapter == null ? List.of() : adapter.properties(state);
+        return adapter(state.getBlock()).properties(state);
     }
 
     static boolean has(BlockState state, Property<?> property) {
@@ -63,12 +128,13 @@ public final class VanillaStates {
     @SuppressWarnings("unchecked")
     static <T extends Comparable<T>> T read(BlockState state, Property<T> property) {
         if (!has(state, property)) throw missing(state, property);
-        return (T) ADAPTERS.get(state.getBlock()).read(state, property);
+        return (T) adapter(state.getBlock()).read(state, property);
     }
 
     static BlockState write(BlockState state, Property<?> property, Object value) {
-        if (!has(state, property)) throw missing(state, property);
-        return BlockState.of(state.getBlock(), ADAPTERS.get(state.getBlock()).write(state, property, value));
+        Adapter adapter = adapter(state.getBlock());
+        if (!adapter.knows(state, property)) throw missing(state, property);
+        return adapter.with(state, property, value);
     }
 
     private static IllegalArgumentException missing(BlockState state, Property<?> property) {
@@ -76,13 +142,11 @@ public final class VanillaStates {
     }
 
     static BlockState rotate(BlockState state, Rotation rotation) {
-        Adapter adapter = ADAPTERS.get(state.getBlock());
-        return adapter == null ? state : adapter.rotate(state, rotation);
+        return adapter(state.getBlock()).rotate(state, rotation);
     }
 
     static BlockState mirror(BlockState state, Mirror mirror) {
-        Adapter adapter = ADAPTERS.get(state.getBlock());
-        return adapter == null ? state : adapter.mirror(state, mirror);
+        return adapter(state.getBlock()).mirror(state, mirror);
     }
 
     static VoxelShape shape(BlockState state, IBlockAccess level, BlockPos pos) {
