@@ -276,7 +276,9 @@ public final class BlockState implements StateHolder<Block, BlockState> {
 
     public RenderShape getRenderShape() {
         if (block instanceof ModernBlock m) return m.getRenderShape(this);
-        return block.getRenderType() == -1 ? RenderShape.INVISIBLE : RenderShape.MODEL;
+        // O líquido não tem modelo: é desenhado à parte, pelo FluidState.
+        return block.getRenderType() == -1 || !getFluidState().isEmpty() ? RenderShape.INVISIBLE
+            : RenderShape.MODEL;
     }
 
     public SoundType getSoundType() {
