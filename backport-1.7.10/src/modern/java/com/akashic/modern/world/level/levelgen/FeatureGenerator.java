@@ -43,20 +43,32 @@ import cpw.mods.fml.common.registry.GameRegistry;
  * <p>
  * No jogo moderno um chunk decorado pode escrever nos oito vizinhos, que já têm terreno. No 1.7.10 eles podem nem
  * existir, e encostar neles os criaria em cadeia. Aqui os sorteios dependem só da semente e do chunk de origem, então
- * dá para repeti-los: o pedaço que um chunk põe no vizinho é escrito quando o segundo dos dois fica pronto. O resultado
- * não depende da ordem em que o jogador explora.
+ * dá para repeti-los: o pedaço que um chunk põe no vizinho é escrito quando o segundo dos dois fica pronto. O lugar e a
+ * forma de tudo não dependem da ordem em que o jogador explora.
  */
 public final class FeatureGenerator implements IWorldGenerator {
 
     /** Marca, no chunk salvo, que ele já passou por aqui. Chunks de antes do mod não têm a marca e não são mexidos. */
     private static final String DONE = "create:features";
 
-    /** Alto, para rodar depois de quem troca a pedra do fundo por deepslate, como o Et Futurum. */
-    private static final int WEIGHT = 1000;
+    /**
+     * O último. O Et Futurum troca a pedra do fundo por deepslate com este mesmo peso, e o minério tem de ver a pedra já
+     * trocada. O desempate está em {@link #hashCode}.
+     */
+    private static final int WEIGHT = Integer.MAX_VALUE;
 
     private final Map<Chunk, Boolean> done = Collections.synchronizedMap(new WeakHashMap<>());
 
     private FeatureGenerator() {}
+
+    /**
+     * O Forge guarda os geradores num HashSet e os ordena só pelo peso, então entre pesos iguais vale a ordem do
+     * HashSet. Com estes bits ligados este objeto fica sempre no fim dela.
+     */
+    @Override
+    public int hashCode() {
+        return 0xFFFF;
+    }
 
     /** Chame uma vez, depois que todos os mods registraram blocos. */
     public static void install() {
