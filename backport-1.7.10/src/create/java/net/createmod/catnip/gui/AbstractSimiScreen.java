@@ -8,7 +8,6 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
 import net.createmod.catnip.theme.Color;
-import net.createmod.ponder.mixin.client.accessor.ScreenAccessor;
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.components.AbstractWidget;
 import com.akashic.modern.client.gui.components.Renderable;
@@ -17,8 +16,9 @@ import com.akashic.modern.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
-public abstract class AbstractSimiScreen extends GuiScreen {
+public abstract class AbstractSimiScreen extends ModernScreen {
 
 	protected static final Color BACKGROUND_COLOR = new Color(0x50_101010, true);
 
@@ -164,7 +164,7 @@ public abstract class AbstractSimiScreen extends GuiScreen {
 	}
 
 	protected List<Renderable> getRenderables() {
-		return ((ScreenAccessor) this).catnip$getRenderables();
+		return this.renderables;
 	}
 
 	@Override

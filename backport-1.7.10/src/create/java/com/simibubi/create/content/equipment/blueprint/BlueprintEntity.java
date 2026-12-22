@@ -69,6 +69,7 @@ import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
+import com.akashic.modern.world.inventory.ModernMenu;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.BlockLogic;
 
@@ -465,7 +466,7 @@ public class BlueprintEntity extends EntityHanging
 
 	static class BlueprintCraftingInventory extends TransientCraftingContainer {
 
-		private static final Container dummyContainer = new Container(null, -1) {
+		private static final Container dummyContainer = new ModernMenu(null, -1) {
 			public boolean stillValid(EntityPlayer playerIn) {
 				return false;
 			}

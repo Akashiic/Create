@@ -27,13 +27,14 @@ import com.akashic.modern.client.gui.components.Button;
 import com.akashic.modern.client.gui.components.Tooltip;
 import com.akashic.modern.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.GuiScreen;
-import com.akashic.modern.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.GuiMainMenu;
 import com.akashic.modern.client.renderer.CubeMap;
 import com.akashic.modern.client.renderer.PanoramaRenderer;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
 public class CreateMainMenuScreen extends AbstractSimiScreen {
 
@@ -70,10 +71,10 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 	public CreateMainMenuScreen(GuiScreen parent) {
 		this.parent = parent;
 		returnOnClose = true;
-		if (parent instanceof TitleScreen)
-			vanillaPanorama = GuiScreen.PANORAMA;
+		if (parent instanceof GuiMainMenu)
+			vanillaPanorama = ModernScreen.PANORAMA;
 		else
-			vanillaPanorama = new PanoramaRenderer(TitleScreen.CUBE_MAP);
+			vanillaPanorama = new PanoramaRenderer(GuiMainMenu.CUBE_MAP);
 	}
 
 	@Override
@@ -89,7 +90,7 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		float alpha = Mth.clamp(f, 0.0F, 1.0F);
 		float elapsedPartials = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
 
-		if (parent instanceof TitleScreen) {
+		if (parent instanceof GuiMainMenu) {
 			if (alpha < 1)
 				vanillaPanorama.render(graphics, this.width, this.height, 1, elapsedPartials);
 			PANORAMA.render(graphics, this.width, this.height, 1, elapsedPartials);
@@ -170,7 +171,7 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		gettingStarted = Button.builder(CreateLang.translateDirect("menu.ponder_index"), $ -> linkTo(new PonderTagIndexScreen()))
 			.bounds(center + 2, yStart + 48 + -16, bShortWidth, bHeight)
 			.build();
-		gettingStarted.active = !(parent instanceof TitleScreen);
+		gettingStarted.active = !(parent instanceof GuiMainMenu);
 		addRenderableWidget(gettingStarted);
 
 		addRenderableWidget(new PlatformIconButton(center - 100, yStart + 48 + -16, bShortWidth / 2, bHeight,
@@ -195,7 +196,7 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		super.renderWindowForeground(graphics, mouseX, mouseY, partialTicks);
 		renderables.forEach(w -> w.render(graphics, mouseX, mouseY, partialTicks));
 
-		if (parent instanceof TitleScreen) {
+		if (parent instanceof GuiMainMenu) {
 			if (mouseX < gettingStarted.getX() || mouseX > gettingStarted.getX() + 98)
 				return;
 			if (mouseY < gettingStarted.getY() || mouseY > gettingStarted.getY() + 20)

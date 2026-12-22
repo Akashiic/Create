@@ -11,7 +11,10 @@ import java.util.function.ToIntFunction;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.particle.EffectRenderer;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -22,6 +25,7 @@ import net.minecraft.network.play.server.S29PacketSoundEffect;
 import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -29,6 +33,9 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.ForgeEventFactory;
 
+import com.akashic.modern.client.color.block.BlockColors;
+import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.client.particle.BlockDestroyEffects;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.ext.LevelExt;
@@ -38,9 +45,12 @@ import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition;
+import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.material.FluidState;
@@ -57,6 +67,9 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Bloco com a interface do jogo moderno sobre o {@link Block} do 1.7.10. As subclasses sobrescrevem os métodos que
@@ -96,8 +109,7 @@ public class ModernBlock extends Block {
         // O 1.7.10 multiplica a resistência por 3 ao gravar e divide por 5 ao usar; aqui guarda-se o valor moderno.
         blockResistance = properties.explosionResistance * 5;
         slipperiness = properties.friction;
-        if (properties.sound != null) stepSound = properties.sound;
-        if (properties.randomTicks) setTickRandomly(true);
+        if (properties.sound != null) stepSound = properties.sound.legacy();
         useNeighborBrightness = false;
     }
 
@@ -111,6 +123,11 @@ public class ModernBlock extends Block {
                 .stream()
                 .allMatch(BlockState::isSolidRender);
         opaque = solid;
+        // O jogo conta por bloco quantos sorteiam tique; os estados que não sorteiam são pulados em updateTick.
+        setTickRandomly(
+            stateDefinition.getPossibleStates()
+                .stream()
+                .anyMatch(this::isRandomlyTicking));
         lightOpacity = defaultState.getLightBlock() >= 15 ? 255 : defaultState.getLightBlock();
     }
 
@@ -220,6 +237,17 @@ public class ModernBlock extends Block {
 
     public void randomTick(BlockState state, WorldServer level, BlockPos pos, Random random) {
         tick(state, level, pos, random);
+    }
+
+    public boolean isRandomlyTicking(BlockState state) {
+        return properties.randomTicks;
+    }
+
+    /** Este bloco com as propriedades que os dois têm em comum. */
+    public final BlockState withPropertiesOf(BlockState state) {
+        BlockState own = defaultBlockState();
+        for (Property<?> property : state.getProperties()) if (own.hasProperty(property)) own = own.copyFrom(state, property);
+        return own;
     }
 
     public void animateTick(BlockState state, World level, BlockPos pos, Random random) {}
@@ -333,8 +361,8 @@ public class ModernBlock extends Block {
         return RenderShape.MODEL;
     }
 
-    public SoundType getSoundType(BlockState state, World level, BlockPos pos, Entity entity) {
-        return stepSound;
+    public com.akashic.modern.world.level.block.SoundType getSoundType(BlockState state, World level, BlockPos pos, Entity entity) {
+        return properties.sound;
     }
 
     public float getFriction(BlockState state, World level, BlockPos pos, Entity entity) {
@@ -513,8 +541,9 @@ public class ModernBlock extends Block {
         BlockState state = level.getBlockState(pos);
         // O 1.7.10 usa o mesmo método para tique agendado e aleatório; quem distingue é o mixin de WorldServer.
         if (!(level instanceof WorldServer server)) return;
-        if (RandomTicks.active()) randomTick(state, server, pos, random);
-        else tick(state, server, pos, random);
+        if (RandomTicks.active()) {
+            if (isRandomlyTicking(state)) randomTick(state, server, pos, random);
+        } else tick(state, server, pos, random);
     }
 
     @Override
@@ -746,9 +775,36 @@ public class ModernBlock extends Block {
     }
 
     @Override
+    public final boolean canCreatureSpawn(EnumCreatureType category, IBlockAccess level, int x, int y, int z) {
+        // O 1.7.10 pergunta só pela categoria da criatura.
+        BlockPos pos = new BlockPos(x, y, z);
+        return isValidSpawn(level.getBlockState(pos), level, pos, null);
+    }
+
+    /** @param type nulo quando a pergunta vem do jogo, que não diz qual criatura quer nascer */
+    public boolean isValidSpawn(BlockState state, IBlockAccess level, BlockPos pos, EntityType<?> type) {
+        return properties.validSpawn.test(state, level, pos, type);
+    }
+
+    @Override
     public boolean isNormalCube(IBlockAccess level, int x, int y, int z) {
         BlockPos pos = new BlockPos(x, y, z);
         return properties.redstoneConductor.test(level.getBlockState(pos), level, pos);
+    }
+
+    public boolean isSuffocating(BlockState state, IBlockAccess level, BlockPos pos) {
+        return properties.suffocating.test(state, level, pos);
+    }
+
+    @Override
+    public final boolean isAir(IBlockAccess level, int x, int y, int z) {
+        return properties.air;
+    }
+
+    /** O jogo só faz esta pergunta para sufocar quem está dentro do bloco e para cobrir a tela dele. */
+    @Override
+    public boolean isNormalCube() {
+        return solid;
     }
 
     @Override
@@ -839,6 +895,45 @@ public class ModernBlock extends Block {
         return getFireSpreadSpeed(level.getBlockState(pos), level, pos, Direction.of(side));
     }
 
+    // Desenho
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final IIcon getIcon(int side, int meta) {
+        return ModelManager.INSTANCE.getModel(BlockState.of(this, meta))
+            .getParticleIcon();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final void registerBlockIcons(IIconRegister register) {}
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final int getRenderColor(int meta) {
+        return BlockColors.INSTANCE.getColor(BlockState.of(this, meta), null, null, 0) & 0xFFFFFF;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final int colorMultiplier(IBlockAccess level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return BlockColors.INSTANCE.getColor(level.getBlockState(pos), level, pos, 0) & 0xFFFFFF;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final boolean addHitEffects(World level, MovingObjectPosition target, EffectRenderer manager) {
+        return BlockDestroyEffects.hit(level.getBlockState(BlockPos.of(target)), level, target, manager);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final boolean addDestroyEffects(World level, int x, int y, int z, int meta, EffectRenderer manager) {
+        BlockDestroyEffects.destroy(BlockState.of(this, meta), level, new BlockPos(x, y, z), manager);
+        return true;
+    }
+
     // Ferramentas. No jogo moderno são tags, e um bloco pode aceitar mais de uma.
 
     private static TagKey<Block> toolTag(String tool) {
@@ -923,6 +1018,12 @@ public class ModernBlock extends Block {
     }
 
     @FunctionalInterface
+    public interface StateArgumentPredicate<A> {
+
+        boolean test(BlockState state, IBlockAccess level, BlockPos pos, A argument);
+    }
+
+    @FunctionalInterface
     public interface StatePredicate {
 
         boolean test(BlockState state, IBlockAccess level, BlockPos pos);
@@ -933,7 +1034,7 @@ public class ModernBlock extends Block {
 
         Material material;
         MapColor mapColor;
-        Block.SoundType sound = Block.soundTypeStone;
+        com.akashic.modern.world.level.block.SoundType sound = com.akashic.modern.world.level.block.SoundType.STONE;
         float destroyTime;
         float explosionResistance;
         float friction = 0.6F;
@@ -948,6 +1049,11 @@ public class ModernBlock extends Block {
         PushReaction pushReaction = PushReaction.NORMAL;
         ToIntFunction<BlockState> lightEmission = s -> 0;
         StatePredicate redstoneConductor = (s, l, p) -> s.isCollisionShapeFullBlock(l, p);
+        StatePredicate suffocating = (s, l, p) -> s.blocksMotion() && s.isCollisionShapeFullBlock(l, p);
+        StatePredicate viewBlocking;
+        StateArgumentPredicate<EntityType<?>> validSpawn = (s, l, p, type) -> s.isFaceSturdy(l, p, Direction.UP)
+            && s.getLightEmission(l, p) < 14;
+        boolean air;
 
         public static Properties of() {
             return new Properties();
@@ -957,7 +1063,7 @@ public class ModernBlock extends Block {
         public static Properties ofFullCopy(Block block) {
             if (block instanceof ModernBlock modern) return modern.properties.copy();
             Properties p = new Properties();
-            p.sound = block.stepSound;
+            p.sound = com.akashic.modern.world.level.block.SoundType.of(block.stepSound);
             p.destroyTime = block.getBlockHardness(null, 0, 0, 0);
             p.explosionResistance = block.getExplosionResistance(null);
             p.friction = block.slipperiness;
@@ -985,6 +1091,10 @@ public class ModernBlock extends Block {
             p.pushReaction = pushReaction;
             p.lightEmission = lightEmission;
             p.redstoneConductor = redstoneConductor;
+            p.suffocating = suffocating;
+            p.viewBlocking = viewBlocking;
+            p.validSpawn = validSpawn;
+            p.air = air;
             return p;
         }
 
@@ -998,8 +1108,12 @@ public class ModernBlock extends Block {
             return this;
         }
 
+        public Properties mapColor(DyeColor v) {
+            return mapColor(v.getMapColor());
+        }
+
         public Properties sound(Block.SoundType v) {
-            sound = v;
+            sound = com.akashic.modern.world.level.block.SoundType.of(v);
             return this;
         }
 
@@ -1072,6 +1186,10 @@ public class ModernBlock extends Block {
             return this;
         }
 
+        public boolean isAir() {
+            return air;
+        }
+
         public boolean isDynamicShape() {
             return dynamicShape;
         }
@@ -1107,6 +1225,27 @@ public class ModernBlock extends Block {
 
         public Properties isRedstoneConductor(StatePredicate v) {
             redstoneConductor = v;
+            return this;
+        }
+
+        public Properties isSuffocating(StatePredicate v) {
+            suffocating = v;
+            return this;
+        }
+
+        public Properties isViewBlocking(StatePredicate v) {
+            viewBlocking = v;
+            return this;
+        }
+
+        public Properties isValidSpawn(StateArgumentPredicate<EntityType<?>> v) {
+            validSpawn = v;
+            return this;
+        }
+
+        /** Bloco que conta como ar para o jogo. */
+        public Properties air() {
+            air = true;
             return this;
         }
     }

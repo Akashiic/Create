@@ -19,6 +19,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class SteamJetParticleData implements ParticleOptions, ICustomParticleDataWithSprite<SteamJetParticleData> {
 
+	public static final MapCodec<SteamJetParticleData> CODEC = RecordCodecBuilder.mapCodec(i -> i
+		.group(Codec.FLOAT.fieldOf("speed")
+			.forGetter(p -> p.speed))
+		.apply(i, SteamJetParticleData::new));
 
 	public static final StreamCodec<ByteBuf, SteamJetParticleData> STREAM_CODEC = ByteBufCodecs.FLOAT.map(
 		SteamJetParticleData::new, p -> p.speed);

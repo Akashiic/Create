@@ -30,7 +30,7 @@ import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ChunkPos;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.LightLayer;
-import com.akashic.modern.world.level.biome.Biome;
+import net.minecraft.world.biome.BiomeGenBase;
 import com.akashic.modern.world.level.biome.BiomeManager;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
@@ -302,19 +302,19 @@ public class VirtualRenderWorld extends World implements VisualizationLevel {
 	// BIOME OFFSET
 
 	@Override
-	public Holder<Biome> getBiome(BlockPos pos) {
+	public Holder<BiomeGenBase> getBiome(BlockPos pos) {
 		return super.getBiome(pos.offset(biomeOffset));
 	}
 
 	@Override
-	public Holder<Biome> getNoiseBiome(int x, int y, int z) {
+	public Holder<BiomeGenBase> getNoiseBiome(int x, int y, int z) {
 		// Control flow should never reach this method,
 		// so we add biomeOffset in case some other mod calls this directly.
 		return level.getNoiseBiome(x + biomeOffset.getX(), y + biomeOffset.getY(), z + biomeOffset.getZ());
 	}
 
 	@Override
-	public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
+	public Holder<BiomeGenBase> getUncachedNoiseBiome(int x, int y, int z) {
 		// Control flow should never reach this method,
 		// so we add biomeOffset in case some other mod calls this directly.
 		return level.getUncachedNoiseBiome(x + biomeOffset.getX(), y + biomeOffset.getY(), z + biomeOffset.getZ());

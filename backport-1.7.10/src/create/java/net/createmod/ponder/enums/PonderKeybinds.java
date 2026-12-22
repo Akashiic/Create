@@ -2,7 +2,7 @@ package net.createmod.ponder.enums;
 
 import java.util.function.Consumer;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import net.createmod.catnip.client.ConflictSafeKeyMapping;
 import net.createmod.catnip.platform.CatnipClientServices;

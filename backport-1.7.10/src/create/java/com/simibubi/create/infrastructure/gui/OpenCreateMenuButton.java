@@ -16,9 +16,9 @@ import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.components.AbstractWidget;
 import com.akashic.modern.client.gui.components.Button;
 import com.akashic.modern.client.gui.components.events.GuiEventListener;
-import com.akashic.modern.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.GuiIngameMenu;
 import net.minecraft.client.gui.GuiScreen;
-import com.akashic.modern.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.GuiMainMenu;
 import com.akashic.modern.client.resources.language.I18n;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.network.chat.CommonComponents;
@@ -91,11 +91,11 @@ public class OpenCreateMenuButton extends Button {
 			MenuRows menu;
 			int rowIdx;
 			int offsetX;
-			if (screen instanceof TitleScreen) {
+			if (screen instanceof GuiMainMenu) {
 				menu = MenuRows.MAIN_MENU;
 				rowIdx = AllConfigs.client().mainMenuConfigButtonRow.get();
 				offsetX = AllConfigs.client().mainMenuConfigButtonOffsetX.get();
-			} else if (screen instanceof PauseScreen) {
+			} else if (screen instanceof GuiIngameMenu) {
 				menu = MenuRows.INGAME_MENU;
 				rowIdx = AllConfigs.client().ingameMenuConfigButtonRow.get();
 				offsetX = AllConfigs.client().ingameMenuConfigButtonOffsetX.get();

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import javax.annotation.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.google.common.collect.ImmutableList;
 import com.akashic.modern.blaze3d.platform.InputConstants;

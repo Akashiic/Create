@@ -65,6 +65,9 @@ public class AllPotatoProjectileEntityHitActions {
 	}
 
 	public record SetOnFire(int ticks) implements PotatoProjectileEntityHitAction {
+		public static final MapCodec<SetOnFire> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			ExtraCodecs.POSITIVE_INT.fieldOf("ticks").forGetter(SetOnFire::ticks)
+		).apply(instance, SetOnFire::new));
 
 		public static SetOnFire seconds(int seconds) {
 			return new SetOnFire(seconds * 20);
@@ -77,10 +80,20 @@ public class AllPotatoProjectileEntityHitActions {
 			return false;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileEntityHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	public record PotionEffect(Holder<MobEffect> effect, int level, int ticks,
 							   boolean recoverable) implements PotatoProjectileEntityHitAction {
+		public static final MapCodec<PotionEffect> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			BuiltInRegistries.MOB_EFFECT.holderByNameCodec().fieldOf("effect").forGetter(PotionEffect::effect),
+			ExtraCodecs.POSITIVE_INT.fieldOf("level").forGetter(PotionEffect::level),
+			ExtraCodecs.POSITIVE_INT.fieldOf("ticks").forGetter(PotionEffect::ticks),
+			Codec.BOOL.fieldOf("recoverable").forGetter(PotionEffect::recoverable)
+		).apply(instance, PotionEffect::new));
 
 		@Override
 		public boolean execute(ItemStack projectile, EntityHitResult ray, Type type) {
@@ -92,10 +105,18 @@ public class AllPotatoProjectileEntityHitActions {
 			return !recoverable;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileEntityHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	public record FoodEffects(FoodProperties foodProperty,
 							  boolean recoverable) implements PotatoProjectileEntityHitAction {
+		public static final MapCodec<FoodEffects> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			FoodProperties.DIRECT_CODEC.fieldOf("food_property").forGetter(FoodEffects::foodProperty),
+			Codec.BOOL.fieldOf("recoverable").forGetter(FoodEffects::recoverable)
+		).apply(instance, FoodEffects::new));
 
 		@Override
 		public boolean execute(ItemStack projectile, EntityHitResult ray, Type type) {
@@ -112,9 +133,16 @@ public class AllPotatoProjectileEntityHitActions {
 			return !recoverable;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileEntityHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	public record ChorusTeleport(double teleportDiameter) implements PotatoProjectileEntityHitAction {
+		public static final MapCodec<ChorusTeleport> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			CreateCodecs.POSITIVE_DOUBLE.fieldOf("teleport_diameter").forGetter(ChorusTeleport::teleportDiameter)
+		).apply(instance, ChorusTeleport::new));
 
 		@Override
 		public boolean execute(ItemStack projectile, EntityHitResult ray, Type type) {
@@ -157,6 +185,10 @@ public class AllPotatoProjectileEntityHitActions {
 			return false;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileEntityHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	public enum CureZombieVillager implements PotatoProjectileEntityHitAction {
@@ -168,6 +200,7 @@ public class AllPotatoProjectileEntityHitActions {
 		private static final WorldAttached<FakePlayer> ZOMBIE_CONVERTERS =
 			new WorldAttached<>(w -> new FakePlayer((WorldServer) w, ZOMBIE_CONVERTER_NAME));
 
+		public static final MapCodec<CureZombieVillager> CODEC = MapCodec.unit(INSTANCE);
 
 		@Override
 		public boolean execute(ItemStack projectile, EntityHitResult ray, Type type) {
@@ -185,11 +218,16 @@ public class AllPotatoProjectileEntityHitActions {
 			return true;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileEntityHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	public enum SuspiciousStew implements PotatoProjectileEntityHitAction {
 		INSTANCE;
 
+		public static final MapCodec<SuspiciousStew> CODEC = MapCodec.unit(INSTANCE);
 
 		@Override
 		public boolean execute(ItemStack projectile, EntityHitResult ray, Type type) {
@@ -202,6 +240,10 @@ public class AllPotatoProjectileEntityHitActions {
 			return false;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileEntityHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	private static void applyEffect(EntityLivingBase entity, MobEffectInstance effect) {

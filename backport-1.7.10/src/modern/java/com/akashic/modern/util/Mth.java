@@ -220,4 +220,17 @@ public final class Mth {
         i = i * i * 42317861L + i * 11L;
         return i >> 16;
     }
+
+    public static float randomBetween(Random random, float min, float max) {
+        return random.nextFloat() * (max - min) + min;
+    }
+
+    /** Leva {@code v} do intervalo de origem ao de destino, sem limitar. */
+    public static double map(double v, double fromMin, double fromMax, double toMin, double toMax) {
+        return lerp(inverseLerp(v, fromMin, fromMax), toMin, toMax);
+    }
+
+    public static float map(float v, float fromMin, float fromMax, float toMin, float toMax) {
+        return lerp(inverseLerp(v, fromMin, fromMax), toMin, toMax);
+    }
 }

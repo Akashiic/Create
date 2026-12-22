@@ -18,6 +18,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public record BookCopyAttribute(int generation) implements ItemAttribute {
+	public static final MapCodec<BookCopyAttribute> CODEC = ExtraCodecs.NON_NEGATIVE_INT
+			.xmap(BookCopyAttribute::new, BookCopyAttribute::generation)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, BookCopyAttribute> STREAM_CODEC = ByteBufCodecs.INT
 		.map(BookCopyAttribute::new, BookCopyAttribute::generation);
@@ -68,6 +71,10 @@ public record BookCopyAttribute(int generation) implements ItemAttribute {
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

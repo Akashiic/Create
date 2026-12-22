@@ -28,6 +28,7 @@ import net.minecraft.item.Item;
 import com.akashic.modern.world.level.ItemLike;
 
 import com.akashic.modern.neoforge.event.entity.player.ItemTooltipEvent;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 
 public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Component> linesOnShift,
 							  ImmutableList<Component> linesOnCtrl) {
@@ -101,9 +102,9 @@ public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Comp
 	}
 
 	public ImmutableList<Component> getCurrentLines() {
-		if (GuiScreen.hasShiftDown()) {
+		if (ModernScreen.hasShiftDown()) {
 			return linesOnShift;
-		} else if (GuiScreen.hasControlDown()) {
+		} else if (ModernScreen.hasControlDown()) {
 			return linesOnCtrl;
 		} else {
 			return lines;

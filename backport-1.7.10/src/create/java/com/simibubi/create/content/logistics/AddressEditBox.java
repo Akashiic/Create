@@ -3,7 +3,7 @@ package com.simibubi.create.content.logistics;
 import java.util.List;
 import java.util.function.Consumer;
 
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;

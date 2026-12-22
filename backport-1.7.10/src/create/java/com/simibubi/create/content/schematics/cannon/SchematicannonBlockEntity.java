@@ -61,7 +61,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.block.piston.PistonHeadBlock;
+import net.minecraft.block.BlockPistonExtension;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BedPart;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
@@ -650,7 +650,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 		if (state.hasProperty(BlockStateProperties.BED_PART)
 			&& state.getValue(BlockStateProperties.BED_PART) == BedPart.HEAD)
 			return true;
-		if (state.getBlock() instanceof PistonHeadBlock)
+		if (state.getBlock() instanceof BlockPistonExtension)
 			return true;
 		if (AllBlocks.BELT.has(state))
 			return state.getValue(BeltBlock.PART) == BeltPart.MIDDLE;

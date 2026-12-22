@@ -6,8 +6,10 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 
+import com.akashic.modern.client.color.block.BlockColor;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforge.client.extensions.common.IClientBlockExtensions;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.world.item.BlockItem;
 import com.akashic.modern.world.item.ItemProperties;
@@ -55,6 +57,22 @@ public class BlockBuilder<T extends Block, P> extends AbstractBuilder<Block, T, 
         if (FMLCommonHandler.instance()
             .getSide()
             .isClient()) onRegister(block -> ClientBlockProperties.setLayer(block, layer));
+        return this;
+    }
+
+    /** Cor das faces com "tintindex". */
+    public BlockBuilder<T, P> color(NonNullSupplier<Supplier<BlockColor>> color) {
+        if (FMLCommonHandler.instance()
+            .getSide()
+            .isClient()) onRegister(block -> ClientBlockProperties.setColor(block, color));
+        return this;
+    }
+
+    /** Partículas próprias ao bater e ao quebrar. */
+    public BlockBuilder<T, P> clientExtension(NonNullSupplier<Supplier<IClientBlockExtensions>> extension) {
+        if (FMLCommonHandler.instance()
+            .getSide()
+            .isClient()) onRegister(block -> ClientBlockProperties.setExtension(block, extension));
         return this;
     }
 

@@ -19,6 +19,9 @@ import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.World;
 
 public record EnchantAttribute(@Nullable Holder<Enchantment> enchantment) implements ItemAttribute {
+	public static final MapCodec<EnchantAttribute> CODEC = Enchantment.CODEC
+			.xmap(EnchantAttribute::new, EnchantAttribute::enchantment)
+			.fieldOf("value");
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, EnchantAttribute> STREAM_CODEC = Enchantment.STREAM_CODEC
 		.map(EnchantAttribute::new, EnchantAttribute::enchantment);
@@ -63,6 +66,10 @@ public record EnchantAttribute(@Nullable Holder<Enchantment> enchantment) implem
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

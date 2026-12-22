@@ -6,6 +6,7 @@ Uso:
   dev/erros.py content/kinetics     # erros de uma parte, um por linha
   dev/erros.py --tipos | --metodos  # o que mais falta na camada de compatibilidade
   dev/erros.py --resumo [parte]     # mensagens mais comuns
+  dev/erros.py --ultimo ...         # qualquer uma das de cima, lendo o resultado da última compilação
   dev/erros.py --classes            # classes modernas que ainda não existem, por pacote, com o número de arquivos
 
 Usa o compilador do Eclipse, que gera as classes mesmo com erros: um método com problema só falha quando é chamado.
@@ -25,6 +26,7 @@ URL = 'https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.40.0/ecj-3.40.0.jar'
 SRC = ROOT / 'src/create/java'
 MANUAL = ROOT / 'src/create/manual'
 OUT = ROOT / 'build/create-classes'
+LOG = ROOT / 'build/erros.txt'
 
 
 def compile_all():
@@ -40,6 +42,7 @@ def compile_all():
     # Quando o compilador quebra ele para no meio, e contar os erros até ali daria um número baixo e falso.
     if crash := re.search(r'^Internal (?:compiler )?[Ee]rror.*', run.stderr, re.M):
         sys.exit(f'O compilador quebrou antes do fim; a contagem não valeria nada.\n{crash.group(0)}')
+    LOG.write_text(run.stderr)
     return run.stderr
 
 
@@ -86,6 +89,7 @@ def main():
     ap.add_argument('--metodos', action='store_true')
     ap.add_argument('--resumo', action='store_true', help='as mensagens de erro mais comuns')
     ap.add_argument('--classes', action='store_true')
+    ap.add_argument('--ultimo', action='store_true', help='não compila de novo')
     ap.add_argument('-n', type=int, default=80)
     args = ap.parse_args()
     if args.classes:
@@ -94,7 +98,7 @@ def main():
             print(f'{package}: ' + ', '.join(groups[package]))
         print(sum(map(len, groups.values())), 'classes')
         return
-    errors = list(parse(compile_all()))
+    errors = list(parse(LOG.read_text() if args.ultimo else compile_all()))
     if args.resumo:
         wanted = [e for e in errors if not args.filtro or args.filtro in e[0]]
         for text, n in collections.Counter(e[2] for e in wanted).most_common(args.n):

@@ -20,6 +20,9 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class ToolboxMountedStorage extends WrapperMountedItemStorage<ToolboxInventory> {
+	public static final MapCodec<ToolboxMountedStorage> CODEC = ToolboxInventory.CODEC.xmap(
+		ToolboxMountedStorage::new, storage -> storage.wrapped
+	).fieldOf("value");
 
 	protected ToolboxMountedStorage(MountedItemStorageType<?> type, ToolboxInventory wrapped) {
 		super(type, wrapped);

@@ -1,0 +1,9 @@
+# Frente 6: estruturas, comandos e geração de mundo.
+net.minecraft.world.level.biome.Biome = net.minecraft.world.biome.BiomeGenBase
+net.minecraft.world.level.block.CommandBlock = net.minecraft.block.BlockCommandBlock
+net.minecraft.world.level.block.entity.CommandBlockEntity = net.minecraft.tileentity.TileEntityCommandBlock
+net.minecraft.world.level.BaseCommandBlock = net.minecraft.command.server.CommandBlockLogic
+troca \bcb\.getCommandBlock\(\) => cb.func_145993_a()
+troca \bcommandBlockLogic\.getCommand\(\) => commandBlockLogic.func_145753_i()
+troca \bcommandBlockLogic\.setCommand\( => commandBlockLogic.func_145752_a(
+troca \bplayer\.server\.getCommands\(\) => player.mcServer.getCommands()

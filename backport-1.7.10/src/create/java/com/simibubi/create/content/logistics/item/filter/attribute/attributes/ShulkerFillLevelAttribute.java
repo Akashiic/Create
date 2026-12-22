@@ -31,6 +31,9 @@ import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.BlockLogic;
 
 public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAttribute {
+	public static final MapCodec<ShulkerFillLevelAttribute> CODEC = ShulkerLevels.CODEC
+			.xmap(ShulkerFillLevelAttribute::new, ShulkerFillLevelAttribute::levels)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, ShulkerFillLevelAttribute> STREAM_CODEC = ShulkerLevels.STREAM_CODEC
 		.map(ShulkerFillLevelAttribute::new, ShulkerFillLevelAttribute::levels);
@@ -129,6 +132,10 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

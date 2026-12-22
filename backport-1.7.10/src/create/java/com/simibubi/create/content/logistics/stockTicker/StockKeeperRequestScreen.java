@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 import javax.annotation.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.akashic.modern.blaze3d.platform.GLFW;
 
 import com.akashic.modern.blaze3d.platform.Lighting;
 import com.akashic.modern.blaze3d.platform.Window;

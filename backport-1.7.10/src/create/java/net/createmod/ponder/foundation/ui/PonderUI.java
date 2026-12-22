@@ -59,7 +59,7 @@ import net.createmod.ponder.foundation.content.DebugScenes;
 import net.createmod.ponder.foundation.element.TextWindowElement;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
-import com.akashic.modern.client.Options;
+import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.gui.FontRenderer;
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.components.events.GuiEventListener;
@@ -362,7 +362,7 @@ public class PonderUI extends AbstractPonderScreen {
 		 * 31, () -> { }).showing(chapter)); }
 		 */
 
-		Options bindings = minecraft.gameSettings;
+		GameSettings bindings = minecraft.gameSettings;
 		int spacing = 8;
 		int bX = (width - 20) / 2 - (70 + 2 * spacing);
 		int bY = height - 20 - 31;

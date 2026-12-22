@@ -8,3 +8,10 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Altura do mundo | −64 a 319 | 0 a 255 | Limite do 1.7.10 |
 | Efeitos escondidos (`showIcon` falso) | Não aparecem no canto da tela | O 1.7.10 não mostra efeitos no canto da tela; o inventário mostra todos | O jogo não tem esse desenho |
 | Efeito Glowing | Efeito do jogo | Efeito do port, no maior número livre; o contorno ainda não é desenhado | O 1.7.10 não tem o efeito |
+| Zinco e camadas de pedra, altura | Sorteados entre −64 e 319 | O trecho de −64 a 63 é comprimido em 0 a 63 no mundo normal; acima do mar e no Nether nada muda | Limite do 1.7.10. Mantém a quantidade por chunk e a ordem de profundidade |
+| Zinco e camadas de pedra, mundos antigos | Só chunks novos recebem | Igual; os chunks de antes do mod são reconhecidos pela falta da marca `create:features` | O 1.7.10 não guarda a etapa de geração de um chunk |
+| Zinco e camadas de pedra, onde | Biomas das tags `is_overworld` e `is_nether` | Dimensões 0 e −1; nada em mundo plano | O 1.7.10 não tem essas tags; no moderno o mundo plano não gera minérios |
+| Arquivos `.nbt` de estruturas | Nome e propriedades de cada bloco | O mesmo formato, com `LegacyName` e `LegacyMeta` a mais | Um bloco do 1.7.10 sem equivalente moderno se perderia ao salvar |
+| Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` não encontra ninguém | O 1.7.10 não tem esses sistemas |
+| Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
+| Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |

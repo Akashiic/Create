@@ -22,6 +22,10 @@ public interface ICustomParticleData<T extends ParticleOptions> {
 	default ParticleType<T> createType() {
 		return new ParticleType<>(false) {
 
+			@Override
+			public MapCodec<T> codec() {
+				return ICustomParticleData.this.getCodec(this);
+			}
 
 			@Override
 			public StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec() {

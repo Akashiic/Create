@@ -327,13 +327,13 @@ public class FluidTankBlock extends ModernBlock implements IWrenchable, IBE<Flui
 	}
 
 	// Tanks are less noisy when placed in batch
-	public static final SoundType SILENCED_METAL =
+	public static final com.akashic.modern.world.level.block.SoundType SILENCED_METAL =
 		new DeferredSoundType(0.1F, 1.5F, () -> SoundEvents.METAL_BREAK, () -> SoundEvents.METAL_STEP,
 			() -> SoundEvents.METAL_PLACE, () -> SoundEvents.METAL_HIT, () -> SoundEvents.METAL_FALL);
 
 	@Override
-	public SoundType getSoundType(BlockState state, World world, BlockPos pos, Entity entity) {
-		SoundType soundType = super.getSoundType(state, world, pos, entity);
+	public com.akashic.modern.world.level.block.SoundType getSoundType(BlockState state, World world, BlockPos pos, Entity entity) {
+		com.akashic.modern.world.level.block.SoundType soundType = super.getSoundType(state, world, pos, entity);
 		if (entity != null && entity.getPersistentData()
 			.contains("SilenceTankSound"))
 			return SILENCED_METAL;

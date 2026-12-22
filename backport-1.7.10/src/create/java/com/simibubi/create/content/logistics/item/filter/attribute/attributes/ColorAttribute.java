@@ -27,6 +27,9 @@ import com.akashic.modern.world.item.component.FireworkExplosion;
 import net.minecraft.world.World;
 
 public record ColorAttribute(DyeColor color) implements ItemAttribute {
+	public static final MapCodec<ColorAttribute> CODEC = DyeColor.CODEC
+			.xmap(ColorAttribute::new, ColorAttribute::color)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, ColorAttribute> STREAM_CODEC = DyeColor.STREAM_CODEC
 		.map(ColorAttribute::new, ColorAttribute::color);
@@ -95,6 +98,10 @@ public record ColorAttribute(DyeColor color) implements ItemAttribute {
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

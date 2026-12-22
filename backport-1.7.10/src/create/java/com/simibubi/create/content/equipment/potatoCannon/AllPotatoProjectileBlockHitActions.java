@@ -36,6 +36,9 @@ public class AllPotatoProjectileBlockHitActions {
 	}
 
 	public record PlantCrop(Holder<Block> cropBlock) implements PotatoProjectileBlockHitAction {
+		public static final MapCodec<PlantCrop> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("block").forGetter(PlantCrop::cropBlock)
+		).apply(instance, PlantCrop::new));
 
 		public PlantCrop(Block cropBlock) {
 			this(cropBlock.builtInRegistryHolder());
@@ -63,9 +66,16 @@ public class AllPotatoProjectileBlockHitActions {
 			return true;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileBlockHitAction> codec() {
+			return CODEC;
+		}
 	}
 
 	public record PlaceBlockOnGround(Holder<Block> block) implements PotatoProjectileBlockHitAction {
+		public static final MapCodec<PlaceBlockOnGround> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("block").forGetter(PlaceBlockOnGround::block)
+		).apply(instance, PlaceBlockOnGround::new));
 
 		public PlaceBlockOnGround(Block block) {
 			this(block.builtInRegistryHolder());
@@ -104,5 +114,9 @@ public class AllPotatoProjectileBlockHitActions {
 			return true;
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileBlockHitAction> codec() {
+			return CODEC;
+		}
 	}
 }

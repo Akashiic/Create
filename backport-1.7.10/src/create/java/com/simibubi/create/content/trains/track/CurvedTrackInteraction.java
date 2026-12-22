@@ -52,7 +52,7 @@ public class CurvedTrackInteraction {
 			}
 
 			if (breakTicks % 4.0F == 0.0F) {
-				SoundType soundtype = blockState.getSoundType(level, breakPos, player);
+				com.akashic.modern.world.level.block.SoundType soundtype = blockState.getSoundType(level, breakPos, player);
 				mc.getSoundManager()
 					.play(new SimpleSoundInstance(soundtype.getHitSound(), SoundSource.BLOCKS,
 						(soundtype.getVolume() + 1.0F) / 8.0F, soundtype.getPitch() * 0.5F,

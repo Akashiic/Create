@@ -17,6 +17,7 @@ import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.akashic.modern.client.color.item.ItemColors;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.Direction;
@@ -140,8 +141,7 @@ public class ItemModelRenderer implements IItemRenderer {
             random.setSeed(42);
             Direction side = i == 6 ? null : Direction.from3DDataValue(i);
             for (BakedQuad quad : model.getQuads(null, side, random, ModelData.EMPTY, null)) {
-                int color = quad.isTinted() ? stack.getItem()
-                    .getColorFromItemStack(stack, quad.getTintIndex()) : 0xFFFFFF;
+                int color = quad.isTinted() ? ItemColors.INSTANCE.getColor(stack, quad.getTintIndex()) : 0xFFFFFF;
                 t.setColorOpaque_I(color);
                 for (int v = 0; v < 4; v++) {
                     int n = quad.normal(v);

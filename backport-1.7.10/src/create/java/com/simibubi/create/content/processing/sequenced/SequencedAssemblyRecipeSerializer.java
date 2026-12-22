@@ -52,6 +52,10 @@ public class SequencedAssemblyRecipeSerializer implements RecipeSerializer<Seque
 		}
 	);
 
+	@Override
+	public MapCodec<SequencedAssemblyRecipe> codec() {
+		return CODEC;
+	}
 
 	@Override
 	public StreamCodec<RegistryFriendlyByteBuf, SequencedAssemblyRecipe> streamCodec() {

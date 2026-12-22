@@ -24,7 +24,7 @@ public class MetalBarsGen {
 		return Create.registrate().block(name + "_bars", IronBarsBlock::new)
 			.addLayer(() -> RenderType::cutoutMipped)
 			.initialProperties(() -> BlockTemplates.IRON_BARS)
-			.properties(p -> p.sound(SoundType.COPPER)
+			.properties(p -> p.sound(com.akashic.modern.world.level.block.SoundType.COPPER)
 				.mapColor(color))
 			.tag(AllBlockTags.WRENCH_PICKUP.tag)
 			.tag(AllBlockTags.FAN_TRANSPARENT.tag)

@@ -47,6 +47,10 @@ public abstract class StandardProcessingRecipe<T extends RecipeInput> extends Pr
 			this.streamCodec = ProcessingRecipe.streamCodec(factory, ProcessingRecipeParams.STREAM_CODEC);
 		}
 
+		@Override
+		public MapCodec<R> codec() {
+			return codec;
+		}
 
 		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, R> streamCodec() {

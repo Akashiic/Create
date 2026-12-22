@@ -21,6 +21,9 @@ import com.akashic.modern.world.level.levelgen.structure.templatesystem.Structur
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 
 public class ItemVaultMountedStorage extends WrapperMountedItemStorage<ItemStackHandler> {
+	public static final MapCodec<ItemVaultMountedStorage> CODEC = CreateCodecs.ITEM_STACK_HANDLER.xmap(
+		ItemVaultMountedStorage::new, storage -> storage.wrapped
+	).fieldOf("value");
 
 	protected ItemVaultMountedStorage(MountedItemStorageType<?> type, ItemStackHandler handler) {
 		super(type, handler);
