@@ -11,12 +11,12 @@ import com.akashic.modern.world.level.block.state.BlockState;
 public class CopycatSpecialCases {
 
 	public static boolean isBarsMaterial(BlockState material) {
-		return material.getBlock() instanceof IronBarsBlock && !(material.getBlock() instanceof GlassPaneBlock)
+		return material.getBlock() instanceof com.akashic.modern.world.level.block.kind.IronBarsBlock && !(material.getBlock() instanceof GlassPaneBlock)
 			&& !(material.getBlock() instanceof StainedGlassPaneBlock) && material.getBlock() != Blocks.GLASS_PANE;
 	}
 
 	public static boolean isTrapdoorMaterial(BlockState material) {
-		return material.getBlock() instanceof TrapDoorBlock && material.hasProperty(TrapDoorBlock.HALF)
+		return material.getBlock() instanceof com.akashic.modern.world.level.block.kind.TrapDoorBlock && material.hasProperty(TrapDoorBlock.HALF)
 			&& material.hasProperty(TrapDoorBlock.OPEN) && material.hasProperty(TrapDoorBlock.FACING);
 	}
 

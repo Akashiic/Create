@@ -15,6 +15,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforge.fluids.BaseFlowingFluid;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.neoforge.registries.Registrar;
 import com.akashic.modern.resources.ResourceKey;
@@ -25,6 +26,7 @@ import com.tterrag.registrate.builders.BlockEntityBuilder;
 import com.tterrag.registrate.builders.BlockEntityBuilder.BlockEntityFactory;
 import com.tterrag.registrate.builders.Builder;
 import com.tterrag.registrate.builders.BuilderCallback;
+import com.tterrag.registrate.builders.FluidBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
@@ -158,13 +160,27 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
         return entry(name, callback -> BlockEntityBuilder.create(this, parent, name, callback, factory));
     }
 
+    public FluidBuilder<BaseFlowingFluid.Flowing, S> fluid(String name, ResourceLocation stillTexture,
+        ResourceLocation flowingTexture) {
+        return entry(
+            name,
+            callback -> FluidBuilder.create(this, self(), name, callback, stillTexture, flowingTexture));
+    }
+
+    public FluidBuilder<BaseFlowingFluid.Flowing, S> fluid(String name, ResourceLocation stillTexture,
+        ResourceLocation flowingTexture, FluidBuilder.FluidTypeFactory typeFactory) {
+        return entry(
+            name,
+            callback -> FluidBuilder.create(this, self(), name, callback, stillTexture, flowingTexture, typeFactory));
+    }
+
     // Registro
 
     /** Cria e registra tudo o que foi declarado. Chame uma vez, no preInit do mod. */
     public void registerAll() {
-        // Itens precisam dos blocos, e entidades de bloco também.
+        // Blocos líquidos precisam dos fluidos; itens e entidades de bloco precisam dos blocos.
         Set<ResourceKey<?>> order = new java.util.LinkedHashSet<>(
-            List.of(Registries.BLOCK, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE));
+            List.of(Registries.FLUID, Registries.BLOCK, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE));
         order.addAll(registrations.keySet());
         order.addAll(afterRegistry.keySet());
         for (ResourceKey<?> type : order) registerType(type);

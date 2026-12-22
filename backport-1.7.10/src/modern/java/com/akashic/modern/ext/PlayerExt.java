@@ -2,6 +2,7 @@ package com.akashic.modern.ext;
 
 import java.util.function.Consumer;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -9,15 +10,14 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
 import net.minecraft.world.WorldServer;
 
+import com.akashic.modern.server.level.ServerPlayerGameMode;
+import com.akashic.modern.server.level.PlayerTeleporter;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
-import com.akashic.modern.server.level.PlayerTeleporter;
-import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.MenuProvider;
 import com.akashic.modern.world.PlayerActions;
@@ -184,19 +184,6 @@ public interface PlayerExt extends LivingEntityExt {
         return (WorldServer) player().worldObj;
     }
 
-    /** Munição que a arma usaria agora. No criativo, sem munição nenhuma, é uma flecha. */
-    default ItemStack getProjectile(ItemStack weapon) {
-        if (!(weapon.getItem() instanceof ProjectileWeapon w)) return ItemStacks.EMPTY;
-        for (InteractionHand hand : new InteractionHand[] { InteractionHand.OFF_HAND, InteractionHand.MAIN_HAND }) {
-            ItemStack held = getItemInHand(hand);
-            if (w.getSupportedHeldProjectiles()
-                .test(held)) return held;
-        }
-        for (ItemStack stack : player().inventory.mainInventory) if (stack != null && w.getAllSupportedProjectiles()
-            .test(stack)) return stack;
-        return isCreative() ? new ItemStack(net.minecraft.init.Items.arrow) : ItemStacks.EMPTY;
-    }
-
     /** Só no servidor. Muda de mundo se for preciso. */
     default void moveAndSync(WorldServer level, double x, double y, double z, float yaw, float pitch) {
         PlayerTeleporter.teleport((EntityPlayerMP) player(), level, x, y, z, yaw, pitch);
@@ -214,5 +201,18 @@ public interface PlayerExt extends LivingEntityExt {
         tag.getCompoundTag("abilities")
             .setFloat("flySpeed", speed);
         player().capabilities.readCapabilitiesFromNBT(tag);
+    }
+
+    /** Munição que a arma usaria agora. No criativo, sem munição nenhuma, é uma flecha. */
+    default ItemStack getProjectile(ItemStack weapon) {
+        if (!(weapon.getItem() instanceof ProjectileWeapon w)) return ItemStacks.EMPTY;
+        for (InteractionHand hand : new InteractionHand[] { InteractionHand.OFF_HAND, InteractionHand.MAIN_HAND }) {
+            ItemStack held = getItemInHand(hand);
+            if (w.getSupportedHeldProjectiles()
+                .test(held)) return held;
+        }
+        for (ItemStack stack : player().inventory.mainInventory) if (stack != null && w.getAllSupportedProjectiles()
+            .test(stack)) return stack;
+        return isCreative() ? new ItemStack(net.minecraft.init.Items.arrow) : ItemStacks.EMPTY;
     }
 }

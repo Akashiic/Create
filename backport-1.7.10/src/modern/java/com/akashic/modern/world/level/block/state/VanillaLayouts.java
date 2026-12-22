@@ -11,8 +11,10 @@ import java.util.function.Supplier;
 
 import net.minecraft.block.*;
 import net.minecraft.init.Blocks;
+import net.minecraftforge.fluids.BlockFluidFinite;
 
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.state.properties.AttachFace;
 import com.akashic.modern.world.level.block.state.properties.BedPart;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
@@ -167,6 +169,10 @@ final class VanillaLayouts {
         if (b instanceof BlockNetherWart) return new MetaLayout(0).number(BlockStateProperties.AGE_3, 3, 0);
         if (b instanceof BlockReed || b instanceof BlockCactus || b instanceof BlockFire) return new MetaLayout(0)
             .number(BlockStateProperties.AGE_15, 15, 0);
+        // Os líquidos finitos do Forge contam ao contrário: 7 é cheio.
+        if (b instanceof BlockFluidFinite) return new MetaLayout(7)
+            .with(BlockStateProperties.LEVEL, 7, 7, 6, 5, 4, 3, 2, 1, 0);
+        if (b instanceof LiquidBlock) return new MetaLayout(0).number(BlockStateProperties.LEVEL, 15, 0);
         if (b instanceof BlockFarmland) return new MetaLayout(0).number(BlockStateProperties.MOISTURE, 7, 0);
         if (b instanceof BlockSnow) return new MetaLayout(0).number(BlockStateProperties.LAYERS, 7, 1);
         if (b instanceof BlockCake) return new MetaLayout(0).number(BlockStateProperties.BITES, 7, 0);

@@ -89,14 +89,17 @@ public final class SoundEvents {
     public static final SoundEvent NOTE_BLOCK_BASS = of("block.note_block.bass");
     public static final SoundEvent NOTE_BLOCK_BELL = of("block.note_block.bell");
     public static final SoundEvent NOTE_BLOCK_CHIME = of("block.note_block.chime");
+    public static final SoundEvent NOTE_BLOCK_HARP = of("block.note_block.harp");
     public static final SoundEvent NOTE_BLOCK_HAT = of("block.note_block.hat");
     public static final SoundEvent NOTE_BLOCK_IRON_XYLOPHONE = of("block.note_block.iron_xylophone");
+    public static final SoundEvent NOTE_BLOCK_SNARE = of("block.note_block.snare");
     public static final SoundEvent NOTE_BLOCK_XYLOPHONE = of("block.note_block.xylophone");
     public static final SoundEvent PAINTING_BREAK = of("entity.painting.break");
     public static final SoundEvent PAINTING_PLACE = of("entity.painting.place");
     public static final SoundEvent PIG_AMBIENT = of("entity.pig.ambient");
     public static final SoundEvent PLAYER_ATTACK_CRIT = of("entity.player.attack.crit");
     public static final SoundEvent PLAYER_ATTACK_NODAMAGE = of("entity.player.attack.nodamage");
+    public static final SoundEvent RESPAWN_ANCHOR_CHARGE = of("block.respawn_anchor.charge");
     public static final SoundEvent SAND_BREAK = of("block.sand.break");
     public static final SoundEvent SHEEP_SHEAR = of("entity.sheep.shear");
     public static final SoundEvent SHULKER_OPEN = of("entity.shulker.open");

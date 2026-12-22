@@ -78,7 +78,7 @@ public class SlidingDoorMovementBehaviour implements MovementBehaviour {
 		BlockPos inWorldDoor = BlockPos.containing(context.position)
 			.relative(facing);
 		BlockState inWorldDoorState = context.world.getBlockState(inWorldDoor);
-		if (inWorldDoorState.getBlock() instanceof DoorBlock db && inWorldDoorState.hasProperty(DoorBlock.OPEN))
+		if (inWorldDoorState.getBlock() instanceof com.akashic.modern.world.level.block.kind.DoorBlock db && inWorldDoorState.hasProperty(DoorBlock.OPEN))
 			if (inWorldDoorState.hasProperty(DoorBlock.FACING) && inWorldDoorState.getOptionalValue(DoorBlock.FACING)
 				.orElse(Direction.UP)
 				.getAxis() == facing.getAxis())

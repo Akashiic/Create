@@ -12,7 +12,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 import net.minecraft.world.IBlockAccess;
 
 /** Bloco com um poste e quatro braços, como a grade e o painel de vidro. */
-public abstract class CrossCollisionBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public abstract class CrossCollisionBlock extends ModernBlock implements com.akashic.modern.world.level.block.kind.CrossCollisionBlock, SimpleWaterloggedBlock {
 
     public static final BooleanProperty NORTH = PipeBlock.NORTH;
     public static final BooleanProperty EAST = PipeBlock.EAST;

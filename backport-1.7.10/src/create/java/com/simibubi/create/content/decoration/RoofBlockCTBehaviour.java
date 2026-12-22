@@ -119,11 +119,11 @@ public class RoofBlockCTBehaviour extends ConnectedTextureBehaviour.Base {
 
 	protected boolean connectsHigh(IBlockAccess reader, BlockPos pos, BlockState state, BlockState other,
 		BlockState aboveOther) {
-		if (state.getBlock() instanceof SlabBlock && other.getBlock() instanceof SlabBlock)
+		if (state.getBlock() instanceof com.akashic.modern.world.level.block.kind.SlabBlock && other.getBlock() instanceof com.akashic.modern.world.level.block.kind.SlabBlock)
 			if (state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM && other.getValue(SlabBlock.TYPE) != SlabType.BOTTOM)
 				return true;
 
-		if (state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
+		if (state.getBlock() instanceof com.akashic.modern.world.level.block.kind.SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
 			double top = state.getCollisionShape(reader, pos)
 				.max(Axis.Y);
 			double topOther = other.getCollisionShape(reader, pos)

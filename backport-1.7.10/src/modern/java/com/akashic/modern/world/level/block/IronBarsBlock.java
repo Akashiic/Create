@@ -17,7 +17,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Grade e painel de vidro. */
-public class IronBarsBlock extends CrossCollisionBlock {
+public class IronBarsBlock extends CrossCollisionBlock implements com.akashic.modern.world.level.block.kind.IronBarsBlock {
 
     public IronBarsBlock(Properties properties) {
         super(1, 1, 16, 16, 16, properties);

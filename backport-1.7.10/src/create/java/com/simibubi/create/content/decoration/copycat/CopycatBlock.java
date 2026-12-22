@@ -178,7 +178,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 				return null;
 			if (block instanceof EntityBlock)
 				return null;
-			if (block instanceof StairBlock)
+			if (block instanceof com.akashic.modern.world.level.block.kind.StairBlock)
 				return null;
 
 			if (pLevel != null) {

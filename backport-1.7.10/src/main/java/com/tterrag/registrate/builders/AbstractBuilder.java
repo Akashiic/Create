@@ -63,12 +63,20 @@ public abstract class AbstractBuilder<R, T extends R, P, S extends AbstractBuild
 
     @SafeVarargs
     public final S tag(TagKey<R>... tags) {
-        return onRegister(entry -> { for (TagKey<R> tag : tags) TagManager.add(tag, entry); });
+        return onRegister(entry -> { for (TagKey<R> tag : tags) applyTag(tag, entry); });
     }
 
     @SafeVarargs
     public final S removeTag(TagKey<R>... tags) {
-        return onRegister(entry -> { for (TagKey<R> tag : tags) TagManager.remove(tag, entry); });
+        return onRegister(entry -> { for (TagKey<R> tag : tags) applyTagRemoval(tag, entry); });
+    }
+
+    protected void applyTag(TagKey<R> tag, T entry) {
+        TagManager.add(tag, entry);
+    }
+
+    protected void applyTagRemoval(TagKey<R> tag, T entry) {
+        TagManager.remove(tag, entry);
     }
 
     /** Os textos vêm do jar oficial. */

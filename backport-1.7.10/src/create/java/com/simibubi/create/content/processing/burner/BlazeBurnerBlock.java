@@ -30,7 +30,7 @@ import com.akashic.modern.world.InteractionResultHolder;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.item.FlintAndSteelItem;
+import net.minecraft.item.ItemFlintAndSteel;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
@@ -142,7 +142,7 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 			});
 
 		if (heat == HeatLevel.NONE) {
-			if (stack.getItem() instanceof FlintAndSteelItem) {
+			if (stack.getItem() instanceof ItemFlintAndSteel) {
 				level.playSound(player, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F,
 					level.rand.nextFloat() * 0.4F + 0.8F);
 				if (level.isRemote)

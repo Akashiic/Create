@@ -151,15 +151,6 @@ public interface Registry<T> extends IdMap<T> {
         };
     }
 
-    /** Nome que quer dizer "nada" neste registro. Só o de itens tem. */
-    default ResourceLocation getDefaultKey() {
-        return null;
-    }
-
-    default boolean containsValue(T value) {
-        return getKey(value) != null;
-    }
-
     /** Outro nome para um objeto, usado ao ler o que foi salvo antes de ele mudar de nome. */
     default void addAlias(ResourceLocation from, ResourceLocation to) {
         throw new UnsupportedOperationException(key().location() + " não aceita apelidos");
@@ -168,5 +159,14 @@ public interface Registry<T> extends IdMap<T> {
     /** Referência que o próprio objeto guarda desde que é criado, e que ganha nome quando ele é registrado. */
     default Holder.Reference<T> createIntrusiveHolder(T value) {
         throw new UnsupportedOperationException(key().location() + " não aceita referências criadas pelo objeto");
+    }
+
+    /** Nome que quer dizer "nada" neste registro. Só o de itens tem. */
+    default ResourceLocation getDefaultKey() {
+        return null;
+    }
+
+    default boolean containsValue(T value) {
+        return getKey(value) != null;
     }
 }

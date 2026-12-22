@@ -27,9 +27,6 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleSpawner;
-import com.akashic.modern.neoforge.capabilities.BlockCapability;
-import com.akashic.modern.neoforge.capabilities.CapabilityListeners;
-import com.akashic.modern.neoforge.capabilities.ICapabilityInvalidationListener;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
@@ -48,6 +45,9 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.ticks.LevelTicks;
 import com.akashic.modern.world.ticks.TickPriority;
+import com.akashic.modern.neoforge.capabilities.BlockCapability;
+import com.akashic.modern.neoforge.capabilities.CapabilityListeners;
+import com.akashic.modern.neoforge.capabilities.ICapabilityInvalidationListener;
 
 /** Métodos do jogo moderno acrescentados a {@link World}. */
 public interface LevelExt {
@@ -473,10 +473,6 @@ public interface LevelExt {
             .onNeighborBlockChange((World) this, pos.getX(), pos.getY(), pos.getZ(), block);
     }
 
-    default RecipeManager getRecipeManager() {
-        return RecipeManager.get();
-    }
-
     /** Como no original, os cantos têm de vir em ordem: com eles trocados nenhum chunk é conferido. */
     default boolean hasChunksAt(BlockPos from, BlockPos to) {
         if (to.getY() < 0 || from.getY() >= 256) return false;
@@ -514,5 +510,9 @@ public interface LevelExt {
     default void registerCapabilityListener(BlockPos pos, ICapabilityInvalidationListener listener) {
         CapabilityListeners.of(self())
             .add(pos, listener);
+    }
+
+    default RecipeManager getRecipeManager() {
+        return RecipeManager.get();
     }
 }

@@ -19,7 +19,7 @@ public class DoorMovingInteraction extends SimpleBlockMovingInteraction {
 
 	@Override
 	protected BlockState handle(EntityPlayer player, Contraption contraption, BlockPos pos, BlockState currentState) {
-		if (!(currentState.getBlock() instanceof DoorBlock))
+		if (!(currentState.getBlock() instanceof com.akashic.modern.world.level.block.kind.DoorBlock))
 			return currentState;
 
 		boolean trainDoor = currentState.getBlock() instanceof SlidingDoorBlock;

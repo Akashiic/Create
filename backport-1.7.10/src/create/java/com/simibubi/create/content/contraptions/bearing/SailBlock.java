@@ -29,7 +29,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.BlockItem;
 import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
-import com.akashic.modern.world.item.ShearsItem;
+import net.minecraft.item.ItemShears;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -82,7 +82,7 @@ public class SailBlock extends WrenchableDirectionalBlock {
 			}
 		}
 
-		if (stack.getItem() instanceof ShearsItem) {
+		if (stack.getItem() instanceof ItemShears) {
 			if (!level.isRemote)
 				level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
 			applyDye(state, level, pos, hitResult.getLocation(), null);

@@ -22,18 +22,19 @@ import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.WritableRegistry;
+import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.world.effect.MobEffectRegistry;
-import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
 import com.akashic.modern.world.item.ArmorMaterial;
 import com.akashic.modern.world.item.CreativeModeTab;
 import com.akashic.modern.world.item.CreativeModeTabRegistry;
-import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
+import com.akashic.modern.world.effect.MobEffectRegistry;
+import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
+import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.material.FlowingTwin;
 
@@ -56,19 +57,20 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<MenuType<?>> MENU = new MappedRegistry<>(Registries.MENU);
+    public static final Registry<Potion> POTION = new MappedRegistry<>(Registries.POTION);
     public static final Registry<Enchantment> ENCHANTMENT = EnchantmentRegistry.INSTANCE;
     public static final Registry<RecipeType<?>> RECIPE_TYPE = new MappedRegistry<>(Registries.RECIPE_TYPE);
     public static final Registry<RecipeSerializer<?>> RECIPE_SERIALIZER = new MappedRegistry<>(
         Registries.RECIPE_SERIALIZER);
-    public static final Registry<Potion> POTION = new MappedRegistry<>(Registries.POTION);
 
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
     /** Todos os registros, pela chave de cada um. */
     public static final Registry<Registry<?>> REGISTRY = new Root();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE,
-            ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER, POTION)) register(r);
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, MENU, POTION,
+            ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
 
     public static final Registry<ArmorMaterial> ARMOR_MATERIAL = register(

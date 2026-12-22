@@ -20,8 +20,8 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.item.DyeColor;
-import com.akashic.modern.world.item.FireworkRocketItem;
-import com.akashic.modern.world.item.FireworkStarItem;
+import net.minecraft.item.ItemFirework;
+import net.minecraft.item.ItemFireworkCharge;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.component.FireworkExplosion;
 import net.minecraft.world.World;
@@ -41,7 +41,7 @@ public record ColorAttribute(DyeColor color) implements ItemAttribute {
 
 		Set<DyeColor> colors = new HashSet<>();
 		if (stack.has(DataComponents.FIREWORKS)) {
-			if (stack.getItem() instanceof FireworkRocketItem || stack.getItem() instanceof FireworkStarItem) {
+			if (stack.getItem() instanceof ItemFirework || stack.getItem() instanceof ItemFireworkCharge) {
 				List<FireworkExplosion> explosions = stack.get(DataComponents.FIREWORKS).explosions();
 				for (FireworkExplosion explosion : explosions) {
 					colors.addAll(getFireworkStarColors(explosion));
