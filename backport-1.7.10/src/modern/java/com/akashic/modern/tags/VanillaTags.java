@@ -64,6 +64,10 @@ final class VanillaTags {
         }
         String[] name = sides[0].split(" ");
         ResourceLocation tag = new ResourceLocation(name[1]);
+        if (name[0].equals("fluid")) {
+            fill(TagKey.create(Registries.FLUID, tag), BuiltInRegistries.FLUID, members);
+            return;
+        }
         if (!name[0].equals("item")) fill(TagKey.create(Registries.BLOCK, tag), BuiltInRegistries.BLOCK, members);
         if (!name[0].equals("block")) fill(TagKey.create(Registries.ITEM, tag), BuiltInRegistries.ITEM, members);
     }

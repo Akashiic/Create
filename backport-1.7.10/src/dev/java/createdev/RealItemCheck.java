@@ -27,6 +27,9 @@ import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.component.ItemLore;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeManager;
 
 /** Tanques, caixa de ferramentas e roupa de mergulho com o código do próprio Create. */
 final class RealItemCheck {
@@ -51,6 +54,7 @@ final class RealItemCheck {
             roundTrip(world, player, "brown_toolbox", toolbox(world, player), how);
         diving(world, player);
         properties(world, player);
+        ingredients();
         world.setBlock(X, Y - 1, 0, Blocks.air, 0, 2);
         world.setBlock(X, Y, 0, Blocks.air, 0, 2);
         player.inventory.clearInventory(null, -1);
@@ -193,6 +197,34 @@ final class RealItemCheck {
             got == null ? null : got.writeToNBT(new NBTTagCompound()),
             before.writeToNBT(new NBTTagCompound()));
         player.inventory.clearInventory(null, -1);
+    }
+
+    /** Toda receita lida tem de aceitar algum item e algum fluido em cada lugar. */
+    private static void ingredients() {
+        int fluids = 0;
+        for (RecipeHolder<?> r : RecipeManager.get()
+            .getRecipes()) {
+            for (Ingredient ingredient : r.value()
+                .getIngredients())
+                if (ingredient.getItems().length == 0 && !ingredient.isEmpty()) Prova.igual("item sem opção em " + r.id(), ingredient, "algo");
+            try {
+                for (Object fluid : (List<?>) r.value()
+                    .getClass()
+                    .getMethod("getFluidIngredients")
+                    .invoke(r.value())) {
+                    Object[] options = (Object[]) fluid.getClass()
+                        .getMethod("getFluids")
+                        .invoke(fluid);
+                    Prova.igual("fluido sem opção em " + r.id(), options.length > 0, true);
+                    fluids++;
+                }
+            } catch (NoSuchMethodException e) {
+                // Só as receitas de máquina têm fluidos.
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+        System.out.println("CREATEDEV fluidos pedidos por receitas: " + fluids);
     }
 
     /** Dureza, resistência a explosão e se a mão vazia colhe, como no jogo moderno. */

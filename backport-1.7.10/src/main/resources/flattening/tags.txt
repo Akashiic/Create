@@ -2,6 +2,7 @@
 #
 #   @lista = membros                 usada depois como {lista}, uma vez para cada membro
 #   block|item|both tag = membros    "both" é a tag de blocos e a de itens com o mesmo nome; sem domínio, é minecraft:
+#   fluid tag = membros              fluidos, pelo nome
 #
 # Membros: nome moderno (o que não está instalado é ignorado); #tag; ore:nome do dicionário de minérios;
 # class:classe do 1.7.10, com /wood no fim se só vale o material madeira; tool:ferramenta que quebra o bloco, ou que o
@@ -323,3 +324,10 @@ item c:tools/fishing_rod = fishing_rod class:net.minecraft.item.ItemFishingRod
 item c:tools/igniter = flint_and_steel class:net.minecraft.item.ItemFlintAndSteel
 item c:enchantables = #enchantable/durability #enchantable/equippable
 item lectern_books = writable_book written_book
+
+# Fluidos
+fluid water = water flowing_water
+fluid lava = lava flowing_lava
+fluid c:water = #water
+fluid c:lava = #lava
+fluid c:milk = milk flowing_milk
