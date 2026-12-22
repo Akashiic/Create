@@ -1,5 +1,6 @@
 package com.akashic.modern.world.item.crafting;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,10 +11,15 @@ import net.minecraft.item.ItemStack;
 
 import com.akashic.modern.world.item.ItemStacks;
 
+import cpw.mods.fml.relauncher.ReflectionHelper;
+
 /** Grade de criação já sem as linhas e colunas vazias das bordas. */
 public class CraftingInput implements RecipeInput {
 
     public static final CraftingInput EMPTY = new CraftingInput(0, 0, List.of());
+
+    private static final Field LEGACY_WIDTH = ReflectionHelper
+        .findField(InventoryCrafting.class, "inventoryWidth", "field_70464_b");
 
     private final int width;
     private final int height;
@@ -54,6 +60,20 @@ public class CraftingInput implements RecipeInput {
         List<ItemStack> inside = new ArrayList<>(w * h);
         for (int y = top; y <= bottom; y++) for (int x = left; x <= right; x++) inside.add(items.get(x + y * width));
         return new Positioned(new CraftingInput(w, h, inside), left, top);
+    }
+
+    /** Uma grade do 1.7.10, sem as bordas vazias. */
+    static CraftingInput ofLegacy(InventoryCrafting grid) {
+        int width;
+        try {
+            width = LEGACY_WIDTH.getInt(grid);
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+        int size = grid.getSizeInventory();
+        List<ItemStack> items = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) items.add(ItemStacks.wrap(grid.getStackInSlot(i)));
+        return of(width, size / width, items);
     }
 
     @Override
