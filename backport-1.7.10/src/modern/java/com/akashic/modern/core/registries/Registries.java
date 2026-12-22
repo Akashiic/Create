@@ -12,6 +12,13 @@ import com.akashic.modern.network.syncher.EntityDataSerializer;
 import com.akashic.modern.world.damagesource.DamageType;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.CreativeModeTab;
+import com.akashic.modern.world.item.armortrim.TrimMaterial;
+import com.akashic.modern.world.item.armortrim.TrimPattern;
+import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
 import net.minecraft.world.World;
@@ -23,6 +30,7 @@ import com.akashic.modern.world.level.levelgen.feature.Feature;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
 import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.biome.BiomeGenBase;
+import com.akashic.modern.world.inventory.MenuType;
 
 /** Chaves dos registros do jogo. */
 public final class Registries {
@@ -41,6 +49,14 @@ public final class Registries {
     public static final ResourceKey<Registry<EntityDataSerializer<?>>> ENTITY_DATA_SERIALIZER = key("entity_data_serializer");
     public static final ResourceKey<Registry<DamageType>> DAMAGE_TYPE = key("damage_type");
     public static final ResourceKey<Registry<ParticleType<?>>> PARTICLE_TYPE = key("particle_type");
+    public static final ResourceKey<Registry<ArmorMaterial>> ARMOR_MATERIAL = key("armor_material");
+    public static final ResourceKey<Registry<TrimMaterial>> TRIM_MATERIAL = key("trim_material");
+    public static final ResourceKey<Registry<TrimPattern>> TRIM_PATTERN = key("trim_pattern");
+    public static final ResourceKey<Registry<CreativeModeTab>> CREATIVE_MODE_TAB = key("creative_mode_tab");
+    public static final ResourceKey<Registry<Enchantment>> ENCHANTMENT = key("enchantment");
+    public static final ResourceKey<Registry<RecipeType<?>>> RECIPE_TYPE = key("recipe_type");
+    public static final ResourceKey<Registry<RecipeSerializer<?>>> RECIPE_SERIALIZER = key("recipe_serializer");
+
     public static final ResourceKey<Registry<net.minecraft.potion.Potion>> MOB_EFFECT = key("mob_effect");
     public static final ResourceKey<Registry<IAttribute>> ATTRIBUTE = key("attribute");
     public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");
@@ -52,6 +68,7 @@ public final class Registries {
         "worldgen/placement_modifier_type");
     /** No jogo moderno esta chave é da NeoForge; {@code NeoForgeRegistries.Keys.BIOME_MODIFIERS} aponta para cá. */
     public static final ResourceKey<Registry<BiomeModifier>> BIOME_MODIFIER = key("neoforge/biome_modifier");
+    public static final ResourceKey<Registry<MenuType<?>>> MENU = key("menu");
 
     public static final ResourceKey<Registry<Potion>> POTION = key("potion");
 

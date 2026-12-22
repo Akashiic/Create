@@ -11,23 +11,34 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.component.DataComponentMap;
+import com.akashic.modern.core.component.ItemComponents;
+import com.akashic.modern.ext.ItemExt;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.InteractionResultHolder;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.item.component.ItemAttributeModifiers;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 /**
- * Métodos que um item do jogo moderno pode sobrescrever. Fica numa interface porque {@link ModernItem} e
- * {@link BlockItem} precisam herdar de classes diferentes do 1.7.10.
+ * Métodos que um item do jogo moderno pode sobrescrever. Fica numa interface porque {@link ModernItem},
+ * {@link BlockItem}, {@link ArmorItem} e {@link SwordItem} precisam herdar de classes diferentes do 1.7.10.
  */
-public interface ItemLogic extends com.akashic.modern.ext.ItemExt {
+public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
 
     ItemProperties properties();
 
     private Item item() {
         return (Item) this;
+    }
+
+    @Override
+    default DataComponentMap defaultComponents() {
+        return properties().defaults();
     }
 
     default InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
@@ -39,7 +50,14 @@ public interface ItemLogic extends com.akashic.modern.ext.ItemExt {
     }
 
     default InteractionResultHolder<ItemStack> use(World level, EntityPlayer player, InteractionHand hand) {
-        return InteractionResultHolder.pass(player.getItemInHand(hand));
+        ItemStack stack = player.getItemInHand(hand);
+        FoodProperties food = getFoodProperties(stack, player);
+        if (food == null) return InteractionResultHolder.pass(stack);
+        // Diferente do 1.7.10, quem está no criativo também come.
+        if (!player.capabilities.disableDamage && !player.canEat(food.canAlwaysEat()))
+            return InteractionResultHolder.fail(stack);
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(stack);
     }
 
     default InteractionResult interactLivingEntity(ItemStack stack, EntityPlayer player, EntityLivingBase target,
@@ -67,6 +85,20 @@ public interface ItemLogic extends com.akashic.modern.ext.ItemExt {
         return 1;
     }
 
+    default boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return false;
+    }
+
+    /** @return {@code true} cancela o balanço do braço */
+    default boolean onEntitySwing(ItemStack stack, EntityLivingBase entity, InteractionHand hand) {
+        return false;
+    }
+
+    /** Se o item pode ser posto neste lugar do corpo pela tela do inventário. */
+    default boolean canEquip(ItemStack stack, EquipmentSlot slot, Entity wearer) {
+        return this instanceof Equipable e && e.getEquipmentSlot() == slot;
+    }
+
     default void inventoryTick(ItemStack stack, World level, Entity entity, int slot, boolean selected) {}
 
     default void onCraftedBy(ItemStack stack, World level, EntityPlayer player) {}
@@ -78,11 +110,12 @@ public interface ItemLogic extends com.akashic.modern.ext.ItemExt {
     // Uso prolongado
 
     default int getUseDuration(ItemStack stack, EntityLivingBase entity) {
-        return 0;
+        FoodProperties food = getFoodProperties(stack, entity);
+        return food == null ? 0 : food.eatDurationTicks();
     }
 
     default UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.NONE;
+        return getFoodProperties(stack, null) == null ? UseAnim.NONE : UseAnim.EAT;
     }
 
     default void onUseTick(World level, EntityLivingBase entity, ItemStack stack, int remaining) {}
@@ -90,7 +123,34 @@ public interface ItemLogic extends com.akashic.modern.ext.ItemExt {
     default void releaseUsing(ItemStack stack, World level, EntityLivingBase entity, int timeLeft) {}
 
     default ItemStack finishUsingItem(ItemStack stack, World level, EntityLivingBase entity) {
-        return stack;
+        FoodProperties food = getFoodProperties(stack, entity);
+        return food == null ? stack : entity.eat(level, stack, food);
+    }
+
+    // Encantamento, conserto e atributos
+
+    @Override
+    default boolean isEnchantable(ItemStack stack) {
+        return stack.getMaxStackSize() == 1 && item().isDamageable();
+    }
+
+    default int getEnchantmentValue() {
+        return 0;
+    }
+
+    @Override
+    default int getEnchantmentValue(ItemStack stack) {
+        return getEnchantmentValue();
+    }
+
+    @Override
+    default boolean isValidRepairItem(ItemStack stack, ItemStack material) {
+        return false;
+    }
+
+    /** Atributos de fábrica, para o item cujas propriedades não os dizem. */
+    default ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+        return ItemAttributeModifiers.EMPTY;
     }
 
     // Aparência

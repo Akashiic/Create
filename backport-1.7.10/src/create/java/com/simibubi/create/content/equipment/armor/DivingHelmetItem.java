@@ -31,7 +31,7 @@ public class DivingHelmetItem extends BaseArmorItem {
 	public static final EquipmentSlot SLOT = EquipmentSlot.HEAD;
 	public static final ArmorItem.Type TYPE = ArmorItem.Type.HELMET;
 
-	public DivingHelmetItem(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc) {
+	public DivingHelmetItem(Holder<com.akashic.modern.world.item.ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc) {
 		super(material, TYPE, properties, textureLoc);
 	}
 

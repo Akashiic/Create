@@ -18,14 +18,23 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 
 import com.akashic.modern.core.Aliases;
+import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.WritableRegistry;
+import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.core.particles.ParticleType;
 import com.akashic.modern.world.damagesource.DamageType;
 import com.akashic.modern.world.damagesource.DamageTypes;
+import com.akashic.modern.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.CreativeModeTab;
+import com.akashic.modern.world.item.CreativeModeTabRegistry;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
 import com.akashic.modern.world.effect.MobEffectRegistry;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.entity.EntityTypeRegistry;
@@ -38,7 +47,7 @@ import com.akashic.modern.world.level.material.FlowingTwin;
 public final class BuiltInRegistries {
 
     public static final Registry<Block> BLOCK = new Legacy<>(Registries.BLOCK, Block.blockRegistry);
-    public static final Registry<Item> ITEM = new Legacy<>(Registries.ITEM, Item.itemRegistry);
+    public static final Registry<Item> ITEM = new Items();
     public static final Registry<Fluid> FLUID = new Fluids();
     public static final Registry<BlockEntityType<?>> BLOCK_ENTITY_TYPE = new MappedRegistry<>(
         Registries.BLOCK_ENTITY_TYPE);
@@ -53,16 +62,25 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<MenuType<?>> MENU = new MappedRegistry<>(Registries.MENU);
     public static final Registry<Potion> POTION = new MappedRegistry<>(Registries.POTION);
+    public static final Registry<Enchantment> ENCHANTMENT = EnchantmentRegistry.INSTANCE;
+    public static final Registry<RecipeType<?>> RECIPE_TYPE = new MappedRegistry<>(Registries.RECIPE_TYPE);
+    public static final Registry<RecipeSerializer<?>> RECIPE_SERIALIZER = new MappedRegistry<>(
+        Registries.RECIPE_SERIALIZER);
 
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
     /** Todos os registros, pela chave de cada um. */
     public static final Registry<Registry<?>> REGISTRY = new Root();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, POTION)) register(r);
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, MENU, POTION,
+            ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
 
+    public static final Registry<ArmorMaterial> ARMOR_MATERIAL = register(
+        new MappedRegistry<>(Registries.ARMOR_MATERIAL));
+    public static final Registry<CreativeModeTab> CREATIVE_MODE_TAB = register(new CreativeModeTabRegistry());
     public static final Registry<net.minecraft.potion.Potion> MOB_EFFECT = register(new MobEffectRegistry());
     public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
     public static final Registry<EntityType<?>> ENTITY_TYPE = register(new EntityTypeRegistry());
@@ -160,7 +178,7 @@ public final class BuiltInRegistries {
     }
 
     /** Vista de um registro do 1.7.10. */
-    private static final class Legacy<T> implements Registry<T> {
+    private static class Legacy<T> implements Registry<T> {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
@@ -231,6 +249,56 @@ public final class BuiltInRegistries {
         @Override
         public void addAlias(ResourceLocation from, ResourceLocation to) {
             aliases.add(from, to);
+        }
+    }
+
+    /**
+     * Itens pelo nome moderno. Um nome que no 1.7.10 é um item com certo metadata vira um {@link Flattening.FlatItem}.
+     * Percorrer o registro continua dando os itens do 1.7.10.
+     */
+    private static final class Items extends Legacy<Item> {
+
+        private static final ResourceLocation AIR = new ResourceLocation("air");
+
+        Items() {
+            super(Registries.ITEM, Item.itemRegistry);
+        }
+
+        @Override
+        public ResourceLocation getKey(Item value) {
+            return value == null ? AIR : Flattening.modernName(value);
+        }
+
+        @Override
+        public ResourceLocation getDefaultKey() {
+            return AIR;
+        }
+
+        @Override
+        public Item get(ResourceLocation name) {
+            return Flattening.findItem(name);
+        }
+
+        @Override
+        public boolean containsKey(ResourceLocation name) {
+            return get(name) != null;
+        }
+
+        @Override
+        public int getId(Item value) {
+            return Flattening.itemId(value);
+        }
+
+        @Override
+        public Item byId(int id) {
+            return Flattening.itemById(id);
+        }
+
+        @Override
+        public Set<ResourceLocation> keySet() {
+            Set<ResourceLocation> names = new LinkedHashSet<>();
+            for (Item item : this) names.add(getKey(item));
+            return names;
         }
     }
 

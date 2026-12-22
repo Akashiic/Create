@@ -1,12 +1,21 @@
 package com.akashic.modern.tags;
 
+import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.Collection;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
+
+import net.minecraft.block.Block;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+
+import com.akashic.modern.core.Flattening;
 
 /**
  * Conteúdo das tags. Como no 1.7.10 vários blocos e itens modernos dividem o mesmo id, um membro pode ser o objeto
@@ -72,7 +81,15 @@ public final class TagManager {
         return new Metas(bits);
     }
 
+    private static volatile int version;
+
+    /** Muda sempre que o conteúdo de alguma tag muda. Serve para saber se um resultado guardado ainda vale. */
+    public static int version() {
+        return version;
+    }
+
     private static void changed() {
+        version++;
         for (Contents c : TAGS.values()) c.flat = null;
     }
 
@@ -82,7 +99,7 @@ public final class TagManager {
         Map<Object, Metas> flat = c.flat;
         if (flat != null) return flat;
         synchronized (TagManager.class) {
-            Map<Object, Metas> all = new IdentityHashMap<>();
+            Map<Object, Metas> all = new LinkedHashMap<>();
             collect(tag, all, new LinkedHashSet<>());
             return c.flat = all;
         }
@@ -130,5 +147,33 @@ public final class TagManager {
             .map(t -> (TagKey<T>) t)
             .toList()
             .stream();
+    }
+
+    /** Um item de cada tipo que está na tag, na ordem em que entraram. */
+    public static List<ItemStack> stacks(TagKey<Item> tag) {
+        List<ItemStack> found = new ArrayList<>();
+        flat(tag).forEach((value, metas) -> {
+            Item item = (Item) value;
+            for (int meta : metas(item, metas)) found.add(new ItemStack(item, 1, meta));
+        });
+        return found;
+    }
+
+    /** Como {@link #stacks}, com os itens dos blocos de uma tag de blocos. */
+    public static List<ItemStack> blockStacks(TagKey<Block> tag) {
+        List<ItemStack> found = new ArrayList<>();
+        flat(tag).forEach((value, metas) -> {
+            Item item = Item.getItemFromBlock((Block) value);
+            if (item != null) for (int meta : metas(item, metas)) found.add(new ItemStack(item, 1, meta));
+        });
+        return found;
+    }
+
+    private static Collection<Integer> metas(Item item, Metas metas) {
+        if (metas.set != null) return metas.set.stream()
+            .boxed()
+            .toList();
+        Set<Integer> known = item.getHasSubtypes() ? Flattening.knownMetas(item) : Set.of();
+        return known.isEmpty() ? List.of(0) : known;
     }
 }

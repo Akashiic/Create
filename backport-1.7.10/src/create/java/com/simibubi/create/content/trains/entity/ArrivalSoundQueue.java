@@ -133,9 +133,8 @@ public class ArrivalSoundQueue {
 		}
 
 		if (state.getBlock() instanceof NoteBlock nb) {
-			float f = (float) Math.pow(2, (state.getValue(NoteBlock.NOTE) - 12) / 12.0);
-			playSimple(entity, state.getValue(NoteBlock.INSTRUMENT)
-				.getSoundEvent().value(), 1, f);
+			float f = (float) Math.pow(2, (NoteBlock.note(info.nbt()) - 12) / 12.0);
+			playSimple(entity, NoteBlock.instrument(entity.getContraption().getBlocks().containsKey(info.pos().below()) ? entity.getContraption().getBlocks().get(info.pos().below()).state() : null), 1, f);
 		}
 
 		if (state.getBlock() instanceof WhistleBlock && info.nbt() != null) {

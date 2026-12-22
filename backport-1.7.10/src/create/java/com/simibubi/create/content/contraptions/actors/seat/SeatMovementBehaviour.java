@@ -39,7 +39,7 @@ public class SeatMovementBehaviour implements MovementBehaviour {
 		Map<UUID, Integer> seatMapping = context.contraption.getSeatMapping();
 		BlockState blockState = context.world.getBlockState(pos);
 		boolean slab =
-			blockState.getBlock() instanceof SlabBlock && blockState.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+			blockState.getBlock() instanceof com.akashic.modern.world.level.block.kind.SlabBlock && blockState.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
 		boolean solid = blockState.canOcclude() || slab;
 
 		// Occupied

@@ -11,8 +11,10 @@ public final class SoundEvents {
     public static final SoundEvent AMETHYST_BLOCK_PLACE = of("block.amethyst_block.place");
     public static final SoundEvent AMETHYST_BLOCK_STEP = of("block.amethyst_block.step");
     public static final SoundEvent ANVIL_LAND = of("block.anvil.land");
+    public static final SoundEvent ARMOR_EQUIP_GENERIC = of("item.armor.equip_generic");
     public static final SoundEvent ARMOR_EQUIP_GOLD = of("item.armor.equip_gold");
     public static final SoundEvent ARMOR_EQUIP_LEATHER = of("item.armor.equip_leather");
+    public static final SoundEvent ARMOR_EQUIP_NETHERITE = of("item.armor.equip_netherite");
     public static final SoundEvent BAMBOO_WOOD_STEP = of("block.bamboo_wood.step");
     public static final SoundEvent BARREL_CLOSE = of("block.barrel.close");
     public static final SoundEvent BARREL_OPEN = of("block.barrel.open");
@@ -87,8 +89,10 @@ public final class SoundEvents {
     public static final SoundEvent NOTE_BLOCK_BASS = of("block.note_block.bass");
     public static final SoundEvent NOTE_BLOCK_BELL = of("block.note_block.bell");
     public static final SoundEvent NOTE_BLOCK_CHIME = of("block.note_block.chime");
+    public static final SoundEvent NOTE_BLOCK_HARP = of("block.note_block.harp");
     public static final SoundEvent NOTE_BLOCK_HAT = of("block.note_block.hat");
     public static final SoundEvent NOTE_BLOCK_IRON_XYLOPHONE = of("block.note_block.iron_xylophone");
+    public static final SoundEvent NOTE_BLOCK_SNARE = of("block.note_block.snare");
     public static final SoundEvent NOTE_BLOCK_XYLOPHONE = of("block.note_block.xylophone");
     public static final SoundEvent PAINTING_BREAK = of("entity.painting.break");
     public static final SoundEvent PAINTING_PLACE = of("entity.painting.place");
@@ -100,6 +104,7 @@ public final class SoundEvents {
     public static final SoundEvent PLAYER_HURT_FREEZE = of("entity.player.hurt_freeze");
     public static final SoundEvent PLAYER_HURT_ON_FIRE = of("entity.player.hurt_on_fire");
     public static final SoundEvent PLAYER_HURT_SWEET_BERRY_BUSH = of("entity.player.hurt_sweet_berry_bush");
+    public static final SoundEvent RESPAWN_ANCHOR_CHARGE = of("block.respawn_anchor.charge");
     public static final SoundEvent SAND_BREAK = of("block.sand.break");
     public static final SoundEvent SHEEP_SHEAR = of("entity.sheep.shear");
     public static final SoundEvent SHULKER_OPEN = of("entity.shulker.open");

@@ -31,6 +31,7 @@ import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.TickRateManager;
+import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
 import com.akashic.modern.world.level.RayCast;
@@ -514,5 +515,9 @@ public interface LevelExt {
     default void registerCapabilityListener(BlockPos pos, ICapabilityInvalidationListener listener) {
         CapabilityListeners.of(self())
             .add(pos, listener);
+    }
+
+    default RecipeManager getRecipeManager() {
+        return RecipeManager.get();
     }
 }

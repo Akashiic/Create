@@ -182,7 +182,7 @@ public class StructureTransform {
 			return state.rotate(rotation);
 		}
 
-		if (block instanceof FaceAttachedHorizontalDirectionalBlock) {
+		if (block instanceof com.akashic.modern.world.level.block.kind.FaceAttachedHorizontalDirectionalBlock) {
 			DirectionProperty facingProperty = FaceAttachedHorizontalDirectionalBlock.FACING;
 			EnumProperty<AttachFace> faceProperty = FaceAttachedHorizontalDirectionalBlock.FACE;
 			Direction stateFacing = state.getValue(facingProperty);
@@ -216,7 +216,7 @@ public class StructureTransform {
 		}
 
 		boolean halfTurn = rotation == Rotation.CLOCKWISE_180;
-		if (block instanceof StairBlock) {
+		if (block instanceof com.akashic.modern.world.level.block.kind.StairBlock) {
 			state = transformStairs(state, halfTurn);
 			return state;
 		}

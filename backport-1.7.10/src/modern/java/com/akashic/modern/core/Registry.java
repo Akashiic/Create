@@ -164,4 +164,13 @@ public interface Registry<T> extends IdMap<T> {
     default Holder.Reference<T> createIntrusiveHolder(T value) {
         throw new UnsupportedOperationException(key().location() + " não aceita referências criadas pelo objeto");
     }
+
+    /** Nome que quer dizer "nada" neste registro. Só o de itens tem. */
+    default ResourceLocation getDefaultKey() {
+        return null;
+    }
+
+    default boolean containsValue(T value) {
+        return getKey(value) != null;
+    }
 }

@@ -7,6 +7,9 @@ import java.util.function.Function;
 
 import net.minecraft.entity.Entity;
 
+import com.mojang.brigadier.Message;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
 public final class ComponentUtils {
 
     public static final String DEFAULT_SEPARATOR_TEXT = ", ";
@@ -22,8 +25,14 @@ public final class ComponentUtils {
      * No jogo moderno resolve seletores e placares dentro do texto. Os textos do port só têm letras e traduções, então
      * basta uma cópia.
      */
-    public static MutableComponent updateForEntity(Object source, Component text, Entity entity, int depth) {
+    public static MutableComponent updateForEntity(Object source, Component text, Entity entity, int depth)
+        throws CommandSyntaxException {
         return text.copy();
+    }
+
+    /** O texto de uma mensagem do Brigadier. */
+    public static Component fromMessage(Message message) {
+        return message instanceof Component text ? text : Component.literal(message.getString());
     }
 
     public static MutableComponent mergeStyles(MutableComponent text, Style style) {

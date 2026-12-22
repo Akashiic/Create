@@ -16,6 +16,8 @@ public final class BlockTags {
     public static final TagKey<Block> BEEHIVES = tag("beehives");
     public static final TagKey<Block> BUTTONS = tag("buttons");
     public static final TagKey<Block> CAMPFIRES = tag("campfires");
+    public static final TagKey<Block> CANDLES = tag("candles");
+    public static final TagKey<Block> CANDLE_CAKES = tag("candle_cakes");
     public static final TagKey<Block> CAULDRONS = tag("cauldrons");
     public static final TagKey<Block> CAVE_VINES = tag("cave_vines");
     public static final TagKey<Block> CLIMBABLE = tag("climbable");
