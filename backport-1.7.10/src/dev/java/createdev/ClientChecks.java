@@ -4,8 +4,11 @@ import static createdev.ServerChecks.say;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.regex.Pattern;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ChatLine;
 import net.minecraft.client.gui.GuiChat;
@@ -94,6 +97,20 @@ public class ClientChecks {
             });
     }
 
+    /** O que o servidor do mundo aberto deve fazer no próximo tick dele. */
+    private volatile Runnable onServer;
+
+    @SubscribeEvent
+    public void serverTick(TickEvent.ServerTickEvent event) {
+        Runnable work = onServer;
+        onServer = null;
+        if (work != null) work.run();
+    }
+
+    private static EntityPlayerMP player() {
+        return (EntityPlayerMP) MinecraftServer.getServer().worldServers[0].playerEntities.get(0);
+    }
+
     @SubscribeEvent
     public void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -171,23 +188,27 @@ public class ClientChecks {
 
     /** Abre um corredor até o fundo do mundo e fotografa a parede. */
     private void cut(Minecraft mc) {
-        WorldServer world = MinecraftServer.getServer().worldServers[0];
         int x = Integer.getInteger("createdev.x", 0), z = Integer.getInteger("createdev.z", 0), y = 30;
-        if (ticks == 20) {
-            ((EntityPlayerMP) world.playerEntities.get(0)).playerNetServerHandler
-                .setPlayerLocation(x + 0.5, 250, z + 0.5, 180, 0);
-        }
-        if (ticks == 100) {
-            for (int bx = x - 40; bx <= x + 40; bx++) for (int bz = z - 24; bz <= z + 2; bz++) for (int by = 1; by < 62; by++)
-                world.setBlock(bx, by, bz, Blocks.air, 0, 2);
-            EntityPlayerMP player = (EntityPlayerMP) world.playerEntities.get(0);
+        // Os chunks em volta precisam estar prontos antes do corte, ou a geração do vizinho encheria o buraco.
+        if (ticks == 20) onServer = () -> player().playerNetServerHandler.setPlayerLocation(x + 0.5, 250, z + 0.5, 180, 0);
+        if (ticks == 260) onServer = () -> {
+            WorldServer world = MinecraftServer.getServer().worldServers[0];
+            for (int bx = x - 40; bx <= x + 40; bx++) for (int bz = z - 24; bz <= z + 2; bz++)
+                for (int by = 1; by < 62; by++) world.setBlock(bx, by, bz, Blocks.air, 0, 2);
+            EntityPlayerMP player = player();
             player.capabilities.isFlying = true;
             player.sendPlayerAbilities();
             player.addPotionEffect(new PotionEffect(Potion.nightVision.id, 99999, 0));
             player.playerNetServerHandler.setPlayerLocation(x + 0.5, y, z + 1.5, 180, 0);
+        };
+        if (ticks == 460) {
+            photo(mc, "geracao");
+            Map<String, Integer> wall = new TreeMap<>();
+            for (int bx = x - 32; bx <= x + 32; bx++) for (int by = y - 17; by < y + 20; by++) wall
+                .merge(Block.blockRegistry.getNameForObject(mc.theWorld.getBlock(bx, by, z - 25)), 1, Integer::sum);
+            say("na parede da foto: %s", wall);
         }
-        if (ticks == 300) photo(mc, "geracao");
-        if (ticks == 320) {
+        if (ticks == 480) {
             say("fim");
             FMLCommonHandler.instance()
                 .exitJava(0, false);
