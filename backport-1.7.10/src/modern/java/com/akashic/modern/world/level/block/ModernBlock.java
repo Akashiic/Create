@@ -80,7 +80,8 @@ public class ModernBlock extends Block {
     /** Id do renderizador de modelos, definido pelo cliente. */
     public static int modelRenderId;
 
-    private static final ThreadLocal<Integer> FLAGS = ThreadLocal.withInitial(() -> 0);
+    private static final int NOT_PLACING = 1 << 31;
+    private static final ThreadLocal<Integer> FLAGS = ThreadLocal.withInitial(() -> NOT_PLACING);
     private static final ThreadLocal<BlockState> REPLACED = new ThreadLocal<>();
     /** Entidade do bloco que um jogador acabou de quebrar, que já saiu do mundo quando os itens são pedidos. */
     private static final ThreadLocal<TileEntity> BROKEN = new ThreadLocal<>();
@@ -456,6 +457,11 @@ public class ModernBlock extends Block {
         } finally {
             FLAGS.set(before);
         }
+    }
+
+    /** Verdadeiro enquanto o setBlock moderno põe um estado que já diz tudo sobre o bloco. */
+    public static boolean isPlacingState() {
+        return FLAGS.get() != NOT_PLACING;
     }
 
     private static boolean isMoving() {
