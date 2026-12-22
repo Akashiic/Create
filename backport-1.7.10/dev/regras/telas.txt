@@ -25,3 +25,46 @@ remove com.simibubi.create.foundation.mixin.accessor.FontAccessor
 troca super\(\(\(FontAccessor\) wrapped\)\.create\$getFonts\(\), false\) => super(net.minecraft.client.Minecraft.getMinecraft().gameSettings, new net.minecraft.util.ResourceLocation("textures/font/ascii.png"), net.minecraft.client.Minecraft.getMinecraft().getTextureManager(), false)
 remove com.simibubi.create.foundation.mixin.accessor.MouseHandlerAccessor
 troca \(\(MouseHandlerAccessor\) (\w+)\)\.create\$set([XY])Pos\( => \1.set\2Pos(
+
+# No jogo moderno são campos públicos; na camada são métodos, porque um mixin não põe campo em outra classe.
+troca \b(mc|minecraft|Minecraft\.getMinecraft\(\))\.(mouseHandler|keyboardHandler|gui)\b(?!\() => \1.\2()
+remove com.simibubi.create.foundation.mixin.accessor.GuiAccessor
+troca \(\(GuiAccessor\) (mc|Minecraft\.getMinecraft\(\))\.gui\(\)\)\.create\$get => \1.gui().get
+troca \(\(GuiAccessor\) this\)\.create\$renderTextureOverlay\( => renderTextureOverlay(
+
+# As teclas do jogo.
+troca \bgameSettings\.keyUp\b => gameSettings.keyBindForward
+troca \bgameSettings\.keyDown\b => gameSettings.keyBindBack
+troca \bgameSettings\.keyShift\b => gameSettings.keyBindSneak
+troca \bgameSettings\.keyUse\b => gameSettings.keyBindUseItem
+troca \bgameSettings\.keyPickItem\b => gameSettings.keyBindPickBlock
+troca \bgameSettings\.keyHotbarSlots\b => gameSettings.keyBindsHotbar
+troca \bgameSettings\.key(Left|Right|Jump|Inventory|Attack|Drop|Sprint|Chat)\b => gameSettings.keyBind\1
+troca \bgameSettings\.hideGui\b => gameSettings.hideGUI
+
+troca \bGuiMainMenu\.CUBE_MAP\b => ModernScreen.CUBE_MAP
+troca \bFontRenderer\.DisplayMode\b => FontExt.DisplayMode
+importa FontExt = com.akashic.modern.ext.FontExt
+org.apache.logging.log4j.util.TriConsumer = com.akashic.modern.util.TriConsumer
+remove net.createmod.ponder.mixin.client.accessor.ItemRendererAccessor
+troca \(\(ItemRendererAccessor\) renderer\)\.catnip\$getTextureManager\(\)\.getTexture\(InventoryMenu\.BLOCK_ATLAS\)\.setFilter\( => Minecraft.getMinecraft().getTextureManager().setFilter(InventoryMenu.BLOCK_ATLAS, 
+# No LWJGL 2 uma versão do OpenGL não traz as constantes das anteriores.
+troca \bGL(?:20|30)\.(GL_(?:COLOR|DEPTH|STENCIL)_BUFFER_BIT|GL_LINEAR|GL_NEAREST)\b => GL11.\1
+importa GL11 = org.lwjgl.opengl.GL11
+
+# Um espaço de menu mandado fora de hora. O 1.7.10 não numera os estados do menu.
+troca (\w+)\.connection\.send\(new ClientboundContainerSetSlotPacket\(containerId, incrementStateId\(\), => \1.playerNetServerHandler.sendPacket(SlotPackets.setSlot(containerId,
+remove net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket
+importa SlotPackets = com.akashic.modern.world.inventory.SlotPackets
+
+# As linhas de botões dos menus do 1.7.10, para o botão de configuração do Create cair na linha certa.
+troca new SingleMenuRow\("menu\.options", "menu\.shareToLan"\) => new SingleMenuRow("menu.options", "fml.menu.modoptions")
+troca new SingleMenuRow\("menu\.sendFeedback", "menu\.reportBugs"\) => new SingleMenuRow("menu.shareToLan")
+troca new SingleMenuRow\("narrator\.button\.language", "narrator\.button\.accessibility"\) => new SingleMenuRow("menu.options", "menu.quit")
+troca "gui\.advancements" => "gui.achievements"
+
+# Comando pedido por uma opção de configuração, já com a barra na frente.
+troca \.thePlayer\.connection\.sendCommand\(command\.substring\(1\)\) => .thePlayer.sendChatMessage(command)
+troca \bResourceLocation\.isAllowedInResourceLocation\( => StringUtil.isAllowedInResourceLocation(
+importa StringUtil = com.akashic.modern.util.StringUtil
+troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) => Locale.forLanguageTag(Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode().replace('_', '-'))
