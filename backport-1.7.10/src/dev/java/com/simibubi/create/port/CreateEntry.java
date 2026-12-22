@@ -23,6 +23,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 
 import createdev.StubItems;
 import createdev.TestItems;
+import createdev.TestToolbox;
 
 /**
  * Blocos de prova, com os modelos do jar oficial, usados enquanto o código do Create não entra no jar. Cobrem as
@@ -130,6 +131,7 @@ public class CreateEntry implements Runnable {
                     .requiresCorrectToolForDrops())
             .simpleItem()
             .register();
+        TestToolbox.register(REGISTRATE);
     }
 
     /** Criar a classe já declara os blocos. */
