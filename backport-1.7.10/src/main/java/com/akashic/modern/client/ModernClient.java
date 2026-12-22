@@ -13,7 +13,9 @@ import com.akashic.modern.client.assets.OfficialAssetPack;
 import com.akashic.modern.client.assets.OfficialJar;
 import com.akashic.modern.client.model.BlockModelRenderer;
 import com.akashic.modern.client.model.ItemModelRenderer;
+import com.akashic.modern.client.model.LiquidRenderer;
 import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.client.renderer.FluidTextures;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.client.renderer.entity.EntityRenderers;
 import com.akashic.modern.client.sounds.ClientSoundPlayer;
@@ -21,6 +23,7 @@ import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.world.entity.ModernEntity;
 import com.akashic.modern.world.entity.ModernLivingEntity;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.ModernLiquidBlock;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.ObfuscationReflectionHelper;
@@ -41,11 +44,14 @@ public final class ModernClient {
         if (jar != null) packs.add(new OfficialAssetPack(jar));
         ModernBlock.modelRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new BlockModelRenderer(ModernBlock.modelRenderId));
+        ModernLiquidBlock.liquidRenderId = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new LiquidRenderer(ModernLiquidBlock.liquidRenderId));
         BlockEntityRenderers.init();
         EntityRenderers.init(ModernEntity.class, ModernLivingEntity.class);
         SoundPlayer.install(new ClientSoundPlayer());
         AngelicaBounds.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(new FluidTextures());
     }
 
     /** Chame depois de registrar todos os itens. */

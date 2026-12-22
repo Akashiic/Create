@@ -25,6 +25,14 @@ public interface TextureAtlasSpriteExt {
         return sprite().getMaxV();
     }
 
+    /** Quanto encolher as coordenadas para a borda de um quad não puxar cor da textura vizinha no atlas. */
+    default float uvShrinkRatio() {
+        float atlas = Math.max(
+            sprite().getIconWidth() / (getU1() - getU0()),
+            sprite().getIconHeight() / (getV1() - getV0()));
+        return 4 / atlas;
+    }
+
     default float getU(float u) {
         return getU0() + (getU1() - getU0()) * u;
     }

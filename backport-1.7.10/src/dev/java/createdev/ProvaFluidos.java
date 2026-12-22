@@ -51,9 +51,8 @@ public final class ProvaFluidos {
     }
 
     private static final Registrate REGISTRATE = new Registrate();
-    private static final ResourceLocation WATER_STILL = new ResourceLocation("minecraft", "block/water_still");
 
-    static final FluidEntry<BaseFlowingFluid.Flowing> MEL = REGISTRATE.fluid("mel", WATER_STILL, WATER_STILL)
+    static final FluidEntry<BaseFlowingFluid.Flowing> MEL = REGISTRATE.fluid("mel", textura("still"), textura("flow"))
         .properties(
             p -> p.viscosity(2000)
                 .density(1400))
@@ -67,6 +66,10 @@ public final class ProvaFluidos {
         .bucket()
         .build()
         .register();
+
+    private static ResourceLocation textura(String kind) {
+        return new ResourceLocation("create", "fluid/honey_" + kind);
+    }
 
     private static final int Y = 200;
     /** Tempo de sobra para o fluido chegar até onde vai. */

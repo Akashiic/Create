@@ -1016,7 +1016,7 @@ public class ModernBlock extends Block {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public final IIcon getIcon(int side, int meta) {
+    public IIcon getIcon(int side, int meta) {
         return ModelManager.INSTANCE.getModel(BlockState.of(this, meta))
             .getParticleIcon();
     }
