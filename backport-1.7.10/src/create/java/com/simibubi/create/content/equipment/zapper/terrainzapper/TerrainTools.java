@@ -51,7 +51,7 @@ public enum TerrainTools implements StringRepresentable {
 		return this != Clear && this != Flatten;
 	}
 
-	public void run(World world, List<BlockPos> targetPositions, Direction facing, @Nullable BlockState paintedState, @Nullable NBTTagCompound data, EntityPlayer player) {
+	public void run(World world, List<BlockPos> targetPositions, Direction facing, BlockState paintedState, NBTTagCompound data, EntityPlayer player) {
 		switch (this) {
 		case Clear:
 			targetPositions.forEach(p -> world.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState()));

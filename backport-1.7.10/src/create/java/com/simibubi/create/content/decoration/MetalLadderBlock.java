@@ -52,7 +52,7 @@ public class MetalLadderBlock extends LadderBlock implements IWrenchable {
 		if (pDirection != null && pDirection.getAxis()
 			.isHorizontal())
 			return pAdjacentBlockState.isAir() || !pAdjacentBlockState.blocksMotion();
-		return pDirection == Direction.UP && pAdjacentBlockState.getBlock() instanceof LadderBlock;
+		return pDirection == Direction.UP && pAdjacentBlockState.getBlock() instanceof com.akashic.modern.world.level.block.kind.LadderBlock;
 	}
 
 	@Override
@@ -95,7 +95,7 @@ public class MetalLadderBlock extends LadderBlock implements IWrenchable {
 
 		@Override
 		public Predicate<BlockState> getStatePredicate() {
-			return s -> s.getBlock() instanceof LadderBlock;
+			return s -> s.getBlock() instanceof com.akashic.modern.world.level.block.kind.LadderBlock;
 		}
 
 		public int attachedLadders(World world, BlockPos pos, Direction direction) {

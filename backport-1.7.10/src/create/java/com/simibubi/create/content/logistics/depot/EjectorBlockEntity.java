@@ -69,6 +69,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.world.entity.ModernEntity;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class EjectorBlockEntity extends KineticBlockEntity {
@@ -186,8 +187,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 				+ launcher.getVerticalDistance() * launcher.getVerticalDistance() >= 25 * 25)
 				CatnipServices.NETWORK.sendToServer(new EjectorAwardPacket(worldPosition));
 
-			if (!(playerEntity.getItemBySlot(EquipmentSlot.CHEST)
-				.getItem() instanceof ElytraItem))
+			if (!ElytraItem.is(playerEntity.getItemBySlot(EquipmentSlot.CHEST)))
 				continue;
 
 			playerEntity.setXRot(-35);
@@ -610,7 +610,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 		return AABB.INFINITE;
 	}
 
-	private static abstract class EntityHack extends Entity {
+	private static abstract class EntityHack extends ModernEntity {
 
 		public EntityHack(EntityType<?> p_i48580_1_, World p_i48580_2_) {
 			super(p_i48580_1_, p_i48580_2_);

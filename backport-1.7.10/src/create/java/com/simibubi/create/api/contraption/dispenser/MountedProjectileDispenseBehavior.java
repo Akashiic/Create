@@ -29,7 +29,7 @@ public abstract class MountedProjectileDispenseBehavior extends DefaultMountedDi
 
 		Vec3 motion = facing.scale(this.getPower()).add(context.motion);
 		projectile.shoot(motion.x, motion.y, motion.z, (float) motion.length(), this.getUncertainty());
-		context.world.addFreshEntity(projectile);
+		context.world.addFreshEntity((Entity) projectile);
 		stack.shrink(1);
 		return stack;
 	}

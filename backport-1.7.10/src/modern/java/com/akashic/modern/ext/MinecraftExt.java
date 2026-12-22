@@ -11,14 +11,22 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.Display;
 
+import com.akashic.modern.Util;
+import com.akashic.modern.blaze3d.pipeline.RenderTarget;
 import com.akashic.modern.blaze3d.platform.Window;
 import com.akashic.modern.client.DeltaTracker;
 import com.akashic.modern.client.color.block.BlockColors;
 import com.akashic.modern.client.color.item.ItemColors;
+import com.akashic.modern.client.KeyboardHandler;
+import com.akashic.modern.client.MouseHandler;
+import com.akashic.modern.client.gui.Gui;
 import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.client.renderer.GameRenderer;
+import com.akashic.modern.client.renderer.MainRenderTarget;
 import com.akashic.modern.client.renderer.RenderBuffers;
 import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
 import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.BlockPos;
@@ -29,6 +37,8 @@ import com.akashic.modern.world.phys.Vec3;
 
 /** Métodos do jogo moderno acrescentados a {@link Minecraft}. */
 public interface MinecraftExt {
+
+    boolean ON_OSX = Util.getPlatform() == Util.OS.OSX;
 
     /** Implementado no mixin, porque o relógio é privado. */
     default DeltaTracker getTimer() {
@@ -79,6 +89,10 @@ public interface MinecraftExt {
         return ItemRenderer.INSTANCE;
     }
 
+    default EntityRenderDispatcher getEntityRenderDispatcher() {
+        return EntityRenderDispatcher.INSTANCE;
+    }
+
     default BlockEntityRenderDispatcher getBlockEntityRenderDispatcher() {
         return BlockEntityRenderDispatcher.INSTANCE;
     }
@@ -104,5 +118,30 @@ public interface MinecraftExt {
         Minecraft self = (Minecraft) this;
         if (self.func_152345_ab()) task.run();
         else self.func_152344_a(task);
+    }
+
+    default GameRenderer getGameRenderer() {
+        return GameRenderer.INSTANCE;
+    }
+
+    default RenderTarget getMainRenderTarget() {
+        return MainRenderTarget.get();
+    }
+
+    default MouseHandler mouseHandler() {
+        return MouseHandler.INSTANCE;
+    }
+
+    default KeyboardHandler keyboardHandler() {
+        return KeyboardHandler.INSTANCE;
+    }
+
+    default Gui gui() {
+        return Gui.INSTANCE;
+    }
+
+    /** Deixa para o próximo tick do cliente. */
+    default void tell(Runnable task) {
+        ((Minecraft) this).func_152344_a(task);
     }
 }

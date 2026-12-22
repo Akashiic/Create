@@ -19,7 +19,7 @@ public class DoorMovingInteraction extends SimpleBlockMovingInteraction {
 
 	@Override
 	protected BlockState handle(EntityPlayer player, Contraption contraption, BlockPos pos, BlockState currentState) {
-		if (!(currentState.getBlock() instanceof DoorBlock))
+		if (!(currentState.getBlock() instanceof com.akashic.modern.world.level.block.kind.DoorBlock))
 			return currentState;
 
 		boolean trainDoor = currentState.getBlock() instanceof SlidingDoorBlock;
@@ -49,7 +49,7 @@ public class DoorMovingInteraction extends SimpleBlockMovingInteraction {
 					handlePlayerInteraction(null, InteractionHand.MAIN_HAND, doublePos, contraption.entity);
 			}
 
-			float pitch = player.level().random.nextFloat() * 0.1F + 0.9F;
+			float pitch = player.level().rand.nextFloat() * 0.1F + 0.9F;
 			if (sound != null)
 				playSound(player, sound, pitch);
 		}

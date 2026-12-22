@@ -7,10 +7,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import com.mojang.serialization.Codec;
+
 /** Conjunto de dados de um item. */
 public interface DataComponentMap extends Iterable<TypedDataComponent<?>> {
 
     DataComponentMap EMPTY = new Simple(Map.of());
+
+    Codec<DataComponentMap> CODEC = DataComponentPatch.CODEC
+        .xmap(patch -> builder().addAll(PatchedDataComponentMap.fromPatch(EMPTY, patch))
+            .build(), DataComponentPatch::of);
 
     <T> T get(DataComponentType<? extends T> type);
 

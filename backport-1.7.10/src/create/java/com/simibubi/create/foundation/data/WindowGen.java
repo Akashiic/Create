@@ -16,8 +16,8 @@ import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
 import com.simibubi.create.foundation.block.connected.GlassPaneCTBehaviour;
 import com.simibubi.create.foundation.block.connected.HorizontalCTBehaviour;
 import com.tterrag.registrate.builders.BlockBuilder;
+import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
@@ -26,6 +26,7 @@ import com.akashic.modern.core.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
@@ -35,7 +36,6 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.WoodType;
 import com.akashic.modern.world.level.material.MapColor;
 
-import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.world.level.block.BlockTemplates;
 
@@ -89,7 +89,7 @@ public class WindowGen {
 			$ -> new ResourceLocation("block/" + woodName + "_planks");
 		NonNullFunction<String, ResourceLocation> side_texture = n -> Create.asResource(palettesDir() + n);
 		return windowBlock(name, () -> planksBlock, () -> AllSpriteShifts.getWoodenWindow(woodType), renderType,
-			translucent, end_texture, side_texture, planksBlock::defaultMapColor).register();
+			translucent, end_texture, side_texture, () -> planksBlock.defaultMapColor()).register();
 	}
 
 	public static BlockBuilder<WindowBlock, CreateRegistrate> windowBlock(String name,
@@ -157,10 +157,8 @@ public class WindowGen {
 
 	public static BlockEntry<GlassPaneBlock> standardGlassPane(String name, Supplier<? extends Block> parent,
 															   ResourceLocation sideTexture, ResourceLocation topTexture, Supplier<Supplier<RenderType>> renderType) {
-		NonNullBiConsumer<DataGenContext<Block, GlassPaneBlock>, RegistrateBlockstateProvider> stateProvider =
-			(c, p) -> p.paneBlock(c.get(), sideTexture, topTexture);
 		return glassPane(name, parent, sideTexture, topTexture, GlassPaneBlock::new, renderType, $ -> {
-		}, stateProvider, true).register();
+		}, true).register();
 	}
 
 	private static BlockBuilder<ConnectedGlassPaneBlock, CreateRegistrate> connectedGlassPane(String name,
@@ -171,22 +169,42 @@ public class WindowGen {
 		String CGPparents = "block/connected_glass_pane/";
 		String prefix = name + "_pane_";
 
-		Function<RegistrateBlockstateProvider, ModelFile> post =
-			getPaneModelProvider(CGPparents, prefix, "post", sideTexture, topTexture),
-			side = getPaneModelProvider(CGPparents, prefix, "side", sideTexture, topTexture),
-			sideAlt = getPaneModelProvider(CGPparents, prefix, "side_alt", sideTexture, topTexture),
-			noSide = getPaneModelProvider(CGPparents, prefix, "noside", sideTexture, topTexture),
-			noSideAlt = getPaneModelProvider(CGPparents, prefix, "noside_alt", sideTexture, topTexture);
 
-		NonNullBiConsumer<DataGenContext<Block, ConnectedGlassPaneBlock>, RegistrateBlockstateProvider> stateProvider =
-			(c, p) -> p.paneBlock(c.get(), post.apply(p), side.apply(p), sideAlt.apply(p), noSide.apply(p),
-				noSideAlt.apply(p));
 
 		return glassPane(name, parent, itemSideTexture, topTexture, ConnectedGlassPaneBlock::new, renderType,
-			connectedTextures, stateProvider, colorless);
+			connectedTextures, colorless);
 	}
 
 
+	private static <G extends GlassPaneBlock> BlockBuilder<G, CreateRegistrate> glassPane(String name,
+																						  Supplier<? extends Block> parent, ResourceLocation sideTexture, ResourceLocation topTexture,
+																						  NonNullFunction<Properties, G> factory, Supplier<Supplier<RenderType>> renderType,
+																						  NonNullConsumer<? super G> connectedTextures,
+
+
+		ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = REGISTRATE.block(name, factory)
+			.onRegister(connectedTextures)
+			.addLayer(renderType)
+			.initialProperties(() -> BlockTemplates.GLASS_PANE)
+			.properties(p -> p.mapColor(parent.get()
+				.defaultMapColor()))
+			.item();
+
+		if (colorless)
+			itemBuilder.tag(Tags.Items.GLASS_PANES, Tags.Items.GLASS_PANES_COLORLESS);
+		else
+			itemBuilder.tag(Tags.Items.GLASS_PANES);
+
+		BlockBuilder<G, CreateRegistrate> blockBuilder = itemBuilder
+			.build();
+
+		if (colorless)
+			blockBuilder.tag(Tags.Blocks.GLASS_PANES, Tags.Blocks.GLASS_PANES_COLORLESS);
+		else
+			blockBuilder.tag(Tags.Blocks.GLASS_PANES);
+
+		return blockBuilder;
+	}
 
 	private static String palettesDir() {
 		return "block/palettes/";

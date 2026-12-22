@@ -8,8 +8,12 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 import net.minecraft.nbt.NBTBase;
@@ -21,10 +25,12 @@ import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.component.ItemComponents;
 import com.akashic.modern.core.component.TypedDataComponent;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.nbt.NbtCodec;
+import com.akashic.modern.nbt.NbtOps;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.codec.ByteBufCodecs;
@@ -32,12 +38,21 @@ import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.neoforge.capabilities.ItemCapability;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import java.util.function.Consumer;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.food.FoodProperties;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
 public interface ItemStackExt {
 
     /** Formato salvo em disco: o item pelo nome, para valer em qualquer mundo. */
-    Codec<ItemStack> CODEC = NbtCodec.of(tag -> ItemStackExt.read((NBTTagCompound) tag), s -> s.save());
+    Codec<ItemStack> CODEC = NbtCodec.of(tag -> readOrNull((NBTTagCompound) tag), s -> s.save());
     Codec<ItemStack> SINGLE_ITEM_CODEC = CODEC.validate(
         s -> s.getCount() == 1 ? DataResult.success(s) : DataResult.error(() -> "Deve ter um item só, tem " + s.getCount()));
     Codec<ItemStack> OPTIONAL_CODEC = NbtCodec
@@ -68,14 +83,30 @@ public interface ItemStackExt {
         return s;
     }
 
-    private static ItemStack read(NBTTagCompound tag) {
+    /**
+     * Lê o formato do port e o dos arquivos do jogo moderno. O port sempre grava {@code damage}, com o nome do 1.7.10; sem
+     * ele o nome é o moderno.
+     *
+     * @return {@code null} se o item não existe
+     */
+    private static ItemStack readOrNull(NBTTagCompound tag) {
         // Itens salvos pelo próprio 1.7.10 têm o número no lugar do nome.
-        if (tag.hasKey("id", 99)) return ItemStacks.wrap(ItemStack.loadItemStackFromNBT(tag));
-        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(tag.getString("id")));
-        if (item == null) return ItemStacks.EMPTY;
-        ItemStack s = new ItemStack(item, tag.hasKey("count") ? tag.getInteger("count") : 1, tag.getInteger("damage"));
+        if (tag.hasKey("id", 99)) return ItemStack.loadItemStackFromNBT(tag);
+        String id = tag.getString("id");
+        int count = tag.hasKey("count") ? tag.getInteger("count") : 1;
+        Item item = tag.hasKey("damage") ? (Item) Item.itemRegistry.getObject(id) : null;
+        ItemStack s = item != null ? new ItemStack(item, count, tag.getInteger("damage"))
+            : ItemStacks.of(BuiltInRegistries.ITEM.get(new ResourceLocation(id)), count);
+        if (s.getItem() == null) return null;
         if (tag.hasKey("tag", 10)) s.setTagCompound((NBTTagCompound) tag.getCompoundTag("tag").copy());
+        if (tag.hasKey("components", 10)) s.applyComponents(
+            DataComponentPatch.CODEC.parse(NbtOps.INSTANCE, tag.getCompoundTag("components"))
+                .getOrThrow(message -> new IllegalArgumentException(id + ": " + message)));
         return s;
+    }
+
+    private static ItemStack read(NBTTagCompound tag) {
+        return ItemStacks.wrap(readOrNull(tag));
     }
 
     static ItemStack parseOptional(NBTTagCompound tag) {
@@ -92,7 +123,7 @@ public interface ItemStackExt {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setString("id", Item.itemRegistry.getNameForObject(stack().getItem()));
         tag.setInteger("count", getCount());
-        if (stack().getItemDamage() != 0) tag.setInteger("damage", stack().getItemDamage());
+        tag.setInteger("damage", stack().getItemDamage());
         if (stack().hasTagCompound()) tag.setTag("tag", stack().getTagCompound().copy());
         return tag;
     }
@@ -268,5 +299,91 @@ public interface ItemStackExt {
 
     default <T> T getCapability(ItemCapability<T, Void> capability) {
         return getCapability(capability, null);
+    }
+
+    default boolean is(Holder<Item> item) {
+        return is(item.value());
+    }
+
+    default boolean is(Predicate<Holder<Item>> test) {
+        return test.test(getItemHolder());
+    }
+
+    default boolean isComponentsPatchEmpty() {
+        return isEmpty() || getComponentsPatch().isEmpty();
+    }
+
+    /** Encantamentos em vigor. Os guardados num livro não contam. */
+    default ItemEnchantments getEnchantments() {
+        return getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+    }
+
+    default ItemEnchantments getTagEnchantments() {
+        return getEnchantments();
+    }
+
+    default ItemEnchantments getAllEnchantments(HolderLookup.RegistryLookup<Enchantment> lookup) {
+        return isEmpty() ? ItemEnchantments.EMPTY
+            : stack().getItem()
+                .getAllEnchantments(stack(), lookup);
+    }
+
+    default int getEnchantmentLevel(Holder<Enchantment> enchantment) {
+        return isEmpty() ? 0
+            : stack().getItem()
+                .getEnchantmentLevel(stack(), enchantment);
+    }
+
+    /** Encanta o item. Num livro o encantamento fica guardado, para ser passado adiante. */
+    default void enchant(Holder<Enchantment> enchantment, int level) {
+        EnchantmentHelper.updateEnchantments(stack(), e -> e.upgrade(enchantment, level));
+    }
+
+    default boolean supportsEnchantment(Holder<Enchantment> enchantment) {
+        return !isEmpty() && stack().getItem()
+            .supportsEnchantment(stack(), enchantment);
+    }
+
+    default boolean isEnchantable() {
+        return !isEmpty() && !isEnchanted()
+            && stack().getItem()
+                .isEnchantable(stack());
+    }
+
+    default boolean canPerformAction(ItemAbility ability) {
+        return !isEmpty() && stack().getItem()
+            .canPerformAction(stack(), ability);
+    }
+
+    default boolean doesSneakBypassUse(World level, BlockPos pos, EntityPlayer player) {
+        return isEmpty() || stack().getItem()
+            .doesSneakBypassUse(stack(), level, pos, player);
+    }
+
+    default FoodProperties getFoodProperties(EntityLivingBase eater) {
+        return isEmpty() ? null
+            : stack().getItem()
+                .getFoodProperties(stack(), eater);
+    }
+
+    /** Gasta o item. Quem está no criativo não gasta, e um item que chega ao fim quebra. */
+    default void hurtAndBreak(int amount, EntityLivingBase owner, EquipmentSlot slot) {
+        stack().damageItem(amount, owner);
+    }
+
+    /** @param onBreak chamado se o item quebrar; {@code owner} pode ser {@code null} */
+    default void hurtAndBreak(int amount, WorldServer level, EntityLivingBase owner, Consumer<Item> onBreak) {
+        ItemStack stack = stack();
+        if (!stack.isItemStackDamageable() || owner instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        Item item = stack.getItem();
+        if (!stack.attemptDamageItem(amount, level.rand)) return;
+        stack.shrink(1);
+        stack.setItemDamage(0);
+        onBreak.accept(item);
+    }
+
+    /** Tira da pilha, menos para quem está no criativo. */
+    default void consume(int amount, EntityLivingBase owner) {
+        if (!(owner instanceof EntityPlayer p && p.capabilities.isCreativeMode)) stack().shrink(amount);
     }
 }

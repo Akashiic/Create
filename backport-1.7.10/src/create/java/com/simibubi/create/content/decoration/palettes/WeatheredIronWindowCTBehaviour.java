@@ -40,7 +40,7 @@ public class WeatheredIronWindowCTBehaviour extends ConnectedTextureBehaviour.Ba
 
 	@Override
 	public @Nullable CTSpriteShiftEntry getShift(BlockState state, Direction direction,
-		@Nullable TextureAtlasSprite sprite) {
+		TextureAtlasSprite sprite) {
 		return null;
 	}
 

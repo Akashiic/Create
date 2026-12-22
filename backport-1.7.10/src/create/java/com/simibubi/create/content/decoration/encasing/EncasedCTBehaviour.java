@@ -38,7 +38,7 @@ public class EncasedCTBehaviour extends ConnectedTextureBehaviour.Base {
 	}
 
 	@Override
-	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, @Nullable TextureAtlasSprite sprite) {
+	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
 		return shift;
 	}
 

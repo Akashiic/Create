@@ -20,7 +20,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 /** Base do repetidor e do comparador: um lado de entrada, um de saída, com atraso. */
-public abstract class DiodeBlock extends HorizontalDirectionalBlock {
+public abstract class DiodeBlock extends HorizontalDirectionalBlock implements com.akashic.modern.world.level.block.kind.DiodeBlock {
 
     protected static final VoxelShape SHAPE = Shapes.box16(0, 0, 0, 16, 2, 16);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;

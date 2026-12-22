@@ -174,7 +174,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 	/**
 	 * @return Path (if available) and boolean indicating if destination exists at all.
 	 */
-	private Pair<@Nullable DiscoveredPath, Boolean> findPath(String destinationFilter) throws LuaException {
+	private Pair<DiscoveredPath, Boolean> findPath(String destinationFilter) throws LuaException {
 		Train train = getTrainOrThrow();
 		Predicate<String> regex = GlobCache.getPredicate(destinationFilter);
 		boolean anyMatch = false;
@@ -196,7 +196,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 
 	@LuaFunction
 	public MethodResult canTrainReach(String destinationFilter) throws LuaException {
-		Pair<@Nullable DiscoveredPath, Boolean> path = findPath(destinationFilter);
+		Pair<DiscoveredPath, Boolean> path = findPath(destinationFilter);
 		if (path.getFirst() != null)
 			return MethodResult.of(true, null);
 		return MethodResult.of(false, path.getSecond() ? "cannot-reach" : "no-target");
@@ -204,7 +204,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 
 	@LuaFunction
 	public MethodResult distanceTo(String destinationFilter) throws LuaException {
-		Pair<@Nullable DiscoveredPath, Boolean> path = findPath(destinationFilter);
+		Pair<DiscoveredPath, Boolean> path = findPath(destinationFilter);
 		if (path.getFirst() != null)
 			return MethodResult.of(path.getFirst().distance, null);
 		return MethodResult.of(null, path.getSecond() ? "cannot-reach" : "no-target");

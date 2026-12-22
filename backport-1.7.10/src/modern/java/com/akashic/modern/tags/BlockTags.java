@@ -16,6 +16,8 @@ public final class BlockTags {
     public static final TagKey<Block> BEEHIVES = tag("beehives");
     public static final TagKey<Block> BUTTONS = tag("buttons");
     public static final TagKey<Block> CAMPFIRES = tag("campfires");
+    public static final TagKey<Block> CANDLES = tag("candles");
+    public static final TagKey<Block> CANDLE_CAKES = tag("candle_cakes");
     public static final TagKey<Block> CAULDRONS = tag("cauldrons");
     public static final TagKey<Block> CAVE_VINES = tag("cave_vines");
     public static final TagKey<Block> CLIMBABLE = tag("climbable");
@@ -61,6 +63,8 @@ public final class BlockTags {
     public static final TagKey<Block> WOODEN_DOORS = tag("wooden_doors");
     public static final TagKey<Block> WOODEN_TRAPDOORS = tag("wooden_trapdoors");
     public static final TagKey<Block> WOOL = tag("wool");
+
+    public static final TagKey<Block> ENCHANTMENT_POWER_PROVIDER = tag("enchantment_power_provider");
 
     private BlockTags() {}
 

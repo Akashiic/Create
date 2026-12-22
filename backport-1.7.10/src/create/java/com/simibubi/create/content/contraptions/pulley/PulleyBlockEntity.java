@@ -253,7 +253,7 @@ public class PulleyBlockEntity extends LinearActuatorBlockEntity implements Thre
 	}
 
 	protected boolean shouldCreateRopes() {
-		return !remove;
+		return !tileEntityInvalid;
 	}
 
 	@Override

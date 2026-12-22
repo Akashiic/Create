@@ -21,9 +21,9 @@ import com.akashic.modern.neoforge.registries.DeferredRegister;
 
 
 public class AllArmorMaterials {
-	private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, Create.ID);
+	private static final DeferredRegister<com.akashic.modern.world.item.ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, Create.ID);
 
-	public static final Holder<ArmorMaterial> COPPER = register(
+	public static final Holder<com.akashic.modern.world.item.ArmorMaterial> COPPER = register(
 				"copper",
 				new int[] { 2, 4, 3, 1, 4 },
 				7,
@@ -33,7 +33,7 @@ public class AllArmorMaterials {
 				() -> Ingredient.of(Items.COPPER_INGOT)
 			);
 
-	public static final Holder<ArmorMaterial> CARDBOARD = register(
+	public static final Holder<com.akashic.modern.world.item.ArmorMaterial> CARDBOARD = register(
 				"cardboard",
 				new int[] { 1, 1, 1, 1, 2 },
 				4,
@@ -43,7 +43,7 @@ public class AllArmorMaterials {
 				() -> Ingredient.of(AllItems.CARDBOARD)
 	);
 
-	private static Holder<ArmorMaterial> register(
+	private static Holder<com.akashic.modern.world.item.ArmorMaterial> register(
 			String name,
 			int[] defense,
 			int enchantmentValue,
@@ -52,11 +52,11 @@ public class AllArmorMaterials {
 			float knockbackResistance,
 			Supplier<Ingredient> repairIngredient
 	) {
-		List<ArmorMaterial.Layer> list = List.of(new ArmorMaterial.Layer(Create.asResource(name)));
+		List<com.akashic.modern.world.item.ArmorMaterial.Layer> list = List.of(new com.akashic.modern.world.item.ArmorMaterial.Layer(Create.asResource(name)));
 		return register(name, defense, enchantmentValue, equipSound, toughness, knockbackResistance, repairIngredient, list);
 	}
 
-	private static Holder<ArmorMaterial> register(
+	private static Holder<com.akashic.modern.world.item.ArmorMaterial> register(
 			String name,
 			int[] defense,
 			int enchantmentValue,
@@ -64,7 +64,7 @@ public class AllArmorMaterials {
 			float toughness,
 			float knockbackResistance,
 			Supplier<Ingredient> repairIngridient,
-			List<ArmorMaterial.Layer> layers
+			List<com.akashic.modern.world.item.ArmorMaterial.Layer> layers
 	) {
 		EnumMap<ArmorItem.Type, Integer> enummap = new EnumMap<>(ArmorItem.Type.class);
 
@@ -73,7 +73,7 @@ public class AllArmorMaterials {
 		}
 
 		return ARMOR_MATERIALS.register(name,
-				() -> new ArmorMaterial(enummap, enchantmentValue, equipSound, repairIngridient, layers, toughness, knockbackResistance)
+				() -> new com.akashic.modern.world.item.ArmorMaterial(enummap, enchantmentValue, equipSound, repairIngridient, layers, toughness, knockbackResistance)
 		);
 	}
 	public static void register(IEventBus eventBus) {

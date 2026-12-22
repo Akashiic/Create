@@ -100,7 +100,7 @@ public class MinecartContraptionItem extends ModernItem {
 			BlockPos blockpos = source.pos()
 				.relative(direction);
 			BlockState blockstate = world.getBlockState(blockpos);
-			RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock
+			RailShape railshape = blockstate.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock
 				? ((BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
 				: RailShape.NORTH_SOUTH;
 			double d3;
@@ -117,7 +117,7 @@ public class MinecartContraptionItem extends ModernItem {
 				}
 
 				BlockState blockstate1 = world.getBlockState(blockpos.below());
-				RailShape railshape1 = blockstate1.getBlock() instanceof BaseRailBlock
+				RailShape railshape1 = blockstate1.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock
 					? ((BaseRailBlock) blockstate1.getBlock()).getRailDirection(blockstate1, world, blockpos.below(),
 					null)
 					: RailShape.NORTH_SOUTH;
@@ -157,7 +157,7 @@ public class MinecartContraptionItem extends ModernItem {
 		} else {
 			ItemStack itemstack = context.getItemInHand();
 			if (world instanceof WorldServer serverlevel) {
-				RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock
+				RailShape railshape = blockstate.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock
 					? ((BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
 					: RailShape.NORTH_SOUTH;
 				double d0 = 0.0D;
@@ -182,7 +182,7 @@ public class MinecartContraptionItem extends ModernItem {
 	}
 
 	public static void addContraptionToMinecart(World world, ItemStack itemstack, EntityMinecart cart,
-												@Nullable Direction newFacing) {
+												Direction newFacing) {
 		if (itemstack.has(AllDataComponents.MINECRAFT_CONTRAPTION_DATA)) {
 			NBTTagCompound contraptionTag = itemstack.get(AllDataComponents.MINECRAFT_CONTRAPTION_DATA);
 

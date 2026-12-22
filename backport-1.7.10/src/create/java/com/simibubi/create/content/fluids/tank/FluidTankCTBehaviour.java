@@ -23,7 +23,7 @@ public class FluidTankCTBehaviour extends HorizontalCTBehaviour {
 	}
 
 	@Override
-	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, @Nullable TextureAtlasSprite sprite) {
+	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
 		if (sprite != null && direction.getAxis() == Axis.Y && innerShift.getOriginal() == sprite)
 			return innerShift;
 		return super.getShift(state, direction, sprite);

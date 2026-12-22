@@ -41,7 +41,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
-import com.akashic.modern.world.item.SpawnEggItem;
+import net.minecraft.item.ItemMonsterPlacer;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -245,7 +245,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	}
 
 	@Override
-	public boolean canBeCollidedWith() {
+	public boolean isSolidForOthers() {
 		return false;
 	}
 
@@ -258,7 +258,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 			return InteractionResult.SUCCESS;
 		pPlayer.setItemInHand(pHand, box);
 		level().playSound(null, blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f,
-			.75f + level().random.nextFloat());
+			.75f + level().rand.nextFloat());
 		remove(RemovalReason.DISCARDED);
 		return InteractionResult.SUCCESS;
 	}
@@ -376,7 +376,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 		for (int i = 0; i < contents.getSlots(); i++) {
 			ItemStack itemstack = contents.getStackInSlot(i);
 
-			if (itemstack.getItem() instanceof SpawnEggItem sei) {
+			if (itemstack.getItem() instanceof ItemMonsterPlacer sei) {
 				EntityType<?> entitytype = sei.getType(itemstack);
 				Entity entity =
 					entitytype.spawn(level, itemstack, null, blockPosition(), MobSpawnType.SPAWN_EGG, false, false);

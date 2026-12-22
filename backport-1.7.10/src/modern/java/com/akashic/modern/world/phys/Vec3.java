@@ -8,9 +8,18 @@ import org.joml.Vector3f;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.util.Mth;
+import java.util.List;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 /** Vetor imutável do jogo moderno. O {@code Vec3} do 1.7.10 é mutável; converta com {@link #of} e {@link #toLegacy}. */
 public final class Vec3 {
+
+    public static final Codec<Vec3> CODEC = Codec.DOUBLE.listOf()
+        .comapFlatMap(
+            v -> v.size() == 3 ? DataResult.success(new Vec3(v.get(0), v.get(1), v.get(2)))
+                : DataResult.error(() -> "Vetor com " + v.size() + " coordenadas"),
+            v -> List.of(v.x, v.y, v.z));
 
     public static final Vec3 ZERO = new Vec3(0, 0, 0);
 

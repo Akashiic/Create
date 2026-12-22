@@ -178,7 +178,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 				return null;
 			if (block instanceof EntityBlock)
 				return null;
-			if (block instanceof StairBlock)
+			if (block instanceof com.akashic.modern.world.level.block.kind.StairBlock)
 				return null;
 
 			if (pLevel != null) {
@@ -251,7 +251,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 	@Override
 	@SideOnly(Side.CLIENT)
 	public BlockState getAppearance(BlockState state, IBlockAccess level, BlockPos pos, Direction side,
-									@Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+									BlockState queryState, BlockPos queryPos) {
 
 		if (isIgnoredConnectivitySide(level, state, side, pos, queryPos))
 			return state;
@@ -263,7 +263,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 	}
 
 	public boolean isIgnoredConnectivitySide(IBlockAccess reader, BlockState state, Direction face,
-											 @Nullable BlockPos fromPos, @Nullable BlockPos toPos) {
+											 BlockPos fromPos, BlockPos toPos) {
 		return false;
 	}
 
@@ -375,7 +375,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 	public static class WrappedBlockColor implements BlockColor {
 
 		@Override
-		public int getColor(BlockState pState, @Nullable IBlockAccess pLevel, @Nullable BlockPos pPos,
+		public int getColor(BlockState pState, IBlockAccess pLevel, BlockPos pPos,
 							int pTintIndex) {
 			if (pLevel == null || pPos == null)
 				return GrassColor.get(0.5D, 1.0D);

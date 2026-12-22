@@ -36,6 +36,12 @@ entity.generic.eat random.eat
 entity.tnt.primed game.tnt.primed
 entity.snowball.throw random.bow
 entity.player.attack.crit game.player.hurt
+entity.player.hurt game.player.hurt
+entity.player.hurt_drown game.player.hurt
+entity.player.hurt_freeze game.player.hurt
+entity.player.hurt_on_fire game.player.hurt
+entity.player.hurt_sweet_berry_bush game.player.hurt
+enchant.thorns.hit damage.thorns
 entity.sheep.shear mob.sheep.shear
 entity.pig.ambient mob.pig.say
 entity.blaze.shoot mob.ghast.fireball
@@ -48,6 +54,8 @@ item.chorus_fruit.teleport mob.endermen.portal
 entity.fox.teleport mob.endermen.portal
 block.anvil.land random.anvil_land
 block.note_block.hat note.hat
+block.note_block.harp note.harp
+block.note_block.snare note.snare
 block.note_block.bass note.bassattack
 block.note_block.basedrum note.bd
 block.note_block.bell note.harp

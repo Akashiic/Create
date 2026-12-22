@@ -90,7 +90,7 @@ public abstract class PackagePortTarget {
 			this(relativePos, chainPos, connection.orElse(null), flipped);
 		}
 
-		public ChainConveyorFrogportTarget(BlockPos relativePos, float chainPos, @Nullable BlockPos connection, boolean flipped) {
+		public ChainConveyorFrogportTarget(BlockPos relativePos, float chainPos, BlockPos connection, boolean flipped) {
 			super(relativePos);
 			this.chainPos = chainPos;
 			this.connection = connection;

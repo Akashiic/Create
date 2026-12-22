@@ -1,9 +1,21 @@
 package com.akashic.modern.core;
 
 import com.akashic.modern.util.Mth;
+import java.util.stream.IntStream;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 /** Vetor inteiro imutável, com a mesma API da classe moderna de mesmo nome. */
 public class Vec3i implements Comparable<Vec3i> {
+
+    public static final Codec<Vec3i> CODEC = Codec.INT_STREAM.comapFlatMap(
+        values -> {
+            int[] v = values.limit(4)
+                .toArray();
+            return v.length == 3 ? DataResult.success(new Vec3i(v[0], v[1], v[2]))
+                : DataResult.error(() -> "Vetor com " + v.length + " coordenadas");
+        },
+        v -> IntStream.of(v.getX(), v.getY(), v.getZ()));
 
     public static final Vec3i ZERO = new Vec3i(0, 0, 0);
 

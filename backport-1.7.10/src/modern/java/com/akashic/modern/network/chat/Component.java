@@ -103,6 +103,22 @@ public interface Component extends FormattedText, Message {
 
         private Serializer() {}
 
+        public static String toJson(Component text) {
+            return toJson(text, null);
+        }
+
+        public static MutableComponent fromJson(String json) {
+            return fromJson(json, null);
+        }
+
+        public static MutableComponent fromJson(JsonElement json) {
+            return fromJson(json, null);
+        }
+
+        public static MutableComponent fromJsonLenient(String json) {
+            return fromJsonLenient(json, null);
+        }
+
         public static String toJson(Component text, HolderLookup.Provider registries) {
             return ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, text)
                 .getOrThrow(JsonParseException::new)

@@ -74,8 +74,9 @@ import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
+import com.akashic.modern.world.entity.ModernEntity;
 
-public abstract class AbstractContraptionEntity extends Entity implements IEntityWithComplexSpawn {
+public abstract class AbstractContraptionEntity extends ModernEntity implements IEntityWithComplexSpawn {
 
 	private static final EntityDataAccessor<Boolean> STALLED =
 		SynchedEntityData.defineId(AbstractContraptionEntity.class, EntityDataSerializers.BOOLEAN);

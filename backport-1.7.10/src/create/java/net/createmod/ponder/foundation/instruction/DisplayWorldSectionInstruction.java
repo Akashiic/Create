@@ -20,12 +20,12 @@ public class DisplayWorldSectionInstruction extends FadeIntoSceneInstruction<Wor
 	private final BlockPos glue;
 
 	public DisplayWorldSectionInstruction(int fadeInTicks, Direction fadeInFrom, Selection selection,
-										  @Nullable Supplier<WorldSectionElement> mergeOnto) {
+										  Supplier<WorldSectionElement> mergeOnto) {
 		this(fadeInTicks, fadeInFrom, selection, mergeOnto, null);
 	}
 
 	public DisplayWorldSectionInstruction(int fadeInTicks, Direction fadeInFrom, Selection selection,
-										  @Nullable Supplier<WorldSectionElement> mergeOnto, @Nullable BlockPos glue) {
+										  Supplier<WorldSectionElement> mergeOnto, BlockPos glue) {
 		super(fadeInTicks, fadeInFrom, new WorldSectionElementImpl(selection));
 		initialSelection = selection;
 		this.mergeOnto = mergeOnto;

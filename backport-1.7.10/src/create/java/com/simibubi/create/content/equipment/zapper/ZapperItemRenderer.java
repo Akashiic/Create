@@ -38,7 +38,7 @@ public abstract class ZapperItemRenderer extends CustomRenderedItemModelRenderer
 			.getBlockRenderer()
 			.getBlockModel(state);
 
-		if (state.getBlock() instanceof CrossCollisionBlock)
+		if (state.getBlock() instanceof com.akashic.modern.world.level.block.kind.CrossCollisionBlock)
 			modelForState = Minecraft.getMinecraft()
 				.getItemRenderer()
 				.getModel(ItemStacks.of(state.getBlock()), null, null, 0);

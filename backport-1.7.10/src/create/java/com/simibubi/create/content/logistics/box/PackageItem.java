@@ -41,7 +41,7 @@ import com.akashic.modern.world.entity.MobSpawnType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import com.akashic.modern.world.item.SpawnEggItem;
+import net.minecraft.item.ItemMonsterPlacer;
 import com.akashic.modern.world.item.TooltipFlag;
 import com.akashic.modern.world.item.UseAnim;
 import com.akashic.modern.world.item.component.ItemContainerContents;
@@ -113,7 +113,7 @@ public class PackageItem extends ModernItem {
 	}
 
 	public static void setOrder(ItemStack box, int orderId, int linkIndex, boolean isFinalLink, int fragmentIndex,
-								boolean isFinal, @Nullable PackageOrderWithCrafts orderContext) {
+								boolean isFinal, PackageOrderWithCrafts orderContext) {
 		PackageOrderData order = new PackageOrderData(orderId, linkIndex, isFinalLink, fragmentIndex, isFinal, orderContext);
 		box.set(AllDataComponents.PACKAGE_ORDER_DATA, order);
 	}
@@ -256,7 +256,7 @@ public class PackageItem extends ModernItem {
 			ItemStack itemstack = contents.getStackInSlot(i);
 			if (itemstack.isEmpty())
 				continue;
-			if (itemstack.getItem() instanceof SpawnEggItem)
+			if (itemstack.getItem() instanceof ItemMonsterPlacer)
 				continue;
 			if (visibleNames > 2) {
 				skippedNames++;
@@ -301,7 +301,7 @@ public class PackageItem extends ModernItem {
 				if (itemstack.isEmpty())
 					continue;
 
-				if (itemstack.getItem() instanceof SpawnEggItem sei && worldIn instanceof WorldServer sl) {
+				if (itemstack.getItem() instanceof ItemMonsterPlacer sei && worldIn instanceof WorldServer sl) {
 					EntityType<?> entitytype = sei.getType(itemstack);
 					Entity entity = entitytype.spawn(sl, itemstack, null, BlockPos.containing(playerIn.position()
 							.add(playerIn.getLookAngle()
@@ -421,7 +421,7 @@ public class PackageItem extends ModernItem {
 	}
 
 	public record PackageOrderData(int orderId, int linkIndex, boolean isFinalLink, int fragmentIndex,
-								   boolean isFinal, @Nullable PackageOrderWithCrafts orderContext) {
+								   boolean isFinal, PackageOrderWithCrafts orderContext) {
 		public PackageOrderData(int orderId, int linkIndex, boolean isFinalLink, int fragmentIndex,
 								boolean isFinal, Optional<PackageOrderWithCrafts> orderContext) {
 			this(orderId, linkIndex, isFinalLink, fragmentIndex, isFinal, orderContext.orElse(null));

@@ -37,7 +37,7 @@ public class FluidNetwork {
 	World world;
 	BlockFace start;
 
-	Supplier<@Nullable ICapabilityProvider<IFluidHandler>> sourceSupplier;
+	Supplier<ICapabilityProvider<IFluidHandler>> sourceSupplier;
 	@Nullable ICapabilityProvider<IFluidHandler> source = null;
 	int transferSpeed;
 
@@ -49,7 +49,7 @@ public class FluidNetwork {
 	List<Pair<BlockFace, FlowSource>> targets;
 	Map<BlockPos, WeakReference<FluidTransportBehaviour>> cache;
 
-	public FluidNetwork(World world, BlockFace location, Supplier<@Nullable ICapabilityProvider<IFluidHandler>> sourceSupplier) {
+	public FluidNetwork(World world, BlockFace location, Supplier<ICapabilityProvider<IFluidHandler>> sourceSupplier) {
 		this.world = world;
 		this.start = location;
 		this.sourceSupplier = sourceSupplier;

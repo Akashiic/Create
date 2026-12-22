@@ -18,7 +18,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Escada de mão presa à parede. */
-public class LadderBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public class LadderBlock extends ModernBlock implements com.akashic.modern.world.level.block.kind.LadderBlock, SimpleWaterloggedBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;

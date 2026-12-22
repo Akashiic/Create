@@ -83,7 +83,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
 	private final int targetSlot;
 
-	public ClipboardScreen(int targetSlot, DataComponentMap components, @Nullable BlockPos pos) {
+	public ClipboardScreen(int targetSlot, DataComponentMap components, BlockPos pos) {
 		this.targetSlot = targetSlot;
 		this.targetedBlock = pos;
 		reopenWith(components.getOrDefault(AllDataComponents.CLIPBOARD_CONTENT, ClipboardContent.EMPTY));

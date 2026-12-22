@@ -19,7 +19,7 @@ public enum BasinUnpackingHandler implements UnpackingHandler {
 	INSTANCE;
 
 	@Override
-	public boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, @Nullable PackageOrderWithCrafts orderContext, boolean simulate) {
+	public boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, PackageOrderWithCrafts orderContext, boolean simulate) {
 		TileEntity be = level.getBlockEntity(pos);
 		if (!(be instanceof BasinBlockEntity basin))
 			return false;

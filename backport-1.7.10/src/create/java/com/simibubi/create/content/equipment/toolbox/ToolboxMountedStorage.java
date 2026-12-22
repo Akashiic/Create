@@ -33,7 +33,7 @@ public class ToolboxMountedStorage extends WrapperMountedItemStorage<ToolboxInve
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof ToolboxBlockEntity toolbox) {
 			ItemHelper.copyContents(this, toolbox.inventory);
 		}

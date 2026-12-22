@@ -30,7 +30,7 @@ public class SchematicProcessor extends StructureProcessor {
 	@Nullable
 	@Override
 	public StructureTemplate.StructureBlockInfo process(World world, BlockPos pos, BlockPos anotherPos, StructureTemplate.StructureBlockInfo rawInfo,
-			StructureTemplate.StructureBlockInfo info, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+			StructureTemplate.StructureBlockInfo info, StructurePlaceSettings settings, StructureTemplate template) {
 		if (info.nbt() != null && info.state().hasBlockEntity()) {
 			TileEntity be = ((EntityBlock) info.state().getBlock()).newBlockEntity(info.pos(), info.state());
 			if (be != null) {

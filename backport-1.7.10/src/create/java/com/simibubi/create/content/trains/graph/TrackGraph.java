@@ -272,7 +272,7 @@ public class TrackGraph {
 	}
 
 	public Set<TrackGraph> findDisconnectedGraphs(@Nullable World level,
-												  @Nullable Map<Integer, Pair<Integer, UUID>> splitSubGraphs) {
+												  Map<Integer, Pair<Integer, UUID>> splitSubGraphs) {
 		Set<TrackGraph> dicovered = new HashSet<>();
 		Set<TrackNodeLocation> vertices = new HashSet<>(nodes.keySet());
 		List<TrackNodeLocation> frontier = new ArrayList<>();
@@ -384,7 +384,7 @@ public class TrackGraph {
 	}
 
 	public void connectNodes(World reader, DiscoveredLocation location, DiscoveredLocation location2,
-							 @Nullable BezierConnection turn) {
+							 BezierConnection turn) {
 		TrackNode node1 = nodes.get(location);
 		TrackNode node2 = nodes.get(location2);
 

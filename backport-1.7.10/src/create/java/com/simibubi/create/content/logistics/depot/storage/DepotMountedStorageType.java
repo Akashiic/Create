@@ -17,7 +17,7 @@ public class DepotMountedStorageType extends MountedItemStorageType<DepotMounted
 
 	@Override
 	@Nullable
-	public DepotMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public DepotMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof DepotBlockEntity depot) {
 			return DepotMountedStorage.fromDepot(depot);
 		}

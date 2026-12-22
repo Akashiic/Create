@@ -4,12 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.EnumRarity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
@@ -17,8 +19,10 @@ import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
@@ -29,8 +33,14 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 
+import com.google.common.collect.Multimap;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.tileentity.TileEntity;
+import com.akashic.modern.world.level.block.SoundType;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
+import com.akashic.modern.world.item.component.CustomData;
 
 /** Item de um {@link ModernBlock}. A colocação segue os passos do jogo moderno. */
 public class BlockItem extends ItemBlock implements ItemLogic {
@@ -85,9 +95,13 @@ public class BlockItem extends ItemBlock implements ItemLogic {
         BlockState placed = level.getBlockState(pos);
         if (placed.is(state.getBlock())) {
             updateCustomBlockEntityTag(pos, level, player, stack, placed);
+            if (level.getBlockEntity(pos) instanceof ModernBlockEntity be) {
+                be.applyComponentsFromItemStack(stack);
+                be.setChanged();
+            }
             if (placed.getBlock() instanceof ModernBlock m) m.setPlacedBy(level, pos, placed, player, stack);
         }
-        Block.SoundType sound = placed.getBlock().stepSound;
+        SoundType sound = placed.getSoundType(level, pos, player);
         level.playSoundEffect(
             pos.getX() + 0.5,
             pos.getY() + 0.5,
@@ -106,7 +120,17 @@ public class BlockItem extends ItemBlock implements ItemLogic {
 
     protected boolean updateCustomBlockEntityTag(BlockPos pos, World level, EntityPlayer player, ItemStack stack,
         BlockState state) {
-        return false;
+        return updateCustomBlockEntityTag(level, player, pos, stack);
+    }
+
+    /** Passa para a entidade recém-colocada os dados que o item carrega dela. Só no servidor. */
+    public static boolean updateCustomBlockEntityTag(World level, EntityPlayer player, BlockPos pos, ItemStack stack) {
+        if (level.isRemote) return false;
+        CustomData data = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
+        TileEntity be = data.isEmpty() ? null : level.getBlockEntity(pos);
+        if (be == null) return false;
+        if (be.onlyOpCanSetNbt() && (player == null || !player.canUseGameMasterBlocks())) return false;
+        return data.loadInto(be);
     }
 
     protected BlockState getPlacementState(BlockPlaceContext context) {
@@ -145,7 +169,7 @@ public class BlockItem extends ItemBlock implements ItemLogic {
             .setBlock(context.getClickedPos(), state, LevelExt.UPDATE_ALL_IMMEDIATE);
     }
 
-    // Encaminhamento do 1.7.10. Precisa ser igual em BlockItem e ModernItem.
+    // Encaminhamento do 1.7.10. Precisa ser igual em ArmorItem, BlockItem, ModernItem e SwordItem; há um teste disso.
 
     @Override
     public final boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World level, int x, int y, int z,
@@ -274,6 +298,54 @@ public class BlockItem extends ItemBlock implements ItemLogic {
     @Override
     public final double getDurabilityForDisplay(ItemStack stack) {
         return 1 - getBarWidth(stack) / 13D;
+    }
+
+    @Override
+    public final boolean isItemTool(ItemStack stack) {
+        return isEnchantable(stack);
+    }
+
+    @Override
+    public final int getItemEnchantability() {
+        return getEnchantmentValue();
+    }
+
+    @Override
+    public final int getItemEnchantability(ItemStack stack) {
+        return getEnchantmentValue(stack);
+    }
+
+    @Override
+    public final boolean getIsRepairable(ItemStack stack, ItemStack material) {
+        return isValidRepairItem(stack, material);
+    }
+
+    @Override
+    public final Multimap getAttributeModifiers(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, getDefaultAttributeModifiers(stack))
+            .toLegacy();
+    }
+
+    @Override
+    public final boolean canHarvestBlock(Block block, ItemStack stack) {
+        return isCorrectToolForDrops(stack, BlockState.of(block, 0));
+    }
+
+    @Override
+    public final boolean onEntitySwing(EntityLivingBase entity, ItemStack stack) {
+        InteractionHand hand = entity instanceof EntityPlayer p ? Hands.using(p, stack) : InteractionHand.MAIN_HAND;
+        return onEntitySwing(stack, entity, hand);
+    }
+
+    @Override
+    public final boolean isValidArmor(ItemStack stack, int armorType, Entity wearer) {
+        return canEquip(stack, Equipable.byLegacyType(armorType), wearer);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final void getSubItems(Item item, CreativeTabs tab, List list) {
+        CreativeModeTabs.addSubItems(item, tab, list);
     }
 
     /** O 1.7.10 espera a pilha usada com quantidade zero, e não uma pilha vazia. */

@@ -338,7 +338,7 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 		notifyUpdate();
 	}
 
-	public void setStackToDistribute(ItemStack stack, @Nullable Direction enteredFrom) {
+	public void setStackToDistribute(ItemStack stack, Direction enteredFrom) {
 		stackToDistribute = stack;
 		stackEnteredFrom = enteredFrom;
 		distributionProgress = -1;

@@ -2,6 +2,7 @@ package com.akashic.modern.util;
 
 import java.util.List;
 
+import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.network.chat.Style;
 
 /** Texto pronto para desenhar: letras na ordem da tela, cada uma com o seu estilo. */
@@ -20,6 +21,15 @@ public interface FormattedCharSequence {
     /** Sem interpretar códigos §. */
     static FormattedCharSequence forward(String text, Style style) {
         return text.isEmpty() ? EMPTY : sink -> StringDecomposer.iterate(text, style, sink);
+    }
+
+    /** Interpretando códigos §. */
+    static FormattedCharSequence of(String text) {
+        return sink -> StringDecomposer.iterateFormatted(text, Style.EMPTY, sink);
+    }
+
+    static FormattedCharSequence of(FormattedText text) {
+        return sink -> StringDecomposer.iterateFormatted(text, Style.EMPTY, sink);
     }
 
     static FormattedCharSequence composite(FormattedCharSequence... parts) {

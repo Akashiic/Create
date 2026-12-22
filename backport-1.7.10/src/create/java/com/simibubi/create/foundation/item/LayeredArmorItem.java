@@ -4,7 +4,6 @@ import java.util.Map;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.simibubi.create.foundation.mixin.accessor.HumanoidArmorLayerAccessor;
 
 import com.akashic.modern.client.model.HumanoidModel;
 import com.akashic.modern.client.model.Model;
@@ -35,20 +34,20 @@ public interface LayeredArmorItem extends CustomRenderedArmorItem {
 			return;
 		}
 
-		HumanoidArmorLayerAccessor accessor = (HumanoidArmorLayerAccessor) layer;
-		Map<String, ResourceLocation> locationCache = HumanoidArmorLayerAccessor.create$getArmorLocationCache();
+		HumanoidArmorLayer<?, ?, ?> accessor = layer;
+		Map<String, ResourceLocation> locationCache = HumanoidArmorLayer.ARMOR_LOCATION_CACHE;
 		boolean glint = stack.hasFoil();
 
-		HumanoidModel<?> innerModel = accessor.create$getInnerModel();
+		HumanoidModel<?> innerModel = accessor.innerModel();
 		layer.getParentModel().copyPropertiesTo((HumanoidModel) innerModel);
-		accessor.create$callSetPartVisibility(innerModel, slot);
+		accessor.setPartVisibility(innerModel, slot);
 		String locationStr2 = getArmorTextureLocation(entity, slot, stack, 2);
 		ResourceLocation location2 = locationCache.computeIfAbsent(locationStr2, ResourceLocation::parse);
 		renderModel(poseStack, bufferSource, light, item, innerModel, glint, -1, location2);
 
-		HumanoidModel<?> outerModel = accessor.create$getOuterModel();
+		HumanoidModel<?> outerModel = accessor.outerModel();
 		layer.getParentModel().copyPropertiesTo((HumanoidModel) outerModel);
-		accessor.create$callSetPartVisibility(outerModel, slot);
+		accessor.setPartVisibility(outerModel, slot);
 		String locationStr1 = getArmorTextureLocation(entity, slot, stack, 1);
 		ResourceLocation location1 = locationCache.computeIfAbsent(locationStr1, ResourceLocation::parse);
 		renderModel(poseStack, bufferSource, light, item, outerModel, glint, -1, location1);

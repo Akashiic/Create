@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllRecipeTypes;
-import com.simibubi.create.foundation.mixin.accessor.ShapedRecipeAccessor;
 
 import com.akashic.modern.core.NonNullList;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
@@ -30,7 +29,7 @@ public class MechanicalCraftingRecipe extends ShapedRecipe {
 	}
 
 	private static MechanicalCraftingRecipe fromShaped(ShapedRecipe recipe, boolean acceptMirrored) {
-		return new MechanicalCraftingRecipe(recipe.getGroup(), recipe.category(), ((ShapedRecipeAccessor) recipe).create$getPattern(), recipe.getResultItem(null), acceptMirrored);
+		return new MechanicalCraftingRecipe(recipe.getGroup(), recipe.category(), recipe.pattern, recipe.getResultItem(null), acceptMirrored);
 	}
 
 	@Override

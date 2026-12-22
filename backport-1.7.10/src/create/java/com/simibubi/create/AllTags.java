@@ -76,7 +76,7 @@ public class AllTags {
 			return new ResourceLocation(this.id, path);
 		}
 
-		public ResourceLocation id(Enum<?> entry, @Nullable String pathOverride) {
+		public ResourceLocation id(Enum<?> entry, String pathOverride) {
 			return this.id(pathOverride != null ? pathOverride : Lang.asId(entry.name()));
 		}
 	}
@@ -136,7 +136,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllBlockTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllBlockTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(Registries.BLOCK, namespace.id(this, pathOverride));
 		}
 
@@ -242,7 +242,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllItemTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllItemTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(Registries.ITEM, namespace.id(this, pathOverride));
 		}
 
@@ -280,7 +280,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllFluidTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllFluidTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(Registries.FLUID, namespace.id(this, pathOverride));
 		}
 
@@ -308,7 +308,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllEntityTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllEntityTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(Registries.ENTITY_TYPE, namespace.id(this, pathOverride));
 		}
 
@@ -334,7 +334,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllRecipeSerializerTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllRecipeSerializerTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(Registries.RECIPE_SERIALIZER, namespace.id(this, pathOverride));
 		}
 
@@ -358,7 +358,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllContraptionTypeTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllContraptionTypeTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(CreateRegistries.CONTRAPTION_TYPE, namespace.id(this, pathOverride));
 		}
 
@@ -381,7 +381,7 @@ public class AllTags {
 			this(namespace, null);
 		}
 
-		AllMountedItemStorageTypeTags(NameSpace namespace, @Nullable String pathOverride) {
+		AllMountedItemStorageTypeTags(NameSpace namespace, String pathOverride) {
 			this.tag = TagKey.create(CreateRegistries.MOUNTED_ITEM_STORAGE_TYPE, namespace.id(this, pathOverride));
 		}
 

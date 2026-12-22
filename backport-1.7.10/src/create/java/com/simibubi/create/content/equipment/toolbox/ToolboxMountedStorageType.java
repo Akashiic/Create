@@ -16,7 +16,7 @@ public class ToolboxMountedStorageType extends MountedItemStorageType<ToolboxMou
 
 	@Override
 	@Nullable
-	public ToolboxMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public ToolboxMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		return be instanceof ToolboxBlockEntity toolbox ? ToolboxMountedStorage.fromToolbox(toolbox) : null;
 	}
 }

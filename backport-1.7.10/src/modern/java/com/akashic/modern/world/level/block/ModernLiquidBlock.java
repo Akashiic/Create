@@ -175,15 +175,7 @@ public class ModernLiquidBlock extends ModernBlock implements LiquidBlock, IFlui
         BlockHitResult hit = level.getFluidState(pos)
             .getShape(level, pos)
             .clip(Vec3.of(from), Vec3.of(to), pos);
-        return hit == null ? null
-            : new MovingObjectPosition(
-                x,
-                y,
-                z,
-                hit.getDirection()
-                    .get3DDataValue(),
-                hit.getLocation()
-                    .toLegacy());
+        return hit == null ? null : hit.toLegacy();
     }
 
     // Para os outros mods

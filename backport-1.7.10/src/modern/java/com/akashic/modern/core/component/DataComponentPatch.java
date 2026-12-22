@@ -12,29 +12,49 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.util.Unit;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 /** Mudanças em relação aos dados que o item já tem de fábrica. Vazio quer dizer dado removido. */
 public final class DataComponentPatch {
 
     public static final DataComponentPatch EMPTY = new DataComponentPatch(Map.of());
 
+    /** Uma chave com "!" na frente marca o dado que foi tirado. */
     public static final Codec<DataComponentPatch> CODEC = Codec
-        .<DataComponentType<?>, Object>dispatchedMap(
-            ResourceLocation.CODEC
-                .xmap(BuiltInRegistries.DATA_COMPONENT_TYPE::get, BuiltInRegistries.DATA_COMPONENT_TYPE::getKey),
-            DataComponentPatch::valueCodec)
+        .<Key, Object>dispatchedMap(
+            Codec.STRING.comapFlatMap(Key::parse, Key::toString),
+            key -> key.removed ? (Codec<Object>) (Codec<?>) Codec.unit(Unit.INSTANCE) : valueCodec(key.type))
         .xmap(values -> {
             Builder builder = builder();
-            values.forEach((type, value) -> builder.values.put(type, Optional.of(value)));
+            values.forEach((key, value) -> builder.setRaw(key.type, key.removed ? Optional.empty() : Optional.of(value)));
             return builder.build();
         }, patch -> {
-            Map<DataComponentType<?>, Object> values = new LinkedHashMap<>();
+            Map<Key, Object> values = new LinkedHashMap<>();
             patch.values.forEach((type, value) -> {
-                if (!type.isTransient() && value.isPresent()) values.put(type, value.get());
+                if (!type.isTransient())
+                    values.put(new Key(type, value.isEmpty()), value.isPresent() ? value.get() : Unit.INSTANCE);
             });
             return values;
         });
+
+    private record Key(DataComponentType<?> type, boolean removed) {
+
+        static DataResult<Key> parse(String text) {
+            boolean removed = text.startsWith("!");
+            DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE
+                .get(new ResourceLocation(removed ? text.substring(1) : text));
+            if (type == null) return DataResult.error(() -> "Tipo de dado desconhecido: " + text);
+            if (type.isTransient()) return DataResult.error(() -> "Tipo de dado que não é salvo: " + text);
+            return DataResult.success(new Key(type, removed));
+        }
+
+        @Override
+        public String toString() {
+            return (removed ? "!" : "") + type.getName();
+        }
+    }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DataComponentPatch> STREAM_CODEC = StreamCodec
         .of((buffer, patch) -> {
@@ -77,6 +97,13 @@ public final class DataComponentPatch {
 
     public static Builder builder() {
         return new Builder();
+    }
+
+    /** Mudança que põe todos os dados do conjunto. */
+    public static DataComponentPatch of(DataComponentMap values) {
+        Builder builder = builder();
+        for (TypedDataComponent<?> c : values) builder.set(c);
+        return builder.build();
     }
 
     @SuppressWarnings("unchecked")
@@ -153,6 +180,10 @@ public final class DataComponentPatch {
         public Builder remove(DataComponentType<?> type) {
             values.put(type, Optional.empty());
             return this;
+        }
+
+        void setRaw(DataComponentType<?> type, Optional<?> value) {
+            values.put(type, value);
         }
 
         public DataComponentPatch build() {

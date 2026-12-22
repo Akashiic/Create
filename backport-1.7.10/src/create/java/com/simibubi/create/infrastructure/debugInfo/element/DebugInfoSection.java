@@ -21,7 +21,7 @@ public record DebugInfoSection(String name, ImmutableList<InfoElement> elements)
 	}
 
 	@Override
-	public void print(int depth, @Nullable EntityPlayer player, Consumer<String> lineConsumer) {
+	public void print(int depth, EntityPlayer player, Consumer<String> lineConsumer) {
 		String indent = DebugInformation.getIndent(depth);
 		lineConsumer.accept(indent + name + ":");
 		elements.forEach(element -> element.print(depth + 1, player, lineConsumer));

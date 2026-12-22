@@ -1,14 +1,16 @@
 package com.akashic.modern.ext;
 
-import com.akashic.modern.commands.Commands;
-import com.akashic.modern.core.RegistryAccess;
-import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.world.level.Dimensions;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.management.ServerConfigurationManager;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.DimensionManager;
+
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.core.RegistryAccess;
+import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.crafting.RecipeManager;
+import com.akashic.modern.world.level.Dimensions;
 
 /** Métodos do jogo moderno acrescentados a {@link MinecraftServer}. */
 public interface ServerExt {
@@ -45,5 +47,9 @@ public interface ServerExt {
 
     default Commands getCommands() {
         return Commands.server();
+    }
+
+    default RecipeManager getRecipeManager() {
+        return RecipeManager.get();
     }
 }

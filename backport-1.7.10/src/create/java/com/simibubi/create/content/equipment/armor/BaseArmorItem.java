@@ -16,13 +16,13 @@ import com.akashic.modern.world.item.ItemProperties;
 public class BaseArmorItem extends ArmorItem {
 	protected final ResourceLocation textureLoc;
 
-	public BaseArmorItem(Holder<ArmorMaterial> armorMaterial, ArmorItem.Type type, ItemProperties properties, ResourceLocation textureLoc) {
+	public BaseArmorItem(Holder<com.akashic.modern.world.item.ArmorMaterial> armorMaterial, ArmorItem.Type type, ItemProperties properties, ResourceLocation textureLoc) {
 		super(armorMaterial, type, properties.stacksTo(1));
 		this.textureLoc = textureLoc;
 	}
 
 	@Override
-	public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+	public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, com.akashic.modern.world.item.ArmorMaterial.Layer layer, boolean innerModel) {
 		return new ResourceLocation(String.format(Locale.ROOT, "%s:textures/models/armor/%s_layer_%d.png", textureLoc.getNamespace(), textureLoc.getPath(), slot == EquipmentSlot.LEGS ? 2 : 1));
 	}
 }

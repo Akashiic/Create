@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -16,12 +17,17 @@ import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.item.context.UseOnContext;
+import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
+
+import com.google.common.collect.Multimap;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -48,7 +54,16 @@ public class ModernItem extends Item implements ItemLogic {
         return raw.startsWith("item.item.") ? raw.substring(5) : raw;
     }
 
-    // Encaminhamento do 1.7.10. Precisa ser igual em BlockItem e ModernItem.
+    /** O que está na mira do jogador, até onde o braço alcança. */
+    public static BlockHitResult getPlayerPOVHitResult(World level, EntityPlayer player, ClipContext.Fluid fluids) {
+        Vec3 from = player.getEyePosition();
+        Vec3 to = from.add(
+            player.getLookAngle()
+                .scale(player.blockInteractionRange()));
+        return level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, fluids, player));
+    }
+
+    // Encaminhamento do 1.7.10. Precisa ser igual em ArmorItem, BlockItem, ModernItem e SwordItem; há um teste disso.
 
     @Override
     public final boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World level, int x, int y, int z,
@@ -177,6 +192,54 @@ public class ModernItem extends Item implements ItemLogic {
     @Override
     public final double getDurabilityForDisplay(ItemStack stack) {
         return 1 - getBarWidth(stack) / 13D;
+    }
+
+    @Override
+    public final boolean isItemTool(ItemStack stack) {
+        return isEnchantable(stack);
+    }
+
+    @Override
+    public final int getItemEnchantability() {
+        return getEnchantmentValue();
+    }
+
+    @Override
+    public final int getItemEnchantability(ItemStack stack) {
+        return getEnchantmentValue(stack);
+    }
+
+    @Override
+    public final boolean getIsRepairable(ItemStack stack, ItemStack material) {
+        return isValidRepairItem(stack, material);
+    }
+
+    @Override
+    public final Multimap getAttributeModifiers(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, getDefaultAttributeModifiers(stack))
+            .toLegacy();
+    }
+
+    @Override
+    public final boolean canHarvestBlock(Block block, ItemStack stack) {
+        return isCorrectToolForDrops(stack, BlockState.of(block, 0));
+    }
+
+    @Override
+    public final boolean onEntitySwing(EntityLivingBase entity, ItemStack stack) {
+        InteractionHand hand = entity instanceof EntityPlayer p ? Hands.using(p, stack) : InteractionHand.MAIN_HAND;
+        return onEntitySwing(stack, entity, hand);
+    }
+
+    @Override
+    public final boolean isValidArmor(ItemStack stack, int armorType, Entity wearer) {
+        return canEquip(stack, Equipable.byLegacyType(armorType), wearer);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final void getSubItems(Item item, CreativeTabs tab, List list) {
+        CreativeModeTabs.addSubItems(item, tab, list);
     }
 
     /** O 1.7.10 espera a pilha usada com quantidade zero, e não uma pilha vazia. */

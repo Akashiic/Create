@@ -21,7 +21,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Trilho. Os carrinhos do 1.7.10 só reconhecem os próprios trilhos; quem os faz andar sobre estes são os mixins de carrinho. */
-public abstract class BaseRailBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public abstract class BaseRailBlock extends ModernBlock
+    implements com.akashic.modern.world.level.block.kind.BaseRailBlock, SimpleWaterloggedBlock {
 
     protected static final VoxelShape FLAT_AABB = Shapes.box16(0, 0, 0, 16, 2, 16);
     protected static final VoxelShape HALF_BLOCK_AABB = Shapes.box16(0, 0, 0, 16, 8, 16);

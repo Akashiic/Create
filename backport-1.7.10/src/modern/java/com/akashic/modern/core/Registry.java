@@ -91,6 +91,10 @@ public interface Registry<T> extends IdMap<T> {
         return getOptional(name).map(v -> new Holder.Reference<>(ResourceKey.create(key(), name), v));
     }
 
+    default Holder.Reference<T> getHolderOrThrow(ResourceKey<T> key) {
+        return getHolder(key).orElseThrow(() -> new IllegalStateException("Não existe em " + key().location() + ": " + key));
+    }
+
     default Optional<Holder.Reference<T>> getHolder(ResourceKey<T> key) {
         return getHolder(key.location());
     }
@@ -159,5 +163,14 @@ public interface Registry<T> extends IdMap<T> {
     /** Referência que o próprio objeto guarda desde que é criado, e que ganha nome quando ele é registrado. */
     default Holder.Reference<T> createIntrusiveHolder(T value) {
         throw new UnsupportedOperationException(key().location() + " não aceita referências criadas pelo objeto");
+    }
+
+    /** Nome que quer dizer "nada" neste registro. Só o de itens tem. */
+    default ResourceLocation getDefaultKey() {
+        return null;
+    }
+
+    default boolean containsValue(T value) {
+        return getKey(value) != null;
     }
 }

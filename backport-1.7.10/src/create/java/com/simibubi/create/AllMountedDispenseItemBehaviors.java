@@ -26,7 +26,7 @@ import net.minecraft.entity.projectile.EntitySmallFireball;
 import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
-import com.akashic.modern.world.item.SpawnEggItem;
+import net.minecraft.item.ItemMonsterPlacer;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.alchemy.Potions;
 import net.minecraft.world.World;
@@ -43,7 +43,7 @@ public class AllMountedDispenseItemBehaviors {
 	private static final MountedDispenseBehavior SPAWN_EGG = new DefaultMountedDispenseBehavior() {
 		@Override
 		protected ItemStack execute(ItemStack stack, MovementContext context, BlockPos pos, Vec3 facing) {
-			if (!(stack.getItem() instanceof SpawnEggItem egg))
+			if (!(stack.getItem() instanceof ItemMonsterPlacer egg))
 				return super.execute(stack, context, pos, facing);
 
 			if (context.world instanceof WorldServer serverLevel) {
@@ -174,7 +174,7 @@ public class AllMountedDispenseItemBehaviors {
 	};
 
 	public static void registerDefaults() {
-		MountedDispenseBehavior.REGISTRY.registerProvider(item -> item instanceof SpawnEggItem ? SPAWN_EGG : null);
+		MountedDispenseBehavior.REGISTRY.registerProvider(item -> item instanceof ItemMonsterPlacer ? SPAWN_EGG : null);
 
 		MountedDispenseBehavior.REGISTRY.register(Items.TNT, TNT);
 		MountedDispenseBehavior.REGISTRY.register(Items.FIREWORK_ROCKET, FIREWORK);

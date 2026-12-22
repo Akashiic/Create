@@ -27,7 +27,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Alçapão. */
-public class TrapDoorBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+public class TrapDoorBlock extends HorizontalDirectionalBlock implements com.akashic.modern.world.level.block.kind.TrapDoorBlock, SimpleWaterloggedBlock {
 
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;

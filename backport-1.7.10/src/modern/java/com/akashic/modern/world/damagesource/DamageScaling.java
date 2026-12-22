@@ -1,0 +1,25 @@
+package com.akashic.modern.world.damagesource;
+
+import com.akashic.modern.util.StringRepresentable;
+import com.mojang.serialization.Codec;
+
+/** Se o dano em jogadores muda com a dificuldade. */
+public enum DamageScaling implements StringRepresentable {
+
+    NEVER("never"),
+    WHEN_CAUSED_BY_LIVING_NON_PLAYER("when_caused_by_living_non_player"),
+    ALWAYS("always");
+
+    public static final Codec<DamageScaling> CODEC = StringRepresentable.fromEnum(DamageScaling::values);
+
+    private final String id;
+
+    DamageScaling(String id) {
+        this.id = id;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return id;
+    }
+}
