@@ -149,4 +149,12 @@ public interface MinecraftExt {
     default void tell(Runnable task) {
         ((Minecraft) this).func_152344_a(task);
     }
+
+    /** Troca o que o jogador está mirando até o próximo quadro. */
+    default void setHitResult(EntityHitResult hit) {
+        ((Minecraft) this).objectMouseOver = new MovingObjectPosition(
+            hit.getEntity(),
+            hit.getLocation()
+                .toLegacy());
+    }
 }

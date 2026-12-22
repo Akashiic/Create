@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import net.minecraft.nbt.NBTTagList;
 import com.akashic.modern.world.item.ItemStacks;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -92,5 +93,17 @@ public interface InventoryExt {
             1,
             i -> self().player.getItemInHand(InteractionHand.OFF_HAND),
             (i, s) -> self().player.setItemInHand(InteractionHand.OFF_HAND, s));
+    }
+
+    default NBTTagList save(NBTTagList into) {
+        return self().writeToNBT(into);
+    }
+
+    default void load(NBTTagList from) {
+        self().readFromNBT(from);
+    }
+
+    default void dropAll() {
+        self().dropAllItems();
     }
 }

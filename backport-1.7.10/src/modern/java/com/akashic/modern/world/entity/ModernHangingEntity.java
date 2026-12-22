@@ -1,5 +1,6 @@
 package com.akashic.modern.world.entity;
 
+import java.util.function.Predicate;
 import java.util.List;
 
 import net.minecraft.entity.Entity;
@@ -27,6 +28,8 @@ import com.akashic.modern.world.phys.Vec3;
  * aceita paredes e tamanhos contados em pixels de quadro.
  */
 public abstract class ModernHangingEntity extends ModernEntity {
+
+    protected static final Predicate<Entity> HANGING_ENTITY = ModernHangingEntity::isHanging;
 
     private static final int CHECK_INTERVAL = 100;
 
@@ -118,7 +121,8 @@ public abstract class ModernHangingEntity extends ModernEntity {
             .isSolid() || net.minecraft.block.BlockRedstoneDiode.isRedstoneRepeaterBlockID(worldObj.getBlock(p.getX(), p.getY(), p.getZ()));
     }
 
-    private static boolean isHanging(Entity other) {
+    /** Serve para as do port e para as do jogo, que não têm classe em comum. */
+    public static boolean isHanging(Entity other) {
         return other instanceof ModernHangingEntity || other instanceof EntityHanging;
     }
 

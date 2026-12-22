@@ -68,6 +68,8 @@ public class CreateDev {
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.rails")) RailCheck.run(MinecraftServer.getServer().worldServers[0]);
+        if (Boolean.getBoolean("createdev.mobs") && event.getSide()
+            .isServer()) MobCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
     }

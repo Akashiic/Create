@@ -5,6 +5,7 @@ import java.util.UUID;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.DamageSource;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -41,6 +42,12 @@ public abstract class EntityMixin implements EntityExt {
     @Shadow
     public float fallDistance;
 
+    @Shadow
+    private boolean invulnerable;
+
+    @Shadow
+    protected abstract void fall(float distance);
+
     @Unique
     private int create$boardingCooldown;
 
@@ -70,6 +77,18 @@ public abstract class EntityMixin implements EntityExt {
     @Override
     public void setUUID(UUID id) {
         entityUniqueID = id;
+    }
+
+    @Override
+    public void setInvulnerable(boolean value) {
+        invulnerable = value;
+    }
+
+    /** O 1.7.10 desconta três blocos da queda; o multiplicador só vale para o que passa disso. */
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        fall(multiplier == 1 ? distance : Math.min(distance, 3) + Math.max(distance - 3, 0) * multiplier);
+        return distance > 3 && multiplier > 0;
     }
 
     @Override

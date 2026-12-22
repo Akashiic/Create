@@ -1,5 +1,8 @@
 package com.akashic.modern.ext;
 
+import net.minecraft.stats.StatBase;
+import net.minecraft.world.World;
+import com.akashic.modern.world.level.GameType;
 import java.util.OptionalInt;
 import java.util.function.Consumer;
 
@@ -265,5 +268,31 @@ public interface PlayerExt extends LivingEntityExt {
 
     default InteractionResult interactOn(Entity target, InteractionHand hand) {
         return ((EntityPlayer) this).interactWith(target) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+    }
+
+    /** O 1.7.10 não tem espera entre ataques: todo golpe sai com a força inteira. */
+    default float getAttackStrengthScale(float partialTicks) {
+        return 1;
+    }
+
+    default float getCurrentItemAttackStrengthDelay() {
+        return 1;
+    }
+
+    default void resetAttackStrengthTicker() {}
+
+    /** Se o modo de jogo proíbe este jogador de quebrar o bloco. */
+    default boolean blockActionRestricted(World level, BlockPos pos, GameType mode) {
+        return switch (mode) {
+            case SPECTATOR -> true;
+            case ADVENTURE -> !mayBuild()
+                && !((EntityPlayer) this).isCurrentToolAdventureModeExempt(pos.getX(), pos.getY(), pos.getZ());
+            default -> false;
+        };
+    }
+
+    /** Soma um à estatística, se o 1.7.10 tiver uma igual. */
+    default void awardStat(StatBase stat) {
+        if (stat != null) ((EntityPlayer) this).addStat(stat, 1);
     }
 }

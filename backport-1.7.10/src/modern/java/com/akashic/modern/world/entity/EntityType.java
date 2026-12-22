@@ -41,6 +41,7 @@ import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.entity.ai.attributes.AttributeSupplier;
+import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.level.entity.EntityTypeTest;
 import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
@@ -61,6 +62,8 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
     public static final EntityType<EntityEnderman> ENDERMAN = LegacyEntityTypes.get("enderman");
     public static final EntityType<EntitySnowman> SNOW_GOLEM = LegacyEntityTypes.get("snow_golem");
     public static final EntityType<EntityHorse> SKELETON_HORSE = LegacyEntityTypes.get("skeleton_horse");
+    /** O shulker do Et Futurum; sem ele ninguém é deste tipo. */
+    public static final EntityType<EntityLivingBase> SHULKER = LegacyEntityTypes.get("shulker");
     public static final EntityType<EntitySheep> SHEEP = LegacyEntityTypes.get("sheep");
     public static final EntityType<EntityCow> COW = LegacyEntityTypes.get("cow");
     public static final EntityType<EntityArrow> ARROW = LegacyEntityTypes.get("arrow");
@@ -179,6 +182,10 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         return tags.stream()
             .map(t -> loadEntityRecursive((NBTTagCompound) t, level, Function.identity()))
             .filter(Objects::nonNull);
+    }
+
+    public static void updateCustomEntityTag(World level, EntityPlayer player, Entity entity, CustomData data) {
+        updateCustomEntityTag(level, player, entity, data.getUnsafe());
     }
 
     /** Aplica os dados extras de um item que cria entidade. */

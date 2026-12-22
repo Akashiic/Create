@@ -1,6 +1,8 @@
 package com.akashic.modern.world.entity.projectile;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.projectile.EntitySmallFireball;
+import net.minecraft.world.World;
 
 import com.akashic.modern.ext.EntityExt;
 import com.akashic.modern.util.Mth;
@@ -53,5 +55,14 @@ public interface Projectile extends EntityExt {
 
     private static float degrees(double y, double x) {
         return (float) Math.toDegrees(Mth.atan2(y, x));
+    }
+
+    /** Bola de fogo pequena já em movimento, que segue acelerando na direção dada. */
+    static EntitySmallFireball smallFireball(World level, double x, double y, double z, Vec3 direction) {
+        EntitySmallFireball ball = new EntitySmallFireball(level, x, y, z, direction.x, direction.y, direction.z);
+        ball.motionX = ball.accelerationX;
+        ball.motionY = ball.accelerationY;
+        ball.motionZ = ball.accelerationZ;
+        return ball;
     }
 }

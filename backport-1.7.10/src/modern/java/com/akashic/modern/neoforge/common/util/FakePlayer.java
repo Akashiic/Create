@@ -12,6 +12,10 @@ import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.world.MenuProvider;
+import com.akashic.modern.neoforge.event.EventHooks;
+import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.Pose;
 import com.mojang.authlib.GameProfile;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -23,12 +27,45 @@ import io.netty.channel.embedded.EmbeddedChannel;
  */
 public class FakePlayer extends net.minecraftforge.common.util.FakePlayer {
 
+    private EntityDimensions dimensions;
+
     public FakePlayer(WorldServer level, GameProfile name) {
         super(level, name);
         new NoConnection(
             FMLCommonHandler.instance()
                 .getMinecraftServerInstance(),
             this);
+        refreshDimensions();
+    }
+
+    /** Tamanho e altura dos olhos, que quem ouve o evento de tamanho pode mudar. */
+    public void refreshDimensions() {
+        Pose pose = getPose();
+        dimensions = EventHooks.getEntitySizeForge(this, pose, dimensions, getDefaultDimensions(pose));
+        setSize(dimensions.width(), dimensions.height());
+    }
+
+    public EntityDimensions getDefaultDimensions(Pose pose) {
+        return new EntityDimensions(width, height, super.getEyeHeight(), getDimensions(pose).attachments(), false);
+    }
+
+    @Override
+    public float getEyeHeight() {
+        return dimensions == null ? super.getEyeHeight() : dimensions.eyeHeight();
+    }
+
+    @Override
+    public void setDead() {
+        remove(RemovalReason.DISCARDED);
+    }
+
+    public void remove(RemovalReason reason) {
+        super.setDead();
+    }
+
+    /** Se vestir um item faz barulho e avisa os sensores. O 1.7.10 não faz nenhum dos dois. */
+    protected boolean doesEmitEquipEvent(EquipmentSlot slot) {
+        return true;
     }
 
     /** Não há ninguém para ver a tela. */
