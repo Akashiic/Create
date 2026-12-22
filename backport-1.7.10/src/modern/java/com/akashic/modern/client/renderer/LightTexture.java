@@ -2,6 +2,9 @@ package com.akashic.modern.client.renderer;
 
 import net.minecraft.client.Minecraft;
 
+import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.level.dimension.DimensionType;
+
 /** Luz empacotada: bloco nos 16 bits baixos e céu nos altos, cada um multiplicado por 16. Igual ao 1.7.10. */
 public final class LightTexture {
 
@@ -20,6 +23,12 @@ public final class LightTexture {
 
     public void turnOffLightLayer() {
         Minecraft.getMinecraft().entityRenderer.disableLightmap(0);
+    }
+
+    /** Claridade, de 0 a 1, de um nível de luz. */
+    public static float getBrightness(DimensionType dimension, int light) {
+        float part = light / 15F;
+        return Mth.lerp(dimension.ambientLight(), part / (4 - 3 * part), 1);
     }
 
     public static int pack(int block, int sky) {

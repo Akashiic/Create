@@ -23,7 +23,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import dan200.computercraft.api.peripheral.PeripheralCapability;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.Clearable;
@@ -53,13 +52,6 @@ public class TrackObserverBlockEntity extends SmartBlockEntity implements Transf
 	}
 
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-		if (Mods.COMPUTERCRAFT.isLoaded()) {
-			event.registerBlockEntity(
-				PeripheralCapability.get(),
-				AllBlockEntityTypes.TRACK_OBSERVER.get(),
-				(be, context) -> be.computerBehaviour.getPeripheralCapability()
-			);
-		}
 	}
 
 	@Override

@@ -1,9 +1,16 @@
 package com.simibubi.create.infrastructure.debugInfo;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.lang.management.ManagementFactory;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -13,25 +20,19 @@ import com.google.common.collect.ImmutableMap;
 import com.akashic.modern.blaze3d.platform.GlUtil;
 import com.simibubi.create.Create;
 import com.simibubi.create.CreateBuildInfo;
-import com.simibubi.create.compat.pojav.PojavChecker;
-import com.simibubi.create.foundation.mixin.accessor.SystemReportAccessor;
 import com.simibubi.create.infrastructure.debugInfo.element.DebugInfoSection;
 import com.simibubi.create.infrastructure.debugInfo.element.InfoElement;
 import com.simibubi.create.infrastructure.debugInfo.element.InfoEntry;
 
-import dev.engine_room.flywheel.api.Flywheel;
-import dev.engine_room.flywheel.api.backend.Backend;
-import dev.engine_room.flywheel.api.backend.BackendManager;
 import net.createmod.catnip.platform.CatnipServices;
-import com.akashic.modern.SharedConstants;
-import com.akashic.modern.SystemReport;
-import com.akashic.modern.Util;
 import net.minecraft.client.Minecraft;
 
 import com.akashic.modern.neoforged.fml.ModList;
 import com.akashic.modern.neoforged.neoforgespi.language.IModInfo;
 
 /**
+ * Escrito à mão porque o 1.7.10 não tem o relatório do sistema de onde o original tira os dados.
+ *
  * Allows for providing easily accessible debugging information.
  * This info can be retrieved with the "/create debuginfo" command.
  * This command copies all information to the clipboard, formatted for a GitHub issue.
@@ -41,11 +42,7 @@ public class DebugInformation {
 	private static final List<DebugInfoSection> client = new ArrayList<>();
 	private static final List<DebugInfoSection> server = new ArrayList<>();
 
-	private static final ImmutableMap<String, String> mcSystemInfo = Util.make(() -> {
-		SystemReport systemReport = new SystemReport();
-		SystemReportAccessor access = (SystemReportAccessor) systemReport;
-		return ImmutableMap.copyOf(access.getEntries());
-	});
+	private static final ImmutableMap<String, String> mcSystemInfo = collectSystemInfo();
 
 	public static void registerClientInfo(DebugInfoSection section) {
 		client.add(section);
@@ -72,35 +69,25 @@ public class DebugInformation {
 		DebugInfoSection.builder(Create.NAME)
 			.put("Mod Version", CreateBuildInfo.VERSION)
 			.put("Mod Git Commit", CreateBuildInfo.GIT_COMMIT)
-			.put("Ponder Version", getVersionOfMod("ponder"))
-			.put("NeoForge Version", getVersionOfMod("neoforge"))
-			.put("Minecraft Version", SharedConstants.getCurrentVersion().getName())
+			.put("Forge Version", getVersionOfMod("Forge"))
+			.put("Minecraft Version", "1.7.10")
 			.buildTo(DebugInformation::registerBothInfo);
 
 		CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> {
 			DebugInfoSection.builder("Graphics")
-				.put("Flywheel Version", ModList.get()
-					.getModContainerById(Flywheel.ID)
-					.map(c -> c.getModInfo()
-						.getVersion()
-						.toString())
-					.orElse("None"))
-				.put("Flywheel Backend", () -> Backend.REGISTRY.getIdOrThrow(BackendManager.currentBackend()).toString())
 				.put("OpenGL Renderer", GlUtil::getRenderer)
 				.put("OpenGL Version", GlUtil::getOpenGLVersion)
 				.put("Graphics Mode", () -> Minecraft.getMinecraft().gameSettings.graphicsMode().get().name().toLowerCase(Locale.ROOT))
-				.put("PojavLauncher Detected", () -> String.valueOf(PojavChecker.IS_PRESENT))
 				.buildTo(DebugInformation::registerClientInfo);
 		});
 
 		DebugInfoSection.builder("System Information")
-			.put("Operating System", SystemReportAccessor.getOPERATING_SYSTEM())
-			.put("Java Version", SystemReportAccessor.getJAVA_VERSION())
+			.put("Operating System", getMcSystemInfo("Operating System"))
+			.put("Java Version", getMcSystemInfo("Java Version"))
 			.put("JVM Flags", getMcSystemInfo("JVM Flags"))
-			.put("Memory", () -> getMcSystemInfo("Memory"))
+			.put("Memory", DebugInformation::getMemory)
 			.put("Total Memory", getTotalRam())
 			.put("CPU", getCpuInfo())
-			.putAll(listAllGraphicsCards())
 			.buildTo(DebugInformation::registerBothInfo);
 
 		DebugInfoSection.builder("Other Mods")
@@ -118,10 +105,8 @@ public class DebugInformation {
 		List<InfoElement> mods = new ArrayList<>();
 		ModList.get().forEachModContainer((id, mod) -> {
 			if (!id.equals(Create.ID) &&
-				!id.equals("neoforge") &&
-				!id.equals("minecraft") &&
-				!id.equals("flywheel") &&
-				!id.equals("ponder")) {
+				!id.equals("Forge") &&
+				!id.equals("minecraft")) {
 				IModInfo info = mod.getModInfo();
 				String name = info.getDisplayName();
 				String version = info.getVersion().toString();
@@ -131,19 +116,10 @@ public class DebugInformation {
 		return mods;
 	}
 
-	public static Collection<InfoElement> listAllGraphicsCards() {
-		List<InfoElement> cards = new ArrayList<>();
-		for (int i = 0; i < 10; i++) { // there won't be more than 10, right? right??
-			String name = getMcSystemInfo("Graphics card #" + i + " name");
-			String vendor = getMcSystemInfo("Graphics card #" + i + " vendor");
-			String vram = getMcSystemInfo("Graphics card #" + i + " VRAM (MB)");
-			if (name == null || vendor == null || vram == null)
-				break;
-			String key = "Graphics card #" + i;
-			String value = String.format("%s (%s); %s MB of VRAM", name, vendor, vram);
-			cards.add(new InfoEntry(key, value));
-		}
-		return cards.isEmpty() ? List.of(new InfoEntry("Graphics cards", "none")) : cards;
+	private static String getMemory() {
+		Runtime runtime = Runtime.getRuntime();
+		return String.format("%s bytes (%s MiB) / %s bytes (%s MiB) up to %s bytes (%s MiB)", runtime.freeMemory(), runtime.freeMemory() / 1048576L,
+			runtime.totalMemory(), runtime.totalMemory() / 1048576L, runtime.maxMemory(), runtime.maxMemory() / 1048576L);
 	}
 
 	public static String getTotalRam() {
@@ -155,18 +131,39 @@ public class DebugInformation {
 	}
 
 	public static String getCpuInfo() {
-		String name = tryTrim(getMcSystemInfo("Processor Name"));
-		String freq = getMcSystemInfo("Frequency (GHz)");
-		String sockets = getMcSystemInfo("Number of physical packages");
-		String cores = getMcSystemInfo("Number of physical CPUs");
-		String threads = getMcSystemInfo("Number of logical CPUs");
-		return String.format("%s @ %s GHz; %s cores / %s threads on %s socket(s)", name, freq, cores, threads, sockets);
+		return String.format("%s; %s threads", tryTrim(getMcSystemInfo("Processor Name")), getMcSystemInfo("Number of logical CPUs"));
 	}
 
-	/**
-	 * Get a system attribute provided by Minecraft.
-	 * They can be found in the constructor of {@link SystemReport}.
-	 */
+	/** O 1.7.10 não junta os dados do computador, então o que o Java não sabe responder fica de fora. */
+	private static ImmutableMap<String, String> collectSystemInfo() {
+		Runtime runtime = Runtime.getRuntime();
+		Map<String, String> info = new HashMap<>();
+		info.put("Operating System", System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ") version " + System.getProperty("os.version"));
+		info.put("Java Version", System.getProperty("java.version") + ", " + System.getProperty("java.vendor"));
+		List<String> flags = ManagementFactory.getRuntimeMXBean().getInputArguments().stream()
+			.filter(flag -> flag.startsWith("-X"))
+			.toList();
+		info.put("JVM Flags", flags.size() + " total; " + String.join(" ", flags));
+		info.put("Processor Name", processorName());
+		info.put("Number of logical CPUs", String.valueOf(runtime.availableProcessors()));
+		return ImmutableMap.copyOf(info);
+	}
+
+	private static String processorName() {
+		String windows = System.getenv("PROCESSOR_IDENTIFIER");
+		if (windows != null)
+			return windows;
+		try (Stream<String> lines = Files.lines(Path.of("/proc/cpuinfo"))) {
+			return lines.filter(line -> line.startsWith("model name"))
+				.map(line -> line.substring(line.indexOf(':') + 1).trim())
+				.findFirst()
+				.orElse("unknown");
+		} catch (IOException | UncheckedIOException e) {
+			return "unknown";
+		}
+	}
+
+	/** Um dado do computador, ou {@code null} se ele não é conhecido. */
 	@Nullable
 	public static String getMcSystemInfo(String key) {
 		return mcSystemInfo.get(key);

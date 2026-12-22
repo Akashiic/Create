@@ -20,3 +20,4 @@ block.create.dead_horn_coral.name=Coral de Chifre Morto
 item.create.dried_kelp.name=Algas Secas
 lectern.take_book=Pegar Livro
 container.lectern=Atril
+stat.bellRing=Sinos tocados

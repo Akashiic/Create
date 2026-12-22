@@ -17,6 +17,8 @@ import com.akashic.modern.client.assets.OfficialJar;
 import com.akashic.modern.client.model.BlockModelRenderer;
 import com.akashic.modern.client.model.ItemModelRenderer;
 import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.client.model.LiquidMesh;
+import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.client.renderer.entity.EntityRenderers;
 import com.akashic.modern.client.renderer.entity.ParrotRenderer;
@@ -54,6 +56,7 @@ public final class ModernClient {
         EntityRenderers.init(ModernEntity.class, ModernLivingEntity.class);
         EntityRenderers.register(EntityType.PARROT, ParrotRenderer::new);
         SoundPlayer.install(new ClientSoundPlayer());
+        BlockRenderDispatcher.liquids = LiquidMesh::render;
         ParticleSpawner.install(new ClientParticleSpawner());
         MinecraftForge.EVENT_BUS.register(ParticleEngine.INSTANCE);
         EntityState.mounted = ModernClient::showDismountHint;

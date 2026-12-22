@@ -42,3 +42,13 @@ troca \bcountMatches\((\w+), '(.)'\) => countMatches(\1, "\2")
 troca \bResourceLocation::(?:parse|tryParse|withDefaultNamespace)\b => ResourceLocation::new
 troca \bobjects\.rand\b => objects.random
 troca \bRandom\.createNewThreadLocalInstance\(\) => new Random()
+# Classes da camada que só guardam os nomes; o bloco é o do 1.7.10.
+troca \binstanceof RedStoneWireBlock\b => instanceof net.minecraft.block.BlockRedstoneWire
+troca \binstanceof DoublePlantBlock\b => instanceof net.minecraft.block.BlockDoublePlant
+# Integrações escritas à parte
+remove dan200.computercraft.api.peripheral.PeripheralCapability
+remove com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemblySubCategory
+# Quem olha a cena é sempre um ser vivo no 1.7.10.
+troca \bEntity prevRVE = => EntityLivingBase prevRVE =
+troca \bmc\.renderViewEntity = this\.renderViewEntity; => mc.renderViewEntity = (EntityLivingBase) this.renderViewEntity;
+importa EntityLivingBase = net.minecraft.entity.EntityLivingBase

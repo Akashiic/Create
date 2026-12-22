@@ -5,10 +5,8 @@ import java.util.function.Function;
 import javax.annotation.Nullable;
 
 import net.createmod.catnip.platform.CatnipServices;
-import com.akashic.modern.advancements.CriteriaTriggers;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.stats.Stats;
 import com.akashic.modern.world.InteractionHand;
@@ -141,9 +139,6 @@ public class PlacementOffset {
 		player.awardStat(Stats.ITEM_USED.get(blockItem));
 		newState.getBlock()
 			.setPlacedBy(world, newPos, newState, player, stackBefore);
-
-		if (player instanceof EntityPlayerMP)
-			CriteriaTriggers.PLACED_BLOCK.trigger((EntityPlayerMP) player, newPos, context.getItemInHand());
 
 		if (!player.isCreative())
 			context.getItemInHand().shrink(1);

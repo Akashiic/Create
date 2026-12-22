@@ -30,7 +30,7 @@ public abstract class BasicParticleData<T extends Particle> implements ParticleO
 	}
 
 	public interface IBasicParticleFactory<U extends Particle> {
-		U makeParticle(WorldClient worldIn, double x, double y, double z, double vx, double vy, double vz, SpriteSet sprite);
+		U makeParticle(net.minecraft.world.World worldIn, double x, double y, double z, double vx, double vy, double vz, SpriteSet sprite);
 	}
 
 	@SideOnly(Side.CLIENT)

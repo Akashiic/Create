@@ -14,6 +14,7 @@ import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
+import net.minecraft.stats.StatBase;
 import net.minecraft.util.FoodStats;
 import net.minecraft.world.WorldServer;
 
@@ -110,6 +111,14 @@ public interface PlayerExt extends LivingEntityExt {
 
     default void sendSystemMessage(Component message) {
         displayClientMessage(message, false);
+    }
+
+    default void awardStat(StatBase stat) {
+        if (stat != null) player().addStat(stat, 1);
+    }
+
+    default void sendSystemMessage(Component message, boolean actionBar) {
+        displayClientMessage(message, actionBar);
     }
 
     default OptionalInt openMenu(MenuProvider provider) {

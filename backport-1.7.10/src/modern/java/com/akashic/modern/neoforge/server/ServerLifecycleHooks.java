@@ -18,6 +18,7 @@ import com.akashic.modern.neoforge.event.server.ServerStoppingEvent;
 import com.akashic.modern.neoforged.fml.config.ConfigTracker;
 import com.akashic.modern.neoforged.fml.config.ModConfig;
 import com.akashic.modern.neoforged.fml.loading.FMLPaths;
+import com.akashic.modern.world.item.CreativeModeTabs;
 
 /** Etapas do servidor, do dedicado e do que o cliente abre para jogar sozinho. Quem as chama é o mod no 1.7.10. */
 public final class ServerLifecycleHooks {
@@ -38,6 +39,7 @@ public final class ServerLifecycleHooks {
         currentServer = server;
         ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.SERVER, FMLPaths.CONFIGDIR.get(), serverConfig(server));
         NeoForge.EVENT_BUS.post(new ServerAboutToStartEvent(server));
+        CreativeModeTabs.rebuild();
     }
 
     /** Nesta hora o servidor ainda não criou o mundo, então a pasta vem do nome dele. */

@@ -1,5 +1,6 @@
 package com.akashic.modern.world.level.block.entity;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Locale;
@@ -183,6 +184,11 @@ public class BlockEntityType<T extends TileEntity> {
 
     public boolean isValid(BlockState state) {
         return validBlocks.contains(state.getBlock());
+    }
+
+    /** Acrescenta blocos que usam este tipo. */
+    public void addValidBlocks(Block... blocks) {
+        Collections.addAll(validBlocks, blocks);
     }
 
     public Set<Block> getValidBlocks() {

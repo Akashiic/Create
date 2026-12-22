@@ -24,7 +24,7 @@ public class AirParticle extends SimpleAnimatedParticle {
 	private float twirlRadius, twirlAngleOffset;
 	private Axis twirlAxis;
 
-	protected AirParticle(WorldClient world, AirParticleData data, double x, double y, double z, double dx, double dy,
+	protected AirParticle(net.minecraft.world.World world, AirParticleData data, double x, double y, double z, double dx, double dy,
 						  double dz, SpriteSet sprite) {
 		super(world, x, y, z, sprite, world.rand.nextFloat() * .5f);
 		quadSize *= 0.75F;
@@ -101,7 +101,7 @@ public class AirParticle extends SimpleAnimatedParticle {
 			this.spriteSet = animatedSprite;
 		}
 
-		public Particle createParticle(AirParticleData data, WorldClient worldIn, double x, double y, double z, double xSpeed,
+		public Particle createParticle(AirParticleData data, net.minecraft.world.World worldIn, double x, double y, double z, double xSpeed,
 			double ySpeed, double zSpeed) {
 			return new AirParticle(worldIn, data, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
 		}

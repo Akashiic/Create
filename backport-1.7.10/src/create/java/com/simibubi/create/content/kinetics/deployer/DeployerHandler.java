@@ -397,7 +397,7 @@ public class DeployerHandler {
 
 		BlockPos posUp = pos.above();
 		BlockState stateUp = world.getBlockState(posUp);
-		if (blockstate.getBlock() instanceof DoublePlantBlock
+		if (blockstate.getBlock() instanceof net.minecraft.block.BlockDoublePlant
 			&& blockstate.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER
 			&& stateUp.getBlock() == blockstate.getBlock()
 			&& stateUp.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {

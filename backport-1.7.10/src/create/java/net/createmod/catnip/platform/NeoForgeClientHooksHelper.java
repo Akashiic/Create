@@ -61,7 +61,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	@Override
 	@Nullable
 	@SuppressWarnings("unchecked")
-	public <T extends ParticleOptions> Particle createParticleFromData(T data, WorldClient level, double x, double y,
+	public <T extends ParticleOptions> Particle createParticleFromData(T data, net.minecraft.world.World level, double x, double y,
 																	   double z, double mx, double my, double mz) {
 		ResourceLocation key = RegisteredObjectsHelper.getKeyOrThrow(data.getType());
 		ParticleProvider<T> particleProvider = (ParticleProvider<T>) particleProviders.get(key);

@@ -151,7 +151,7 @@ public class SlidingDoorBlock extends DoorBlock implements IWrenchable, IBE<Slid
 		BlockState changedState = state.setValue(OPEN, open);
 		if (open)
 			changedState = changedState.setValue(VISIBLE, false);
-		level.setBlock(pos, changedState, UPDATE_CLIENTS | UPDATE_IMMEDIATE);
+		level.setBlock(pos, changedState, LevelExt.UPDATE_CLIENTS | LevelExt.UPDATE_IMMEDIATE);
 
 		DoorHingeSide hinge = changedState.getValue(HINGE);
 		Direction facing = changedState.getValue(FACING);
@@ -228,7 +228,7 @@ public class SlidingDoorBlock extends DoorBlock implements IWrenchable, IBE<Slid
 		boolean isOpen = state.getValue(OPEN);
 		if (isOpen)
 			state = state.setValue(VISIBLE, false);
-		level.setBlock(pos, state, UPDATE_CLIENTS | UPDATE_IMMEDIATE);
+		level.setBlock(pos, state, LevelExt.UPDATE_CLIENTS | LevelExt.UPDATE_IMMEDIATE);
 		level.gameEvent(player, isOpen(state) ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
 
 		DoorHingeSide hinge = state.getValue(HINGE);

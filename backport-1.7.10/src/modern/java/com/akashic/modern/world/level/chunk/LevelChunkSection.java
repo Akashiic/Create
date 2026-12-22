@@ -16,6 +16,14 @@ public final class LevelChunkSection {
         this.storage = storage;
     }
 
+    /** O cubo que contém a altura {@code y}, criado se só havia ar. */
+    public static LevelChunkSection at(Chunk chunk, int y) {
+        ExtendedBlockStorage[] all = chunk.getBlockStorageArray();
+        int index = y >> 4;
+        if (all[index] == null) all[index] = new ExtendedBlockStorage(index << 4, !chunk.worldObj.provider.hasNoSky);
+        return new LevelChunkSection(chunk, all[index]);
+    }
+
     public BlockState getBlockState(int x, int y, int z) {
         return BlockState.of(storage.getBlockByExtId(x, y, z), storage.getExtBlockMetadata(x, y, z));
     }

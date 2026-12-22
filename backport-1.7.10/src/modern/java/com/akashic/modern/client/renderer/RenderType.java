@@ -59,6 +59,7 @@ public final class RenderType {
     private final float cutout;
     private final int depthFunc;
     private final boolean polygonOffset;
+    private final boolean multiply;
     private final boolean colorWrite;
     private final boolean invert;
     private final float glint;
@@ -77,6 +78,7 @@ public final class RenderType {
         cutout = b.cutout;
         depthFunc = b.depthFunc;
         polygonOffset = b.polygonOffset;
+        multiply = b.multiply;
         colorWrite = b.colorWrite;
         invert = b.invert;
         glint = b.glint;
@@ -176,6 +178,30 @@ public final class RenderType {
     /** O mesmo, para modelos com a textura no atlas, em que cada desenho ocupa um pedaço pequeno. */
     public static RenderType glint() {
         return GLINT;
+    }
+
+    /** Rachaduras de um bloco que está quebrando. */
+    public static RenderType crumbling(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "crumbling:" + texture,
+            n -> builder(n).texture(texture)
+                .multiply()
+                .cutout(0.1F)
+                .fullBright()
+                .noDepthWrite()
+                .polygonOffset()
+                .build());
+    }
+
+    /** Transparência dos dois lados e luz sem relevo. */
+    public static RenderType entitySmoothCutout(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "entity_smooth_cutout:" + texture,
+            n -> builder(n).texture(texture)
+                .diffuse()
+                .cutout(0.5F)
+                .noCull()
+                .build());
     }
 
     public static RenderType entityTranslucent(ResourceLocation texture) {
@@ -311,7 +337,10 @@ public final class RenderType {
         GL11.glShadeModel(GL11.GL_SMOOTH);
         if (cull) GL11.glEnable(GL11.GL_CULL_FACE);
         else GL11.glDisable(GL11.GL_CULL_FACE);
-        if (translucent) {
+        if (multiply) {
+            GL11.glEnable(GL11.GL_BLEND);
+            OpenGlHelper.glBlendFunc(GL11.GL_DST_COLOR, GL11.GL_SRC_COLOR, 1, 0);
+        } else if (translucent) {
             GL11.glEnable(GL11.GL_BLEND);
             OpenGlHelper
                 .glBlendFunc(GL11.GL_SRC_ALPHA, additive ? GL11.GL_ONE : GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
@@ -399,6 +428,7 @@ public final class RenderType {
         private float cutout;
         private int depthFunc = GL11.GL_LEQUAL;
         private boolean polygonOffset;
+        private boolean multiply;
         private boolean invert;
         private boolean colorWrite = true;
         private float glint;
@@ -500,6 +530,12 @@ public final class RenderType {
                 .fullBright()
                 .noDepthWrite()
                 .depthFunc(GL11.GL_EQUAL);
+        }
+
+        /** Escurece e clareia o que já está desenhado, como as rachaduras. */
+        Builder multiply() {
+            multiply = true;
+            return this;
         }
 
         Builder invert() {

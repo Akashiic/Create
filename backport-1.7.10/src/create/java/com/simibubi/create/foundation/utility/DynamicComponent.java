@@ -69,7 +69,7 @@ public class DynamicComponent {
 
 	public static JsonElement getJsonFromString(String string) {
 		try {
-			return JsonParser.parseString(string);
+			return new JsonParser().parse(string);
 		} catch (JsonParseException e) {
 			return null;
 		}

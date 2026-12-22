@@ -2,6 +2,7 @@ package com.simibubi.create.foundation.utility.worldWrappers;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ColorResolver;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -9,14 +10,14 @@ import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 public class WrappedBlockAndTintGetter implements com.akashic.modern.world.level.BlockView {
-	protected final com.akashic.modern.world.IBlockAccess wrapped;
+	protected final IBlockAccess wrapped;
 
-	public WrappedBlockAndTintGetter(com.akashic.modern.world.IBlockAccess wrapped) {
+	public WrappedBlockAndTintGetter(IBlockAccess wrapped) {
 		this.wrapped = wrapped;
 	}
 
 	@Override
-	public com.akashic.modern.world.IBlockAccess behind() {
+	public IBlockAccess behind() {
 		return wrapped;
 	}
 

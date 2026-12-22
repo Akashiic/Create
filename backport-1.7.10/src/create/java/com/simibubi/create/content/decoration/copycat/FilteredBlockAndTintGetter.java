@@ -4,6 +4,7 @@ import java.util.function.Predicate;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ColorResolver;
 import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
@@ -14,16 +15,16 @@ import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 public class FilteredBlockAndTintGetter implements com.akashic.modern.world.level.BlockView {
 
-	private com.akashic.modern.world.IBlockAccess wrapped;
+	private IBlockAccess wrapped;
 	private Predicate<BlockPos> filter;
 
-	public FilteredBlockAndTintGetter(com.akashic.modern.world.IBlockAccess wrapped, Predicate<BlockPos> filter) {
+	public FilteredBlockAndTintGetter(IBlockAccess wrapped, Predicate<BlockPos> filter) {
 		this.wrapped = wrapped;
 		this.filter = filter;
 	}
 
 	@Override
-	public com.akashic.modern.world.IBlockAccess behind() {
+	public IBlockAccess behind() {
 		return wrapped;
 	}
 

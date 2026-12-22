@@ -4,8 +4,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
 
-import com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemblySubCategory;
-
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
@@ -28,6 +26,4 @@ public interface IAssemblyRecipe {
 
 	default void addAssemblyFluidIngredients(List<SizedFluidIngredient> list) {
 	}
-
-	Supplier<Supplier<SequencedAssemblySubCategory>> getJEISubCategory();
 }

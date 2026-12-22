@@ -37,7 +37,7 @@ public interface ModClientHooksHelper {
 	Locale getCurrentLocale();
 
 	@Nullable
-	<T extends ParticleOptions> Particle createParticleFromData(T data, WorldClient level, double x, double y, double z,
+	<T extends ParticleOptions> Particle createParticleFromData(T data, net.minecraft.world.World level, double x, double y, double z,
 																double mx, double my, double mz);
 
 	Minecraft getMinecraftFromScreen(GuiScreen screen);

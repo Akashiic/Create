@@ -68,7 +68,7 @@ public class CubeParticle extends Particle {
 	protected float scale;
 	protected boolean hot;
 
-	public CubeParticle(WorldClient world, double x, double y, double z, double motionX, double motionY, double motionZ) {
+	public CubeParticle(net.minecraft.world.World world, double x, double y, double z, double motionX, double motionY, double motionZ) {
 		super(world, x, y, z);
 		this.xd = motionX;
 		this.yd = motionY;
@@ -151,7 +151,7 @@ public class CubeParticle extends Particle {
 	public static class Factory implements ParticleProvider<CubeParticleData> {
 
 		@Override
-		public Particle createParticle(CubeParticleData data, WorldClient world, double x, double y, double z, double motionX,
+		public Particle createParticle(CubeParticleData data, net.minecraft.world.World world, double x, double y, double z, double motionX,
 			double motionY, double motionZ) {
 			CubeParticle particle = new CubeParticle(world, x, y, z, motionX, motionY, motionZ);
 			particle.setColor(data.r, data.g, data.b);

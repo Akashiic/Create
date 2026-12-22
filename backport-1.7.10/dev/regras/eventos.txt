@@ -12,13 +12,6 @@ net.neoforged.neoforge.common.UsernameCache = net.minecraftforge.common.Username
 # No jogo moderno todo trilho tem esta interface, e nada mais tem.
 net.neoforged.neoforge.common.extensions.IBaseRailBlockExtension = net.minecraft.block.BlockRailBase
 
-# A tela do 1.7.10 não devolve o número dela, só se abriu.
-troca \bOptionalInt id = player\.openMenu\( => boolean opened = player.openMenu(
-troca \bif \(id\.isPresent\(\)\) => if (opened)
-troca \bpublic OptionalInt openMenu\( => public boolean openMenu(
-troca \breturn OptionalInt\.empty\(\) => return false
-remove java.util.OptionalInt
-
 # O som de acertar um jogador tem o mesmo número no pacote do 1.7.10.
 net.minecraft.network.protocol.game.ClientboundGameEventPacket = net.minecraft.network.play.server.S2BPacketChangeGameState
 troca \bS2BPacketChangeGameState\.ARROW_HIT_PLAYER\b => 6

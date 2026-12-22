@@ -9,6 +9,7 @@ import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.BlockItems;
 import com.akashic.modern.world.level.ItemLike;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -34,8 +35,10 @@ public interface BlockExt extends ItemLike {
     }
 
     @Override
+    /** O item do bloco, ou {@link Items#AIR} se ele não tem um. */
     default Item asItem() {
-        return BlockItems.get((Block) this);
+        Item item = BlockItems.get((Block) this);
+        return item == null ? Items.AIR : item;
     }
 
     default String getDescriptionId() {

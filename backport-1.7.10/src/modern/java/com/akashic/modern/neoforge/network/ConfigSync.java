@@ -28,6 +28,7 @@ import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.network.protocol.PacketFlow;
 import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
+import com.akashic.modern.world.item.CreativeModeTabs;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -89,6 +90,7 @@ public final class ConfigSync {
             config,
             payload.contents()
                 .getBytes(StandardCharsets.UTF_8));
+        CreativeModeTabs.rebuild();
     }
 
     private static void send(Iterable<ModConfig> configs, Consumer<Packet> target) {
