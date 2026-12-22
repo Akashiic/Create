@@ -3,11 +3,14 @@ package com.akashic.modern.neoforge.registries;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
 
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.level.material.FluidState;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -33,6 +36,11 @@ public final class Registrar {
             Item item = (Item) value;
             item.setUnlocalizedName(descriptionId("item", name));
             GameRegistry.registerItem(item, path);
+        } else if (key == Registries.FLUID) {
+            // O 1.7.10 só conhece a fonte. O fluido correndo é achado através dela.
+            Fluid fluid = (Fluid) value;
+            if (new FluidState(fluid, 8, false).isSource() && !FluidRegistry.registerFluid(fluid))
+                throw new IllegalStateException("Outro mod já registrou o fluido " + name);
         } else BuiltInRegistries.get(type)
             .add(name, value);
     }
