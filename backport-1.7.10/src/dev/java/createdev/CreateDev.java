@@ -42,7 +42,8 @@ public class CreateDev {
         if (Boolean.getBoolean("createdev.scene") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
-                .register(EVENTS ? new ClientEventCheck() : new ClientScene());
+                .register(
+                    EVENTS ? new ClientEventCheck() : ModelProbe.ON ? new ModelCheck() : new ClientScene());
         if (Boolean.getBoolean("createdev.screens") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()

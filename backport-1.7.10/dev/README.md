@@ -15,6 +15,7 @@ Preparar uma máquina nova (Ubuntu, com Java 8, 17 e 21 instalados pelo próprio
 | `./gradlew assemble reobfDevJar` | Gera o mod e o mod de prova. |
 | `dev/cena.sh [-Dcreatedev.blocks=...]` | Monta uma cena no cliente, fotografa e mostra os erros. |
 | `dev/servidor.sh` | Sobe o servidor dedicado com o mod e mostra os erros. |
+| `SEGUNDOS=200 dev/cena.sh -Dcreatedev.models=true` | Troca modelos como o Create faz e compara as fotos de antes e depois; o resultado sai nas linhas `CREATEDEV`. |
 | `FICAR=9 dev/servidor.sh -Dcreatedev.provas=true` | Roda também as provas de `src/dev/java/createdev/Prova*.java`; o resultado sai em `run.log` nas linhas `CREATEDEV`. Rode duas vezes: a segunda confere o que voltou do disco. |
 
 `FICAR` é quantos segundos o servidor fica no ar depois de carregar.
