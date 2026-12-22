@@ -17,6 +17,7 @@ import com.akashic.modern.world.level.levelgen.feature.Feature;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
 import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.biome.BiomeGenBase;
+import com.akashic.modern.world.inventory.MenuType;
 
 /** Chaves dos registros do jogo. */
 public final class Registries {
@@ -40,6 +41,7 @@ public final class Registries {
         "worldgen/placement_modifier_type");
     /** No jogo moderno esta chave é da NeoForge; {@code NeoForgeRegistries.Keys.BIOME_MODIFIERS} aponta para cá. */
     public static final ResourceKey<Registry<BiomeModifier>> BIOME_MODIFIER = key("neoforge/biome_modifier");
+    public static final ResourceKey<Registry<MenuType<?>>> MENU = key("menu");
 
     private Registries() {}
 

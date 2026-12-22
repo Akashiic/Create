@@ -5,14 +5,9 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.world.inventory.MenuConstructor;
 
 public record SimpleMenuProvider(MenuConstructor constructor, Component title) implements MenuProvider {
-
-    @FunctionalInterface
-    public interface MenuConstructor {
-
-        Container createMenu(int id, InventoryPlayer inventory, EntityPlayer player);
-    }
 
     @Override
     public Component getDisplayName() {

@@ -15,6 +15,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
 import java.util.List;
@@ -39,10 +40,12 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<MenuType<?>> MENU = new MappedRegistry<>(Registries.MENU);
+
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE)) register(r);
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, MENU)) register(r);
     }
 
     private BuiltInRegistries() {}
