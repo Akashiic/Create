@@ -36,6 +36,12 @@ entity.generic.eat random.eat
 entity.tnt.primed game.tnt.primed
 entity.snowball.throw random.bow
 entity.player.attack.crit game.player.hurt
+entity.player.hurt game.player.hurt
+entity.player.hurt_drown game.player.hurt
+entity.player.hurt_freeze game.player.hurt
+entity.player.hurt_on_fire game.player.hurt
+entity.player.hurt_sweet_berry_bush game.player.hurt
+enchant.thorns.hit damage.thorns
 entity.sheep.shear mob.sheep.shear
 entity.pig.ambient mob.pig.say
 entity.blaze.shoot mob.ghast.fireball

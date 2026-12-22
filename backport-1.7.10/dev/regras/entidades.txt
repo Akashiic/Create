@@ -15,3 +15,14 @@ net.minecraft.world.entity.ai.attributes.AttributeInstance = net.minecraft.entit
 # Métodos estáticos de criaturas
 troca \bEntityLivingBase\.(createLivingAttributes|getSlotForHand)\( => LivingEntityExt.\1(
 importa LivingEntityExt = com.akashic.modern.ext.LivingEntityExt
+
+# Entidades: quem estende usa a classe mãe do port; quem só recebe uma entidade recebe a do jogo.
+herda net.minecraft.world.entity.Entity = com.akashic.modern.world.entity.ModernEntity
+net.minecraft.world.entity.projectile.AbstractHurtingProjectile = com.akashic.modern.world.entity.projectile.ModernHurtingProjectile
+# No 1.7.10 canBeCollidedWith quer dizer "o mouse acerta", que no moderno é isPickable.
+troca \bcanBeCollidedWith\( => isSolidForOthers(
+# Um projétil é uma interface aqui, e o mundo recebe a entidade.
+troca \baddFreshEntity\(projectile\) => addFreshEntity((Entity) projectile)
+
+# Danos
+herda net.minecraft.world.damagesource.DamageSource = com.akashic.modern.world.damagesource.ModernDamageSource

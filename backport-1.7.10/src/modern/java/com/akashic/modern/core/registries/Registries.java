@@ -7,6 +7,10 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.network.syncher.EntityDataSerializer;
+import com.akashic.modern.world.damagesource.DamageType;
+import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
@@ -49,6 +53,10 @@ public final class Registries {
     public static final ResourceKey<Registry<RecipeType<?>>> RECIPE_TYPE = key("recipe_type");
     public static final ResourceKey<Registry<RecipeSerializer<?>>> RECIPE_SERIALIZER = key("recipe_serializer");
 
+    public static final ResourceKey<Registry<EntityType<?>>> ENTITY_TYPE = key("entity_type");
+    public static final ResourceKey<Registry<EntityDataSerializer<?>>> ENTITY_DATA_SERIALIZER = key("entity_data_serializer");
+    public static final ResourceKey<Registry<DamageType>> DAMAGE_TYPE = key("damage_type");
+    public static final ResourceKey<Registry<ParticleType<?>>> PARTICLE_TYPE = key("particle_type");
     public static final ResourceKey<Registry<net.minecraft.potion.Potion>> MOB_EFFECT = key("mob_effect");
     public static final ResourceKey<Registry<IAttribute>> ATTRIBUTE = key("attribute");
     public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");

@@ -1,30 +1,52 @@
 package com.akashic.modern.ext;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.stream.Stream;
 
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.Fluid;
 
-import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.neoforge.attachment.AttachmentType;
-import com.akashic.modern.neoforge.attachment.EntityAttachments;
 import com.akashic.modern.neoforge.attachment.IAttachmentHolder;
 import com.akashic.modern.neoforge.capabilities.EntityCapability;
+import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.tags.FluidTags;
+import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.damagesource.DamageSources;
+import com.akashic.modern.world.entity.EntityAttachment;
+import com.akashic.modern.world.entity.EntityAttachments;
+import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.MobCategory;
 import com.akashic.modern.world.entity.MoverType;
+import com.akashic.modern.world.entity.Pose;
+import com.akashic.modern.world.entity.Riding;
+import com.akashic.modern.world.level.ChunkPos;
+import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.HitResult;
@@ -32,6 +54,40 @@ import com.akashic.modern.world.phys.Vec3;
 
 /** Métodos do jogo moderno acrescentados a {@link Entity}. */
 public interface EntityExt extends IAttachmentHolder {
+
+    /** Por que uma entidade saiu do mundo. */
+    enum RemovalReason {
+
+        KILLED(true, false),
+        DISCARDED(true, false),
+        UNLOADED_TO_CHUNK(false, true),
+        UNLOADED_WITH_PLAYER(false, false),
+        CHANGED_DIMENSION(false, false);
+
+        private final boolean destroy;
+        private final boolean save;
+
+        RemovalReason(boolean destroy, boolean save) {
+            this.destroy = destroy;
+            this.save = save;
+        }
+
+        /** Se ela deixou de existir, e não só de estar carregada. */
+        public boolean shouldDestroy() {
+            return destroy;
+        }
+
+        public boolean shouldSave() {
+            return save;
+        }
+    }
+
+    /** Como pôr no lugar quem está montado; quase sempre é o {@code setPos} dele. */
+    @FunctionalInterface
+    interface MoveFunction {
+
+        void accept(Entity rider, double x, double y, double z);
+    }
 
     private Entity entity() {
         return (Entity) this;
@@ -267,7 +323,7 @@ public interface EntityExt extends IAttachmentHolder {
         return getPositionAt(partialTicks).add(0, eyeHeight(), 0);
     }
 
-    default float getEyeHeight(com.akashic.modern.world.entity.Pose pose) {
+    default float getEyeHeight(Pose pose) {
         return eyeHeight();
     }
 
@@ -323,10 +379,6 @@ public interface EntityExt extends IAttachmentHolder {
         return entity().stepHeight;
     }
 
-    default boolean isNoGravity() {
-        return false;
-    }
-
     default boolean isSpectator() {
         return false;
     }
@@ -344,7 +396,7 @@ public interface EntityExt extends IAttachmentHolder {
     }
 
     default boolean isUnderWater() {
-        return entity().isInsideOfMaterial(net.minecraft.block.material.Material.water);
+        return entity().isInsideOfMaterial(Material.water);
     }
 
     default boolean isPickable() {
@@ -402,7 +454,9 @@ public interface EntityExt extends IAttachmentHolder {
         return startRiding(vehicle, false);
     }
 
+    /** @param force monta mesmo que o passageiro não queira ou o veículo esteja cheio */
     default boolean startRiding(Entity vehicle, boolean force) {
+        if (!Riding.canMount(entity(), vehicle, force)) return false;
         entity().mountEntity(vehicle);
         return entity().ridingEntity == vehicle;
     }
@@ -420,12 +474,31 @@ public interface EntityExt extends IAttachmentHolder {
         return entity().getEntityData();
     }
 
+    /** Grava com o nome e com quem está montado, mesmo que esta entidade esteja em um veículo. */
     default boolean saveAsPassenger(NBTTagCompound tag) {
-        return entity().writeToNBTOptional(tag);
+        String name = getEncodeId();
+        if (name == null || entity().isDead) return false;
+        tag.setString("id", name);
+        saveWithoutId(tag);
+        return true;
+    }
+
+    default boolean save(NBTTagCompound tag) {
+        return !isPassenger() && saveAsPassenger(tag);
+    }
+
+    default NBTTagCompound serializeNBT(HolderLookup.Provider registries) {
+        NBTTagCompound tag = new NBTTagCompound();
+        String name = getEncodeId();
+        if (name != null) tag.setString("id", name);
+        return saveWithoutId(tag);
     }
 
     default NBTTagCompound saveWithoutId(NBTTagCompound tag) {
         entity().writeToNBT(tag);
+        // O 1.7.10 grava o veículo dentro do passageiro; o moderno, os passageiros dentro do veículo.
+        tag.removeTag("Riding");
+        Riding.savePassengers(entity(), tag);
         return tag;
     }
 
@@ -490,37 +563,217 @@ public interface EntityExt extends IAttachmentHolder {
         absMoveTo(pos.x, pos.y, pos.z);
     }
 
+    // Tipo, tamanho e encaixe
+
+    default EntityType<?> getType() {
+        return EntityType.of(entity());
+    }
+
+    default MobCategory getClassification(boolean forSpawnCount) {
+        return getType().getCategory();
+    }
+
+    default Pose getPose() {
+        Entity e = entity();
+        if (e instanceof EntityPlayer player && player.isPlayerSleeping()) return Pose.SLEEPING;
+        return e.isSneaking() ? Pose.CROUCHING : Pose.STANDING;
+    }
+
+    default void setPose(Pose pose) {}
+
+    default boolean hasPose(Pose pose) {
+        return getPose() == pose;
+    }
+
+    /** Tamanho de agora, com os pontos de encaixe que o jogo moderno dá a este tipo. */
+    default EntityDimensions getDimensions(Pose pose) {
+        Entity e = entity();
+        EntityAttachments attachments = EntityType.of(e)
+            .getDimensions()
+            .scale(Riding.sizeFactor(e))
+            .attachments();
+        return new EntityDimensions(e.width, e.height, e.getEyeHeight(), attachments, false);
+    }
+
+    default Vec3 getVehicleAttachmentPoint(Entity vehicle) {
+        return getDimensions(getPose()).attachments()
+            .get(EntityAttachment.VEHICLE, 0, entity().rotationYaw);
+    }
+
+    /** Onde o passageiro se encaixa, no mundo. */
+    default Vec3 getPassengerRidingPosition(Entity rider) {
+        return position().add(
+            getDimensions(getPose()).attachments()
+                .getClamped(EntityAttachment.PASSENGER, getPassengers().indexOf(rider), entity().rotationYaw));
+    }
+
+    default Vec3 getDismountLocationForPassenger(EntityLivingBase rider) {
+        return Riding.defaultDismountLocation(entity());
+    }
+
+    default Iterable<Entity> getSelfAndPassengers() {
+        return () -> Stream.concat(Stream.of(entity()), stream(getIndirectPassengers()))
+            .iterator();
+    }
+
+    /** Ticks até poder montar de novo depois de descer. Guardado no mixin. */
+    default int port$boardingCooldown() {
+        throw new AssertionError();
+    }
+
+    default void port$setBoardingCooldown(int ticks) {
+        throw new AssertionError();
+    }
+
+    // Colisão
+
+    /**
+     * O {@code canBeCollidedWith} moderno: se os outros param nela como em um bloco. No 1.7.10 aquele nome quer dizer
+     * outra coisa, que aqui é {@link #isPickable}.
+     */
+    default boolean isSolidForOthers() {
+        return entity().getBoundingBox() != null;
+    }
+
+    default boolean canCollideWith(Entity other) {
+        return other.isSolidForOthers() && !isPassengerOfSameVehicle(other);
+    }
+
+    default boolean isPushable() {
+        return entity().canBePushed();
+    }
+
+    // Bloco em que pisa
+
+    default BlockPos getOnPos() {
+        return getOnPos(1.0E-5F);
+    }
+
+    default BlockPos getOnPos(float below) {
+        return BlockPos.containing(getX(), getY() - below, getZ());
+    }
+
+    default BlockPos getOnPosLegacy() {
+        return getOnPos(0.2F);
+    }
+
+    default BlockPos getBlockPosBelowThatAffectsMyMovement() {
+        return getOnPos(0.500001F);
+    }
+
+    default ChunkPos chunkPosition() {
+        return new ChunkPos(blockPosition());
+    }
+
+    default Vec3 getLightProbePosition(float partialTicks) {
+        return getEyePosition(partialTicks);
+    }
+
+    // Tick e giro
+
+    default void tick() {
+        entity().onUpdate();
+    }
+
+    default float getYHeadRot() {
+        return entity().getRotationYawHead();
+    }
+
+    default void setYHeadRot(float yaw) {}
+
+    default void setYBodyRot(float yaw) {}
+
+    default void absRotateTo(float yaw, float pitch) {
+        setYRot(yaw % 360);
+        setXRot(Mth.clamp(pitch, -90, 90) % 360);
+        entity().prevRotationYaw = entity().rotationYaw;
+        entity().prevRotationPitch = entity().rotationPitch;
+    }
+
+    /** Para onde está indo, contado só pelo giro. */
+    default Direction getMotionDirection() {
+        return getDirection();
+    }
+
+    default void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
+        setPos(x, y, z);
+        setYRot(yaw % 360);
+        setXRot(pitch % 360);
+    }
+
+    // Fogo, ar e fluidos
+
+    /** Guardado em um campo privado do jogo; veja o mixin. */
+    default int getRemainingFireTicks() {
+        throw new AssertionError();
+    }
+
+    default void setRemainingFireTicks(int ticks) {
+        throw new AssertionError();
+    }
+
+    default void igniteForTicks(int ticks) {
+        if (getRemainingFireTicks() < ticks) setRemainingFireTicks(ticks);
+    }
+
+    default boolean fireImmune() {
+        return entity().isImmuneToFire();
+    }
+
+    default int getMaxAirSupply() {
+        return 300;
+    }
+
+    default int getAirSupply() {
+        return entity().getAir();
+    }
+
+    default void setAirSupply(int air) {
+        entity().setAir(air);
+    }
+
+    default boolean isInLava() {
+        return entity().handleLavaMovement();
+    }
+
+    default boolean isEyeInFluid(TagKey<Fluid> fluid) {
+        if (fluid == FluidTags.WATER) return entity().isInsideOfMaterial(Material.water);
+        return fluid == FluidTags.LAVA && entity().isInsideOfMaterial(Material.lava);
+    }
+
+    // Nome
+
     default Component getName() {
         return Component.literal(entity().getCommandSenderName());
     }
 
     @Override
     default boolean hasAttachments() {
-        return EntityAttachments.of(entity())
+        return com.akashic.modern.neoforge.attachment.EntityAttachments.of(entity())
             .hasAttachments();
     }
 
     @Override
     default boolean hasData(AttachmentType<?> type) {
-        return EntityAttachments.of(entity())
+        return com.akashic.modern.neoforge.attachment.EntityAttachments.of(entity())
             .hasData(type);
     }
 
     @Override
     default <T> T getData(AttachmentType<T> type) {
-        return EntityAttachments.of(entity())
+        return com.akashic.modern.neoforge.attachment.EntityAttachments.of(entity())
             .getData(type);
     }
 
     @Override
     default <T> T setData(AttachmentType<T> type, T data) {
-        return EntityAttachments.of(entity())
+        return com.akashic.modern.neoforge.attachment.EntityAttachments.of(entity())
             .setData(type, data);
     }
 
     @Override
     default <T> T removeData(AttachmentType<T> type) {
-        return EntityAttachments.of(entity())
+        return com.akashic.modern.neoforge.attachment.EntityAttachments.of(entity())
             .removeData(type);
     }
 
@@ -531,5 +784,108 @@ public interface EntityExt extends IAttachmentHolder {
 
     default <T> T getCapability(EntityCapability<T, Void> capability) {
         return getCapability(capability, null);
+    }
+
+    /** O {@code getDisplayName} moderno. Não tem o mesmo nome porque o do jogador do 1.7.10 devolve texto. */
+    default Component getDisplayComponent() {
+        return entity() instanceof EntityPlayer player ? Component.literal(player.getDisplayName()) : getName();
+    }
+
+    default boolean hasCustomName() {
+        return entity() instanceof EntityLiving mob && mob.hasCustomNameTag();
+    }
+
+    default Component getCustomName() {
+        return hasCustomName() ? Component.literal(((EntityLiving) entity()).getCustomNameTag()) : null;
+    }
+
+    default void setCustomName(Component name) {
+        if (entity() instanceof EntityLiving mob) mob.setCustomNameTag(name == null ? "" : name.getString());
+    }
+
+    default String getScoreboardName() {
+        return entity().getCommandSenderName();
+    }
+
+    // Itens largados
+
+    default Collection<EntityItem> captureDrops() {
+        return entity().captureDrops ? entity().capturedDrops : null;
+    }
+
+    /** Passa a guardar os itens largados na lista em vez de os pôr no mundo; {@code null} volta ao normal. */
+    default Collection<EntityItem> captureDrops(Collection<EntityItem> into) {
+        Entity e = entity();
+        Collection<EntityItem> before = captureDrops();
+        e.captureDrops = into != null;
+        e.capturedDrops = into == null ? new ArrayList<>()
+            : into instanceof ArrayList<EntityItem> list ? list : new ArrayList<>(into);
+        return before;
+    }
+
+    default EntityItem spawnAtLocation(ItemStack stack) {
+        return spawnAtLocation(stack, 0);
+    }
+
+    default EntityItem spawnAtLocation(ItemStack stack, float above) {
+        return stack.isEmpty() || level().isRemote ? null : entity().entityDropItem(stack, above);
+    }
+
+    // Interação
+
+    default InteractionResult interact(EntityPlayer player, InteractionHand hand) {
+        return hand == InteractionHand.MAIN_HAND && entity().interactFirst(player) ? InteractionResult.SUCCESS
+            : InteractionResult.PASS;
+    }
+
+    default InteractionResult interactAt(EntityPlayer player, Vec3 point, InteractionHand hand) {
+        return InteractionResult.PASS;
+    }
+
+    // Mundo
+
+    default boolean isAlwaysTicking() {
+        return entity() instanceof EntityPlayer;
+    }
+
+    default boolean isAddedToLevel() {
+        return entity().addedToChunk;
+    }
+
+    default boolean shouldBeSaved() {
+        return !entity().isDead;
+    }
+
+    // Guardados no mixin: o 1.7.10 não tem entidade muda, sem gravidade nem presa em bloco que não seja teia.
+
+    default boolean isSilent() {
+        throw new AssertionError();
+    }
+
+    default void setSilent(boolean silent) {
+        throw new AssertionError();
+    }
+
+    default boolean isNoGravity() {
+        throw new AssertionError();
+    }
+
+    /** Só tem efeito nos itens largados. */
+    default void setNoGravity(boolean value) {
+        throw new AssertionError();
+    }
+
+    /** @param speed quanto sobra da velocidade em cada eixo no próximo movimento */
+    default void makeStuckInBlock(BlockState state, Vec3 speed) {
+        throw new AssertionError();
+    }
+
+    default DamageSources damageSources() {
+        return DamageSources.INSTANCE;
+    }
+
+    /** Muda o identificador, que no 1.7.10 é um campo protegido; veja o mixin. */
+    default void setUUID(UUID id) {
+        throw new AssertionError();
     }
 }
