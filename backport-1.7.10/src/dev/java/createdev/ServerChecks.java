@@ -7,7 +7,9 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.DimensionManager;
 
 import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
+import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
 /**
  * Conferências que rodam dentro do jogo, sem ninguém na frente: {@code dev/servidor.sh -Dcreatedev.check=blocks}.
@@ -21,15 +23,32 @@ public class ServerChecks {
         System.out.println("CREATEDEV " + String.format(text, args));
     }
 
+    private static final List<String> WANTED = Arrays.asList(
+        System.getProperty("createdev.check", "")
+            .split(","));
+
+    @Mod.EventHandler
+    public void postInit(FMLPostInitializationEvent event) {
+        // ClientChecks só pode ser carregada no cliente.
+        if (System.getProperty("createdev.client") != null && event.getSide()
+            .isClient()) ClientChecks.register();
+    }
+
+    @Mod.EventHandler
+    public void starting(FMLServerStartingEvent event) {
+        if (WANTED.contains("commands") || System.getProperty("createdev.client", "")
+            .equals("commands")) CommandCheck.register(event.getServer());
+    }
+
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
-        List<String> wanted = Arrays.asList(
-            System.getProperty("createdev.check", "")
-                .split(","));
         WorldServer world = DimensionManager.getWorld(0);
-        if (wanted.contains("blocks")) VanillaBlockCheck.run(world);
-        if (wanted.contains("structures")) StructureCheck.run(world);
-        if (wanted.contains("world")) WorldGenCheck.run();
-        say("fim");
+        if (WANTED.contains("blocks")) VanillaBlockCheck.run(world);
+        if (WANTED.contains("structures")) StructureCheck.run(world);
+        if (WANTED.contains("commands")) CommandCheck.run(world);
+        if (WANTED.contains("world")) WorldGenCheck.run();
+        // No cliente, quem diz que acabou é o ClientChecks.
+        if (event.getSide()
+            .isServer()) say("fim");
     }
 }

@@ -163,7 +163,7 @@ public class PipeConnection {
 	public boolean determineSource(World world, BlockPos pos) {
 		BlockPos relative = pos.relative(side);
 		// cannot use world.isLoaded because it always returns true on client
-		if (world.getChunk(relative.getX() >> 4, relative.getZ() >> 4, ChunkStatus.FULL, false) == null)
+		if (!world.isLoaded(relative))
 			return false;
 
 		BlockFace location = new BlockFace(pos, side);

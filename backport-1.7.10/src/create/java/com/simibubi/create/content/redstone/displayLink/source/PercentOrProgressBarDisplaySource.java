@@ -12,7 +12,7 @@ import com.simibubi.create.content.trains.display.FlapDisplaySection;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.util.Mth;
-import com.akashic.modern.world.level.block.entity.SignBlockEntity;
+import net.minecraft.tileentity.TileEntitySign;
 
 public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLineDisplaySource {
 
@@ -31,7 +31,7 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
 		int labelSize = label.isEmpty() ? 0 : label.length() + 1;
 		int length = Math.min(stats.maxColumns() - labelSize, 128);
 
-		if (context.getTargetBlockEntity() instanceof SignBlockEntity)
+		if (context.getTargetBlockEntity() instanceof TileEntitySign)
 			length = (int) (length * 6f / 9f);
 		if (context.getTargetBlockEntity() instanceof FlapDisplayBlockEntity)
 			length = sizeForWideChars(length);

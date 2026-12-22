@@ -54,7 +54,7 @@ public class PonderTooltipHandler {
 	public static void deferredTick() {
 		deferTick = false;
 		Minecraft instance = Minecraft.getMinecraft();
-		GuiScreen currentScreen = instance.screen;
+		GuiScreen currentScreen = instance.currentScreen;
 
 		if (hoveredStack.isEmpty() || trackingStack.isEmpty()) {
 			trackingStack = ItemStacks.EMPTY;
@@ -107,7 +107,7 @@ public class PonderTooltipHandler {
 
 	protected static void updateHovered(ItemStack stack) {
 		Minecraft instance = Minecraft.getMinecraft();
-		GuiScreen currentScreen = instance.screen;
+		GuiScreen currentScreen = instance.currentScreen;
 		boolean inPonderUI = currentScreen instanceof PonderUI;
 
 		ItemStack prevStack = trackingStack;

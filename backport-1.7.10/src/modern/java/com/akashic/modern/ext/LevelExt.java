@@ -29,6 +29,8 @@ import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundPacket;
+import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.TickRateManager;
 import com.akashic.modern.world.item.alchemy.PotionBrewing;
@@ -36,6 +38,7 @@ import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
 import com.akashic.modern.world.level.RayCast;
+import com.akashic.modern.world.level.block.BeehiveBlock;
 import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -94,13 +97,27 @@ public interface LevelExt {
         if (state.getBlock() instanceof ModernBlock modern && modern.getStateDefinition().isWaterloggable()) {
             waterChanged = WaterBridge.get().isWaterlogged(world, pos) != state.isWaterlogged();
         }
+        BeehiveBlock.beforePlacing(world, pos, state);
         boolean changed = ModernBlock.withFlags(
             flags,
-            () -> world
-                .setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
+            () -> keepsBlockEntity(world, pos, state)
+                ? world.setBlockMetadataWithNotify(pos.getX(), pos.getY(), pos.getZ(), state.getMeta(), flags)
+                : world.setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
         // A água só pode ser gravada depois do bloco, porque a NeoStates confere se ele a aceita.
         if (waterChanged && !world.isRemote) WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
         return changed || waterChanged;
+    }
+
+    /**
+     * Se só o metadata de um bloco com bloco de entidade vai mudar. O jogo moderno mantém o bloco de entidade nesse caso,
+     * mas o {@code setBlock} do 1.7.10 trata a troca como quebra: um baú girado derrubaria o que tem dentro. Os blocos
+     * do port já cuidam disso sozinhos.
+     */
+    private static boolean keepsBlockEntity(World world, BlockPos pos, BlockState state) {
+        Block block = state.getBlock();
+        return !(block instanceof ModernBlock) && world.getBlock(pos.getX(), pos.getY(), pos.getZ()) == block
+            && block.hasTileEntity(state.getMeta())
+            && world.getTileEntity(pos.getX(), pos.getY(), pos.getZ()) != null;
     }
 
     /** A água e a lava entram no mundo correndo, e param sozinhas quando não há para onde ir. */
@@ -333,8 +350,19 @@ public interface LevelExt {
         return LevelTicks.blocks(self());
     }
 
+    /** Os líquidos do 1.7.10 correm pelas atualizações dos blocos deles. */
+    default LevelTicks<Fluid> getFluidTicks() {
+        return LevelTicks.fluids(self());
+    }
+
     default void scheduleTick(BlockPos pos, Block block, int delay, TickPriority priority) {
         self().scheduleBlockUpdateWithPriority(pos.getX(), pos.getY(), pos.getZ(), block, delay, priority.getValue());
+    }
+
+    default void scheduleTick(BlockPos pos, Fluid fluid, int delay, TickPriority priority) {
+        Block block = self().getBlock(pos.getX(), pos.getY(), pos.getZ());
+        if (block instanceof LiquidBlock) scheduleTick(pos, block, delay, priority);
+        else scheduleTick(pos, fluid, delay);
     }
 
     default BlockHitResult clip(ClipContext context) {
@@ -435,22 +463,64 @@ public interface LevelExt {
 
     default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
         float pitch) {
-        playSound(except, pos, sound.id(), volume, pitch);
+        playSound(except, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, source, volume, pitch);
+    }
+
+    default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source) {
+        playSound(except, pos, sound, source, 1, 1);
+    }
+
+    /** Só um jogador pode ter ouvido o som antes dos outros; vindo de qualquer outra entidade, todos ouvem. */
+    default void playSound(Entity except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
+        float pitch) {
+        playSound(except instanceof EntityPlayer player ? player : null, pos, sound, source, volume, pitch);
     }
 
     default void playSound(EntityPlayer except, double x, double y, double z, SoundEvent sound, SoundSource source,
         float volume, float pitch) {
-        playSound(except, x, y, z, sound.id(), volume, pitch);
+        playSeededSound(except, x, y, z, sound, source, volume, pitch, 0);
     }
 
+    default void playSound(EntityPlayer except, double x, double y, double z, Holder<SoundEvent> sound,
+        SoundSource source, float volume, float pitch) {
+        playSeededSound(except, x, y, z, sound, source, volume, pitch, 0);
+    }
+
+    /** O som acompanha a entidade. */
     default void playSound(EntityPlayer except, Entity entity, SoundEvent sound, SoundSource source, float volume,
         float pitch) {
-        playSound(except, entity.getX(), entity.getY(), entity.getZ(), sound.id(), volume, pitch);
+        playSeededSound(except, entity, sound, source, volume, pitch, 0);
     }
 
+    /**
+     * No servidor todos por perto ouvem, menos {@code except}. No cliente só soa se {@code except} é quem está jogando.
+     *
+     * @param seed no jogo moderno faz todos ouvirem a mesma variação do som; no 1.7.10 cada cliente sorteia a sua
+     */
+    default void playSeededSound(EntityPlayer except, double x, double y, double z, Holder<SoundEvent> sound,
+        SoundSource source, float volume, float pitch, long seed) {
+        World world = self();
+        if (!world.isRemote) SoundPacket.send(world, except, x, y, z, sound.value(), source, volume, pitch);
+        else if (SoundPlayer.get()
+            .isLocalPlayer(except))
+            SoundPlayer.get()
+                .play(world, x, y, z, sound.value(), source, volume, pitch, false);
+    }
+
+    default void playSeededSound(EntityPlayer except, Entity entity, Holder<SoundEvent> sound, SoundSource source,
+        float volume, float pitch, long seed) {
+        if (!self().isRemote) SoundPacket.send(except, entity, sound.value(), source, volume, pitch);
+        else if (SoundPlayer.get()
+            .isLocalPlayer(except))
+            SoundPlayer.get()
+                .play(entity, sound.value(), source, volume, pitch);
+    }
+
+    /** Só soa no cliente. */
     default void playLocalSound(double x, double y, double z, SoundEvent sound, SoundSource source, float volume,
         float pitch, boolean distanceDelay) {
-        playLocalSound(x, y, z, sound.id(), volume, pitch, distanceDelay);
+        SoundPlayer.get()
+            .play(self(), x, y, z, sound, source, volume, pitch, distanceDelay);
     }
 
     default void playLocalSound(BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch,
@@ -459,7 +529,8 @@ public interface LevelExt {
             pos.getX() + 0.5,
             pos.getY() + 0.5,
             pos.getZ() + 0.5,
-            sound.id(),
+            sound,
+            source,
             volume,
             pitch,
             distanceDelay);
@@ -703,8 +774,4 @@ public interface LevelExt {
     default void gameEvent(Entity source, GameEvent event, Vec3 pos) {}
 
     default void gameEvent(GameEvent event, BlockPos pos, GameEvent.Context context) {}
-
-    default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source) {
-        playSound(except, pos, sound, source, 1, 1);
-    }
 }

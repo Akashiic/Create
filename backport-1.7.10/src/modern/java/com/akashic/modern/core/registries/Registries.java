@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.fluids.Fluid;
 
+import com.akashic.modern.commands.synchronization.ArgumentTypeInfo;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.core.particles.ParticleType;
@@ -71,6 +72,9 @@ public final class Registries {
     public static final ResourceKey<Registry<MenuType<?>>> MENU = key("menu");
 
     public static final ResourceKey<Registry<Potion>> POTION = key("potion");
+
+    public static final ResourceKey<Registry<ArgumentTypeInfo<?, ?>>> COMMAND_ARGUMENT_TYPE = key(
+        "command_argument_type");
 
     private Registries() {}
 

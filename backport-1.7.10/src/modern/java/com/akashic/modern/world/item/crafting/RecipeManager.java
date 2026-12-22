@@ -123,9 +123,14 @@ public final class RecipeManager {
 
     public Optional<RecipeHolder<?>> byKey(ResourceLocation name) {
         RecipeHolder<?> own = byName.get(name);
-        if (own != null) return Optional.of(own);
-        for (RecipeSource<?, ?> source : sources.values()) for (RecipeHolder<?> r : source.all()) if (r.id()
-            .equals(name)) return Optional.of(r);
+        // Se outra lista responde pelo tipo, um mod pode ter tirado a receita de lá.
+        if (own != null && !sources.containsKey(
+            own.value()
+                .getType())) return Optional.of(own);
+        for (RecipeSource<?, ?> source : sources.values()) {
+            Optional<? extends RecipeHolder<?>> found = source.byName(name);
+            if (found.isPresent()) return Optional.of(found.get());
+        }
         return Optional.empty();
     }
 

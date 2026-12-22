@@ -10,8 +10,9 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.LevelEvent;
-import com.akashic.modern.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.tileentity.TileEntityHopper;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.level.block.entity.Hoppers;
 
 /**
  * A parallel to {@link DefaultDispenseItemBehavior}, providing a common, default, extendable dispense implementation.
@@ -27,7 +28,7 @@ public class DefaultMountedDispenseBehavior implements MountedDispenseBehavior {
 		Vec3 normal = MountedDispenseBehavior.getDispenserNormal(context);
 
 		Direction closestToFacing = MountedDispenseBehavior.getClosestFacingDirection(normal);
-		IInventory inventory = HopperBlockEntity.getContainerAt(context.world, pos.relative(closestToFacing));
+		IInventory inventory = Hoppers.getContainerAt(context.world, pos.relative(closestToFacing));
 		if (inventory == null) {
 			ItemStack remainder = this.execute(stack, context, pos, normal);
 			this.playSound(context.world, pos);
@@ -35,7 +36,7 @@ public class DefaultMountedDispenseBehavior implements MountedDispenseBehavior {
 			return remainder;
 		} else {
 			ItemStack toInsert = stack.copyWithCount(1);
-			ItemStack remainder = HopperBlockEntity.addItem(null, inventory, toInsert, closestToFacing.getOpposite());
+			ItemStack remainder = Hoppers.addItem(null, inventory, toInsert, closestToFacing.getOpposite());
 			if (remainder.isEmpty()) {
 				stack.shrink(1);
 			}

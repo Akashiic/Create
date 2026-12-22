@@ -26,7 +26,7 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.block.entity.SignBlockEntity;
+import net.minecraft.tileentity.TileEntitySign;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -132,6 +132,6 @@ public abstract class DisplayTarget {
 			return byBe;
 
 		// special case: modded signs are common
-		return be instanceof SignBlockEntity ? AllDisplayTargets.SIGN.get() : null;
+		return be instanceof TileEntitySign ? AllDisplayTargets.SIGN.get() : null;
 	}
 }

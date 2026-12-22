@@ -60,7 +60,7 @@ import com.akashic.modern.world.Containers;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.block.entity.SignBlockEntity;
+import net.minecraft.tileentity.TileEntitySign;
 import com.akashic.modern.world.level.block.entity.SignText;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -553,7 +553,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 
 	protected String getSign(Direction side) {
 		TileEntity blockEntity = level.getBlockEntity(worldPosition.relative(side));
-		if (!(blockEntity instanceof SignBlockEntity sign))
+		if (!(blockEntity instanceof TileEntitySign sign))
 			return null;
 		for (boolean front : Iterate.trueAndFalse) {
 			SignText text = sign.getText(front);

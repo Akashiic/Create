@@ -100,6 +100,19 @@ public final class Tags {
         }
     }
 
+    public static final class EntityTypes {
+
+        public static final TagKey<EntityType<?>> BOSSES = tag("bosses");
+        public static final TagKey<EntityType<?>> CAPTURING_NOT_SUPPORTED = tag("capturing_not_supported");
+        public static final TagKey<EntityType<?>> TELEPORTING_NOT_SUPPORTED = tag("teleporting_not_supported");
+
+        private EntityTypes() {}
+
+        private static TagKey<EntityType<?>> tag(String name) {
+            return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("c", name));
+        }
+    }
+
     public static final class Fluids {
 
         public static final TagKey<Fluid> HONEY = tag("honey");
@@ -109,18 +122,6 @@ public final class Tags {
 
         private static TagKey<Fluid> tag(String name) {
             return TagKey.create(Registries.FLUID, new ResourceLocation("c", name));
-        }
-    }
-
-    public static final class EntityTypes {
-
-        public static final TagKey<EntityType<?>> CAPTURING_NOT_SUPPORTED = tag("capturing_not_supported");
-        public static final TagKey<EntityType<?>> TELEPORTING_NOT_SUPPORTED = tag("teleporting_not_supported");
-
-        private EntityTypes() {}
-
-        private static TagKey<EntityType<?>> tag(String name) {
-            return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("c", name));
         }
     }
 }

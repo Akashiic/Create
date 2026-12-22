@@ -228,6 +228,11 @@ public final class Ingredient implements Predicate<ItemStack> {
             this(stack.getItem(), stack.getHasSubtypes() ? stack.getItemDamage() : ANY);
         }
 
+        /** O que uma receita do 1.7.10 pede com esta pilha: o metadata conta também nos itens que se gastam. */
+        static ItemValue legacy(ItemStack stack) {
+            return new ItemValue(stack.getItem(), stack.getItemDamage());
+        }
+
         public ItemStack item() {
             if (item == null) return ItemStacks.EMPTY;
             return meta == ANY ? ItemStacks.of(item) : new ItemStack(item, 1, meta);

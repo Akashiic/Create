@@ -17,6 +17,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 
+import com.akashic.modern.commands.synchronization.ArgumentTypeInfo;
 import com.akashic.modern.core.Aliases;
 import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.MappedRegistry;
@@ -89,6 +90,8 @@ public final class BuiltInRegistries {
     public static final Registry<DamageType> DAMAGE_TYPE = register(DamageTypes.createRegistry());
     public static final Registry<ParticleType<?>> PARTICLE_TYPE = register(
         new MappedRegistry<>(Registries.PARTICLE_TYPE));
+    public static final Registry<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPE = register(
+        new MappedRegistry<>(Registries.COMMAND_ARGUMENT_TYPE));
 
     private BuiltInRegistries() {}
 

@@ -51,6 +51,10 @@ public final class DamageSources {
         return DamageSource.inWall;
     }
 
+    public DamageSource cramming() {
+        return source(DamageTypes.CRAMMING);
+    }
+
     public DamageSource drown() {
         return DamageSource.drown;
     }

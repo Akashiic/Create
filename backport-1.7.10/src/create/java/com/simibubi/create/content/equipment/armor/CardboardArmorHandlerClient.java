@@ -13,7 +13,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import com.akashic.modern.client.CameraType;
 import net.minecraft.client.Minecraft;
-import com.akashic.modern.client.player.AbstractClientPlayer;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.EntityPlayer;
 
