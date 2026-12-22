@@ -8,6 +8,7 @@ import sys
 import zipfile
 
 MAVENS = ['https://libraries.minecraft.net/', 'https://repo1.maven.org/maven2/',
+          'https://maven-central.storage-download.googleapis.com/maven2/',
           'https://nexus.gtnewhorizons.com/repository/public/', 'https://maven.minecraftforge.net/']
 
 
