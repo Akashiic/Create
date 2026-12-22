@@ -1,6 +1,7 @@
 package com.akashic.modern.core.component;
 
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -94,6 +95,24 @@ public final class DataComponentPatch {
     public boolean isEmpty() {
         return values.isEmpty();
     }
+
+    /** Separa o que é acrescentado do que é tirado. */
+    public SplitResult split() {
+        DataComponentMap.Builder added = DataComponentMap.builder();
+        Set<DataComponentType<?>> removed = new LinkedHashSet<>();
+        values.forEach((type, value) -> {
+            if (value.isPresent()) add(added, type, value.get());
+            else removed.add(type);
+        });
+        return new SplitResult(added.build(), removed);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> void add(DataComponentMap.Builder builder, DataComponentType<T> type, Object value) {
+        builder.set(type, (T) value);
+    }
+
+    public record SplitResult(DataComponentMap added, Set<DataComponentType<?>> removed) {}
 
     public DataComponentPatch forget(Predicate<DataComponentType<?>> test) {
         Builder builder = builder();

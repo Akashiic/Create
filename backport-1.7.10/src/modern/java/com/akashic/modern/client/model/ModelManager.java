@@ -115,7 +115,12 @@ public final class ModelManager {
     }
 
     public TextureAtlasSprite getSprite(String texture) {
-        TextureAtlasSprite s = sprites.get(ModelIds.sprite(texture));
+        String name = ModelIds.sprite(texture);
+        TextureAtlasSprite s = sprites.get(name);
+        // Texturas que nenhum modelo cita, como as dos fluidos, foram pedidas direto ao atlas.
+        if (s == null) s = Minecraft.getMinecraft()
+            .getTextureMapBlocks()
+            .getTextureExtry(name);
         return s != null ? s : missingSprite();
     }
 

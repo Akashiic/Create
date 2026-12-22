@@ -18,6 +18,7 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
@@ -33,6 +34,7 @@ import com.akashic.modern.world.TickRateManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
 import com.akashic.modern.world.level.RayCast;
+import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.dimension.DimensionType;
@@ -68,10 +70,18 @@ public interface LevelExt {
         }
         boolean changed = ModernBlock.withFlags(
             flags,
-            () -> world.setBlock(pos.getX(), pos.getY(), pos.getZ(), state.getBlock(), state.getMeta(), flags));
+            () -> world
+                .setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
         // A água só pode ser gravada depois do bloco, porque a NeoStates confere se ele a aceita.
         if (waterChanged && !world.isRemote) WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
         return changed || waterChanged;
+    }
+
+    /** A água e a lava entram no mundo correndo, e param sozinhas quando não há para onde ir. */
+    private static Block blockToPlace(BlockState state) {
+        Block block = state.getBlock();
+        if (block == Blocks.water) return Blocks.flowing_water;
+        return block == Blocks.lava ? Blocks.flowing_lava : block;
     }
 
     default boolean setBlockAndUpdate(BlockPos pos, BlockState state) {
@@ -145,6 +155,14 @@ public interface LevelExt {
 
     default void scheduleTick(BlockPos pos, Block block, int delay) {
         self().scheduleBlockUpdate(pos.getX(), pos.getY(), pos.getZ(), block, delay);
+    }
+
+    /** Agenda o escoamento do fluido em {@code pos}, esteja ele num bloco líquido ou dentro de outro bloco. */
+    default void scheduleTick(BlockPos pos, Fluid fluid, int delay) {
+        Block block = self().getBlock(pos.getX(), pos.getY(), pos.getZ());
+        if (block instanceof LiquidBlock) scheduleTick(pos, block, delay);
+        else WaterBridge.get()
+            .scheduleTick(self(), pos, delay);
     }
 
     default void blockEvent(BlockPos pos, Block block, int id, int param) {
