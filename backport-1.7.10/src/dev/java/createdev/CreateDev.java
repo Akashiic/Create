@@ -52,6 +52,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new RidingScene());
+        if (Boolean.getBoolean("createdev.parrot") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ParrotScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
