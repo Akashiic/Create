@@ -10,6 +10,7 @@ import net.minecraft.util.IChatComponent;
 
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.util.FormattedCharSequence;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
@@ -112,6 +113,14 @@ public interface Component extends FormattedText, Message {
         /** @return {@code null} se o JSON for {@code null} */
         public static MutableComponent fromJson(String json, HolderLookup.Provider registries) {
             return fromJson(new JsonParser().parse(json), registries);
+        }
+
+        public static String toJson(Component text) {
+            return toJson(text, null);
+        }
+
+        public static MutableComponent fromJson(String json) {
+            return fromJson(json, null);
         }
 
         public static MutableComponent fromJson(JsonElement json, HolderLookup.Provider registries) {

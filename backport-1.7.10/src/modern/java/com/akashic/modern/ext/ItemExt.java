@@ -1,9 +1,16 @@
 package com.akashic.modern.ext;
 
+import java.awt.Color;
+import java.util.Set;
+import java.util.function.Consumer;
+
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
@@ -11,8 +18,12 @@ import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.tags.DamageTypeTags;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.enchantment.Enchantment;
@@ -102,4 +113,60 @@ public interface ItemExt extends ItemLike {
     default boolean canPerformAction(ItemStack stack, ItemAbility ability) {
         return false;
     }
+
+    /** Quem devolve o que sobrou é o jogo, que no 1.7.10 só conhece jogadores comendo. */
+    default ItemStack finishUsingItem(ItemStack stack, World level, EntityLivingBase entity) {
+        return entity instanceof EntityPlayer player ? ItemStacks.wrap(((Item) this).onEaten(stack, level, player)) : stack;
+    }
+
+    default int getUseDuration(ItemStack stack, EntityLivingBase entity) {
+        return ((Item) this).getMaxItemUseDuration(stack);
+    }
+
+    default boolean isBarVisible(ItemStack stack) {
+        return ((Item) this).showDurabilityBar(stack);
+    }
+
+    /** Comprimento da barra, de 0 a 13 pixels. */
+    default int getBarWidth(ItemStack stack) {
+        return (int) Math.round(13 - ((Item) this).getDurabilityForDisplay(stack) * 13);
+    }
+
+    default int getBarColor(ItemStack stack) {
+        float left = (float) Math.max(0, 1 - ((Item) this).getDurabilityForDisplay(stack));
+        return Color.HSBtoRGB(left / 3, 1, 1) & 0xFFFFFF;
+    }
+
+    /** Se o dano destrói o item largado no chão. */
+    default boolean canBeHurtBy(ItemStack stack, DamageSource source) {
+        return !stack.has(DataComponents.FIRE_RESISTANT) || !source.is(DamageTypeTags.IS_FIRE);
+    }
+
+    default SoundEvent getEatingSound() {
+        return SoundEvents.GENERIC_EAT;
+    }
+
+    /**
+     * Mod que criou o item. Um livro com um encantamento só é de quem criou o encantamento.
+     *
+     * @return {@code null} se o item não está registrado
+     */
+    default String getCreatorModId(ItemStack stack) {
+        if (this == Items.enchanted_book) {
+            Set<Holder<Enchantment>> stored = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY)
+                .keySet();
+            if (stored.size() == 1) return stored.iterator()
+                .next()
+                .unwrapKey()
+                .map(
+                    key -> key.location()
+                        .getResourceDomain())
+                .orElse(null);
+        }
+        String name = Item.itemRegistry.getNameForObject(this);
+        return name == null ? null : new ResourceLocation(name).getResourceDomain();
+    }
+
+    /** Entrega ao cliente o desenho próprio do item. Pedido uma vez, na primeira vez em que ele aparece. */
+    default void initializeClient(Consumer<IClientItemExtensions> consumer) {}
 }

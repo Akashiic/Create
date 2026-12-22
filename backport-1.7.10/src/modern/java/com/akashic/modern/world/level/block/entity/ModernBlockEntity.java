@@ -1,9 +1,12 @@
 package com.akashic.modern.world.level.block.entity;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.ToIntFunction;
 
 import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -14,8 +17,18 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.component.DataComponentMap;
+import com.akashic.modern.core.component.DataComponentPatch;
+import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.core.component.ItemComponents;
+import com.akashic.modern.core.component.PatchedDataComponentMap;
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.nbt.NbtOps;
 import com.akashic.modern.world.level.block.EntityBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -35,6 +48,8 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     /** Caixa do desenho de cada entidade. Definido pelo cliente, porque o renderizador pode querer outra. */
     public static Function<ModernBlockEntity, AABB> renderBounds = ModernBlockEntity::getRenderBounds;
 
+    private static final Logger LOGGER = LogManager.getLogger("Create");
+
     private final BlockEntityType<?> type;
     protected World level;
     protected BlockPos worldPosition;
@@ -46,6 +61,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     private Block tickerBlock;
     private boolean loaded;
     private AABB renderBoundingBox;
+    private DataComponentMap components = DataComponentMap.EMPTY;
 
     protected ModernBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         this.type = type;
@@ -118,6 +134,10 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     public final void loadWithComponents(NBTTagCompound tag) {
         loadAdditional(tag);
+        components = tag.hasKey("components", 10) ? DataComponentMap.CODEC
+            .parse(NbtOps.INSTANCE, tag.getCompoundTag("components"))
+            .resultOrPartial(message -> LOGGER.warn("Dados perdidos em {}: {}", this, message))
+            .orElse(DataComponentMap.EMPTY) : DataComponentMap.EMPTY;
     }
 
     public final void loadCustomOnly(NBTTagCompound tag) {
@@ -125,13 +145,19 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     }
 
     public final NBTTagCompound saveWithoutMetadata() {
-        NBTTagCompound tag = new NBTTagCompound();
-        saveAdditional(tag);
+        NBTTagCompound tag = saveCustomOnly();
+        if (!components.isEmpty()) tag.setTag(
+            "components",
+            DataComponentMap.CODEC.encodeStart(NbtOps.INSTANCE, components)
+                .getOrThrow());
         return tag;
     }
 
+    /** Sem os dados que vieram do item e que o bloco não conhece. */
     public final NBTTagCompound saveCustomOnly() {
-        return saveWithoutMetadata();
+        NBTTagCompound tag = new NBTTagCompound();
+        saveAdditional(tag);
+        return tag;
     }
 
     public final NBTTagCompound saveWithId() {
@@ -368,5 +394,71 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     public final AxisAlignedBB getRenderBoundingBox() {
         return renderBounds.apply(this)
             .toLegacy();
+    }
+
+    // Dados do item que virou o bloco, e que voltam para o item quando ele quebra
+
+    /** Dados do item que o bloco só guarda, sem usar. */
+    @Override
+    public DataComponentMap components() {
+        return components;
+    }
+
+    public void setComponents(DataComponentMap components) {
+        this.components = components;
+    }
+
+    /** Lê os dados que o bloco usa. O que for lido daqui não fica em {@link #components()}. */
+    protected void applyImplicitComponents(DataComponentInput input) {}
+
+    /** Devolve os dados que {@link #applyImplicitComponents} leu. */
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {}
+
+    /** Tira do NBT o que já vai nos dados do item. */
+    public void removeComponentsFromTag(NBTTagCompound tag) {}
+
+    @Override
+    public final void applyComponentsFromItemStack(ItemStack stack) {
+        applyComponents(ItemComponents.prototype(stack), stack.getComponentsPatch());
+    }
+
+    public final void applyComponents(DataComponentMap prototype, DataComponentPatch patch) {
+        Set<DataComponentType<?>> used = new HashSet<>();
+        used.add(DataComponents.BLOCK_ENTITY_DATA);
+        DataComponentMap all = PatchedDataComponentMap.fromPatch(prototype, patch);
+        applyImplicitComponents(new DataComponentInput() {
+
+            @Override
+            public <T> T get(DataComponentType<T> type) {
+                used.add(type);
+                return all.get(type);
+            }
+
+            @Override
+            public <T> T getOrDefault(DataComponentType<? extends T> type, T fallback) {
+                used.add(type);
+                return all.getOrDefault(type, fallback);
+            }
+        });
+        components = patch.forget(used::contains)
+            .split()
+            .added();
+    }
+
+    @Override
+    public final DataComponentMap collectComponents() {
+        DataComponentMap.Builder all = DataComponentMap.builder()
+            .addAll(components);
+        collectImplicitComponents(all);
+        return all.build();
+    }
+
+    /** Dados do item, para a entidade tirar os que usa. */
+    protected interface DataComponentInput {
+
+        /** @return {@code null} se o item não tem o dado */
+        <T> T get(DataComponentType<T> type);
+
+        <T> T getOrDefault(DataComponentType<? extends T> type, T fallback);
     }
 }

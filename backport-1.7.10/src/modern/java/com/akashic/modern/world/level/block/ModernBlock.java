@@ -1,7 +1,5 @@
 package com.akashic.modern.world.level.block;
 
-import com.akashic.modern.util.Mth;
-import net.minecraft.block.BlockLeavesBase;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -9,13 +7,14 @@ import java.util.function.BooleanSupplier;
 import java.util.function.ToIntFunction;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLeavesBase;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.particle.EffectRenderer;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
@@ -39,31 +38,32 @@ import com.akashic.modern.client.particle.BlockDestroyEffects;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.ext.LevelExt;
-import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
-import com.akashic.modern.world.ItemInteractionResult;
-import com.akashic.modern.world.item.context.BlockPlaceContext;
-import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.block.state.StateDefinition;
-import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.level.EmptyBlockGetter;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.StateDefinition;
+import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.level.storage.loot.LootParams;
 import com.akashic.modern.world.level.storage.loot.parameters.LootContextParams;
-import com.akashic.modern.world.phys.HitResult;
-import com.akashic.modern.world.phys.shapes.BooleanOp;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.phys.shapes.BooleanOp;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -1263,5 +1263,15 @@ public class ModernBlock extends Block {
             || block == Blocks.melon_block
             || state.is(com.akashic.modern.world.level.block.Blocks.BARRIER)
             || state.is(BlockTags.SHULKER_BOXES);
+    }
+
+    public float getEnchantPowerBonus(BlockState state, World level, BlockPos pos) {
+        return 0;
+    }
+
+    @Override
+    public final float getEnchantPowerBonus(World level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return getEnchantPowerBonus(level.getBlockState(pos), level, pos);
     }
 }

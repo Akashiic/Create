@@ -1,10 +1,15 @@
 package com.akashic.modern.ext;
 
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityCommandBlock;
+import net.minecraft.tileentity.TileEntityMobSpawner;
+import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -83,5 +88,22 @@ public interface BlockEntityExt {
     /** Avisa quem guardou uma capacidade desta entidade de que ela mudou. */
     default void invalidateCapabilities() {
         if (hasLevel()) getLevel().invalidateCapabilities(getBlockPos());
+    }
+
+    /** Dados guardados pela entidade. As que não são do port não guardam nenhum. */
+    default DataComponentMap components() {
+        return DataComponentMap.EMPTY;
+    }
+
+    default DataComponentMap collectComponents() {
+        return components();
+    }
+
+    default void applyComponentsFromItemStack(ItemStack stack) {}
+
+    /** Se só operadores podem mudar o NBT, como nos blocos que executam comandos. */
+    default boolean onlyOpCanSetNbt() {
+        return be() instanceof TileEntityCommandBlock || be() instanceof TileEntitySign
+            || be() instanceof TileEntityMobSpawner;
     }
 }

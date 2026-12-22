@@ -2,6 +2,7 @@ package com.akashic.modern.world.item;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
@@ -14,6 +15,7 @@ import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
@@ -24,6 +26,7 @@ import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.block.ModernBlock;
@@ -39,7 +42,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** Item de um {@link ModernBlock}. A colocação segue os passos do jogo moderno. */
-public class BlockItem extends ItemBlock implements ItemLogic {
+public class BlockItem extends ItemBlock implements ItemLogic, BlockItems.Placer {
 
     private final ModernBlock block;
     private final ItemProperties properties;
@@ -68,8 +71,18 @@ public class BlockItem extends ItemBlock implements ItemLogic {
         return true;
     }
 
+    @Override
     public ModernBlock getBlock() {
         return block;
+    }
+
+    @Override
+    public void registerBlocks(Map<Block, Item> items, Item self) {
+        items.put(block, self);
+    }
+
+    public void removeFromBlockToItemMap(Map<Block, Item> items, Item self) {
+        items.remove(block);
     }
 
     @Override
@@ -91,6 +104,11 @@ public class BlockItem extends ItemBlock implements ItemLogic {
         BlockState placed = level.getBlockState(pos);
         if (placed.is(state.getBlock())) {
             updateCustomBlockEntityTag(pos, level, player, stack, placed);
+            TileEntity be = level.getBlockEntity(pos);
+            if (be != null) {
+                be.applyComponentsFromItemStack(stack);
+                be.setChanged();
+            }
             if (placed.getBlock() instanceof ModernBlock m) m.setPlacedBy(level, pos, placed, player, stack);
         }
         Block.SoundType sound = placed.getBlock().stepSound;
@@ -112,7 +130,17 @@ public class BlockItem extends ItemBlock implements ItemLogic {
 
     protected boolean updateCustomBlockEntityTag(BlockPos pos, World level, EntityPlayer player, ItemStack stack,
         BlockState state) {
-        return false;
+        return updateCustomBlockEntityTag(level, player, pos, stack);
+    }
+
+    /** Passa ao bloco já colocado o NBT que o item guarda para ele. */
+    public static boolean updateCustomBlockEntityTag(World level, EntityPlayer player, BlockPos pos, ItemStack stack) {
+        if (level.isRemote) return false;
+        CustomData data = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
+        if (data.isEmpty()) return false;
+        TileEntity be = level.getBlockEntity(pos);
+        if (be == null || be.onlyOpCanSetNbt() && (player == null || !player.canUseGameMasterBlocks())) return false;
+        return data.loadInto(be);
     }
 
     protected BlockState getPlacementState(BlockPlaceContext context) {

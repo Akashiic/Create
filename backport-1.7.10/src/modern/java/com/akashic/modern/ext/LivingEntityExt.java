@@ -317,4 +317,8 @@ public interface LivingEntityExt extends EntityExt {
     default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
         return Eating.eat(living(), level, stack, food);
     }
+
+    default SoundEvent getEatingSound(ItemStack stack) {
+        return stack.getEatingSound();
+    }
 }

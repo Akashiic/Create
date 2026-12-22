@@ -135,4 +135,10 @@ public enum DyeColor implements StringRepresentable {
     public String toString() {
         return name;
     }
+
+    /** Corante que dá esta cor aos fogos de artifício, ou {@code null}. */
+    public static DyeColor byFireworkColor(int color) {
+        for (DyeColor c : values()) if (c.getFireworkColor() == color) return c;
+        return null;
+    }
 }
