@@ -6,6 +6,7 @@ import net.minecraft.world.IBlockAccess;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.neoforge.common.world.AuxiliaryLightManager;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
@@ -44,5 +45,10 @@ public interface BlockGetterExt {
 
     default boolean isEmptyBlock(BlockPos pos) {
         return ((IBlockAccess) this).isAirBlock(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** Luz que as entidades de bloco anotam; {@code null} fora do que está carregado. */
+    default AuxiliaryLightManager getAuxLightManager(BlockPos pos) {
+        return AuxiliaryLightManager.of((IBlockAccess) this, pos);
     }
 }

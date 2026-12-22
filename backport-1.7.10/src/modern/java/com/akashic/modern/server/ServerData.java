@@ -1,6 +1,8 @@
 package com.akashic.modern.server;
 
 import com.akashic.modern.neoforge.event.AddPackFindersEvent;
+import com.akashic.modern.neoforge.registries.DataPackRegistryLoader;
+import com.akashic.modern.neoforge.registries.datamaps.DataMapLoader;
 import com.akashic.modern.neoforged.fml.ModLoader;
 import com.akashic.modern.server.packs.DataFiles;
 import com.akashic.modern.server.packs.PackType;
@@ -26,7 +28,9 @@ public final class ServerData {
         ModLoader.postEvent(
             new AddPackFindersEvent(PackType.SERVER_DATA, source -> source.loadPacks(DataFiles::add)));
         OreTags.init();
+        DataPackRegistryLoader.load();
         TagLoader.load();
+        DataMapLoader.load();
         RecipeLoader.load();
     }
 }
