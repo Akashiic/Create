@@ -41,6 +41,19 @@ public class SimpleBakedModel implements BakedModel {
     private final ItemTransforms transforms;
     private final Override override;
 
+    /** Um modelo na camada do próprio bloco, com as faces já prontas. */
+    public static SimpleBakedModel of(List<BakedQuad> unculled, Map<Direction, List<BakedQuad>> culled,
+        boolean ambientOcclusion, boolean blockLight, boolean gui3d, TextureAtlasSprite particle,
+        ItemTransforms transforms) {
+        Builder b = new Builder().ambientOcclusion(ambientOcclusion)
+            .blockLight(blockLight)
+            .gui3d(gui3d)
+            .particle(particle)
+            .transforms(transforms);
+        b.parts.put(ChunkLayer.DEFAULT, new Part(ChunkLayer.DEFAULT, unculled, culled));
+        return b.build();
+    }
+
     private SimpleBakedModel(Builder b) {
         parts = List.copyOf(b.parts.values());
         // Um modelo sem faces também tem camada: quem o embrulha pode desenhar outra coisa no lugar, como as camuflagens.

@@ -3,7 +3,6 @@ package net.createmod.catnip.animation;
 import net.createmod.catnip.levelWrappers.WrappedClientLevel;
 import net.createmod.ponder.api.level.PonderLevel;
 import net.createmod.ponder.foundation.ui.PonderUI;
-import net.createmod.ponder.mixin.accessor.TimerAccessor;
 import com.akashic.modern.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.World;
@@ -69,8 +68,8 @@ public class AnimationTickHolder {
 		Minecraft mc = Minecraft.getMinecraft();
 		DeltaTracker timer = mc.getTimer();
 
-		if (timer instanceof TimerAccessor timerAccessor) {
-			return timerAccessor.catnip$getDeltaTickResidual();
+		if (timer instanceof DeltaTracker timerAccessor) {
+			return timerAccessor.getDeltaTickResidual();
 		} else {
 			return getPartialTicks();
 		}

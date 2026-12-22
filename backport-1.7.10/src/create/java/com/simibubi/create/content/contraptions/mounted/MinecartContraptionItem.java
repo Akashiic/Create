@@ -37,7 +37,7 @@ import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.item.EntityMinecart;
-import net.minecraft.world.entity.vehicle.AbstractMinecart.Type;
+import com.akashic.modern.world.entity.vehicle.MinecartType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
@@ -60,18 +60,18 @@ import com.akashic.modern.world.item.ModernItem;
 @EventBusSubscriber
 public class MinecartContraptionItem extends ModernItem {
 
-	private final EntityMinecart.Type minecartType;
+	private final MinecartType minecartType;
 
 	public static MinecartContraptionItem rideable(ItemProperties builder) {
-		return new MinecartContraptionItem(Type.RIDEABLE, builder);
+		return new MinecartContraptionItem(MinecartType.RIDEABLE, builder);
 	}
 
 	public static MinecartContraptionItem furnace(ItemProperties builder) {
-		return new MinecartContraptionItem(Type.FURNACE, builder);
+		return new MinecartContraptionItem(MinecartType.FURNACE, builder);
 	}
 
 	public static MinecartContraptionItem chest(ItemProperties builder) {
-		return new MinecartContraptionItem(Type.CHEST, builder);
+		return new MinecartContraptionItem(MinecartType.CHEST, builder);
 	}
 
 	@Override
@@ -79,7 +79,7 @@ public class MinecartContraptionItem extends ModernItem {
 		return AllConfigs.server().kinetics.minecartContraptionInContainers.get();
 	}
 
-	private MinecartContraptionItem(Type minecartTypeIn, ItemProperties builder) {
+	private MinecartContraptionItem(MinecartType minecartTypeIn, ItemProperties builder) {
 		super(builder);
 		this.minecartType = minecartTypeIn;
 		DispenserBlock.registerBehavior(this, DISPENSER_BEHAVIOR);
@@ -128,8 +128,8 @@ public class MinecartContraptionItem extends ModernItem {
 				}
 			}
 
-			EntityMinecart abstractminecartentity = EntityMinecart.createMinecart(world, d0, d1 + d3, d2,
-				((MinecartContraptionItem) stack.getItem()).minecartType, stack, null);
+			EntityMinecart abstractminecartentity = MinecartType.create(world, d0, d1 + d3, d2,
+				((MinecartContraptionItem) stack.getItem()).minecartType, stack);
 			if (stack.has(DataComponents.CUSTOM_NAME))
 				abstractminecartentity.setCustomName(stack.getHoverName());
 			world.addFreshEntity(abstractminecartentity);
@@ -166,8 +166,8 @@ public class MinecartContraptionItem extends ModernItem {
 				}
 
 				EntityMinecart abstractminecartentity =
-					EntityMinecart.createMinecart(serverlevel, (double) blockpos.getX() + 0.5D,
-						(double) blockpos.getY() + 0.0625D + d0, (double) blockpos.getZ() + 0.5D, this.minecartType, itemstack, null);
+					MinecartType.create(serverlevel, (double) blockpos.getX() + 0.5D,
+						(double) blockpos.getY() + 0.0625D + d0, (double) blockpos.getZ() + 0.5D, this.minecartType, itemstack);
 				if (itemstack.has(DataComponents.CUSTOM_NAME))
 					abstractminecartentity.setCustomName(itemstack.getHoverName());
 				EntityPlayer player = context.getPlayer();
@@ -225,8 +225,8 @@ public class MinecartContraptionItem extends ModernItem {
 			return;
 		if (player instanceof DeployerFakePlayer dfp && dfp.onMinecartContraption)
 			return;
-		Type type = cart.getMinecartType();
-		if (type != Type.RIDEABLE && type != Type.FURNACE && type != Type.CHEST)
+		MinecartType type = MinecartType.of(cart);
+		if (type != MinecartType.RIDEABLE && type != MinecartType.FURNACE && type != MinecartType.CHEST)
 			return;
 		List<Entity> passengers = cart.getPassengers();
 		if (passengers.isEmpty() || !(passengers.get(0) instanceof OrientedContraptionEntity oce))
@@ -274,7 +274,7 @@ public class MinecartContraptionItem extends ModernItem {
 		event.setCanceled(true);
 	}
 
-	public static ItemStack create(Type type, OrientedContraptionEntity entity) {
+	public static ItemStack create(MinecartType type, OrientedContraptionEntity entity) {
 		ItemStack stack = ItemStacks.EMPTY;
 
 		switch (type) {

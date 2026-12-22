@@ -108,21 +108,17 @@ final class LegacyCrafting implements RecipeSource<CraftingInput, CraftingRecipe
 
     private static CraftingRecipe wrap(IRecipe recipe) {
         if (recipe instanceof ShapedRecipes r && r.recipeItems.length == r.recipeWidth * r.recipeHeight)
-            return new Shaped(recipe, pattern(r.recipeWidth, r.recipeHeight, r.recipeItems));
+            return new Shaped(recipe, Frame.of(r.recipeWidth, r.recipeHeight, r.recipeItems));
         if (recipe instanceof ShapelessRecipes r) return new Shapeless(recipe, ingredients(r.recipeItems));
         if (recipe instanceof ShapelessOreRecipe r) return new Shapeless(recipe, ingredients(r.getInput()));
         if (recipe instanceof ShapedOreRecipe r) try {
             int width = WIDTH.getInt(r);
             int height = HEIGHT.getInt(r);
-            if (r.getInput().length == width * height) return new Shaped(recipe, pattern(width, height, r.getInput()));
+            if (r.getInput().length == width * height) return new Shaped(recipe, Frame.of(width, height, r.getInput()));
         } catch (IllegalAccessException e) {
             throw new IllegalStateException(e);
         }
         return new Special(recipe);
-    }
-
-    private static ShapedRecipePattern pattern(int width, int height, Object[] items) {
-        return new ShapedRecipePattern(width, height, ingredients(Arrays.asList(items)), Optional.empty());
     }
 
     private static NonNullList<Ingredient> ingredients(List<?> wanted) {
@@ -149,10 +145,12 @@ final class LegacyCrafting implements RecipeSource<CraftingInput, CraftingRecipe
     private static final class Shaped extends ShapedRecipe implements Legacy {
 
         private final IRecipe legacy;
+        private final Frame frame;
 
-        Shaped(IRecipe legacy, ShapedRecipePattern pattern) {
-            super("", CraftingBookCategory.MISC, pattern, ItemStacks.EMPTY);
+        Shaped(IRecipe legacy, Frame frame) {
+            super("", CraftingBookCategory.MISC, frame.pattern, ItemStacks.EMPTY);
             this.legacy = legacy;
+            this.frame = frame;
         }
 
         @Override
@@ -165,14 +163,58 @@ final class LegacyCrafting implements RecipeSource<CraftingInput, CraftingRecipe
             return output(legacy);
         }
 
+        /** A grade em que a receita serve, ou {@code null}. */
+        private InventoryCrafting grid(CraftingInput input, World level) {
+            if (!fits(input)) return null;
+            InventoryCrafting grid = input.asLegacy(frame.left, frame.top);
+            if (grid != null && legacy.matches(grid, level)) return grid;
+            // Espelhada, a borda vazia fica do outro lado.
+            if (frame.right == frame.left) return null;
+            grid = input.asLegacy(frame.right, frame.top);
+            return grid != null && legacy.matches(grid, level) ? grid : null;
+        }
+
         @Override
         public boolean matches(CraftingInput input, World level) {
-            return fits(input) && legacy.matches(input.asLegacy(), level);
+            return grid(input, level) != null;
         }
 
         @Override
         public ItemStack assemble(CraftingInput input) {
-            return ItemStacks.wrap(legacy.getCraftingResult(input.asLegacy()));
+            InventoryCrafting grid = grid(input, null);
+            return grid == null ? ItemStacks.EMPTY : ItemStacks.wrap(legacy.getCraftingResult(grid));
+        }
+    }
+
+    /**
+     * A forma de uma receita sem as bordas vazias, como no jogo moderno, e quantas colunas e linhas saíram.
+     */
+    private record Frame(ShapedRecipePattern pattern, int left, int right, int top) {
+
+        static Frame of(int width, int height, Object[] items) {
+            int left = width;
+            int right = -1;
+            int top = height;
+            int bottom = -1;
+            for (int i = 0; i < items.length; i++) {
+                if (items[i] == null) continue;
+                left = Math.min(left, i % width);
+                right = Math.max(right, i % width);
+                top = Math.min(top, i / width);
+                bottom = Math.max(bottom, i / width);
+            }
+            if (right < 0) return new Frame(
+                new ShapedRecipePattern(width, height, ingredients(Arrays.asList(items)), Optional.empty()),
+                0,
+                0,
+                0);
+            List<Object> inside = new ArrayList<>();
+            for (int y = top; y <= bottom; y++) for (int x = left; x <= right; x++) inside.add(items[x + y * width]);
+            return new Frame(
+                new ShapedRecipePattern(right - left + 1, bottom - top + 1, ingredients(inside), Optional.empty()),
+                left,
+                width - 1 - right,
+                top);
         }
     }
 

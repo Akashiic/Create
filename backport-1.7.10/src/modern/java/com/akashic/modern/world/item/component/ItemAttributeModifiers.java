@@ -9,9 +9,11 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 
 import net.minecraft.entity.ai.attributes.IAttribute;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
@@ -55,6 +57,20 @@ public record ItemAttributeModifiers(List<Entry> modifiers, boolean showInToolti
         list -> new ItemAttributeModifiers(list, true));
     public static final StreamCodec<ByteBuf, ItemAttributeModifiers> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
 
+    /** O que a pilha faz na mão, seja o item do port, do jogo ou de outro mod. */
+    public static ItemAttributeModifiers of(ItemStack stack) {
+        ItemAttributeModifiers own = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
+        if (own != null) return own;
+        Builder builder = builder();
+        Multimap<String, net.minecraft.entity.ai.attributes.AttributeModifier> legacy = stack.getAttributeModifiers();
+        for (IAttribute attribute : BuiltInRegistries.ATTRIBUTE)
+            for (var modifier : legacy.get(attribute.getAttributeUnlocalizedName())) builder.add(
+                BuiltInRegistries.ATTRIBUTE.wrapAsHolder(attribute),
+                AttributeModifier.of(modifier),
+                EquipmentSlotGroup.MAINHAND);
+        return builder.build();
+    }
+
     public static Builder builder() {
         return new Builder();
     }
@@ -73,6 +89,17 @@ public record ItemAttributeModifiers(List<Entry> modifiers, boolean showInToolti
                 .getAttributeUnlocalizedName(),
             legacy(entry.modifier()));
         return table;
+    }
+
+    /** Só as mudanças que valem com o item neste lugar do corpo. */
+    public Multimap<String, net.minecraft.entity.ai.attributes.AttributeModifier> toLegacy(EquipmentSlot slot) {
+        return new ItemAttributeModifiers(
+            modifiers.stream()
+                .filter(
+                    e -> e.slot()
+                        .test(slot))
+                .toList(),
+            showInTooltip).toLegacy();
     }
 
     private static net.minecraft.entity.ai.attributes.AttributeModifier legacy(AttributeModifier modifier) {

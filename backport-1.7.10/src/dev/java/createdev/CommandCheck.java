@@ -10,6 +10,8 @@ import java.util.regex.Pattern;
 
 import net.minecraft.block.Block;
 import net.minecraft.command.ICommandSender;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.item.EntityMinecartEmpty;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.init.Blocks;
@@ -59,6 +61,10 @@ final class CommandCheck {
             }
         });
     }
+
+    /** As duas colas que a conferência deixa no mundo. */
+    private static final List<String> GLUE = List
+        .of("box[0.0, 5.0, 0.0 -> 3.0, 7.0, 3.0]", "box[0.0, 8.0, 0.0 -> 3.0, 10.0, 3.0]");
 
     static void run(WorldServer world) {
         new CommandCheck(world).all();
@@ -126,6 +132,11 @@ final class CommandCheck {
     private void all() {
         for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++) for (int y = Y; y < Y + 6; y++)
             world.setBlock(x, y, z, Blocks.air, 0, 2);
+        // Na segunda vez no mesmo mundo, a cola da primeira tem de ter voltado do disco.
+        List<Entity> saved = glue();
+        if (Boolean.getBoolean("createdev.restarted"))
+            check(boxes(saved).equals(GLUE), "cola depois de reiniciar o servidor: " + boxes(saved));
+        saved.forEach(world::removePlayerEntityDangerously);
         cloning();
         commandBlocks();
         errors();
@@ -155,6 +166,23 @@ final class CommandCheck {
         expect(operator, "/create clone -16 0 -16 15 40 15 -16 60 -16", "41984");
         expect(operator, "/create clone 0 5 0 1 5 1 900000 5 900000", ".");
         expect(operator, "/create glue 0 5 0 2 6 2", "^$");
+        expect(operator, "/create clone 0 5 0 2 6 2 0 8 0", "applied glue 1 times");
+        List<String> boxes = boxes(glue());
+        check(boxes.equals(GLUE), "cola posta e clonada: " + boxes);
+    }
+
+    private List<Entity> glue() {
+        List<Entity> found = new ArrayList<>();
+        for (Object o : world.loadedEntityList)
+            if (o instanceof Entity e && "create:super_glue".equals(EntityList.getEntityString(e))) found.add(e);
+        return found;
+    }
+
+    private static List<String> boxes(List<Entity> entities) {
+        return entities.stream()
+            .map(e -> e.boundingBox.toString())
+            .sorted()
+            .toList();
     }
 
     private boolean same(int x, int y, int z, Block block, int meta) {

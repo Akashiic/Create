@@ -1,19 +1,36 @@
 package com.akashic.modern.world.level.block;
 
+import java.util.Optional;
 import java.util.Random;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.particles.ParticleTypes;
+import com.akashic.modern.ext.LivingEntityExt;
+import com.akashic.modern.neoforge.common.ItemAbilities;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.tags.BlockTags;
+import com.akashic.modern.world.Containers;
+import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.ItemInteractionResult;
+import com.akashic.modern.world.entity.projectile.Projectile;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
+import com.akashic.modern.world.item.crafting.CampfireCookingRecipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.level.block.entity.BlockEntityTicker;
+import com.akashic.modern.world.level.block.entity.BlockEntityType;
+import com.akashic.modern.world.level.block.entity.CampfireBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
@@ -22,13 +39,14 @@ import com.akashic.modern.world.level.block.state.properties.DirectionProperty;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
+import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.BooleanOp;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 /** Fogueira, que o 1.7.10 não tem. Queima quem pisa, apaga na água e solta fumaça alta sobre um fardo de feno. */
-public class CampfireBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public class CampfireBlock extends ModernBlock implements EntityBlock, SimpleWaterloggedBlock {
 
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty SIGNAL_FIRE = BlockStateProperties.SIGNAL_FIRE;
@@ -90,6 +108,76 @@ public class CampfireBlock extends ModernBlock implements SimpleWaterloggedBlock
     }
 
     @Override
+    public TileEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CampfireBlockEntity(pos, state);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends TileEntity> BlockEntityTicker<T> getTicker(World level, BlockState state, BlockEntityType<T> type) {
+        if (type != BlockEntityType.CAMPFIRE) return null;
+        BlockEntityTicker<CampfireBlockEntity> ticker = level.isRemote ? CampfireBlockEntity::particleTick
+            : CampfireBlockEntity::serverTick;
+        return (BlockEntityTicker<T>) ticker;
+    }
+
+    /**
+     * Comida vai para o fogo; isqueiro e bola de fogo acendem; pá apaga. No jogo moderno acender e apagar são do item, mas
+     * o 1.7.10 pergunta primeiro ao bloco.
+     */
+    @Override
+    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos,
+        EntityPlayer player, InteractionHand hand, BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof CampfireBlockEntity campfire) {
+            Optional<RecipeHolder<CampfireCookingRecipe>> recipe = campfire.getCookableRecipe(stack);
+            if (recipe.isPresent()) {
+                int time = recipe.get()
+                    .value()
+                    .getCookingTime();
+                return !level.isRemote && campfire.placeFood(player, stack, time) ? ItemInteractionResult.SUCCESS
+                    : ItemInteractionResult.CONSUME;
+            }
+        }
+        if (stack.isEmpty() || !player.mayBuild()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        boolean flint = stack.is(Items.flint_and_steel);
+        if (canLight(state) && (flint || stack.is(Items.fire_charge))) {
+            level.playSound(
+                player,
+                pos,
+                flint ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.FIRECHARGE_USE,
+                SoundSource.BLOCKS,
+                1,
+                level.rand.nextFloat() * 0.4F + 0.8F);
+            level.setBlock(pos, state.setValue(LIT, true), 11);
+            if (flint) stack.hurtAndBreak(1, player, LivingEntityExt.getSlotForHand(hand));
+            else stack.consume(1, player);
+            return ItemInteractionResult.sidedSuccess(level.isRemote);
+        }
+        if (isLitCampfire(state) && stack.canPerformAction(ItemAbilities.SHOVEL_DOUSE)) {
+            if (!level.isRemote) level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F);
+            dowse(player, level, pos, state);
+            level.setBlock(pos, state.setValue(LIT, false), 11);
+            stack.hurtAndBreak(1, player, LivingEntityExt.getSlotForHand(hand));
+            return ItemInteractionResult.sidedSuccess(level.isRemote);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    public void onProjectileHit(World level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        if (!level.isRemote && ((Entity) projectile).isBurning() && canLight(state))
+            level.setBlock(hit.getBlockPos(), state.setValue(LIT, true), 11);
+    }
+
+    @Override
+    public void onRemove(BlockState state, World level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (state.is(newState.getBlock())) return;
+        if (level.getBlockEntity(pos) instanceof CampfireBlockEntity campfire)
+            Containers.dropContents(level, pos, campfire.getItems());
+        super.onRemove(state, level, pos, newState, isMoving);
+    }
+
+    @Override
     public void entityInside(BlockState state, World level, BlockPos pos, Entity entity) {
         if (state.getValue(LIT) && entity instanceof EntityLivingBase)
             entity.attackEntityFrom(DamageSource.inFire, fireDamage);
@@ -132,16 +220,38 @@ public class CampfireBlock extends ModernBlock implements SimpleWaterloggedBlock
 
     /** Fumaça de quando o fogo apaga. Quem chama é que troca o estado do bloco. */
     public static void dowse(Entity source, World level, BlockPos pos, BlockState state) {
-        if (!level.isRemote) return;
+        if (level.isRemote) for (int i = 0; i < 20; i++) makeParticles(level, pos, state.getValue(SIGNAL_FIRE), true);
+    }
+
+    /**
+     * Solta uma baforada.
+     *
+     * @param signal se sobe alto, como sobre um fardo de feno
+     * @param extra  se solta também a fumaça rala de quem apaga
+     */
+    public static void makeParticles(World level, BlockPos pos, boolean signal, boolean extra) {
         Random random = level.rand;
-        for (int i = 0; i < 20; i++) level.spawnParticle(
-            "smoke",
-            pos.getX() + 0.25 + random.nextDouble() / 2 * (random.nextBoolean() ? 1 : -1),
+        level.addAlwaysVisibleParticle(
+            signal ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE,
+            true,
+            pos.getX() + 0.5 + spread(random, 3),
+            pos.getY() + random.nextDouble() + random.nextDouble(),
+            pos.getZ() + 0.5 + spread(random, 3),
+            0,
+            0.07,
+            0);
+        if (extra) level.addParticle(
+            ParticleTypes.SMOKE,
+            pos.getX() + 0.5 + spread(random, 4),
             pos.getY() + 0.4,
-            pos.getZ() + 0.25 + random.nextDouble() / 2 * (random.nextBoolean() ? 1 : -1),
+            pos.getZ() + 0.5 + spread(random, 4),
             0,
             0.005,
             0);
+    }
+
+    private static double spread(Random random, int part) {
+        return random.nextDouble() / part * (random.nextBoolean() ? 1 : -1);
     }
 
     /** Diz se há uma fogueira acesa até cinco blocos abaixo, sem nada no caminho que segure a fumaça. */

@@ -6,7 +6,6 @@ import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.foundation.item.CustomUseEffectsItem;
 import com.simibubi.create.foundation.item.render.SimpleCustomRenderer;
-import com.simibubi.create.foundation.mixin.accessor.LivingEntityAccessor;
 
 import net.createmod.catnip.data.TriState;
 import net.createmod.catnip.math.VecHelper;
@@ -208,7 +207,7 @@ public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
 		if (stack.has(AllDataComponents.SAND_PAPER_POLISHING)) {
 			ItemStack polishing = stack.get(AllDataComponents.SAND_PAPER_POLISHING).item();
 			if (!polishing.isEmpty())
-				((LivingEntityAccessor) entity).create$callSpawnItemParticles(polishing, 1);
+				com.akashic.modern.world.item.UseEffects.spawnItemParticles(entity,polishing, 1);
 		}
 
 		// After 6 ticks play the sound every 7th

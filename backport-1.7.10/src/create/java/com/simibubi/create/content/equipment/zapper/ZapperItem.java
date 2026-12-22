@@ -204,7 +204,7 @@ public abstract class ZapperItem extends ModernItem implements CustomArmPoseItem
 	@Override
 	@Nullable
 	public ArmPose getArmPose(ItemStack stack, AbstractClientPlayer player, InteractionHand hand) {
-		if (!player.swinging) {
+		if (!player.isSwingInProgress) {
 			return ArmPose.CROSSBOW_HOLD;
 		}
 		return null;

@@ -22,6 +22,7 @@ import com.akashic.modern.world.item.CreativeModeTab;
 import com.akashic.modern.world.item.CreativeModeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import com.akashic.modern.world.flag.FeatureFlagSet;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class InItemGroupAttribute implements ItemAttribute {
@@ -55,7 +56,7 @@ public class InItemGroupAttribute implements ItemAttribute {
 			.isEmpty()) {
 
 			try {
-				group.buildContents(new CreativeModeTab.ItemDisplayParameters(world.enabledFeatures(), false));
+				group.buildContents(new CreativeModeTab.ItemDisplayParameters(FeatureFlagSet.of(), false));
 			} catch (RuntimeException | LinkageError e) {
 				Create.LOGGER.error("Attribute Filter: Item Group {} crashed while building contents.",
 					group.getDisplayName().getString(), e);

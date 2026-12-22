@@ -6,10 +6,12 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.client.assets.ModernAssetPack;
 import com.akashic.modern.client.assets.ModernSounds;
 import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.compat.BackhandHands;
 import com.akashic.modern.compat.nei.NeiTooltips;
+import com.akashic.modern.compat.neostates.NeoStatesWater;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.internal.CommonModLoader;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
@@ -18,6 +20,7 @@ import com.akashic.modern.network.LayerNetwork;
 import com.akashic.modern.server.ServerData;
 import com.akashic.modern.world.inventory.MenuNetwork;
 import com.akashic.modern.world.item.Hands;
+import com.akashic.modern.world.item.CopperTools;
 import com.akashic.modern.world.item.LegacyBuckets;
 import com.akashic.modern.world.level.block.ModernBlock;
 
@@ -29,6 +32,7 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
+import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
@@ -38,24 +42,32 @@ import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 import cpw.mods.fml.relauncher.Side;
 
 /**
- * Ponto de entrada do mod no 1.7.10. Prepara a camada de compatibilidade, chama o conteúdo e registra o que ele
- * declarou. A camada não conhece o Create: quem o liga é a classe {@link #CONTENT}, um {@link Runnable}.
+ * Ponto de entrada do mod no 1.7.10. Prepara a camada de compatibilidade, cria as classes com
+ * {@code @Mod} do código convertido e registra o que elas declararam.
  */
 @Mod(
     modid = "create",
     name = "Create",
     useMetadata = true,
-    dependencies = "required-after:gtnhlib;required-after:endlessids;after:etfuturum;after:neostates")
+    dependencies = "required-after:gtnhlib;required-after:endlessids;after:etfuturum;after:neostates;after:allthemodiumlegacy")
 public class ModernMod {
 
-    public static final String CONTENT = "com.simibubi.create.port.CreateEntry";
+    /** Blocos de amostra do mod de teste, usados quando o jar não traz o Create. */
+    private static final String SAMPLE = "createdev.SampleEntry";
 
     private static final Logger LOGGER = LogManager.getLogger("Create");
 
-    /** O Et Futurum junta os pedidos de sons nesta fase e baixa tudo na seguinte. */
+    /** O Et Futurum junta os pedidos de sons e texturas nesta fase e baixa tudo na seguinte. */
+    @Mod.EventHandler
+    public void missingMappings(FMLMissingMappingsEvent event) {
+        AbsentBlocks.remap(event);
+    }
+
     @Mod.EventHandler
     public void construct(FMLConstructionEvent event) {
-        if (event.getSide() == Side.CLIENT) ModernSounds.request();
+        if (event.getSide() != Side.CLIENT) return;
+        ModernSounds.request();
+        ModernAssetPack.request();
     }
 
     @Mod.EventHandler
@@ -74,10 +86,13 @@ public class ModernMod {
         if (client) ModernClient.preInit();
         MenuNetwork.init();
         LegacyBuckets.install();
+        CopperTools.install();
+        if (ModernCore.hasNeoStates()) NeoStatesWater.install();
         LayerNetwork.init();
         if (Loader.isModLoaded("backhand")) Hands.install(new BackhandHands());
+        AbsentBlocks.register();
 
-        ((Runnable) Class.forName(CONTENT)
+        if (ModernMod.class.getResource("/com/simibubi/create/Create.class") == null) ((Runnable) Class.forName(SAMPLE)
             .getDeclaredConstructor()
             .newInstance()).run();
         String version = event.getModMetadata().version;

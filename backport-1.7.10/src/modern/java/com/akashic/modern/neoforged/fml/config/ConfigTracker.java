@@ -247,6 +247,12 @@ public final class ConfigTracker {
         config.setConfig(new LoadedConfig(values, null, config), ModConfigEvent.Reloading::new);
     }
 
+    /** Se as configurações do servidor já têm valores, o que só acontece com um mundo aberto ou em conexão. */
+    public boolean serverConfigsLoaded() {
+        for (ModConfig config : ofType(ModConfig.Type.SERVER)) if (config.loaded == null) return false;
+        return true;
+    }
+
     /** Usa os valores padrão nas configurações do servidor que ele não mandou. */
     public void loadDefaultServerConfigs() {
         for (ModConfig config : ofType(ModConfig.Type.SERVER)) {

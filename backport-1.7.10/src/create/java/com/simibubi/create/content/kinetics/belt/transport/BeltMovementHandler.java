@@ -142,7 +142,7 @@ public class BeltMovementHandler {
 
 		Vec3 centering = Vec3.atLowerCornerOf(centeringDirection).scale(diffCenter * Math.min(Math.abs(movementSpeed), .1f) * 4);
 
-		if (!(entityIn instanceof EntityLivingBase livingEntity) || livingEntity.zza == 0 && livingEntity.xxa == 0)
+		if (!(entityIn instanceof EntityLivingBase livingEntity) || livingEntity.moveForward == 0 && livingEntity.moveStrafing == 0)
 			movement = movement.add(centering);
 
 		float step = entityIn.maxUpStep();

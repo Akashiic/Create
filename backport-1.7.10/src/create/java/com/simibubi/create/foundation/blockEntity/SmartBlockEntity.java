@@ -118,7 +118,7 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity
 	}
 
 	@Override
-	protected void loadAdditional(NBTTagCompound tag, HolderLookup.Provider registries) {
+	protected void loadAdditional(NBTTagCompound tag) {
 		read(tag, false);
 	}
 

@@ -1,7 +1,5 @@
 package com.simibubi.create.content.logistics.box;
 
-import com.simibubi.create.foundation.mixin.accessor.MinecraftAccessor;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import cpw.mods.fml.relauncher.Side;
@@ -29,7 +27,7 @@ public class PackageClientInteractionHandler {
 			return;
 		if (!(event.getTarget() instanceof PackageEntity))
 			return;
-		((MinecraftAccessor) mc).create$setMissTime(10);
+		mc.setMissTime(10);
 	}
 
 }

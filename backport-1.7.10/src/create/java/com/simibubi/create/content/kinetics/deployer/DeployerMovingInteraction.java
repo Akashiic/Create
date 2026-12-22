@@ -47,7 +47,7 @@ public class DeployerMovingInteraction extends MovingInteractionBehaviour {
 				DeployerFakePlayer deployerFakePlayer = new DeployerFakePlayer((WorldServer) ctx.world, owner);
 				deployerFakePlayer.onMinecartContraption = ctx.contraption instanceof MountedContraption;
 				deployerFakePlayer.getInventory()
-					.load(ctx.blockEntityData.getList("Inventory", NBTBase.TAG_COMPOUND));
+					.readFromNBT(ctx.blockEntityData.getList("Inventory", NBTBase.TAG_COMPOUND));
 				ctx.temporaryData = fake = deployerFakePlayer;
 				ctx.blockEntityData.remove("Inventory");
 			} else

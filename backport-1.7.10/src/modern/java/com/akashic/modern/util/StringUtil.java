@@ -23,6 +23,14 @@ public final class StringUtil {
         return out.toString();
     }
 
+    /** Minutos e segundos, com as horas só quando houver. */
+    public static String formatTickDuration(int ticks, float ticksPerSecond) {
+        int seconds = (int) Math.floor(ticks / ticksPerSecond);
+        int minutes = seconds / 60, hours = minutes / 60;
+        return hours > 0 ? String.format("%02d:%02d:%02d", hours, minutes % 60, seconds % 60)
+            : String.format("%02d:%02d", minutes, seconds % 60);
+    }
+
     public static boolean isNullOrEmpty(String text) {
         return text == null || text.isEmpty();
     }

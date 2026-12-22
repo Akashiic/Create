@@ -91,7 +91,7 @@ public class PonderTagRegistry implements TagRegistryAccess {
 			.stream()
 			.filter(e -> e.getValue().equals(tag))
 			.map(Map.Entry::getKey)
-			.collect(ImmutableSet.toImmutableSet());
+			.collect(Collectors.collectingAndThen(Collectors.toCollection(java.util.LinkedHashSet::new), ImmutableSet::copyOf));
 	}
 
 	@Override

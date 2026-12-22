@@ -13,6 +13,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforged.fml.config.ConfigTracker;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.flag.FeatureFlagSet;
 
@@ -40,12 +41,18 @@ public final class CreativeModeTabs {
     }
 
     /**
-     * Monta a lista de itens das abas do port. Chame depois de carregar as tags e sempre que elas mudarem, porque alguns
-     * itens só aparecem se outro mod tiver o metal deles.
+     * Monta a lista de itens das abas do port, que depende das tags e da configuração do servidor. Não faz nada enquanto
+     * essa configuração não chega; quem a carrega chama de novo.
      */
     public static void rebuild() {
+        if (!ConfigTracker.INSTANCE.serverConfigsLoaded()) return;
         for (CreativeModeTab tab : tabs()) if (tab.isOwn())
             tab.buildContents(new CreativeModeTab.ItemDisplayParameters(FeatureFlagSet.ALL, true));
+    }
+
+    /** O Create põe na frente os itens com volume, e isso só se sabe depois de ler os modelos. */
+    public static void modelsLoaded() {
+        rebuild();
     }
 
     /** Aba do 1.7.10 em que o item diz estar, ou {@code null}. */

@@ -23,7 +23,7 @@ public class BasinFluidParticle extends FluidStackParticle {
 	Vec3 centerOfBasin;
 	float yOffset;
 
-	public BasinFluidParticle(WorldClient world, FluidStack fluid, double x, double y, double z, double vx, double vy,
+	public BasinFluidParticle(net.minecraft.world.World world, FluidStack fluid, double x, double y, double z, double vx, double vy,
 		double vz) {
 		super(world, fluid, x, y, z, vx, vy, vz);
 		gravity = 0;

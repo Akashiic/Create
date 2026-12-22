@@ -10,7 +10,7 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.mojang.serialization.MapCodec;
 
-/** Partículas do jogo. {@code LegacyParticles} desenha cada uma com o que o 1.7.10 tem de mais parecido. */
+/** Partículas do jogo. No cliente, {@code VanillaParticles} diz como cada uma anda e se desenha. */
 public final class ParticleTypes {
 
     public static final SimpleParticleType ANGRY_VILLAGER = simple("angry_villager", false);
@@ -19,6 +19,9 @@ public final class ParticleTypes {
     public static final SimpleParticleType CRIT = simple("crit", false);
     public static final SimpleParticleType DRIPPING_LAVA = simple("dripping_lava", false);
     public static final SimpleParticleType DRIPPING_WATER = simple("dripping_water", false);
+    public static final SimpleParticleType FALLING_LAVA = simple("falling_lava", false);
+    public static final SimpleParticleType FALLING_WATER = simple("falling_water", false);
+    public static final SimpleParticleType LANDING_LAVA = simple("landing_lava", false);
     public static final SimpleParticleType EFFECT = simple("effect", false);
     public static final SimpleParticleType ENCHANTED_HIT = simple("enchanted_hit", false);
     public static final SimpleParticleType ENCHANT = simple("enchant", false);
@@ -48,6 +51,7 @@ public final class ParticleTypes {
     public static final SimpleParticleType WITCH = simple("witch", false);
     public static final SimpleParticleType BUBBLE_POP = simple("bubble_pop", false);
     public static final SimpleParticleType BUBBLE_COLUMN_UP = simple("bubble_column_up", false);
+    public static final SimpleParticleType WAX_ON = simple("wax_on", true);
     public static final SimpleParticleType WAX_OFF = simple("wax_off", true);
     public static final SimpleParticleType SCRAPE = simple("scrape", true);
     public static final SimpleParticleType CAMPFIRE_COSY_SMOKE = simple("campfire_cosy_smoke", true);

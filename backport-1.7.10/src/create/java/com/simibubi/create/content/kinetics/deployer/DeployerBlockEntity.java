@@ -149,7 +149,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 			player = new DeployerFakePlayer(sLevel, owner);
 			if (deferredInventoryList != null) {
 				player.getInventory()
-					.load(deferredInventoryList);
+					.readFromNBT(deferredInventoryList);
 				deferredInventoryList = null;
 				heldItem = player.getMainHandItem();
 				sendData();
@@ -410,7 +410,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		if (player != null) {
 			NBTTagList invNBT = new NBTTagList();
 			player.getInventory()
-				.save(invNBT);
+				.writeToNBT(invNBT);
 			compound.put("InventoryPlayer", invNBT);
 			compound.put("HeldItem", player.getMainHandItem().saveOptional());
 			compound.put("Overflow", NBTHelper.writeItemList(overflowItems));
@@ -468,7 +468,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		if (player == null)
 			return;
 		player.getInventory()
-			.dropAll();
+			.dropAllItems();
 		overflowItems.forEach(itemstack -> player.drop(itemstack, true, false));
 		player.discard();
 		player = null;

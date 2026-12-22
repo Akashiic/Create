@@ -14,8 +14,16 @@ public final class GuiBufferSource extends MultiBufferSource.BufferSource {
     private final VertexBatch batch = new VertexBatch();
     private RenderType current;
 
+    /** O brilho de encantado é escrito junto com a forma que ele cobre, e sai logo depois dela. */
+    private final VertexBatch glint = new VertexBatch();
+    private RenderType glintType;
+
     @Override
     public VertexConsumer getBuffer(RenderType type) {
+        if (type.isGlint()) {
+            glintType = type;
+            return glint;
+        }
         if (type != current) {
             endLastBatch();
             current = type;
@@ -26,7 +34,7 @@ public final class GuiBufferSource extends MultiBufferSource.BufferSource {
     @Override
     public void drawLater(Matrix4f pose, int light, Runnable draw) {
         endLastBatch();
-        LegacyDraw.run(pose, light, draw);
+        LegacyDraw.runInGui(pose, light, draw);
     }
 
     @Override
@@ -46,5 +54,8 @@ public final class GuiBufferSource extends MultiBufferSource.BufferSource {
         if (current.usesDiffuse()) Lighting.apply();
         batch.upload(current);
         current.clearGui();
+        if (glint.isEmpty()) return;
+        glint.draw(glintType, true);
+        glintType.clearGui();
     }
 }

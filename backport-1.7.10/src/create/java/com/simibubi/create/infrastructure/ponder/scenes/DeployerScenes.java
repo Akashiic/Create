@@ -192,8 +192,8 @@ public class DeployerScenes {
 			animation.setSpeed(1);
 			entity.prevRotationYaw = 210;
 			entity.setYRot(210);
-			entity.yHeadRotO = 210;
-			entity.yHeadRot = 210;
+			entity.prevRotationYawHead = 210;
+			entity.rotationYawHead = 210;
 			return entity;
 		});
 		scene.idle(20);

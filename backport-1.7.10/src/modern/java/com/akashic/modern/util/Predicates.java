@@ -2,7 +2,7 @@ package com.akashic.modern.util;
 
 import java.util.function.Predicate;
 
-/** O {@code Predicates} do Guava. No Guava do 1.7.10 ele ainda não devolve predicados do Java. */
+/** Condições prontas. As da Guava do 1.7.10 não servem onde o Java espera um {@link Predicate} dele. */
 public final class Predicates {
 
     private Predicates() {}
@@ -16,7 +16,7 @@ public final class Predicates {
     }
 
     public static <T> Predicate<T> not(Predicate<T> predicate) {
-        return value -> !predicate.test(value);
+        return predicate.negate();
     }
 
     public static <T> Predicate<T> or(Predicate<? super T> first, Predicate<? super T> second) {

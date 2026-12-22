@@ -18,7 +18,7 @@ public class WiFiParticle extends CustomRotationParticle {
 	private SpriteSet animatedSprite;
 	private boolean downward;
 
-	public WiFiParticle(WorldClient worldIn, double x, double y, double z, double vx, double vy, double vz,
+	public WiFiParticle(net.minecraft.world.World worldIn, double x, double y, double z, double vx, double vy, double vz,
 		SpriteSet spriteSet) {
 		super(worldIn, x, y + (vy < 0 ? -1 : 1), z, spriteSet, 0);
 		this.animatedSprite = spriteSet;

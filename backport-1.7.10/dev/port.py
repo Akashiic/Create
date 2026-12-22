@@ -160,6 +160,7 @@ IMPORTS = {
         'com.akashic.modern.world.level.block.ModernBlock.Properties',
     'net.minecraft.world.item.Item.Properties': 'com.akashic.modern.world.item.ItemProperties',
     'net.minecraft.world.level.Level.ExplosionInteraction': 'com.akashic.modern.world.level.ExplosionInteraction',
+    'net.minecraft.world.item.ArmorItem.Type': 'com.akashic.modern.world.item.ArmorSlots.Type',
     'net.minecraft.world.item.Item.TooltipContext': 'com.akashic.modern.world.item.ItemLogic.TooltipContext',
 }
 # Chamadas que só servem para gerar os arquivos de dados, que o jar oficial já traz prontos.
@@ -210,16 +211,152 @@ FILE_RULES = {
     'com/simibubi/create/content/trains/entity/Carriage.java': [
         (r'serialisedEntity = (tag\.getCompound\("Entity"\)\s*\.copy\(\))', r'serialisedEntity = (CompoundTag) \1'),
     ],
+    'com/simibubi/create/content/contraptions/mounted/MinecartContraptionItem.java': [
+        (r'import [\w.]*\.AbstractMinecart\.Type;', 'import com.akashic.modern.world.entity.vehicle.MinecartType;'),
+        (r'(?<![\w.])(?:AbstractMinecart\.)?Type\b(?=\.| \w)', 'MinecartType'),
+        (r'(\w+)\.getMinecartType\(\)', r'MinecartType.of(\1)'),
+        (r'AbstractMinecart\.createMinecart\(([^;]*?\.minecartType, \w+),\s*\w+\)', r'MinecartType.create(\1)'),
+    ],
+    'com/simibubi/create/foundation/codec/CreateStreamCodecs.java': [
+        # Gravar em NBT não pede os registros no 1.7.10.
+        (r'BiFunction<C, HolderLookup\.Provider, CompoundTag>', 'java.util.function.Function<C, CompoundTag>'),
+        (r'BiFunction<HolderLookup\.Provider, CompoundTag, C>', 'java.util.function.Function<CompoundTag, C>'),
+        (r'import (?:java\.util\.function\.BiFunction|net\.minecraft\.core\.HolderLookup);\n', ''),
+    ],
+    'com/simibubi/create/content/decoration/palettes/PaletteBlockPattern.java': [
+        # Os modelos e as receitas vêm do jar oficial.
+        (r'\n\tprivate (?:IPatternBlockStateGenerator|NonNullFunction<NonNullSupplier<Block>, NonNullBiConsumer)[^;{]*;', ''),
+        (r'\n\t\tpattern\.(?:additionalRecipes|blockStateGenerator) = [^;]*;', ''),
+        (r'\.blockStateFactory\(p -> p::\w+\)', ''),
+        (r'\n\tpublic IPatternBlockStateGenerator [\s\S]*?\n\t\}\n', ''),
+        (r'\n\tpublic void addRecipes[\s\S]*?\n\t\}\n', ''),
+        (r'\n\tprivate PaletteBlockPattern blockStateFactory[\s\S]*?\n\t\}\n', ''),
+        (r'\n\t// Model generators[\s\S]*?(?=\n\t// Utility)', ''),
+        (r'\n\t@FunctionalInterface\n\tstatic interface I\w+\s+extends [\s\S]*?\n\t\}\n', ''),
+        (r'import [\w.]*\.ConfiguredModel;\n', ''),
+    ],
+    'com/simibubi/create/content/decoration/palettes/PalettesVariantEntry.java': [
+        (r'\n\t\tREGISTRATE\.addDataGenerator\([^;]*;', ''),
+    ],
+    'com/simibubi/create/content/decoration/copycat/FilteredBlockAndTintGetter.java': (view := [
+        # A luz dos blocos vem pelo mundo de trás.
+        (r'\n\t@Override\n\tpublic (?:LevelLightEngine|int getHeight|int getMinBuildHeight)[\s\S]*?\n\t\}\n', ''),
+        (r'import [\w.]*\.LevelLightEngine;\n', ''),
+        (r'implements BlockAndTintGetter \{', 'implements com.akashic.modern.world.level.BlockView {'),
+        (r'(\n\t@Override\n\tpublic BlockEntity getBlockEntity)', r'\n\t@Override\n\tpublic BlockAndTintGetter behind() {\n\t\treturn wrapped;\n\t}\n\1'),
+    ]),
+    'com/simibubi/create/foundation/utility/worldWrappers/WrappedBlockAndTintGetter.java': view,
+    'net/createmod/catnip/nbt/NBTProcessors.java': [
+        # As placas do 1.7.10 só guardam letras; não há clique para esconder nelas.
+        (r'(UnaryOperator<CompoundTag> signProcessor = data -> )\{\n[\s\S]*?\n\t\};', r'\1data;'),
+    ],
+    'net/createmod/ponder/api/level/PonderLevel.java': [
+        (r'Supplier<ClientLevel> asClientWorld', 'Supplier<WrappedClientLevel> asClientWorld'),
+    ],
+    'net/createmod/ponder/render/VirtualRenderHelper.java': [
+        # Desenho instanciado do Flywheel.
+        (r'\n\tprivate static final RendererReloadCache[^;]*;', ''),
+        (r'\n\t/\*\*(?:(?!\*/)[\s\S])*\*/\n\tpublic static Model [\s\S]*?\n\t\}\n', ''),
+    ],
+    'com/simibubi/create/AllMountedDispenseItemBehaviors.java': [
+        (r'new FireworkRocketEntity\((context\.world, stack, x, y, z), true\)', r'com.akashic.modern.ext.FireworkRocketExt.angled(\1)'),
+        # A bola de fogo do 1.7.10 já normaliza a direção, e o desenho dela é sempre o da carga de fogo.
+        (r'(new SmallFireball\([^;]*?)new Vec3\(([^;]*)\)\.normalize\(\)', r'\1\2'),
+        (r'\n[ \t]*fireball\.setItem\(stack\);[^\n]*', ''),
+    ],
+    'net/createmod/catnip/placement/PlacementOffset.java': [
+        # As conquistas do 1.7.10 não têm gatilho de bloco colocado.
+        (r'\n\t\tif \(player instanceof ServerPlayer\)\n\t*CriteriaTriggers[^;]*;\n', ''),
+        (r'import [\w.]*\.CriteriaTriggers;\n', ''),
+    ],
+    'com/simibubi/create/foundation/utility/BlockHelper.java': [
+        (r'\n\t\t\} else if \(Mods\.FRAMEDBLOCKS[\s\S]*?;(?=\n\t\t\})', ''),
+        (r'import [^;]*FramedBlocksInSchematics;\n', ''),
+        # Escreve direto no chunk, como o original, para o trilho não se ajeitar aos vizinhos antes da hora.
+        (r'\t\tint idx = chunk\.getSectionIndex[\s\S]*?chunk\.setUnsaved\(true\);', r'''\t\tBlockState old = LevelChunkSection.at(chunk, target.getY())
+			.setBlockState(target.getX() & 15, target.getY() & 15, target.getZ() & 15, state, false);'''),
+    ],
+    'com/simibubi/create/foundation/block/BigOutlines.java': [
+        (r'mc\.hitResult = result;', 'mc.objectMouseOver = result.toLegacy();'),
+    ],
+    'com/simibubi/create/foundation/block/CreateCopperStairBlock.java': (copper := [
+        # A camada guarda a resistência na escala do 1.7.10.
+        (r'return explosionResistance;', 'return blockResistance / 5;'),
+    ]),
+    'com/simibubi/create/foundation/block/CreateWeatheringCopperStairBlock.java': copper,
+    'com/simibubi/create/foundation/item/TooltipHelper.java': [
+        (r'Minecraft\.getInstance\(\)\.getLocale\(\)', 'net.createmod.catnip.platform.CatnipClientServices.CLIENT_HOOKS.getCurrentLocale()'),
+    ],
+    'com/simibubi/create/foundation/damageTypes/DamageTypeBuilder.java': [
+        (r'import [\w.]*\.Combat(?:Entry|Tracker);\n', ''),
+    ],
+    'com/simibubi/create/foundation/model/BakedModelHelper.java': [
+        (r'new SimpleBakedModel\(([^;]*), ItemOverrides\.EMPTY\)', r'SimpleBakedModel.of(\1)'),
+        (r'import [\w.]*\.ItemOverrides;\n', ''),
+    ],
+    'com/simibubi/create/compat/computercraft/ComputerCraftProxy.java': [
+        (r'import [^;]*implementation\.ComputerBehaviour;\n', ''),
+        (r'\n\t\tMods\.COMPUTERCRAFT[^;]*;', ''),
+        (r'\n\tprivate static void registerWithDependency[\s\S]*?\n\t\}\n', ''),
+    ],
+    'com/simibubi/create/compat/computercraft/AbstractComputerBehaviour.java': [
+        (r'import dan200[^;]*;\n', ''),
+        (r'\n\tpublic IPeripheral [\s\S]*?\n\t\}\n', ''),
+    ],
+    'com/simibubi/create/Create.java': [
+        # Integrações com mods que não existem no 1.7.10 e geração de dados.
+        (r'\n[ \t]*Mods\.(?:CURIOS|INVENTORYSORTER)\.executeIfInstalled\([^;]*;', ''),
+        (r'\n[ \t]*modEventBus\.addListener\([^;]*CreateDatagen::\w+\);', ''),
+        (r'\n[ \t]*AllTriggers\.register\(\);', ''),
+    ],
+    'com/simibubi/create/CreateClient.java': [
+        (r'\n[ \t]*Mods\.(?:FTBLIBRARY|SODIUM)\.executeIfInstalled\([^;]*;', ''),
+        (r'\n[ \t]*(?:PojavChecker|AllInstanceTypes)\.init\(\);', ''),
+    ],
+    'com/simibubi/create/AllBlockSpoutingBehaviours.java': [
+        (r'\n[ \t]*if \(!Mods\.TCONSTRUCT\.isLoaded\(\)\)[\s\S]*?\n\t\t\}(?=\n\t\})', ''),
+    ],
+    'com/simibubi/create/AllRecipeTypes.java': [
+        # Com o construtor aberto por tipo, o Java não escolhe sozinho entre as duas formas da enumeração.
+        (r'\((DeployerApplicationRecipe|ManualApplicationRecipe)::new\)', r'((ProcessingRecipe.Factory<ItemApplicationRecipeParams, \1>) \1::new)'),
+    ],
+    'com/simibubi/create/AllSoundEvents.java': [
+        (r'\n[ \t]*public static SoundEntryProvider provider\([^}]*\}\n', ''),
+        (r'\n\t(?:public |private )?static class SoundEntryProvider[\s\S]*?\n\t\}\n', '\n'),
+    ],
+    'com/simibubi/create/foundation/advancement/AllAdvancements.java': [
+        (r'import net\.minecraft\.advancements\.Advancement;\n', ''),
+        # O 1.7.10 não tem enfeites de armadura.
+        (r'AllAdvancements::createArmorTrimmedCardboardChestplate', 'AllItems.CARDBOARD_CHESTPLATE'),
+        (r'\n\tprivate static ItemStack createArmorTrimmed[\s\S]*?\n\t\}\n', ''),
+        (r'\n\t// Datagen\n[\s\S]*?public static void register\(\) \{\n',
+         '\n\tpublic static void register() {\n\t\tCreateAdvancement.registerAll(ENTRIES);\n'),
+    ],
     'com/simibubi/create/AllBlocks.java': [
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
     ],
 }
+
+
+def in_steps(m):
+    """Cada chamada solta de um método de inicialização vira um passo que pode falhar sozinho; ver a classe Steps."""
+    def step(call):
+        name = re.sub(r'\(.*', '', call[2]) if 'addListener' not in call[2] else call[2].split('(', 1)[1][:-1].replace('"', '')
+        return f'{call[1]}com.simibubi.create.port.Steps.run("{name}", () -> {call[2]});'
+    return m[1] + re.sub(r'^(\t{2,3})((?!return|super|throw|this)[\w.]+\([^;{\n]*\));$', step, m[2], flags=re.M) + m[3]
+
+
+for name, methods in {
+        'com/simibubi/create/Create.java': 'onCtor|init|onRegister',
+        'com/simibubi/create/CreateClient.java': 'onCtorClient|clientInit'}.items():
+    FILE_RULES[name].append((rf'(\n\tpublic static void (?:{methods})\([^)]*\) \{{\n)([\s\S]*?)(\n\t\}}\n)', in_steps))
 # Arquivos que o port não usa.
 SKIPPED = re.compile(r"""
     com/simibubi/create/(?:
-        compat/(?:curios|dynamictrees|farmersdelight|framedblocks|ftb|inventorySorter|jei|pojav|sodium|tconstruct)/
+        compat/(?:computercraft/implementation|curios|dynamictrees|farmersdelight|framedblocks|ftb|inventorySorter|jei/(?!ConversionRecipe)|pojav|sodium|tconstruct)/?
       | compat/trainmap/(?:FTB|Xaero)
       | foundation/(?:mixin|pack)/
+      | foundation/advancement/(?:AllTriggers|CriterionTriggerBase|SimpleCreateTrigger)
       | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen
             |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen)
       | infrastructure/(?:data|gametest)/
@@ -231,6 +368,10 @@ SKIPPED = re.compile(r"""
             |kinetics/base/RotatingInstance|processing/burner/Scroll(?:Transformed)?Instance|trains/bogey/BogeyVisualizer)
       | foundation/(?:render/(?:AllInstanceTypes|SpecialModels)|utility/flywheel/)
       | content/decoration/copycat/SpecialCopycatPanelBlockState
+      # Mundos de versões antigas do Create em jogos mais novos.
+      | infrastructure/RemapHelper
+      | foundation/virtualWorld/Virtual(?:Chunk\w*|LevelEntityGetter)
+      | foundation/utility/DataFixerHelper
     )
   | net/createmod/catnip/levelWrappers/
   | net/createmod/ponder/mixin/
@@ -239,11 +380,15 @@ SKIPPED = re.compile(r"""
 MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
 # Expressões que dão os registros do mundo, como em level().registryAccess().
 REGISTRIES = (r'registries|(?:\w+(?:\([^()]*\))?\s*\.\s*)*(?:registryAccess|getHolderLookupProvider)\(\)'
+              r'|GlobalRegistryAccess\.get(?:OrThrow)?\(\)'
               r'|(?:\w+\s*\.\s*)*(?:context|ctx)\s*\.\s*registries\(\)')
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     # Antes de tudo, porque pode estar no meio de um tipo que as regras de baixo procuram.
     (r'@(?:NotNull|NonnullType|Unmodifiable|UnmodifiableView)\s+', ''),
+    (r'^[ \t]*@(?:ApiStatus\.)?Experimental\n', ''),
+    # Quem fala com computadores no 1.7.10 é o OpenComputers, que não entra por capacidade.
+    (r'\n(\t+)if \(Mods\.COMPUTERCRAFT\.isLoaded\(\)\) \{\n\s*event\.registerBlockEntity\([\s\S]*?\n\1\}', ''),
     # A anotação do Java 8 da época não vale dentro de um tipo.
     (r'(?<=[<>,])(\s*)@Nullable ', r'\1'),
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
@@ -263,7 +408,12 @@ CODE = [
     (r'\bItemStack\.(isSameItemSameComponents|isSameItem|matches)\(', r'ItemStacks.\1('),
     (r'\bBlock\.box\(', 'Shapes.box16('),
     (r'\bWorld\.isInSpawnableBounds\(', 'LevelExt.isInSpawnableBounds('),
-    (r'\bBlock\.(UPDATE_\w+)', r'LevelExt.\1'),
+    (r'(?<![\w.])(?:Block\.)?(UPDATE_(?:ALL|CLIENTS|IMMEDIATE|INVISIBLE|KNOWN_SHAPE|MOVE_BY_PISTON|NEIGHBORS|NONE|SUPPRESS_DROPS)\w*)', r'LevelExt.\1'),
+    (r'\bJsonParser\.parseString\(', 'new JsonParser().parse('),
+    (r'(\bMinecraft\.getInstance\(\)\s*\.getLanguageManager\(\)\s*)\.getSelected\(\)', r'\1.getCurrentLanguage().getLanguageCode()'),
+    # As receitas aparecem no NEI, que a frente das integrações escreve; as da linha de montagem voltam com ela.
+    (r'\n(?:\t@Override\n)?\t(?:public )?Supplier<Supplier<SequencedAssemblySubCategory>> getJEISubCategory\(\)(?:;| \{[\s\S]*?\n\t\})\n', ''),
+    (r'^import [^;]*\.SequencedAssemblySubCategory;\n', ''),
     # Registros: o 1.7.10 não precisa deles para ler ou gravar NBT.
     (rf'(?:,\s*|(?<=\())(?:{REGISTRIES})(?=\s*\))', ''),
     (rf'(?<=[(,])(\s*)(?:{REGISTRIES}),\s*', r'\1'),
@@ -487,6 +637,7 @@ def strip_visuals(source):
 
 def drop_registries(body):
     """Tira os parâmetros com os registros do mundo, que no 1.7.10 são globais, e quem os passa adiante."""
+    body = re.sub(r'\bHolderLookup\.@\w+ Provider\b', 'HolderLookup.Provider', body)
     declared = r'(?:final\s+)?(?:@\w+\s+)?(?:(?:HolderLookup\.)?Provider|RegistryAccess)\s+(\w+)'
     names = {m.group(1) for m in re.finditer(rf'(?<=[(,])\s*{declared}(?=\s*[,)])', body)}
     names |= {m.group(1) for m in re.finditer(rf'^\s*{declared} = [^;]*;', body, re.M)}
@@ -529,7 +680,7 @@ def port(source, path=''):
         source = re.sub(r'\binvalidate\(\)', 'onInvalidated()', source)
         # O campo que diz se a entidade saiu do mundo é o tileEntityInvalid.
         if not re.search(r'\b(?:boolean|BlockEntityBehaviour) remove\b', source):
-            source = re.sub(r'(?<![\w.])(?:this\.)?remove\b(?!\s*\()(?=\s*[;)=&|])', 'tileEntityInvalid', source)
+            source = re.sub(r'(?<![\w.:])(?:this\.)?remove\b(?!\s*\()(?=\s*[;)=&|])', 'tileEntityInvalid', source)
     source = strip_visuals(strip_datagen(source))
     for pattern, new in FILE_RULES.get(path, []):
         source = re.sub(pattern, new, source)
@@ -600,7 +751,7 @@ def port(source, path=''):
     if re.search(r'\bclass \w+[^{;]*? extends \w*Item\b', body) and not re.search(r'^import .*\.Properties;', imports, re.M):
         body = re.sub(r'(?<![\w.])Properties\b(?!\s*\{)', 'ItemProperties', body)
     for name, fqn in NEEDS.items():
-        if re.search(rf'\b{name}\b' if name == 'ItemProperties' else rf'(?<![\w.]){name}[.<]', body) and f' {fqn};' not in imports:
+        if re.search(rf'\b{name}\b' if name == 'ItemProperties' else rf'(?<![\w.]){name}(?:[.<]|\) ?\w| \w+ =)', body) and f' {fqn};' not in imports:
             extra.add(f'import {fqn};\n')
     lines = [l for l in imports.splitlines(True)]
     seen, kept = set(), []

@@ -1,6 +1,8 @@
 package com.akashic.modern.world.item;
 
 import com.akashic.modern.core.HolderLookup;
+import java.util.Optional;
+
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,6 +11,7 @@ import com.akashic.modern.core.Flattening.FlatItem;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.ext.ItemStackExt;
+import com.akashic.modern.nbt.NbtOps;
 import com.akashic.modern.world.level.ItemLike;
 
 /**
@@ -68,6 +71,12 @@ public final class ItemStacks {
 
     public static ItemStack of(Holder<Item> item, int count) {
         return of(item.value(), count);
+    }
+
+    /** @return vazio se o item não existe mais */
+    public static Optional<ItemStack> parse(NBTTagCompound tag) {
+        return ItemStackExt.CODEC.parse(NbtOps.INSTANCE, tag)
+            .result();
     }
 
     public static ItemStack parseOptional(HolderLookup.Provider registries, NBTTagCompound tag) {

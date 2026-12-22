@@ -8,7 +8,7 @@ import com.akashic.modern.math.Axis;
 
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.particle.ParticleRenderType;
 import com.akashic.modern.client.particle.SimpleAnimatedParticle;
@@ -22,7 +22,7 @@ public class SteamJetParticle extends SimpleAnimatedParticle {
 
 	private float yaw, pitch;
 
-	protected SteamJetParticle(WorldClient world, SteamJetParticleData data, double x, double y, double z, double dx,
+	protected SteamJetParticle(net.minecraft.world.World world, SteamJetParticleData data, double x, double y, double z, double dx,
 		double dy, double dz, SpriteSet sprite) {
 		super(world, x, y, z, sprite, world.rand.nextFloat() * .5f);
 		xd = 0;
@@ -106,7 +106,7 @@ public class SteamJetParticle extends SimpleAnimatedParticle {
 			this.spriteSet = animatedSprite;
 		}
 
-		public EntityFX createParticle(SteamJetParticleData data, WorldClient worldIn, double x, double y, double z,
+		public Particle createParticle(SteamJetParticleData data, net.minecraft.world.World worldIn, double x, double y, double z,
 			double xSpeed, double ySpeed, double zSpeed) {
 			return new SteamJetParticle(worldIn, data, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
 		}

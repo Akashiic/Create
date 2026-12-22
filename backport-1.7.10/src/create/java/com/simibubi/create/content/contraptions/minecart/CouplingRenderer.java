@@ -119,7 +119,7 @@ public class CouplingRenderer {
 		float pt = AnimationTickHolder.getPartialTicks();
 
 		double xIn = lerp(pt, cart.lastTickPosX, cart.getX());
-		double yIn = lerp(pt, cart.lastTickPosY, cart.getY());
+		double yIn = lerp(pt, cart.getLastTickY(), cart.getY());
 		double zIn = lerp(pt, cart.lastTickPosZ, cart.getZ());
 
 		float yaw = lerp(pt, cart.prevRotationYaw, cart.getYRot());

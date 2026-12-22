@@ -16,7 +16,7 @@ public class CreateWeatheringCopperStairBlock extends WeatheringCopperStairBlock
 
 	@Override
 	public float getExplosionResistance() {
-		return explosionResistance;
+		return blockResistance / 5;
 	}
 
 }

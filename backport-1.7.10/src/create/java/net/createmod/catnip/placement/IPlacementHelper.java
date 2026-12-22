@@ -29,7 +29,7 @@ public interface IPlacementHelper {
 	/**
 	 * used as an identifier in SuperGlueHandler to skip blocks placed by helpers
 	 */
-	BlockState ID = new BlockState(Blocks.AIR, null, null);
+	BlockState ID = BlockState.of(Blocks.AIR, 16);
 
 	/**
 	 * @return a predicate that gets tested with the items held in the players hands<br>

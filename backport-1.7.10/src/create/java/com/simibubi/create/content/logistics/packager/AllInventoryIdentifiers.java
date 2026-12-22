@@ -101,7 +101,7 @@ public class AllInventoryIdentifiers {
 	// fill the registry with Finders pointlessly if done through a provider.
 	public static InventoryIdentifier fallback(World level, BlockState state, BlockFace face) {
 		TileEntity be = level.getBlockEntity(face.getPos());
-		if (be instanceof ISidedInventory container) {
+		if (be instanceof ISidedInventory container && !(be instanceof com.akashic.modern.world.level.block.entity.ModernBlockEntity)) {
 			return ofWorldlyContainer(container, face);
 		}
 

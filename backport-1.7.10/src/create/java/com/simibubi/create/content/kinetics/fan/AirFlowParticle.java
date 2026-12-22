@@ -6,7 +6,7 @@ import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.particle.ParticleRenderType;
 import com.akashic.modern.client.particle.SimpleAnimatedParticle;
@@ -23,7 +23,7 @@ public class AirFlowParticle extends SimpleAnimatedParticle {
 	private final IAirCurrentSource source;
 	private final Access access = new Access();
 
-	protected AirFlowParticle(WorldClient world, IAirCurrentSource source, double x, double y, double z,
+	protected AirFlowParticle(net.minecraft.world.World world, IAirCurrentSource source, double x, double y, double z,
 							  SpriteSet sprite) {
 		super(world, x, y, z, sprite, world.rand.nextFloat() * .5f);
 		this.source = source;
@@ -122,7 +122,7 @@ public class AirFlowParticle extends SimpleAnimatedParticle {
 		}
 
 		@Override
-		public EntityFX createParticle(AirFlowParticleData data, WorldClient worldIn, double x, double y, double z,
+		public Particle createParticle(AirFlowParticleData data, net.minecraft.world.World worldIn, double x, double y, double z,
 									   double xSpeed, double ySpeed, double zSpeed) {
 			TileEntity be = worldIn.getBlockEntity(new BlockPos(data.posX, data.posY, data.posZ));
 			if (!(be instanceof IAirCurrentSource))

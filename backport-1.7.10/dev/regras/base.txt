@@ -42,3 +42,33 @@ troca \bcountMatches\((\w+), '(.)'\) => countMatches(\1, "\2")
 troca \bResourceLocation::(?:parse|tryParse|withDefaultNamespace)\b => ResourceLocation::new
 troca \bobjects\.rand\b => objects.random
 troca \bRandom\.createNewThreadLocalInstance\(\) => new Random()
+# Classes da camada que só guardam os nomes; o bloco é o do 1.7.10.
+troca \binstanceof RedStoneWireBlock\b => instanceof net.minecraft.block.BlockRedstoneWire
+troca \binstanceof DoublePlantBlock\b => instanceof net.minecraft.block.BlockDoublePlant
+# Integrações escritas à parte
+remove dan200.computercraft.api.peripheral.PeripheralCapability
+remove com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemblySubCategory
+# Quem olha a cena é sempre um ser vivo no 1.7.10.
+troca \bEntity prevRVE = => EntityLivingBase prevRVE =
+troca \bmc\.renderViewEntity = this\.renderViewEntity; => mc.renderViewEntity = (EntityLivingBase) this.renderViewEntity;
+importa EntityLivingBase = net.minecraft.entity.EntityLivingBase
+# Acessos que no original são mixins e aqui a camada oferece.
+troca \(\((?:MinecraftAccessor)\) (\w+)\)\.create\$setMissTime\( => \1.setMissTime(
+remove com.simibubi.create.foundation.mixin.accessor.MinecraftAccessor
+troca \.getSkin\(\)\.texture\(\) => .getLocationSkin()
+troca \bentity\.getPickedResult\(hitResult\) => entity.getPickedResult(((EntityHitResult) hitResult).toLegacy())
+# Criaturas que perdem de vista quem veste papelão: as tarefas do 1.7.10 são outras, e a raiva mora em cada uma.
+troca \bif \(mob\.targetSelector != null\)\n[\s\S]*?\n\t\t\t\t\}\n => MobTargets.stopSeeking(mob);\n
+troca \bif \(entity instanceof NeutralMob nMob[\s\S]*?stopBeingAngry\(\);\n\t\t\} => MobTargets.calmDown(mob, CardboardArmorHandler::testForStealth);
+importa MobTargets = com.akashic.modern.world.entity.ai.MobTargets
+remove net.minecraft.world.entity.NeutralMob
+remove net.minecraft.world.entity.ai.goal.WrappedGoal
+remove net.minecraft.world.entity.ai.goal.target.TargetGoal
+# Movimento e rede de quem joga
+troca \.verticalCollision\b => .isCollidedVertically
+troca \b(entity|livingEntity)\.zza\b => \1.moveForward
+troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing
+troca \bentity\.jumping\b => entity.isJumping()
+troca \bNetHandlerPlayClient handler = (.+)\.connection; => NetHandlerPlayClient handler = \1.sendQueue;
+troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList
+troca \bmc\.crosshairPickEntity = => mc.pointedEntity =

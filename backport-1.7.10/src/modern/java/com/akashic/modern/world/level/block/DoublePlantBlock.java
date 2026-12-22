@@ -4,12 +4,15 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;
+import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
 /** Do bloco duplo do jogo moderno, só o que as portas usam. */
 public final class DoublePlantBlock {
+
+    public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
     private DoublePlantBlock() {}
 

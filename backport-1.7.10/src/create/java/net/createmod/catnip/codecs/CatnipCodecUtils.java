@@ -19,10 +19,6 @@ public interface CatnipCodecUtils {
 		return decode(codec, NbtOps.INSTANCE, tag);
 	}
 
-	static <T> Optional<T> decode(Codec<T> codec, NBTBase tag) {
-		return decode(codec, RegistryOps.create(NbtOps.INSTANCE), tag);
-	}
-
 	static <T, S> Optional<T> decode(Codec<T> codec, DynamicOps<S> ops, S s) {
 		return codec.decode(ops, s).result().map(Pair::getFirst);
 	}
@@ -32,10 +28,6 @@ public interface CatnipCodecUtils {
 		return decodeOrNull(codec, NbtOps.INSTANCE, tag);
 	}
 
-	static <T> T decodeOrNull(Codec<T> codec, NBTBase tag) {
-		return decodeOrNull(codec, RegistryOps.create(NbtOps.INSTANCE), tag);
-	}
-
 	static <T, S> T decodeOrNull(Codec<T> codec, DynamicOps<S> ops, S s) {
 		return codec.decode(ops, s).mapOrElse(Pair::getFirst, e -> null);
 	}
@@ -43,10 +35,6 @@ public interface CatnipCodecUtils {
 	// Encode and return Optional<NBTBase>
 	static <T> Optional<NBTBase> encode(Codec<T> codec, T t) {
 		return encode(codec, NbtOps.INSTANCE, t);
-	}
-
-	static <T> Optional<NBTBase> encode(Codec<T> codec, T t) {
-		return encode(codec, RegistryOps.create(NbtOps.INSTANCE), t);
 	}
 
 	static <T, S> Optional<S> encode(Codec<T> codec, DynamicOps<S> ops, T t) {

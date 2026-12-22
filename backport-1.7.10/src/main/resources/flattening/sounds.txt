@@ -51,6 +51,7 @@ entity.blaze.ambient mob.blaze.breathe
 entity.creeper.hurt mob.creeper.say
 entity.minecart.inside minecart.inside
 item.flintandsteel.use fire.ignite
+item.firecharge.use fire.ignite
 item.chorus_fruit.teleport mob.endermen.portal
 entity.fox.teleport mob.endermen.portal
 block.anvil.land random.anvil_land
@@ -108,6 +109,9 @@ block.netherite_block.place dig.stone
 block.netherite_block.hit step.stone
 block.netherite_block.step step.stone
 block.netherite_block.fall step.stone
+item.axe.scrape dig.stone
+item.axe.wax_off dig.stone
+item.honeycomb.wax_on mob.slime.small
 block.copper.break dig.stone
 block.copper.place dig.stone
 block.copper.hit step.stone

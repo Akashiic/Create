@@ -191,6 +191,16 @@ final class VanillaLayouts {
         if (b instanceof LiquidBlock) return new MetaLayout(0).number(BlockStateProperties.LEVEL, 15, 0);
         if (b instanceof BlockFarmland) return new MetaLayout(0).number(BlockStateProperties.MOISTURE, 7, 0);
         if (b instanceof BlockSnow) return new MetaLayout(0).number(BlockStateProperties.LAYERS, 7, 1);
+        // O 0 é um portal que ainda não olhou para que lado está virado; vale o padrão, e gravar nunca o escolhe.
+        if (b instanceof BlockPortal) return new MetaLayout(1).half(
+            0,
+            0,
+            BlockStateProperties.HORIZONTAL_AXIS,
+            Direction.Axis.X,
+            3,
+            null,
+            Direction.Axis.X,
+            Direction.Axis.Z);
         if (b instanceof BlockCake) return new MetaLayout(0).number(BlockStateProperties.BITES, 7, 0);
         if (b instanceof BlockCauldron) return new MetaLayout(0).number(BlockStateProperties.LEVEL_CAULDRON, 3, 0);
         if (b instanceof BlockBrewingStand) return new MetaLayout(0).flag(BlockStateProperties.HAS_BOTTLE_0, 1)

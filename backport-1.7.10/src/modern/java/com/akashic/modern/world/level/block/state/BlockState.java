@@ -136,6 +136,11 @@ public final class BlockState implements StateHolder<Block, BlockState> {
         return meta;
     }
 
+    /** O mesmo bloco com outro metadata, sem mexer na água dentro dele. */
+    public BlockState withMeta(int meta) {
+        return definition == null ? of(block, meta) : definition.get(meta, waterlogged);
+    }
+
     public boolean isWaterlogged() {
         return waterlogged;
     }
@@ -422,7 +427,11 @@ public final class BlockState implements StateHolder<Block, BlockState> {
     }
 
     public void spawnAfterBreak(WorldServer level, BlockPos pos, ItemStack tool, boolean experience) {
-        if (!experience || block instanceof ModernBlock) return;
+        if (block instanceof ModernBlock m) {
+            m.spawnAfterBreak(this, level, pos, tool, experience);
+            return;
+        }
+        if (!experience) return;
         int amount = block.getExpDrop(level, meta, 0);
         if (amount > 0) block.dropXpOnBlockBreak(level, pos.getX(), pos.getY(), pos.getZ(), amount);
     }

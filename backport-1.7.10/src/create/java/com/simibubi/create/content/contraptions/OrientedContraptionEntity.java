@@ -18,7 +18,7 @@ import com.simibubi.create.content.contraptions.minecart.capability.MinecartCont
 import com.simibubi.create.content.contraptions.mounted.CartAssemblerBlockEntity.CartMovementMode;
 import com.simibubi.create.content.contraptions.mounted.MountedContraption;
 import com.simibubi.create.foundation.item.ItemHelper;
-import com.simibubi.create.foundation.mixin.accessor.MinecartFurnaceAccessor;
+import com.akashic.modern.ext.MinecartFurnaceExt;
 
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.data.Couple;
@@ -360,7 +360,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		boolean rotating = false;
 		Vec3 movementVector = riding.getDeltaMovement();
 		Vec3 locationDiff = riding.position()
-			.subtract(riding.prevPosX, riding.prevPosY, riding.prevPosZ);
+			.subtract(riding.prevPosX, riding.getPreviousY(), riding.prevPosZ);
 		if (!(riding instanceof EntityMinecart))
 			movementVector = locationDiff;
 		Vec3 motion = movementVector.normalize();
@@ -401,13 +401,13 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 	protected void powerFurnaceCartWithFuelFromStorage(Entity riding) {
 		if (!(riding instanceof EntityMinecartFurnace furnaceCart))
 			return;
-		if (!(riding instanceof MinecartFurnaceAccessor furnaceCartAccessor))
+		if (!(riding instanceof MinecartFurnaceExt furnaceCartAccessor))
 			return;
 
 		int fuel = furnaceCartAccessor.create$getFuel();
 		int fuelBefore = fuel;
-		double pushX = furnaceCart.xPush;
-		double pushZ = furnaceCart.zPush;
+		double pushX = furnaceCart.pushX;
+		double pushZ = furnaceCart.pushZ;
 
 		int i = Mth.floor(furnaceCart.getX());
 		int j = Mth.floor(furnaceCart.getY());
@@ -433,8 +433,8 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		}
 
 		if (fuel != fuelBefore || pushX != 0 || pushZ != 0) {
-			furnaceCart.xPush = pushX;
-			furnaceCart.zPush = pushZ;
+			furnaceCart.pushX = pushX;
+			furnaceCart.pushZ = pushZ;
 			furnaceCartAccessor.create$setFuel(fuel);
 		}
 	}
@@ -575,7 +575,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 	private Vec3 getCartOffset(float partialTicks, Entity ridingEntity) {
 		EntityMinecart cart = (EntityMinecart) ridingEntity;
 		double cartX = Mth.lerp(partialTicks, cart.lastTickPosX, cart.getX());
-		double cartY = Mth.lerp(partialTicks, cart.lastTickPosY, cart.getY());
+		double cartY = Mth.lerp(partialTicks, cart.getLastTickY(), cart.getY());
 		double cartZ = Mth.lerp(partialTicks, cart.lastTickPosZ, cart.getZ());
 		Vec3 cartPos = cart.getPos(cartX, cartY, cartZ);
 

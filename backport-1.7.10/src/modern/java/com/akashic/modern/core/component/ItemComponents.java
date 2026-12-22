@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 
@@ -66,18 +67,31 @@ public final class ItemComponents {
             if (value != null) return value;
         }
         NBTTagCompound tag = stack.getTagCompound();
+        // "!nome" marca um dado de fábrica que foi tirado deste item.
         if (tag != null && tag.hasKey(KEY, 10)) {
-            NBTTagCompound values = tag.getCompoundTag(KEY);
             String name = type.getName()
                 .toString();
-            // "!nome" marca um dado de fábrica que foi tirado deste item.
-            if (values.hasKey("!" + name)) return null;
-            if (values.hasKey(name)) return type.codecOrThrow()
-                .parse(NbtOps.INSTANCE, values.getTag(name))
-                .result()
-                .orElse(null);
+            if (tag.getCompoundTag(KEY)
+                .hasKey("!" + name)) return null;
+            if (tag.getCompoundTag(KEY)
+                .hasKey(name)) return written(stack, type);
         }
         return normal(stack, type);
+    }
+
+    /** O valor escrito neste item, ou nulo se ele segue o de fábrica. Não serve para o que o 1.7.10 guarda do jeito dele. */
+    public static <T> T written(ItemStack stack, DataComponentType<T> type) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null || !tag.hasKey(KEY, 10)) return null;
+        NBTBase value = tag.getCompoundTag(KEY)
+            .getTag(
+                type.getName()
+                    .toString());
+        return value == null ? null
+            : type.codecOrThrow()
+                .parse(NbtOps.INSTANCE, value)
+                .result()
+                .orElse(null);
     }
 
     /** Valor que o item tem de fábrica. */

@@ -3,9 +3,7 @@ package com.akashic.modern.client.gui.components;
 import java.util.function.Consumer;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.Util;
 import com.akashic.modern.client.gui.GuiGraphics;
@@ -14,14 +12,16 @@ import com.akashic.modern.client.gui.narration.NarratableEntry;
 import com.akashic.modern.client.gui.narration.NarratedElementType;
 import com.akashic.modern.client.gui.narration.NarrationElementOutput;
 import com.akashic.modern.client.gui.screens.TooltipPass;
+import com.akashic.modern.client.resources.sounds.SimpleSoundInstance;
+import com.akashic.modern.client.sounds.SoundManager;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.util.Mth;
 
 /** Retângulo clicável de uma tela. */
 public abstract class AbstractWidget implements Renderable, GuiEventListener, NarratableEntry {
 
-    private static final ResourceLocation CLICK = new ResourceLocation("gui.button.press");
 
     protected int width;
     protected int height;
@@ -83,7 +83,8 @@ public abstract class AbstractWidget implements Renderable, GuiEventListener, Na
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (!active || !visible || !isValidClickButton(button) || !clicked(mouseX, mouseY)) return false;
-        playDownSound(Minecraft.getMinecraft());
+        playDownSound(Minecraft.getMinecraft()
+            .getSoundManager());
         onClick(mouseX, mouseY, button);
         return true;
     }
@@ -115,9 +116,8 @@ public abstract class AbstractWidget implements Renderable, GuiEventListener, Na
         return active && visible && mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height;
     }
 
-    public void playDownSound(Minecraft minecraft) {
-        minecraft.getSoundHandler()
-            .playSound(PositionedSoundRecord.func_147674_a(CLICK, 1));
+    public void playDownSound(SoundManager sounds) {
+        sounds.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
     }
 
     // Foco

@@ -22,6 +22,8 @@ public final class SoundEvents {
     public static final SoundEvent ARMOR_EQUIP_LEATHER = of("item.armor.equip_leather");
     public static final SoundEvent ARMOR_EQUIP_NETHERITE = of("item.armor.equip_netherite");
     public static final SoundEvent BAMBOO_WOOD_STEP = of("block.bamboo_wood.step");
+    public static final SoundEvent AXE_SCRAPE = of("item.axe.scrape");
+    public static final SoundEvent AXE_WAX_OFF = of("item.axe.wax_off");
     public static final SoundEvent BARREL_CLOSE = of("block.barrel.close");
     public static final SoundEvent BARREL_OPEN = of("block.barrel.open");
     public static final SoundEvent BELL_BLOCK = of("block.bell.use");
@@ -54,6 +56,7 @@ public final class SoundEvents {
     public static final SoundEvent FENCE_GATE_CLOSE = of("block.fence_gate.close");
     public static final SoundEvent FENCE_GATE_OPEN = of("block.fence_gate.open");
     public static final SoundEvent FIRE_EXTINGUISH = of("block.fire.extinguish");
+    public static final SoundEvent FIRECHARGE_USE = of("item.firecharge.use");
     public static final SoundEvent FLINTANDSTEEL_USE = of("item.flintandsteel.use");
     public static final SoundEvent FOX_TELEPORT = of("entity.fox.teleport");
     public static final SoundEvent FROG_TONGUE = of("entity.frog.tongue");
@@ -66,6 +69,7 @@ public final class SoundEvents {
     public static final SoundEvent INK_SAC_USE = of("item.ink_sac.use");
     public static final SoundEvent IRON_DOOR_CLOSE = of("block.iron_door.close");
     public static final SoundEvent IRON_DOOR_OPEN = of("block.iron_door.open");
+    public static final SoundEvent HONEYCOMB_WAX_ON = of("item.honeycomb.wax_on");
     public static final SoundEvent IRON_TRAPDOOR_CLOSE = of("block.iron_trapdoor.close");
     public static final SoundEvent IRON_TRAPDOOR_OPEN = of("block.iron_trapdoor.open");
     public static final SoundEvent ITEM_BREAK = of("entity.item.break");

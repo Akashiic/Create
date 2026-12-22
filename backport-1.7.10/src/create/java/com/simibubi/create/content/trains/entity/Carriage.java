@@ -797,7 +797,7 @@ public class Carriage {
 				if (loc == null)
 					continue;
 				WorldServer level = sLevel.getServer()
-					.getLevel(other.getKey());
+					.loadLevel(other.getKey());
 				sp.moveAndSync(level, loc.x, loc.y, loc.z, sp.getYRot(), sp.getXRot());
 				sp.setPortalCooldown();
 				AllAdvancements.TRAIN_PORTAL.awardTo(sp);

@@ -103,7 +103,7 @@ public record EnchantmentDefinition(Component description, HolderSet<Item> suppo
 
         @Override
         public boolean canApply(ItemStack stack) {
-            return definition.supports(stack);
+            return EnchantmentRules.applyTo(stack) ? EnchantmentRules.supports(this, stack) : definition.supports(stack);
         }
 
         @Override

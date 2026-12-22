@@ -15,6 +15,14 @@ public enum ChestType implements StringRepresentable {
         this.name = name;
     }
 
+    public ChestType getOpposite() {
+        return switch (this) {
+            case SINGLE -> SINGLE;
+            case LEFT -> RIGHT;
+            case RIGHT -> LEFT;
+        };
+    }
+
     @Override
     public String getSerializedName() {
         return name;

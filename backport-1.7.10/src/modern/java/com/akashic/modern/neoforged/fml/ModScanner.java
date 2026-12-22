@@ -77,8 +77,24 @@ public final class ModScanner {
                         Comparator.comparingInt((Found f) -> -f.sides.size())
                             .thenComparing(Found::className));
                 for (Found f : e.getValue()) if (f.sides.contains(side)) create(f, container, side);
-                for (Found f : subscribers)
-                    if (f.sides.contains(side) && owner(f, mods).equals(e.getKey())) subscribe(f, container);
+                List<RuntimeException> failures = new ArrayList<>();
+                for (Found f : subscribers) {
+                    if (!f.sides.contains(side) || !owner(f, mods).equals(e.getKey())) continue;
+                    try {
+                        subscribe(f, container);
+                    } catch (IllegalStateException failure) {
+                        failures.add(failure);
+                    }
+                }
+                // Avisa de todas de uma vez, e não só da primeira.
+                if (!failures.isEmpty()) {
+                    IllegalStateException all = new IllegalStateException(
+                        "Ouvintes que não carregaram: " + failures.stream()
+                            .map(x -> x.getMessage() + " (" + x.getCause() + ")")
+                            .toList(),
+                        failures.get(0));
+                    throw all;
+                }
             } finally {
                 context.swapActiveContainer(before);
             }
@@ -146,7 +162,7 @@ public final class ModScanner {
     private static Class<?> load(Found f) {
         try {
             return Class.forName(f.className, true, LOADER);
-        } catch (ClassNotFoundException e) {
+        } catch (ClassNotFoundException | LinkageError e) {
             throw new IllegalStateException("Não foi possível carregar " + f.className, e);
         }
     }
@@ -173,7 +189,13 @@ public final class ModScanner {
     }
 
     private static void subscribe(Found f, ModContainer container) {
-        for (Method method : load(f).getDeclaredMethods()) {
+        Method[] methods;
+        try {
+            methods = load(f).getMethods();
+        } catch (LinkageError e) {
+            throw new IllegalStateException("Não foi possível ler os métodos de " + f.className, e);
+        }
+        for (Method method : methods) {
             if (!method.isAnnotationPresent(SubscribeEvent.class)) continue;
             boolean ofMod = IModBusEvent.class.isAssignableFrom(EventBus.eventType(method));
             ((EventBus) (ofMod ? container.getEventBus() : NeoForge.EVENT_BUS)).registerMethod(method);

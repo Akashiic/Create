@@ -4,7 +4,6 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 
 import com.akashic.modern.Util;
@@ -16,6 +15,7 @@ import com.akashic.modern.client.gui.narration.NarratedElementType;
 import com.akashic.modern.client.gui.narration.NarrationElementOutput;
 import com.akashic.modern.client.gui.screens.ModernScreen;
 import com.akashic.modern.client.renderer.RenderType;
+import com.akashic.modern.client.sounds.SoundManager;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.Style;
 import com.akashic.modern.util.FormattedCharSequence;
@@ -253,7 +253,7 @@ public class EditBox extends AbstractWidget implements Renderable {
     }
 
     @Override
-    public void playDownSound(Minecraft minecraft) {}
+    public void playDownSound(SoundManager sounds) {}
 
     @Override
     public boolean canTakeFocus() {

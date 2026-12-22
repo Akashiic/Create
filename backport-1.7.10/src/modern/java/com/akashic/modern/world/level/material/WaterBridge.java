@@ -1,5 +1,6 @@
 package com.akashic.modern.world.level.material;
 
+import net.minecraft.block.Block;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -25,6 +26,9 @@ public interface WaterBridge {
 
     /** Agenda o escoamento da água guardada em {@code pos}. Não faz nada se não houver água ali. */
     default void scheduleTick(World level, BlockPos pos, int delay) {}
+
+    /** Avisa se o bloco pode guardar água. Vale para todos os estados dele; cada estado ainda pode recusar. */
+    default void declare(Block block, boolean holds) {}
 
     static WaterBridge get() {
         return Holder.instance;

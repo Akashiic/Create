@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
 
@@ -37,6 +38,8 @@ public final class LegacyItemModel implements BakedModel {
     private static final LegacyItemModel FLAT = new LegacyItemModel(false);
     private static final LegacyItemModel BLOCK = new LegacyItemModel(true);
     private static final RenderBlocks RENDER_BLOCKS = new RenderBlocks();
+
+    private static final ResourceLocation GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");
 
     private final boolean block;
     private final ItemTransforms transforms;
@@ -116,18 +119,41 @@ public final class LegacyItemModel implements BakedModel {
                 int c = stack.getItem()
                     .getColorFromItemStack(stack, pass);
                 GL11.glColor4f((c >> 16 & 255) / 255F, (c >> 8 & 255) / 255F, (c & 255) / 255F, 1);
-                net.minecraft.client.renderer.ItemRenderer.renderItemIn2D(
-                    Tessellator.instance,
-                    icon.getMaxU(),
-                    icon.getMinV(),
-                    icon.getMinU(),
-                    icon.getMaxV(),
-                    icon.getIconWidth(),
-                    icon.getIconHeight(),
-                    1 / 16F);
+                // O 1.7.10 desenha o item espelhado, porque na mão ele é visto por trás.
+                extrude(icon, icon.getMinU(), icon.getMinV(), icon.getMaxU(), icon.getMaxV());
+                if (stack.hasEffect(pass)) glint(icon);
             }
             GL11.glColor4f(1, 1, 1, 1);
         }
+    }
+
+    private static void extrude(IIcon icon, float left, float top, float right, float bottom) {
+        net.minecraft.client.renderer.ItemRenderer.renderItemIn2D(
+            Tessellator.instance,
+            left,
+            top,
+            right,
+            bottom,
+            icon.getIconWidth(),
+            icon.getIconHeight(),
+            1 / 16F);
+    }
+
+    private static void glint(IIcon icon) {
+        int texture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+        Minecraft.getMinecraft()
+            .getTextureManager()
+            .bindTexture(GLINT);
+        GL11.glDepthFunc(GL11.GL_EQUAL);
+        GL11.glDepthMask(false);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
+        RenderType.drawGlint(1 / 8F, () -> extrude(icon, 0, 0, 1, 1));
+        GL11.glEnable(GL11.GL_ALPHA_TEST);
+        GL11.glEnable(GL11.GL_LIGHTING);
+        GL11.glDepthMask(true);
+        GL11.glDepthFunc(GL11.GL_LEQUAL);
+        GL11.glBindTexture(GL11.GL_TEXTURE_2D, texture);
     }
 
     @Override

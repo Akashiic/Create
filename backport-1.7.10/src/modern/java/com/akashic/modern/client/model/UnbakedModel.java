@@ -116,9 +116,12 @@ final class UnbakedModel {
         for (UnbakedModel child : children.values()) child.collectTextures(out);
     }
 
-    boolean isGenerated() {
-        return chain.get(chain.size() - 1)
-            .has("create_port:generated");
+    /** Um item plano, feito só das texturas "layer0", "layer1"… */
+    boolean isFlat() {
+        return obj == null && children.isEmpty()
+            && nearest("elements") == null
+            && chain.get(chain.size() - 1)
+                .has("create_port:generated");
     }
 
     /** Texturas "layer0", "layer1"… de um item plano. */
@@ -151,9 +154,20 @@ final class UnbakedModel {
         SimpleBakedModel.Builder out = new SimpleBakedModel.Builder().ambientOcclusion(flag("ambientocclusion", true))
             .blockLight(gui == null || !string(gui, "gui_light").equals("front"))
             .transforms(transforms())
-            .particle(atlas.apply(spriteOf("#particle")));
-        bakeInto(out, ChunkLayer.DEFAULT, rotation, atlas);
+            .particle(atlas.apply(particle()));
+        if (isFlat()) FlatItemBaker.bake(
+            out.gui3d(false),
+            layers().stream()
+                .map(t -> atlas.apply(ModelIds.sprite(t)))
+                .toList(),
+            rotation);
+        else bakeInto(out, ChunkLayer.DEFAULT, rotation, atlas);
         return out;
+    }
+
+    /** Nome, no atlas, da textura dos pedacinhos que voam quando a peça quebra. */
+    String particle() {
+        return spriteOf(isFlat() && !textures.containsKey("particle") ? "#layer0" : "#particle");
     }
 
     private String spriteOf(String ref) {

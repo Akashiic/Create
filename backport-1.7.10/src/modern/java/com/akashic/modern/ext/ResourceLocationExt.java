@@ -1,5 +1,7 @@
 package com.akashic.modern.ext;
 
+import java.util.function.UnaryOperator;
+
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
@@ -30,6 +32,10 @@ public interface ResourceLocationExt extends Comparable<ResourceLocation> {
 
     default ResourceLocation withPath(String path) {
         return new ResourceLocation(getNamespace(), path);
+    }
+
+    default ResourceLocation withPath(UnaryOperator<String> change) {
+        return withPath(change.apply(getPath()));
     }
 
     default ResourceLocation withPrefix(String prefix) {

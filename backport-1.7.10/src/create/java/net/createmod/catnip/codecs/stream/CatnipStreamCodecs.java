@@ -67,12 +67,16 @@ public interface CatnipStreamCodecs {
 	StreamCodec<FriendlyByteBuf, NBTTagList> COMPOUND_LIST_TAG = new StreamCodec<>() {
 		@Override
 		public NBTTagList decode(FriendlyByteBuf buffer) {
-			return buffer.readCollection(size -> new NBTTagList(), COMPOUND_AS_TAG);
+			NBTTagList list = new NBTTagList();
+			for (NBTBase tag : buffer.readList(COMPOUND_AS_TAG)) list.appendTag(tag);
+			return list;
 		}
 
 		@Override
 		public void encode(FriendlyByteBuf buffer, NBTTagList value) {
-			buffer.writeCollection(value, COMPOUND_AS_TAG);
+			java.util.List<NBTBase> tags = new java.util.ArrayList<>();
+			for (int i = 0; i < value.tagCount(); i++) tags.add(value.getCompoundTagAt(i));
+			buffer.writeCollection(tags, COMPOUND_AS_TAG);
 		}
 	};
 

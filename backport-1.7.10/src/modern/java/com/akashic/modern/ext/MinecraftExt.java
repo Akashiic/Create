@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import java.util.Locale;
 import java.util.function.Function;
 
 import net.minecraft.client.Minecraft;
@@ -43,6 +44,11 @@ public interface MinecraftExt {
 
     /** Implementado no mixin, porque o relógio é privado. */
     default DeltaTracker getTimer() {
+        throw new AssertionError();
+    }
+
+    /** Ticks até o próximo soco no ar valer. Implementado no mixin. */
+    default void setMissTime(int ticks) {
         throw new AssertionError();
     }
 
@@ -148,5 +154,14 @@ public interface MinecraftExt {
     /** Deixa para o próximo tick do cliente. */
     default void tell(Runnable task) {
         ((Minecraft) this).func_152344_a(task);
+    }
+
+    /** O idioma escolhido, para partir linhas e escrever números. */
+    default Locale getLocale() {
+        String[] parts = ((Minecraft) this).getLanguageManager()
+            .getCurrentLanguage()
+            .getLanguageCode()
+            .split("_", 2);
+        return parts.length == 1 ? new Locale(parts[0]) : new Locale(parts[0], parts[1]);
     }
 }

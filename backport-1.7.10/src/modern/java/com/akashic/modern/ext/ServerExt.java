@@ -25,6 +25,23 @@ public interface ServerExt {
         return id == null ? null : DimensionManager.getWorld(id);
     }
 
+    /**
+     * O mundo da dimensão, carregado se for preciso. O 1.7.10 descarrega as dimensões vazias, e no jogo moderno todas
+     * estão sempre no ar. Só para quem vai mexer no outro mundo: quem só pergunta todo tick usa {@link #getLevel}, para
+     * não o carregar e descarregar sem parar.
+     *
+     * @return {@code null} se a dimensão não existe
+     */
+    default WorldServer loadLevel(ResourceKey<World> dimension) {
+        Integer id = Dimensions.id(dimension);
+        return id == null || !DimensionManager.isDimensionRegistered(id) ? null : self().worldServerForDimension(id);
+    }
+
+    /** Se é permitido ir a este mundo. */
+    default boolean isLevelEnabled(World level) {
+        return level.provider.dimensionId != -1 || self().getAllowNether();
+    }
+
     default WorldServer overworld() {
         return DimensionManager.getWorld(0);
     }

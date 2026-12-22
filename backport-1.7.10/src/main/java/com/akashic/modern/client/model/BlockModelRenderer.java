@@ -93,10 +93,8 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
         float shade = quad.isShade() && !(ao && SmoothLight.AVAILABLE) ? FACE_SHADE[quad.getDirection()
             .ordinal()] : 1;
         SmoothLight.quad(t, ao, !quad.isShade());
-        t.setColorOpaque_F(
-            (color >> 16 & 255) / 255F * shade,
-            (color >> 8 & 255) / 255F * shade,
-            (color & 255) / 255F * shade);
+        float r = (color >> 16 & 255) / 255F * shade, g = (color >> 8 & 255) / 255F * shade,
+            b = (color & 255) / 255F * shade;
 
         Direction lit = side != null ? side : touching(quad);
         int light = lit == null ? block.getMixedBrightnessForBlock(level, x, y, z)
@@ -106,6 +104,8 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
                 y + lit.getStepY(),
                 z + lit.getStepZ());
         for (int i = 0; i < 4; i++) {
+            int own = quad.color(i);
+            t.setColorOpaque_F((own & 255) / 255F * r, (own >> 8 & 255) / 255F * g, (own >> 16 & 255) / 255F * b);
             t.setBrightness(maxLight(light, quad.light(i)));
             double u = quad.u(i), v = quad.v(i);
             if (override != null) {

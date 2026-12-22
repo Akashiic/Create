@@ -10,6 +10,7 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleTypes;
 import com.akashic.modern.world.level.block.BlockLogic;
+import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.SoundType;
@@ -47,6 +48,17 @@ public final class LevelEventEffects {
             }
             case LevelEvent.SHOOT_SMOKE_DIRECTION -> shoot(level, Direction.from3DDataValue(data), pos, ParticleTypes.SMOKE);
             case LevelEvent.DESTROY_BLOCK_STATE -> destroy(level, pos, BlockLogic.stateById(data));
+            case LevelEvent.PARTICLES_AND_SOUND_WAX_ON -> {
+                level.playSound(
+                    pos.getX() + 0.5,
+                    pos.getY() + 0.5,
+                    pos.getZ() + 0.5,
+                    SoundEvents.HONEYCOMB_WAX_ON.id(),
+                    1,
+                    1,
+                    false);
+                onFaces(level, pos, ParticleTypes.WAX_ON);
+            }
             case LevelEvent.PARTICLES_WAX_OFF -> onFaces(level, pos, ParticleTypes.WAX_OFF);
             case LevelEvent.PARTICLES_SCRAPE -> onFaces(level, pos, ParticleTypes.SCRAPE);
             default -> {

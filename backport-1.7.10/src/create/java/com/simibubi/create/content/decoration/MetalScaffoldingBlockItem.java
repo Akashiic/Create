@@ -47,7 +47,7 @@ public class MetalScaffoldingBlockItem extends ScaffoldingBlockItem {
 				EntityPlayer player = pContext.getPlayer();
 				int j = level.getMaxBuildHeight();
 				if (player instanceof EntityPlayerMP sp && blockpos$mutableblockpos.getY() >= j)
-					sp.sendSystemMessage(Component.translatable("build.tooHigh", j - 1)
+					sp.displayClientMessage(Component.translatable("build.tooHigh", j - 1)
 						.withStyle(EnumChatFormatting.RED), true);
 				break;
 			}

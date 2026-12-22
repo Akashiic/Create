@@ -9,7 +9,7 @@ import net.createmod.catnip.theme.Color;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.particle.SimpleAnimatedParticle;
 import com.akashic.modern.client.particle.SpriteSet;
@@ -28,7 +28,7 @@ public class RotationIndicatorParticle extends SimpleAnimatedParticle {
 	protected Vec3 offset;
 	protected boolean isVisible;
 
-	private RotationIndicatorParticle(WorldClient world, double x, double y, double z, int color, float radius1,
+	private RotationIndicatorParticle(net.minecraft.world.World world, double x, double y, double z, int color, float radius1,
 									  float radius2, float speed, Axis axis, int lifeSpan, boolean isVisible, SpriteSet sprite) {
 		super(world, x, y, z, sprite, 0);
 		this.xd = 0;
@@ -84,7 +84,7 @@ public class RotationIndicatorParticle extends SimpleAnimatedParticle {
 			this.spriteSet = animatedSprite;
 		}
 
-		public EntityFX createParticle(RotationIndicatorParticleData data, WorldClient worldIn, double x, double y, double z,
+		public Particle createParticle(RotationIndicatorParticleData data, net.minecraft.world.World worldIn, double x, double y, double z,
 				double xSpeed, double ySpeed, double zSpeed) {
 			Minecraft mc = Minecraft.getMinecraft();
 			EntityClientPlayerMP player = mc.thePlayer;

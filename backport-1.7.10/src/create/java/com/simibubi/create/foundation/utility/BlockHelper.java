@@ -14,8 +14,6 @@ import com.simibubi.create.api.schematic.nbt.SafeNbtWriterRegistry.SafeNbtWriter
 import com.simibubi.create.api.schematic.state.SchematicStateFilter;
 import com.simibubi.create.api.schematic.state.SchematicStateFilterRegistry;
 import com.simibubi.create.api.schematic.state.SchematicStateFilterRegistry.StateFilter;
-import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.framedblocks.FramedBlocksInSchematics;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -27,7 +25,6 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.RegistryAccess;
-import com.akashic.modern.core.SectionPos;
 import com.akashic.modern.core.particles.ParticleTypes;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.nbt.NBTTagCompound;
@@ -279,16 +276,8 @@ public class BlockHelper {
 
 	private static void placeRailWithoutUpdate(World world, BlockState state, BlockPos target) {
 		Chunk chunk = world.getChunkAt(target);
-		int idx = chunk.getSectionIndex(target.getY());
-		LevelChunkSection chunksection = chunk.getSection(idx);
-		if (chunksection == null) {
-			chunksection = new LevelChunkSection(world.registryAccess()
-				.registryOrThrow(Registries.BIOME));
-			chunk.getSections()[idx] = chunksection;
-		}
-		BlockState old = chunksection.setBlockState(SectionPos.sectionRelative(target.getX()),
-			SectionPos.sectionRelative(target.getY()), SectionPos.sectionRelative(target.getZ()), state);
-		chunk.setUnsaved(true);
+		BlockState old = LevelChunkSection.at(chunk, target.getY())
+			.setBlockState(target.getX() & 15, target.getY() & 15, target.getZ() & 15, state, false);
 		world.markAndNotifyBlock(target, chunk, old, state, 82, 512);
 
 		world.setBlock(target, state, LevelExt.UPDATE_CLIENTS | LevelExt.UPDATE_KNOWN_SHAPE | LevelExt.UPDATE_MOVE_BY_PISTON);
@@ -309,8 +298,6 @@ public class BlockHelper {
 		} else if (blockEntity instanceof PartialSafeNBT safeNbtBE) {
 			data = new NBTTagCompound();
 			safeNbtBE.writeSafe(data);
-		} else if (Mods.FRAMEDBLOCKS.contains(blockState.getBlock())) {
-			data = FramedBlocksInSchematics.prepareBlockEntityData(blockState, blockEntity);
 		}
 
 		return NBTProcessors.process(blockState, blockEntity, data, true);

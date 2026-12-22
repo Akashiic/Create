@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.world.inventory.InventoryMenu;
+import com.akashic.modern.client.model.ModelManager;
 
 public class StitchedSprite {
 	private static final Map<ResourceLocation, List<StitchedSprite>> ALL = new ConcurrentHashMap<>();
@@ -22,6 +23,7 @@ public class StitchedSprite {
 		atlasLocation = atlas;
 		this.location = location;
 		ALL.computeIfAbsent(atlasLocation, $ -> Collections.synchronizedList(new ArrayList<>())).add(this);
+		ModelManager.INSTANCE.requireSprite(location.toString());
 	}
 
 	public StitchedSprite(ResourceLocation location) {

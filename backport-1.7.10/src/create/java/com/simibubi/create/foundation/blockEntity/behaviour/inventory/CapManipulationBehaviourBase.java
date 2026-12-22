@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.blockEntity.behaviour.inventory;
 
 import javax.annotation.Nullable;
 
-import com.google.common.base.Predicate;
+import java.util.function.Predicate;
 import com.akashic.modern.util.Predicates;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -35,7 +35,7 @@ public abstract class CapManipulationBehaviourBase<T, S extends CapManipulationB
 		targetCapability = null;
 		simulateNext = false;
 		bypassSided = false;
-		filter = Predicates.alwaysTrue();
+		filter = any -> true;
 	}
 
 	protected abstract BlockCapability<T, Direction> capability();
@@ -141,7 +141,7 @@ public abstract class CapManipulationBehaviourBase<T, S extends CapManipulationB
 		if (!world.isLoaded(pos))
 			return;
 		TileEntity invBE = world.getBlockEntity(pos);
-		if (!filter.test(invBE))
+		if (!filter.apply(invBE))
 			return;
 		BlockCapability<T, Direction> capability = capability();
 		targetCapability = world.getCapability(capability, pos, bypassSided ? null : targetBlockFace.getFace());

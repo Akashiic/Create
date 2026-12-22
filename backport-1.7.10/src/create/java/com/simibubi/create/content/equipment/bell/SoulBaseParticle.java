@@ -13,7 +13,7 @@ public class SoulBaseParticle extends CustomRotationParticle {
 
 	private final SpriteSet animatedSprite;
 
-	public SoulBaseParticle(WorldClient worldIn, double x, double y, double z, double vx, double vy, double vz,
+	public SoulBaseParticle(net.minecraft.world.World worldIn, double x, double y, double z, double vx, double vy, double vz,
                             SpriteSet spriteSet) {
 		super(worldIn, x, y, z, spriteSet, 0);
 		this.animatedSprite = spriteSet;

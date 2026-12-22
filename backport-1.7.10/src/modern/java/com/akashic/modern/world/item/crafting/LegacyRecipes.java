@@ -53,6 +53,7 @@ final class LegacyRecipes {
         recipes.setSource(RecipeType.SMELTING, smelting);
         recipes.setSource(RecipeType.BLASTING, blasting);
         recipes.setSource(RecipeType.SMOKING, smoking);
+        recipes.setSource(RecipeType.CAMPFIRE_COOKING, new CampfireRecipes(recipes));
         LOGGER.info(
             "{} receitas do mod na bancada, que tem {}; fornalha {}, alto-forno {}, defumador {}",
             crafting,

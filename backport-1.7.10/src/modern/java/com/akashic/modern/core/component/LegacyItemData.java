@@ -88,7 +88,7 @@ final class LegacyItemData {
         ItemComponents.factory(DataComponents.ENCHANTMENTS, stack -> ItemEnchantments.EMPTY);
         ItemComponents.factory(DataComponents.LORE, stack -> ItemLore.EMPTY);
         ItemComponents.factory(DataComponents.MAX_STACK_SIZE, ItemStack::getMaxStackSize);
-        ItemComponents.factory(DataComponents.MAX_DAMAGE, stack -> stack.isItemStackDamageable() ? stack.getMaxDamage() : null);
+        ItemComponents.factory(DataComponents.MAX_DAMAGE, stack -> stack.getMaxDamage() > 0 ? stack.getMaxDamage() : null);
         ItemComponents.factory(DataComponents.FOOD, LegacyItemData::food);
         ItemComponents.factory(DataComponents.STORED_ENCHANTMENTS, stack -> stack.getItem() == Items.enchanted_book ? ItemEnchantments.EMPTY : null);
         ItemComponents.factory(DataComponents.WRITABLE_BOOK_CONTENT, stack -> stack.getItem() == Items.writable_book ? WritableBookContent.EMPTY : null);

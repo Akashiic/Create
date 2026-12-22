@@ -14,7 +14,6 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
-import com.akashic.modern.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.client.resources.model.SimpleBakedModel;
@@ -114,7 +113,7 @@ public class BakedModelHelper {
 		if (swappedParticleSprite != null) {
 			particleSprite = swappedParticleSprite;
 		}
-		return new SimpleBakedModel(unculledFaces, culledFaces, template.useAmbientOcclusion(), template.usesBlockLight(), template.isGui3d(), particleSprite, template.getTransforms(), ItemOverrides.EMPTY);
+		return SimpleBakedModel.of(unculledFaces, culledFaces, template.useAmbientOcclusion(), template.usesBlockLight(), template.isGui3d(), particleSprite, template.getTransforms());
 	}
 
 	public static List<BakedQuad> swapSprites(List<BakedQuad> quads, UnaryOperator<TextureAtlasSprite> spriteSwapper) {

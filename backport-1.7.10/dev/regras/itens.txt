@@ -43,3 +43,100 @@ troca \(\(TileEntityMobSpawner\) (\w+)\)\.getSpawner\(\) => BaseSpawner.of((Tile
 troca \binventory\.items\.size\(\) => inventory.mainInventory.length
 # Nome completo escrito no meio do código, que a troca de imports não alcança.
 troca \bnet\.minecraft\.world\.level\.storage\.loot\. => com.akashic.modern.world.level.storage.loot.
+
+# O uso de um item qualquer por uma máquina passa pelos ganchos do 1.7.10.
+troca \bstack\.(useOn|onItemUseFirst)\((itemusecontext)\) => ItemUses.\1(stack, \2)
+troca \bplayer\.getMainHandItem\(\)\.useOn\(ctx\) => ItemUses.useOn(player.getMainHandItem(), ctx)
+troca \bstack\.interactLivingEntity\(player, livingEntity, => ItemUses.interactLivingEntity(stack, player, livingEntity,
+troca \bitem\.use\(itemUseWorld, player, hand\) => ItemUses.use(item, itemUseWorld, player, hand)
+importa ItemUses = com.akashic.modern.world.item.ItemUses
+
+# O 1.7.10 já soma sozinho o que os encantamentos da mão fazem; nenhum deles é atributo.
+troca (?m)^\s*EnchantmentHelper\.forEachModifier\([^;]*;\n => 
+
+net.minecraft.client.renderer.item.ItemProperties = com.akashic.modern.client.model.ItemPredicates
+
+# O remove do Map não é o de uma TileEntity.
+troca \bgroupedItems\.grid::tileEntityInvalid\b => groupedItems.grid::remove
+
+troca \bworld\.enabledFeatures\(\) => FeatureFlagSet.of()
+importa FeatureFlagSet = com.akashic.modern.world.flag.FeatureFlagSet
+
+# O registro saiu dos argumentos, então as funções perdem um deles.
+troca \bBiFunction<C, HolderLookup\.Provider, NBTTagCompound> => Function<C, NBTTagCompound>
+troca \bBiFunction<HolderLookup\.Provider, NBTTagCompound, C> => Function<NBTTagCompound, C>
+troca \bFunction<(?:HolderLookup\.)?Provider, ItemStack> => Supplier<ItemStack>
+troca \bcreateBuilder\.func\.apply\(\) => createBuilder.func.get()
+importa Function = java.util.function.Function
+importa Supplier = java.util.function.Supplier
+
+# O Supplier do Guava daqui ainda não é o do Java.
+com.google.common.base.Suppliers = com.akashic.modern.util.Suppliers
+
+troca \bmainHandItem\s*\.getAttributeModifiers\(\) => ItemAttributeModifiers.of(mainHandItem)
+importa ItemAttributeModifiers = com.akashic.modern.world.item.component.ItemAttributeModifiers
+
+# Sem registro nos argumentos, a segunda forma de cada método repete a primeira.
+troca \n\tstatic <T> [^\n]*\{\n\t\treturn \w+\(codec, RegistryOps\.create\(NbtOps\.INSTANCE\), \w+\);\n\t\}\n =>  
+
+# Tipo herdado não pode ser importado pela classe que o herda.
+net.minecraft.world.item.ArmorItem.Type = com.akashic.modern.world.item.ArmorSlots.Type
+
+# No original um mixin procura esta interface; no port quem a chama é a camada de armadura.
+troca \bpublic interface CustomRenderedArmorItem \{ => public interface CustomRenderedArmorItem extends HumanoidArmorLayer.SelfDrawn {
+
+# Nomes e campos do 1.7.10
+troca \bBlockItem\.BY_BLOCK\.containsKey\(block\.getBlock\(\)\) => (com.akashic.modern.world.item.BlockItems.get(block.getBlock()) != null)
+troca \bBlockItem\.BY_BLOCK\.getOrDefault\(blockState\.getBlock\(\), Items\.AIR\) => java.util.Objects.requireNonNullElse(com.akashic.modern.world.item.BlockItems.get(blockState.getBlock()), Items.AIR)
+troca \.getLanguageManager\(\)\s*\.getSelected\(\) => .getLanguageManager().getCurrentLanguage().getLanguageCode()
+troca \bJsonParser\.parseString\( => new JsonParser().parse(
+troca \bentity\.jumping\b => ((com.akashic.modern.mixin.accessor.JumpingAccessor) entity).modern$isJumping()
+troca \bentity\.verticalCollision\b => entity.isCollidedVertically
+troca \b(entity|livingEntity)\.zza\b => \1.moveForward
+troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing
+
+# Migalhas da lixa
+remove com.simibubi.create.foundation.mixin.accessor.LivingEntityAccessor
+troca \(\(LivingEntityAccessor\) entity\)\.create\$callSpawnItemParticles\( => com.akashic.modern.world.item.UseEffects.spawnItemParticles(entity, 
+
+# Os registros são globais, e o conversor tirou a linha que os guardava.
+troca (public static RegistryAccess getOrThrow\(\) \{\n) => \1\t\tRegistryAccess registryAccess = get();\n
+troca \bpacketListener\.registryAccess\(\) => RegistryAccess.GLOBAL
+troca \n\t\tif \(registries == null\)\n\t\t\treturn;\n => \n
+troca \bgetTypeForItem\(GlobalRegistryAccess\.getOrThrow\(\), => getTypeForItem(
+
+# A lista do NBT não é uma Collection no 1.7.10.
+troca return buffer\.readCollection\(size -> new NBTTagList\(\), COMPOUND_AS_TAG\); => NBTTagList list = new NBTTagList();\n\t\t\tfor (NBTBase tag : buffer.readList(COMPOUND_AS_TAG)) list.appendTag(tag);\n\t\t\treturn list;
+troca buffer\.writeCollection\(value, COMPOUND_AS_TAG\); => java.util.List<NBTBase> tags = new java.util.ArrayList<>();\n\t\t\tfor (int i = 0; i < value.tagCount(); i++) tags.add(value.getCompoundTagAt(i));\n\t\t\tbuffer.writeCollection(tags, COMPOUND_AS_TAG);
+
+# Só serve para gerar os arquivos de receita do original.
+remove com.simibubi.create.foundation.data.SimpleDatagenIngredient
+troca \n\tpublic S require\(DatagenMod mod, String id\) \{\n[^\n]*\n[^\n]*\n\t\}\n => \n
+
+# O conversor tira os registros das chamadas, mas não destas declarações.
+troca \bHolderLookup\.Provider registries, => 
+troca , HolderLookup\.Provider registries\) => )
+
+# Constantes, campos e métodos com outro nome
+troca (?<![\w.])(UPDATE_CLIENTS|UPDATE_IMMEDIATE)\b => com.akashic.modern.ext.LevelExt.\1
+troca (?<![\w.])stateDefinition\.any\(\) => getStateDefinition().any()
+troca \bthis\.stateDefinition\.any\(\) => getStateDefinition().any()
+troca \breturn explosionResistance; => return super.getExplosionResistance();
+troca \bInventoryPlayer\.INVENTORY_SIZE\b => 36
+troca \(\((?:NBTTagInt|IntTag)\) inbt\)\.getAsInt\(\) => ((NBTTagInt) inbt).func_150287_d()
+troca \bpassengers::tileEntityInvalid\b => passengers::remove
+troca (\.getInventory\(\)\s*)\.load\( => \1.readFromNBT(
+troca (\.getInventory\(\)\s*)\.save\( => \1.writeToNBT(
+troca (\.getInventory\(\)\s*)\.dropAll\(\) => \1.dropAllItems()
+troca \bfilter = Predicates\.alwaysTrue\(\); => filter = any -> true;
+troca \bfilter\.test\(invBE\) => filter.apply(invBE)
+net.minecraft.world.level.GrassColor = net.minecraft.world.ColorizerGrass
+troca \bColorizerGrass\.get\( => ColorizerGrass.getGrassColor(
+troca \bsetSourceConfig\(configData\.copy\(\)\) => setSourceConfig((NBTTagCompound) configData.copy())
+troca \.getDebugOverlay\(\)\s*\.showDebugScreen\(\) => .gameSettings.showDebugInfo
+troca \bsp\.sendSystemMessage\( => sp.displayClientMessage(
+
+# O bloco duplo do jogo não herda da classe da camada.
+troca \bblockstate\.getBlock\(\) instanceof DoublePlantBlock\b => blockstate.getBlock() instanceof net.minecraft.block.BlockDoublePlant
+troca \bDoublePlantBlock\.HALF\b => com.akashic.modern.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF
+troca \bnbt\.getList\("entities", 10\)\s*\.copy\(\); => (NBTTagList) nbt.getList("entities", 10).copy();
