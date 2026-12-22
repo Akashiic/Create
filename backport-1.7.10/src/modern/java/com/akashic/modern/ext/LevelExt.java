@@ -46,6 +46,7 @@ import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.dimension.DimensionType;
+import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.WaterBridge;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -96,19 +97,21 @@ public interface LevelExt {
 
     default boolean setBlock(BlockPos pos, BlockState state, int flags) {
         World world = self();
-        boolean waterChanged = false;
-        if (state.getBlock() instanceof ModernBlock modern && modern.getStateDefinition().isWaterloggable()) {
-            waterChanged = WaterBridge.get().isWaterlogged(world, pos) != state.isWaterlogged();
-        }
         BeehiveBlock.beforePlacing(world, pos, state);
         boolean changed = ModernBlock.withFlags(
             flags,
             () -> keepsBlockEntity(world, pos, state)
                 ? world.setBlockMetadataWithNotify(pos.getX(), pos.getY(), pos.getZ(), state.getMeta(), flags)
                 : world.setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
-        // A água só pode ser gravada depois do bloco, porque a NeoStates confere se ele a aceita.
-        if (waterChanged && !world.isRemote) WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
-        return changed || waterChanged;
+        // A água só pode ser gravada depois do bloco: a NeoStates confere se ele a aceita, e o alaga sozinha quando ele
+        // entra no lugar de uma fonte, mesmo que o estado peça um bloco seco.
+        if (!(state.getBlock() instanceof ModernBlock modern) || !modern.getStateDefinition().isWaterloggable()
+            || world.getBlock(pos.getX(), pos.getY(), pos.getZ()) != modern
+            || WaterBridge.get().isWaterlogged(world, pos) == state.isWaterlogged()) return changed;
+        WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
+        if (!changed && (flags & UPDATE_NEIGHBORS) != 0)
+            world.notifyBlockChange(pos.getX(), pos.getY(), pos.getZ(), modern);
+        return true;
     }
 
     /**
@@ -135,11 +138,18 @@ public interface LevelExt {
     }
 
     default boolean removeBlock(BlockPos pos, boolean isMoving) {
-        return setBlock(pos, BlockState.of(Blocks.air), UPDATE_ALL | (isMoving ? UPDATE_MOVE_BY_PISTON : 0));
+        return setBlock(
+            pos,
+            self().getFluidState(pos).createLegacyBlock(),
+            UPDATE_ALL | (isMoving ? UPDATE_MOVE_BY_PISTON : 0));
     }
 
     default boolean destroyBlock(BlockPos pos, boolean drop) {
-        return self().func_147480_a(pos.getX(), pos.getY(), pos.getZ(), drop);
+        FluidState fluid = self().getFluidState(pos);
+        boolean destroyed = self().func_147480_a(pos.getX(), pos.getY(), pos.getZ(), drop);
+        // A água que estava dentro do bloco fica.
+        if (destroyed && !fluid.isEmpty()) setBlock(pos, fluid.createLegacyBlock(), UPDATE_ALL);
+        return destroyed;
     }
 
     default void setBlockEntity(TileEntity be) {

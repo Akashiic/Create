@@ -40,9 +40,9 @@ import com.akashic.modern.neoforge.attachment.AttachmentType;
 import com.akashic.modern.neoforge.attachment.IAttachmentHolder;
 import com.akashic.modern.neoforge.capabilities.EntityCapability;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
-import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.tags.FluidTags;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
@@ -406,6 +406,11 @@ public interface EntityExt extends IAttachmentHolder {
 
     default boolean isSpectator() {
         return false;
+    }
+
+    /** Faz esperar antes de atravessar um portal, como quem acabou de sair de um. */
+    default void setPortalCooldown() {
+        entity().timeUntilPortal = entity().getPortalCooldown();
     }
 
     default boolean isCrouching() {
@@ -1037,11 +1042,6 @@ public interface EntityExt extends IAttachmentHolder {
     /** O item que o botão do meio do mouse dá. */
     default ItemStack getPickedResult(HitResult target) {
         return ItemStacks.wrap(entity().getPickedResult(new MovingObjectPosition(entity())));
-    }
-
-    /** Impede que um portal pegue a entidade de novo logo em seguida. */
-    default void setPortalCooldown() {
-        entity().timeUntilPortal = entity().getPortalCooldown();
     }
 
     default RegistryAccess registryAccess() {

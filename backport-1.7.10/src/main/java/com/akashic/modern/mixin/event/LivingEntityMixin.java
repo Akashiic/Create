@@ -21,6 +21,7 @@ import com.akashic.modern.neoforge.event.entity.living.LivingBreatheEvent;
 import com.akashic.modern.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import com.akashic.modern.neoforge.event.entity.living.LivingKnockBackEvent;
 import com.akashic.modern.neoforge.internal.EntityHooks;
+import com.akashic.modern.world.entity.FluidContact;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -123,7 +124,8 @@ public abstract class LivingEntityMixin extends Entity {
             target = "Lnet/minecraft/entity/EntityLivingBase;isInsideOfMaterial(Lnet/minecraft/block/material/Material;)Z"))
     private boolean create$breathe(EntityLivingBase self, Material water, Operation<Boolean> original,
         @Share("breath") LocalRef<LivingBreatheEvent> breath) {
-        boolean submerged = original.call(self, water);
+        boolean submerged = original.call(self, water) || FluidContact.of(self)
+            .drowns();
         boolean needsNoAir = submerged && (canBreatheUnderwater() || isPotionActive(Potion.waterBreathing.id)
             || self instanceof EntityPlayer player && player.capabilities.disableDamage);
         int air = getAir();

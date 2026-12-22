@@ -68,3 +68,21 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Cavalo assombrado pelo ventilador, com armadura | A armadura cai no chão e uma cópia continua no cavalo-esqueleto | Só cai no chão | A cópia duplicaria o item |
 | Fogos soltos de lado por uma geringonça | O desenho do foguete deita na direção do voo, e ele estoura ao bater em algo | Voa igual, mas o desenho fica de frente para quem olha e ele só estoura no fim do tempo | São o desenho e o foguete do 1.7.10 |
 | Espada de papelão, golpe no meio da espera entre ataques | Empurra menos | Todo golpe sai inteiro | O 1.7.10 não tem espera entre ataques |
+| Fogueira, sino, atril, andaime, para-raios, corais e espeleotema | São do jogo | São do port, registrados como `create:`; o que se faz com eles é igual | Nem o 1.7.10 nem o Et Futurum os têm |
+| Textura desses blocos | Vem com o jogo | O Et Futurum baixa o jar da 1.21.1 da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, ficam sem textura | Não podem ir no nosso jar |
+| Alga seca | É do jogo | É a do mod All the Modium do pacote; sem esse mod, o port traz a sua. Um mundo que tinha a do port passa a usar a do mod | Evita duas algas no mesmo jogo |
+| Receitas da fogueira | Lista própria | As do Create, mais tudo o que o defumador assa, em 30 segundos | O 1.7.10 não tem fogueira; no jogo moderno as duas listas são iguais |
+| Origem do sino | Vilas e troca por 36 esmeraldas | Só a troca, com quatro em cada dez ferreiros | As vilas do 1.7.10 não têm sino |
+| Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |
+| Água dentro de blocos | É do jogo | Quem guarda é a NeoStates. Sem ela o port abre, mas nenhum bloco fica alagado | O 1.7.10 não tem isso |
+| Água que sai de um bloco alagado | A forma dos dois blocos vizinhos é somada para saber se tapa a passagem | Tapa só se um dos dois fecha a face sozinho | É como a NeoStates pergunta; só muda quando dois blocos parciais se completam |
+| Portal do outro lado dos trilhos | O jogo procura o portal a até 16 blocos no Nether e 128 no mundo normal | É o mesmo em que um jogador sairia no 1.7.10, que procura a até 128 blocos nos dois | Trem e jogador têm de sair no mesmo lugar |
+| Origem dos corais | Recifes do oceano quente | Pequenos grupos no fundo raso dos mares que não congelam, em cerca de um a cada 16 chunks | O 1.7.10 não tem o oceano quente, e o fertilizante de árvore precisa deles |
+| Duração e lista das poções | As do 1.21.1 | As do 1.7.10 e dos mods, com a duração que este mundo dá | Poção de item e poção de fluido têm de ser a mesma |
+| Receitas do misturador para poções | As do suporte da 1.21.1 | As que o suporte deste mundo aceita, inclusive de mods | Mesma regra do original, com outro suporte |
+| Garrafa de água arremessável | É um item próprio | É a poção arremessável comum, sem efeito | O 1.7.10 guarda as duas no mesmo item |
+| Placas | Dois lados | Um lado, com 15 letras por linha | É a placa do 1.7.10 |
+| Mel nas colmeias | De 0 a 5 | Só vazia ou cheia | É como o Et Futurum guarda |
+| Instrumentos do bloco musical | Os 16 e as cabeças | Os que o bloco musical deste mundo toca | O som vem do próprio bloco |
+| Nadar deitado nos fluidos | Existe | Quem cai no mel ou no chocolate nada em pé | O 1.7.10 não tem essa pose |
+| Ovo de tartaruga, âncora de renascimento, velas, pepino-do-mar, blocos e leques de coral | O Create os cita em listas de blocos | Não existem; nada do Create precisa deles para ser feito | Nem o 1.7.10 nem o Et Futurum os têm |

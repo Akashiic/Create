@@ -1,6 +1,8 @@
 package com.akashic.modern.ext;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -17,6 +19,8 @@ public interface FallingBlockExt {
     }
 
     default BlockState getBlockState() {
-        throw new AssertionError();
+        EntityFallingBlock self = (EntityFallingBlock) this;
+        Block block = self.func_145805_f();
+        return BlockState.of(block == null ? Blocks.air : block, self.field_145814_a);
     }
 }

@@ -10,6 +10,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MaterialLiquid;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -34,6 +35,9 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /** Bloco de um fluido do port. Para os outros mods ele é um {@link IFluidBlock}, como qualquer fluido do Forge. */
 public class ModernLiquidBlock extends ModernBlock implements LiquidBlock, IFluidBlock {
@@ -98,6 +102,14 @@ public class ModernLiquidBlock extends ModernBlock implements LiquidBlock, IFlui
     @Override
     public int getRenderType() {
         return liquidRenderId;
+    }
+
+    /** O bloco não tem modelo; quem pede o ícone dele, como as partículas, recebe a textura do fluido. */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(int side, int meta) {
+        Fluid fluid = fluid();
+        return side > 1 && fluid.getFlowingIcon() != null ? fluid.getFlowingIcon() : fluid.getStillIcon();
     }
 
     @Override

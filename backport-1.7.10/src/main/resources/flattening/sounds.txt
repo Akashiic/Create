@@ -51,6 +51,7 @@ entity.blaze.ambient mob.blaze.breathe
 entity.creeper.hurt mob.creeper.say
 entity.minecart.inside minecart.inside
 item.flintandsteel.use fire.ignite
+item.firecharge.use fire.ignite
 item.chorus_fruit.teleport mob.endermen.portal
 entity.fox.teleport mob.endermen.portal
 block.anvil.land random.anvil_land

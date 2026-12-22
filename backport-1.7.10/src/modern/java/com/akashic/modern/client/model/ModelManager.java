@@ -226,6 +226,7 @@ public final class ModelManager {
     public void beforeStitch(TextureStitchEvent.Pre event) {
         if (event.map.getTextureType() != 0) return;
         long start = System.nanoTime();
+        ModelIds.reload();
         unbaked = new HashMap<>();
         blockStates = new HashMap<>();
         Set<ModelResourceLocation> additional = new HashSet<>();
@@ -238,8 +239,7 @@ public final class ModelManager {
         for (Object o : Block.blockRegistry) {
             if (!(o instanceof ModernBlock block)) continue;
             ResourceLocation name = new ResourceLocation(Block.blockRegistry.getNameForObject(block));
-            JsonObject json = readJson(
-                new ResourceLocation(name.getResourceDomain(), "blockstates/" + name.getResourcePath() + ".json"));
+            JsonObject json = readOwnOrModern(name.getResourceDomain(), "blockstates/" + name.getResourcePath() + ".json");
             if (json == null) continue;
             BlockStateModel states = new BlockStateModel(json);
             blockStates.put(block, states);
@@ -326,10 +326,25 @@ public final class ModelManager {
 
     private static JsonObject readModel(String id) {
         ResourceLocation loc = new ResourceLocation(id);
-        if (loc.getResourceDomain()
-            .equals("minecraft"))
-            return readJson(new ResourceLocation("create", VANILLA_MODELS + loc.getResourcePath() + ".json"));
-        return readJson(new ResourceLocation(loc.getResourceDomain(), "models/" + loc.getResourcePath() + ".json"));
+        String file = loc.getResourcePath() + ".json";
+        if (!loc.getResourceDomain()
+            .equals("minecraft")) return readOwnOrModern(loc.getResourceDomain(), "models/" + file);
+        ResourceLocation ours = new ResourceLocation("create", VANILLA_MODELS + file);
+        return readJson(exists(ours) ? ours : new ResourceLocation(ModelIds.MODERN, "models/" + file));
+    }
+
+    /** Os blocos do jogo moderno que registramos por conta própria só têm arquivos no jar dele. */
+    private static JsonObject readOwnOrModern(String domain, String file) {
+        ResourceLocation own = new ResourceLocation(domain, file), modern = new ResourceLocation(ModelIds.MODERN, file);
+        return readJson(!exists(own) && exists(modern) ? modern : own);
+    }
+
+    private static boolean exists(ResourceLocation location) {
+        try (BufferedReader reader = open(location)) {
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private static JsonObject readJson(ResourceLocation location) {

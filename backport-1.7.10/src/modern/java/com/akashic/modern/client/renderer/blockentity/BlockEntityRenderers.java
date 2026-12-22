@@ -36,6 +36,9 @@ public final class BlockEntityRenderers extends TileEntitySpecialRenderer {
     private BlockEntityRenderers() {}
 
     public static void init() {
+        register(BlockEntityType.CAMPFIRE, context -> new CampfireRenderer());
+        register(BlockEntityType.BELL, context -> new BellRenderer());
+        register(BlockEntityType.LECTERN, context -> new LecternRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(ModernBlockEntity.class, new BlockEntityRenderers());
         ModernBlockEntity.renderDistance = be -> {
             BlockEntityRenderer<TileEntity> renderer = get(be);

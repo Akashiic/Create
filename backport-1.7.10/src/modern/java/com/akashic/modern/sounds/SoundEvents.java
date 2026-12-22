@@ -54,6 +54,7 @@ public final class SoundEvents {
     public static final SoundEvent FENCE_GATE_CLOSE = of("block.fence_gate.close");
     public static final SoundEvent FENCE_GATE_OPEN = of("block.fence_gate.open");
     public static final SoundEvent FIRE_EXTINGUISH = of("block.fire.extinguish");
+    public static final SoundEvent FIRECHARGE_USE = of("item.firecharge.use");
     public static final SoundEvent FLINTANDSTEEL_USE = of("item.flintandsteel.use");
     public static final SoundEvent FOX_TELEPORT = of("entity.fox.teleport");
     public static final SoundEvent FROG_TONGUE = of("entity.frog.tongue");

@@ -1,6 +1,12 @@
 package com.akashic.modern.client.model;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 
 /** Traduz nomes de modelos e texturas do jogo moderno para os do 1.7.10. */
 public final class ModelIds {
@@ -33,9 +39,17 @@ public final class ModelIds {
         Map.entry("piston_top", "piston_top_normal"),
         Map.entry("redstone_torch", "redstone_torch_on"),
         Map.entry("smooth_stone", "stone_slab_top"),
-        Map.entry("smooth_stone_slab_side", "stone_slab_side"),
-        Map.entry("campfire_fire", "fire_layer_0"),
-        Map.entry("soul_campfire_fire", "soul_fire_0"));
+        Map.entry("smooth_stone_slab_side", "stone_slab_side"));
+
+    /** As mais parecidas do 1.7.10, para quando o jar do jogo moderno não pôde ser baixado. */
+    private static final Map<String, String> SUBSTITUTES = Map
+        .of("campfire_fire", "fire_layer_0", "soul_campfire_fire", "soul_fire_0");
+
+    /** O que {@link #sprite} já respondeu, até a próxima recarga de recursos. */
+    private static final Map<String, String> SPRITES = new ConcurrentHashMap<>();
+
+    /** Domínio dos modelos e texturas do jogo moderno que o 1.7.10 não tem. */
+    public static final String MODERN = "modern";
 
     private ModelIds() {}
 
@@ -44,12 +58,37 @@ public final class ModelIds {
         return id.indexOf(':') < 0 ? "minecraft:" + id : id;
     }
 
-    /** Nome da textura no atlas de blocos do 1.7.10. */
+    /**
+     * Nome da textura no atlas de blocos do 1.7.10. Vale a do 1.7.10 ou a do Et Futurum, que os pacotes do jogador
+     * trocam; a do jogo moderno, no domínio {@link #MODERN}, entra quando nenhum dos dois a tem.
+     */
     public static String sprite(String texture) {
         String id = normalize(texture);
-        if (!id.startsWith("minecraft:")) return id;
-        String path = id.substring("minecraft:".length());
-        if (path.startsWith("block/")) path = path.substring("block/".length());
-        return VANILLA_TEXTURES.getOrDefault(path, path);
+        return id.startsWith("minecraft:") ? SPRITES.computeIfAbsent(id.substring("minecraft:".length()), ModelIds::find)
+            : id;
+    }
+
+    private static String find(String path) {
+        String name = path.startsWith("block/") ? path.substring("block/".length()) : path;
+        String old = VANILLA_TEXTURES.getOrDefault(name, name);
+        if (exists("minecraft", old)) return old;
+        if (exists(MODERN, path)) return MODERN + ":" + path;
+        return SUBSTITUTES.getOrDefault(name, old);
+    }
+
+    private static boolean exists(String domain, String sprite) {
+        try (InputStream in = Minecraft.getMinecraft()
+            .getResourceManager()
+            .getResource(new ResourceLocation(domain, "textures/blocks/" + sprite + ".png"))
+            .getInputStream()) {
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /** Chame quando os pacotes de recursos mudarem. */
+    static void reload() {
+        SPRITES.clear();
     }
 }

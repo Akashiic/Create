@@ -296,9 +296,4 @@ public interface PlayerExt extends LivingEntityExt {
             default -> false;
         };
     }
-
-    /** Soma um à estatística, se o 1.7.10 tiver uma igual. */
-    default void awardStat(StatBase stat) {
-        if (stat != null) ((EntityPlayer) this).addStat(stat, 1);
-    }
 }

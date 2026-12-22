@@ -83,3 +83,5 @@ cauldron minecraft:cauldron
 redstone minecraft:redstone
 redstone_wire minecraft:redstone
 flower_pot minecraft:flower_pot
+kelp allthemodiumlegacy:kelp
+dried_kelp allthemodiumlegacy:dried_kelp create:dried_kelp
