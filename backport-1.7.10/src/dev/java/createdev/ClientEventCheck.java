@@ -713,9 +713,32 @@ public class ClientEventCheck extends EventScript {
             });
             p[1] = probe(PlayerInteractEvent.RightClickItem.class, ev -> item[0].count(ev));
         });
+        List<Vec3> points = Collections.synchronizedList(new ArrayList<>());
+        boolean[] exact = new boolean[1];
+        Probe<?>[] at = new Probe<?>[1];
+        step(1, () -> {
+            exact[0] = true;
+            at[0] = probe(PlayerInteractEvent.EntityInteractSpecific.class, ev -> {
+                points.add(ev.getLocalPos());
+                ev.setCanceled(exact[0]);
+                ev.setCancellationResult(InteractionResult.SUCCESS);
+            });
+        });
+        click(RIGHT);
+        step(5, () -> {
+            same("ponto exato nos dois lados", 2, points.size());
+            Vec3 seen = points.get(0), told = points.get(points.size() - 1);
+            check("é o mesmo ponto, na frente da vaca", seen.distanceTo(told) < 1e-4 && seen.y > 0.2 && seen.z < -0.4);
+            same("e resolvido nele, o clique comum não vem", NONE, cow[0].toString());
+            check("e o braço balança no ponto exato", swung);
+            points.clear();
+            exact[0] = false;
+        });
         click(RIGHT);
         step(5, () -> {
             same("clique na vaca", BOTH, cow[0].toString());
+            same("e o ponto exato veio antes, nos dois lados", 2, points.size());
+            at[0].close();
             same("e o balde não é usado", NONE, item[0].toString());
             check("e o braço balança na vaca", swung);
             check("e a vaca não dá leite", mc.thePlayer.getHeldItem()
