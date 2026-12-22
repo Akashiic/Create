@@ -45,6 +45,11 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ItemScene());
+        // Precisa do NEI na pasta de mods.
+        if (Boolean.getBoolean("createdev.nei") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new NeiScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
