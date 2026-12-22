@@ -13,6 +13,7 @@ import com.akashic.modern.world.level.ColorResolver;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
+import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.material.WaterBridge;
 
 /** Métodos do jogo moderno acrescentados a {@link IBlockAccess}. */
@@ -28,7 +29,10 @@ public interface BlockGetterExt {
     }
 
     default FluidState getFluidState(BlockPos pos) {
-        return getBlockState(pos).getFluidState();
+        FluidState fluid = getBlockState(pos).getFluidState();
+        // A NeoStates também alaga blocos do próprio jogo, que não têm onde dizer isso no estado.
+        if (fluid.isEmpty() && WaterBridge.get().isWaterlogged((IBlockAccess) this, pos)) return Fluids.WATER.getSource(false);
+        return fluid;
     }
 
     default TileEntity getBlockEntity(BlockPos pos) {

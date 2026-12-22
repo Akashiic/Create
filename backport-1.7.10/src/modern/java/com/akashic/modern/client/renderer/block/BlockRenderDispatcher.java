@@ -3,19 +3,16 @@ package com.akashic.modern.client.renderer.block;
 import java.util.Random;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.akashic.modern.client.model.LegacyBlockCapture;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
-import com.akashic.modern.world.level.BlockView;
 import com.akashic.modern.world.level.block.RenderShape;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
@@ -56,6 +53,21 @@ public class BlockRenderDispatcher {
             overlay);
     }
 
+    /** Os vértices saem na posição dentro do pedaço de 16 blocos, como no jogo moderno. */
+    public void renderLiquid(BlockPos pos, IBlockAccess level, VertexConsumer consumer, BlockState state,
+        FluidState fluid) {
+        float x = pos.getX() & 15, y = pos.getY() & 15, z = pos.getZ() & 15;
+        LiquidBlockRenderer.render(
+            level,
+            pos,
+            fluid,
+            (vx, vy, vz, red, green, blue, alpha, u, v, light) -> consumer.addVertex(x + vx, y + vy, z + vz)
+                .setColor(red, green, blue, alpha)
+                .setUv(u, v)
+                .setLight(light)
+                .setNormal(0, 1, 0));
+    }
+
     public void renderBatched(BlockState state, BlockPos pos, IBlockAccess level, PoseStack poseStack,
         VertexConsumer consumer, boolean checkSides, Random random) {
         renderer.tesselateBlock(
@@ -86,50 +98,5 @@ public class BlockRenderDispatcher {
             new Random(),
             state.getSeed(pos),
             0);
-    }
-
-    /** Escreve o líquido como o 1.7.10 o desenha, com as posições contadas do canto da seção de 16 blocos. */
-    public void renderLiquid(BlockPos pos, IBlockAccess level, VertexConsumer consumer, BlockState state,
-        FluidState fluid) {
-        BlockState liquid = fluid.createLegacyBlock();
-        for (int[] raw : LegacyBlockCapture.get()
-            .capture(
-                liquid,
-                new LiquidsOnly(level),
-                pos,
-                liquid.getBlock()
-                    .getRenderBlockPass(),
-                false)) {
-            for (int i = 0; i < 4; i++) {
-                int at = i * LegacyBlockCapture.STRIDE, color = raw[at + LegacyBlockCapture.COLOR];
-                consumer
-                    .addVertex(
-                        Float.intBitsToFloat(raw[at]) + (pos.getX() & 15),
-                        Float.intBitsToFloat(raw[at + 1]) + (pos.getY() & 15),
-                        Float.intBitsToFloat(raw[at + 2]) + (pos.getZ() & 15))
-                    .setColor(color & 255, color >> 8 & 255, color >> 16 & 255, color >>> 24)
-                    .setUv(
-                        Float.intBitsToFloat(raw[at + LegacyBlockCapture.U]),
-                        Float.intBitsToFloat(raw[at + LegacyBlockCapture.V]))
-                    .setLight(raw[at + LegacyBlockCapture.LIGHT])
-                    .setNormal(0, 1, 0);
-            }
-        }
-    }
-
-    /** Mostra os blocos alagados como a água dentro deles, para a superfície continuar por eles. */
-    private record LiquidsOnly(IBlockAccess behind) implements BlockView {
-
-        @Override
-        public BlockState getBlockState(BlockPos pos) {
-            BlockState state = behind.getBlockState(pos);
-            FluidState fluid = state.getFluidState();
-            return fluid.isEmpty() ? state : fluid.createLegacyBlock();
-        }
-
-        @Override
-        public TileEntity getBlockEntity(BlockPos pos) {
-            return behind.getBlockEntity(pos);
-        }
     }
 }

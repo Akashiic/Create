@@ -87,3 +87,6 @@ com.google.common.base.Predicates = com.akashic.modern.util.Predicates
 net.minecraft.world.level.block.BushBlock = net.minecraft.block.BlockBush
 troca new EntityPotion\(level, x, y, z\) => new EntityPotion(level, x, y, z, stack)
 troca \bcanBeAffected\( => isPotionApplicable(
+
+# Portais. O 1.7.10 descarrega as dimensões vazias, e os trilhos precisam mexer nos dois lados.
+troca \.getLevel\((resourceKey|other\.getKey\(\)|(?:location|connectedTo)\.dimension)\) => .loadLevel(\1)

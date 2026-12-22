@@ -15,6 +15,12 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 @IFMLLoadingPlugin.Name("Create")
 public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
+    /** Se a NeoStates está na instalação. É perguntado antes de o jogo carregar, então não pode carregar classe dela. */
+    static boolean hasNeoStates() {
+        return ModernCore.class.getClassLoader()
+            .getResource("com/akashic/neostates/api/NeoStates.class") != null;
+    }
+
     @Override
     public String getMixinConfig() {
         return "mixins.create.early.json";
@@ -40,6 +46,8 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ItemMixin",
                 "ext.MinecartFurnaceMixin",
                 "ext.MinecartMixin",
+                "ext.FallingBlockMixin",
+                "ext.NetherPortalMixin",
                 "ext.PotionEntityMixin",
                 "ext.SignMixin",
                 "ext.DamageSourceMixin",
@@ -68,6 +76,12 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "WorldMixin",
                 "ExplosionMixin",
                 "WorldServerMixin",
+                "fluid.EntityMixin",
+                "fluid.LivingEntityMixin",
+                "fluid.SwimGoalMixin",
+                "fluid.ItemEntityMixin",
+                "fluid.FlowingLiquidMixin",
+                "fluid.LiquidMixin",
                 "event.ChunkMixin",
                 "event.LevelMixin",
                 "event.EntityMixin",
@@ -104,7 +118,9 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "entity.RailUsersMixin",
                 "entity.RailMixin",
                 "entity.MinecartMixin",
-                "entity.PistonMixin"));
+                "entity.PistonMixin",
+                "neostates.WaterBucketsMixin",
+                "neostates.WaterTicksMixin"));
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(
                 List.of(

@@ -20,7 +20,6 @@ public interface LegacyBlockCapture {
     int U = 3;
     int V = 4;
     int COLOR = 5;
-    int LIGHT = 7;
 
     /**
      * @param pass     0 para as partes opacas, 1 para as translúcidas

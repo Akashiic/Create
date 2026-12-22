@@ -409,6 +409,11 @@ public interface EntityExt extends IAttachmentHolder {
         return false;
     }
 
+    /** Faz esperar antes de atravessar um portal, como quem acabou de sair de um. */
+    default void setPortalCooldown() {
+        entity().timeUntilPortal = entity().getPortalCooldown();
+    }
+
     default boolean isCrouching() {
         return entity().isSneaking();
     }

@@ -30,6 +30,7 @@ import com.akashic.modern.world.item.ModernBucketItem;
 import com.akashic.modern.world.level.block.DispenserBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.tterrag.registrate.AbstractRegistrate;
@@ -50,9 +51,8 @@ public final class ProvaFluidos {
     }
 
     private static final Registrate REGISTRATE = new Registrate();
-    private static final ResourceLocation WATER_STILL = new ResourceLocation("minecraft", "block/water_still");
 
-    static final FluidEntry<BaseFlowingFluid.Flowing> MEL = REGISTRATE.fluid("mel", WATER_STILL, WATER_STILL)
+    static final FluidEntry<BaseFlowingFluid.Flowing> MEL = REGISTRATE.fluid("mel", textura("still"), textura("flow"))
         .properties(
             p -> p.viscosity(2000)
                 .density(1400))
@@ -67,6 +67,10 @@ public final class ProvaFluidos {
         .build()
         .register();
 
+    private static ResourceLocation textura(String kind) {
+        return new ResourceLocation("create", "fluid/honey_" + kind);
+    }
+
     private static final int Y = 200;
     /** Tempo de sobra para o fluido chegar até onde vai. */
     private static final int WAIT = 100;
@@ -74,6 +78,8 @@ public final class ProvaFluidos {
     private final WorldServer world = MinecraftServer.getServer().worldServers[0];
     // Longe do começo do mundo, onde a EventCheck põe e tira blocos.
     private final BlockPos center = new BlockPos(world.getSpawnPoint().posX + 64, Y, world.getSpawnPoint().posZ);
+    private final ProvaAgua agua = new ProvaAgua();
+    private final ProvaNado nado = new ProvaNado();
     private int ticks;
 
     static void registrar() {
@@ -89,6 +95,9 @@ public final class ProvaFluidos {
         if (ticks == 1) {
             ProvaVizinhos.rodar();
             ProvaAusentes.rodar();
+            agua.comecar();
+            ProvaNado.registrar();
+            nado.comecar();
             recarregado();
             baldeNoItem();
             montar();
@@ -101,10 +110,19 @@ public final class ProvaFluidos {
             escoamento();
             parado();
             Prova.resumo("fluidos");
+            agua.terminar();
+            nado.terminar();
+            new ProvaPortal().comecar();
+            Prova.resumo("portais");
         }
     }
 
-    private static ModernBucketItem balde() {
+    static BlockState fonte() {
+        return FluidState.source(MEL.get())
+            .createLegacyBlock();
+    }
+
+    static ModernBucketItem balde() {
         return (ModernBucketItem) MEL.get()
             .getBucket();
     }

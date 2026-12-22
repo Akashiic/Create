@@ -11,6 +11,7 @@ import com.akashic.modern.client.assets.ModernSounds;
 import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.compat.BackhandHands;
 import com.akashic.modern.compat.nei.NeiTooltips;
+import com.akashic.modern.compat.neostates.NeoStatesWater;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.internal.CommonModLoader;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
@@ -86,6 +87,7 @@ public class ModernMod {
         MenuNetwork.init();
         LegacyBuckets.install();
         CopperTools.install();
+        if (ModernCore.hasNeoStates()) NeoStatesWater.install();
         LayerNetwork.init();
         if (Loader.isModLoaded("backhand")) Hands.install(new BackhandHands());
         AbsentBlocks.register();

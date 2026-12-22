@@ -101,6 +101,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new CenaAusentes());
+        if (Boolean.getBoolean("createdev.agua") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new CenaAgua());
     }
 
     @Mod.EventHandler
