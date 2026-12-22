@@ -72,9 +72,10 @@ public class NbtOps implements DynamicOps<NBTBase> {
         };
     }
 
+    /** A DataFixerUpper que o GTNHLib traz não tem uma resposta padrão para este. */
     @Override
     public DataResult<Boolean> getBooleanValue(NBTBase tag) {
-        return getNumberValue(tag).map(number -> number.byteValue() != 0);
+        return getNumberValue(tag).map(n -> n.byteValue() != 0);
     }
 
     @Override

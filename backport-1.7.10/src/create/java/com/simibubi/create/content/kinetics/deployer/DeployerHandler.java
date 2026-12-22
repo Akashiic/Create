@@ -30,7 +30,7 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.akashic.modern.server.level.ServerPlayerGameMode;
+import net.minecraft.server.management.ItemInWorldManager;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
@@ -374,7 +374,7 @@ public class DeployerHandler {
 		player.stopUsingItem();
 	}
 
-	public static boolean tryHarvestBlock(EntityPlayerMP player, ServerPlayerGameMode interactionManager, BlockPos pos) {
+	public static boolean tryHarvestBlock(EntityPlayerMP player, ItemInWorldManager interactionManager, BlockPos pos) {
 		// <> PlayerInteractionManager#tryHarvestBlock
 
 		WorldServer world = player.serverLevel();
