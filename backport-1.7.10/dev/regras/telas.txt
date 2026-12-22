@@ -68,3 +68,7 @@ troca \.thePlayer\.connection\.sendCommand\(command\.substring\(1\)\) => .thePla
 troca \bResourceLocation\.isAllowedInResourceLocation\( => StringUtil.isAllowedInResourceLocation(
 importa StringUtil = com.akashic.modern.util.StringUtil
 troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) => Locale.forLanguageTag(Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode().replace('_', '-'))
+
+# A DataFixerUpper que o GTNHLib carrega é mais nova e não tem mais este método.
+troca (?<![A-Za-z])Codec\.unit\(([^()]*)\) => MapCodec.unit(\1).codec()
+importa MapCodec = com.mojang.serialization.MapCodec
