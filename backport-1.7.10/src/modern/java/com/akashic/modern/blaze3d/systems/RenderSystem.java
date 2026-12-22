@@ -102,6 +102,11 @@ public final class RenderSystem {
         LIGHTS[1].set(second);
     }
 
+    /** O nome antigo de {@link #setShaderLights}, que o Ponder ainda usa. */
+    public static void setupLevelDiffuseLighting(Vector3f first, Vector3f second) {
+        setShaderLights(first, second);
+    }
+
     public static void setupLevelLights() {
         setShaderLights(LEVEL_LIGHTS[0], LEVEL_LIGHTS[1]);
     }

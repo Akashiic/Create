@@ -33,6 +33,8 @@ troca \(\(GuiAccessor\) (mc|Minecraft\.getMinecraft\(\))\.gui\(\)\)\.create\$get
 troca \(\(GuiAccessor\) this\)\.create\$renderTextureOverlay\( => renderTextureOverlay(
 
 # As teclas do jogo.
+troca \bbindings\.key(Drop|Left|Right|Inventory)\b => bindings.keyBind\1
+troca \bbindings\.keyDown\b => bindings.keyBindBack
 troca \bgameSettings\.keyUp\b => gameSettings.keyBindForward
 troca \bgameSettings\.keyDown\b => gameSettings.keyBindBack
 troca \bgameSettings\.keyShift\b => gameSettings.keyBindSneak
@@ -72,3 +74,22 @@ troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) =
 # A DataFixerUpper que o GTNHLib carrega é mais nova e não tem mais este método.
 troca (?<![A-Za-z])Codec\.unit\(([^()]*)\) => MapCodec.unit(\1).codec()
 importa MapCodec = com.mojang.serialization.MapCodec
+
+# Títulos no meio da tela
+troca \bplayer\.connection\.send\(new ClientboundSetTitlesAnimationPacket\( => ScreenTitles.send(player, new ScreenTitles.Times(
+troca \bplayer\.connection\.send\(new ClientboundSet(Title|Subtitle)TextPacket\( => ScreenTitles.send(player, new ScreenTitles.\1(
+remove net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket
+remove net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket
+remove net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket
+importa ScreenTitles = com.akashic.modern.world.ScreenTitles
+
+# Trechos das telas que a conversão geral não alcança
+troca \bcom\.mojang\.math\.Axis\b => com.akashic.modern.math.Axis
+troca \binstance\.screen\b => instance.currentScreen
+troca \bstatic IInventory create\(int pContainerId\b => static net.minecraft.inventory.Container create(int pContainerId
+troca \bItemAttribute\.saveStatic\(itemAttribute, [\w.()]+?\.registryAccess\(\)\) => ItemAttribute.saveStatic(itemAttribute)
+troca \bSchedule\.fromTag\(menu\.player\.registryAccess\(\), tag\) => Schedule.fromTag(tag)
+troca \bentry\.clone\(minecraft\.theWorld\.registryAccess\(\)\) => entry.clone()
+troca = mutableint\.getAndIncrement\(\); => = mutableint.intValue(); mutableint.increment();
+troca \bClientPacketListener handler = minecraft\.thePlayer\.connection; => net.minecraft.client.network.NetHandlerPlayClient handler = minecraft.thePlayer.sendQueue;
+troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList

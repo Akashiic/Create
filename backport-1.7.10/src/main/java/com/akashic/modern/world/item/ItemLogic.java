@@ -198,5 +198,10 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
 
     // Mundo em que a dica está sendo montada
 
-    record TooltipContext(World level) {}
+    record TooltipContext(World level) {
+
+        public static TooltipContext of(World level) {
+            return new TooltipContext(level);
+        }
+    }
 }

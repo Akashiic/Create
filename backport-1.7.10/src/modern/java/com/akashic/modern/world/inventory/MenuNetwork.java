@@ -18,6 +18,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.ComponentSerialization;
 import com.akashic.modern.world.MenuProvider;
 import com.akashic.modern.world.PlayerActions;
+import com.akashic.modern.world.ScreenTitles;
 import com.akashic.modern.world.CommandPermissions;
 
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -45,6 +46,7 @@ public final class MenuNetwork implements PlayerActions {
         CHANNEL.registerMessage(ActionBarHandler.class, ActionBar.class, 1, Side.CLIENT);
         PlayerActions.install(new MenuNetwork());
         CommandPermissions.init();
+        ScreenTitles.init();
     }
 
     @Override

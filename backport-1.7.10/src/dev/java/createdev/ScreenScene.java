@@ -40,6 +40,7 @@ import com.akashic.modern.neoforge.client.gui.VanillaGuiLayers;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.Style;
+import com.akashic.modern.world.ScreenTitles;
 import com.akashic.modern.world.SimpleMenuProvider;
 import com.akashic.modern.world.inventory.ChestMenu;
 import com.akashic.modern.world.inventory.DispenserMenu;
@@ -170,7 +171,14 @@ public class ScreenScene {
             System.out.println("CREATEDEV nível de comandos 2: " + mc.thePlayer.hasPermissions(2));
             System.out.println("CREATEDEV menu do servidor depois de fechar: " + server().openContainer);
         }
-        if (tick == 160) FMLCommonHandler.instance()
+        if (tick == 156) {
+            ScreenTitles.send(server(), new ScreenTitles.Times(5, 40, 5));
+            ScreenTitles.send(server(), new ScreenTitles.Subtitle(Component.literal("Subtítulo menor").withStyle(EnumChatFormatting.GRAY)));
+            ScreenTitles.send(server(), new ScreenTitles.Title(Component.literal("Título grande")));
+        }
+        if (tick == 175) shot("titulo");
+        if (tick == 215) shot("titulo-sumiu");
+        if (tick == 220) FMLCommonHandler.instance()
             .exitJava(0, false);
     }
 
