@@ -16,6 +16,7 @@ import argparse
 import collections
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -33,7 +34,9 @@ def compile_all():
     if not ECJ.exists():
         ECJ.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(URL, ECJ)
-    OUT.mkdir(parents=True, exist_ok=True)
+    # Sem isto sobrariam classes de arquivos que não existem mais.
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir(parents=True)
     cp = (ROOT / 'build/create-classpath.txt').read_text()
     run = subprocess.run(
         ['java', '-Xmx3g', '-jar', str(ECJ), '--release', '21', '-encoding', 'UTF-8', '-proc:none', '-proceedOnError',

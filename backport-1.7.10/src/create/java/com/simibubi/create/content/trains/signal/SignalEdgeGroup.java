@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 
 import com.akashic.modern.util.MutableInt;
 
-import com.google.common.base.Predicates;
+import com.akashic.modern.util.Predicates;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.entity.Train;
 

@@ -36,6 +36,7 @@ import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.block.state.properties.RailShape;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.level.block.BlockLogic;
 public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 
 	public static final EnumProperty<RailShape> SHAPE = BlockStateProperties.RAIL_SHAPE_STRAIGHT;
@@ -113,8 +114,8 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 	}
 
 	private static boolean isStableWith(BlockState testState, IBlockAccess world, BlockPos pos) {
-		return canSupportRigidBlock(world, pos.below()) && (!testState.getValue(SHAPE)
-			.isAscending() || canSupportRigidBlock(world, pos.relative(getPointingTowards(testState))));
+		return BlockLogic.canSupportRigidBlock(world, pos.below()) && (!testState.getValue(SHAPE)
+			.isAscending() || BlockLogic.canSupportRigidBlock(world, pos.relative(getPointingTowards(testState))));
 	}
 
 	@Override

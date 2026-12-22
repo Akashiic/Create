@@ -17,6 +17,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 
+import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.neoforge.common.EffectCure;
 import com.akashic.modern.neoforge.common.EffectCures;
@@ -346,5 +347,9 @@ public interface LivingEntityExt extends EntityExt {
     /** @return o que fica na mão depois de comer */
     default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
         return Eating.eat(living(), level, stack, food);
+    }
+
+    default boolean canDrownInFluidType(FluidType type) {
+        return !living().canBreatheUnderwater() && type.canDrownIn(living());
     }
 }

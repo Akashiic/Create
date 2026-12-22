@@ -12,7 +12,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.EnchantingTableBlock;
-import com.akashic.modern.world.level.block.entity.EnchantingTableBlockEntity;
+import net.minecraft.tileentity.TileEntityEnchantmentTable;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class EnchantPowerDisplaySource extends NumericSingleLineDisplaySource {
@@ -22,7 +22,7 @@ public class EnchantPowerDisplaySource extends NumericSingleLineDisplaySource {
 
 	@Override
 	protected MutableComponent provideLine(DisplayLinkContext context, DisplayTargetStats stats) {
-		if (!(context.getSourceBlockEntity() instanceof EnchantingTableBlockEntity))
+		if (!(context.getSourceBlockEntity() instanceof TileEntityEnchantmentTable))
 			return ZERO.copy();
 
 		BlockPos pos = context.getSourcePos();

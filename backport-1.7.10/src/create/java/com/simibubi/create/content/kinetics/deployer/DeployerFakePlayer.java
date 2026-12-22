@@ -95,7 +95,7 @@ public class DeployerFakePlayer extends FakePlayer {
 	}
 
 	@Override
-	public boolean canBeAffected(PotionEffect pEffectInstance) {
+	public boolean isPotionApplicable(PotionEffect pEffectInstance) {
 		return false;
 	}
 

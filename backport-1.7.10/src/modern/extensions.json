@@ -40,7 +40,9 @@
   "net.minecraft.client.renderer.entity.RendererLivingEntity": "com.akashic.modern.ext.LivingRenderExt",
   "net.minecraft.client.renderer.ItemRenderer": "com.akashic.modern.ext.HandRendererExt",
   "net.minecraft.dispenser.BehaviorProjectileDispense": "com.akashic.modern.ext.ProjectileDispenseExt",
+  "net.minecraft.tileentity.TileEntitySign": "com.akashic.modern.ext.SignExt",
   "net.minecraft.client.multiplayer.PlayerControllerMP": "com.akashic.modern.ext.GameModeExt",
   "net.minecraft.network.NetHandlerPlayServer": "com.akashic.modern.ext.ServerConnectionExt",
-  "net.minecraft.client.renderer.texture.TextureManager": "com.akashic.modern.ext.TextureManagerExt"
+  "net.minecraft.client.renderer.texture.TextureManager": "com.akashic.modern.ext.TextureManagerExt",
+  "net.minecraft.entity.projectile.EntityPotion": "com.akashic.modern.ext.PotionEntityExt"
 }

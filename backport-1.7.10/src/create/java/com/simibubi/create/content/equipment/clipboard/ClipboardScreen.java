@@ -357,7 +357,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 
 	private void sendIfEditingBlock() {
 		NetHandlerPlayClient handler = minecraft.thePlayer.connection;
-		if (handler.getOnlinePlayers()
+		if (handler.playerInfoList
 			.size() > 1 && targetedBlock != null)
 			send();
 	}
@@ -717,7 +717,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		MutableBoolean mutableboolean = new MutableBoolean();
 		StringSplitter stringsplitter = font.getSplitter();
 		stringsplitter.splitLines(s, 150, Style.EMPTY, true, (p_98132_, p_98133_, p_98134_) -> {
-			int k3 = mutableint.getAndIncrement();
+			int k3 = mutableint.intValue(); mutableint.increment();
 			String s2 = s.substring(p_98133_, p_98134_);
 			mutableboolean.setValue(s2.endsWith("\n"));
 			String s3 = StringUtils.stripEnd(s2, " \n");
