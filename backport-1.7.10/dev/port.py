@@ -272,6 +272,15 @@ CODE = [
 ]
 
 
+# Cada frente de trabalho acrescenta os seus nomes em dev/regras/<frente>.txt ("nome moderno = nome do 1.7.10", com
+# pacote), para que duas frentes não mexam nas mesmas linhas deste arquivo.
+for rules in sorted((pathlib.Path(__file__).resolve().parent / 'regras').glob('*.txt')):
+    for line in rules.read_text().splitlines():
+        if line.strip() and not line.startswith('#'):
+            modern, legacy = (part.strip() for part in line.split('=', 1))
+            CLASSES[modern] = legacy
+
+
 def shim(fqn):
     """Nome da classe na camada moderna e se ela já foi escrita."""
     for prefix, sub in SHIMS:

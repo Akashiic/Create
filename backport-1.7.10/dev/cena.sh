@@ -1,8 +1,24 @@
 #!/bin/bash
-# uso: scene.sh <timeout_s> [props JVM...]  copia os jars, roda a cena e mostra o resumo
-T=$1; shift
-G=/home/user/work/client/game; L=/home/user/Create/backport-1.7.10/build/libs
-rm -f $G/mods/create-*.jar $G/*.png
-cp $L/create-1.7.10-6.0.11-1.7.10-alpha.1.jar $L/create-dev-6.0.11-1.7.10-alpha.1.jar $G/mods/
-/home/user/work/client/run.sh $T -Dcreatedev.scene=true -Dcreate.officialJar=/home/user/work/createjar/create-1.21.1-6.0.10.jar "$@"
-ls $G/*.png $G/crash-reports 2>/dev/null
+# Monta uma cena no cliente de teste, fotografa e mostra o que deu errado. Rode antes: ./gradlew assemble reobfDevJar
+# Uso: dev/cena.sh [-Dcreatedev.blocks=shaft,cogwheel...] [outras opções da JVM]
+# Fotos: $CREATE_DEV/cliente/game/screenshots; registro: $CREATE_DEV/cliente/run.log
+. "$(dirname "$0")/comum.sh"
+exigir_ambiente
+C=$DEV/cliente
+copiar_mod "$C/game/mods"
+rm -f "$C"/game/screenshots/*.png "$C/run.log"
+"$RAIZ/dev/cliente.sh" 110 -Dcreatedev.scene=true "$@" > "$C/cena.out" 2>&1 &
+for _ in $(seq 110); do
+    sleep 1
+    grep -q '^rc' "$C/cena.out" && break
+    if grep -qaE 'Game crashed|requires mods|ReportedException' "$C/run.log" 2>/dev/null; then
+        sleep 4
+        pkill -f -- "-Dcreatedev.scene=true"
+        break
+    fi
+done
+wait
+cat "$C/cena.out"
+ls "$C"/game/screenshots/*.png 2>/dev/null
+grep -anE 'FATAL|Exception|Caused by|CREATEDEV|\[Create\]|InvalidInj|at .*com\.(akashic|simibubi)' "$C/run.log" |
+    grep -v 'Arquivo não encontrado' | cut -c1-240 | head -"${N:-40}"
