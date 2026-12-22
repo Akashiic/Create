@@ -113,8 +113,8 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	}
 
 	@Override
-	public AABB getRenderBoundingBox() {
-		AABB bb = super.getRenderBoundingBox().expandTowards(0, 1, 0);
+	public AABB getRenderBounds() {
+		AABB bb = super.getRenderBounds().expandTowards(0, 1, 0);
 		if (target != null)
 			bb = bb.minmax(new AABB(BlockPos.containing(target.getExactTargetLocation(this, level, worldPosition))))
 				.inflate(0.5);
@@ -409,8 +409,8 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

@@ -17,13 +17,15 @@ import com.akashic.modern.resources.ResourceKey;
  * Registro que existe só no port. Os números seguem a ordem de registro, que é a mesma no cliente e no servidor; em
  * disco grave sempre o nome.
  */
-public class MappedRegistry<T> implements Registry<T> {
+public class MappedRegistry<T> implements WritableRegistry<T> {
 
     private final ResourceKey<? extends Registry<T>> key;
     private final Map<ResourceLocation, T> byName = new LinkedHashMap<>();
     private final Map<T, ResourceLocation> names = new IdentityHashMap<>();
     private final Map<T, Integer> ids = new IdentityHashMap<>();
     private final List<T> values = new ArrayList<>();
+    private final Aliases aliases = new Aliases();
+    private final Map<T, Holder.Reference<T>> intrusive = new IdentityHashMap<>();
 
     public MappedRegistry(ResourceKey<? extends Registry<T>> key) {
         this.key = key;
@@ -41,6 +43,22 @@ public class MappedRegistry<T> implements Registry<T> {
         names.put(value, name);
         ids.put(value, values.size());
         values.add(value);
+        Holder.Reference<T> holder = intrusive.get(value);
+        if (holder != null) holder.bindKey(ResourceKey.create(key, name));
+    }
+
+    @Override
+    public synchronized Holder.Reference<T> createIntrusiveHolder(T value) {
+        return intrusive.computeIfAbsent(value, v -> new Holder.Reference<>(null, v));
+    }
+
+    @Override
+    public void addAlias(ResourceLocation from, ResourceLocation to) {
+        aliases.add(from, to);
+    }
+
+    private ResourceLocation resolve(ResourceLocation name) {
+        return aliases.resolve(name, byName::containsKey);
     }
 
     @Override
@@ -50,12 +68,12 @@ public class MappedRegistry<T> implements Registry<T> {
 
     @Override
     public T get(ResourceLocation name) {
-        return byName.get(name);
+        return byName.get(resolve(name));
     }
 
     @Override
     public boolean containsKey(ResourceLocation name) {
-        return byName.containsKey(name);
+        return byName.containsKey(resolve(name));
     }
 
     @Override

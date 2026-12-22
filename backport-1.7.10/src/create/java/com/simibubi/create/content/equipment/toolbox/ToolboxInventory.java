@@ -158,7 +158,7 @@ public class ToolboxInventory extends ItemStackHandler {
 	}
 
 	@Override
-	public NBTTagCompound serializeNBT(HolderLookup.Provider registries) {
+	public NBTTagCompound serializeNBT() {
 		NBTTagCompound compound = super.serializeNBT();
 		compound.put("Compartments", NBTHelper.writeItemList(filters));
 		return compound;

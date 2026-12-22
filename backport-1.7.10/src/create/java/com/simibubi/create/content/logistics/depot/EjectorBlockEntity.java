@@ -606,7 +606,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public AABB getRenderBoundingBox() {
+	public AABB getRenderBounds() {
 		return AABB.INFINITE;
 	}
 

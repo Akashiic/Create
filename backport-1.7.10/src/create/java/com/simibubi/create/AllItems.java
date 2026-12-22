@@ -73,7 +73,7 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.tags.ItemTags;
 import com.akashic.modern.tags.TagKey;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ArmorItem;
@@ -87,6 +87,7 @@ import com.akashic.modern.world.item.component.Unbreakable;
 
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.neoforge.common.Tags.Items;
+import com.akashic.modern.world.effect.MobEffectInstances;
 import com.akashic.modern.world.item.ModernItem;
 
 public class AllItems {
@@ -172,7 +173,7 @@ public class AllItems {
 				.nutrition(1)
 				.saturationModifier(.6F)
 				.alwaysEdible()
-				.effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 3 * 60 * 20, 0, false, false, false), 1F)
+				.effect(() -> MobEffectInstances.of(MobEffects.DIG_SPEED, 3 * 60 * 20, 0, false, false, false), 1F)
 				.build()
 			)
 		)

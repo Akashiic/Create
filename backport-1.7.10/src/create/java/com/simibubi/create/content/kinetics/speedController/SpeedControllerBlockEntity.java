@@ -144,8 +144,8 @@ public class SpeedControllerBlockEntity extends KineticBlockEntity {
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

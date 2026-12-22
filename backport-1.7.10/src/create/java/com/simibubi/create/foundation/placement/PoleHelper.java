@@ -11,7 +11,7 @@ import net.createmod.catnip.placement.IPlacementHelper;
 import net.createmod.catnip.placement.PlacementOffset;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import com.akashic.modern.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
@@ -60,7 +60,7 @@ public abstract class PoleHelper<T extends Comparable<T>> implements IPlacementH
 		for (Direction dir : directions) {
 			int range = AllConfigs.server().equipment.placementAssistRange.get();
 			if (player != null) {
-				AttributeInstance reach = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+				IAttributeInstance reach = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
 				if (reach != null && reach.hasModifier(ExtendoGripItem.singleRangeAttributeModifier.id()))
 					range += 4;
 			}

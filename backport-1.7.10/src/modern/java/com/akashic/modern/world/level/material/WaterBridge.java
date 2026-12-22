@@ -23,6 +23,9 @@ public interface WaterBridge {
 
     void setWaterlogged(World level, BlockPos pos, boolean waterlogged);
 
+    /** Agenda o escoamento da água guardada em {@code pos}. Não faz nada se não houver água ali. */
+    default void scheduleTick(World level, BlockPos pos, int delay) {}
+
     static WaterBridge get() {
         return Holder.instance;
     }

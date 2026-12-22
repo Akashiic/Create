@@ -536,11 +536,11 @@ public class ChuteBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 	}
 
 	@Override
-	public void invalidate() {
+	public void onInvalidated() {
 		if (itemHandler != null)
 			invalidateCapabilities();
 		capCaches.clear();
-		super.invalidate();
+		super.onInvalidated();
 	}
 
 	@Override

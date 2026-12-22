@@ -9,12 +9,15 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
 import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.server.level.PlayerTeleporter;
+import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.MenuProvider;
 import com.akashic.modern.world.PlayerActions;
@@ -192,5 +195,24 @@ public interface PlayerExt extends LivingEntityExt {
         for (ItemStack stack : player().inventory.mainInventory) if (stack != null && w.getAllSupportedProjectiles()
             .test(stack)) return stack;
         return isCreative() ? new ItemStack(net.minecraft.init.Items.arrow) : ItemStacks.EMPTY;
+    }
+
+    /** Só no servidor. Muda de mundo se for preciso. */
+    default void moveAndSync(WorldServer level, double x, double y, double z, float yaw, float pitch) {
+        PlayerTeleporter.teleport((EntityPlayerMP) player(), level, x, y, z, yaw, pitch);
+    }
+
+    /** Só no servidor. */
+    default ServerPlayerGameMode gameMode() {
+        return new ServerPlayerGameMode((EntityPlayerMP) player());
+    }
+
+    /** O método do 1.7.10 que muda isto só existe no cliente, então a mudança passa pelos dados salvos. */
+    default void setFlyingSpeed(float speed) {
+        NBTTagCompound tag = new NBTTagCompound();
+        player().capabilities.writeCapabilitiesToNBT(tag);
+        tag.getCompoundTag("abilities")
+            .setFloat("flySpeed", speed);
+        player().capabilities.readCapabilitiesFromNBT(tag);
     }
 }

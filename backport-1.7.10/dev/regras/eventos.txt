@@ -1,0 +1,8 @@
+# Frente 1: eventos, capabilities, configuração e rede.
+
+# Classes do NeoForge escritas com o nome completo no meio do código.
+troca \bnet\.neoforged\.neoforge\.(?=[a-z]) => com.akashic.modern.neoforge.
+troca \bnet\.neoforged\.(?=(?:api|bus|fml|neoforgespi)\.) => com.akashic.modern.neoforged.
+
+# O conversor tira o argumento dos registros da assinatura deste método, mas não desta chamada.
+troca \bsuper\.deserializeNBT\(provider, nbt\) => super.deserializeNBT(nbt)

@@ -10,6 +10,7 @@ import java.util.Random;
 import java.util.Set;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockSkull;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.EntityList;
@@ -275,7 +276,7 @@ public class StructureTemplate {
             placed.add(info);
             if (info.nbt != null) {
                 TileEntity be = level.getBlockEntity(pos);
-                if (be != null) be.loadWithComponents(info.nbt);
+                if (be != null) be.loadWithComponents(turnSkull(state, info.nbt, settings));
             }
             if (fluid.isEmpty()) continue;
             if (state.getFluidState()
@@ -305,6 +306,19 @@ public class StructureTemplate {
         }
         if (hasEntities) addEntitiesToWorld(level, offset, settings);
         return true;
+    }
+
+    /** O crânio de chão guarda para onde olha no bloco de entidade, e não no bloco como no jogo moderno. */
+    private static NBTTagCompound turnSkull(BlockState state, NBTTagCompound nbt, StructurePlaceSettings settings) {
+        if (!(state.getBlock() instanceof BlockSkull) || !nbt.hasKey("Rot")) return nbt;
+        NBTTagCompound turned = (NBTTagCompound) nbt.copy();
+        int mirrored = settings.getMirror()
+            .mirror(nbt.getByte("Rot") & 15, 16);
+        turned.setByte(
+            "Rot",
+            (byte) settings.getRotation()
+                .rotate(mirrored, 16));
+        return turned;
     }
 
     private static void flood(World level, BlockPos pos, FluidState fluid) {

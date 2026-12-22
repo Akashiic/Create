@@ -86,25 +86,38 @@ public final class EventBus implements IEventBus {
         }
         int found = 0;
         for (Method method : owner.getDeclaredMethods()) {
-            SubscribeEvent annotation = method.getAnnotation(SubscribeEvent.class);
-            if (annotation == null) continue;
+            if (!method.isAnnotationPresent(SubscribeEvent.class)) continue;
             if (Modifier.isStatic(method.getModifiers()) != isStatic) throw new IllegalArgumentException(
                 "@SubscribeEvent " + method + (isStatic ? " tem de ser estático, porque register() recebeu a classe"
                     : " não pode ser estático, porque register() recebeu um objeto"));
-            Class<?>[] parameters = method.getParameterTypes();
-            if (parameters.length != 1 || !Event.class.isAssignableFrom(parameters[0]))
-                throw new IllegalArgumentException("@SubscribeEvent " + method + " tem de receber um evento, e só ele");
-            add(
-                parameters[0],
-                annotation.priority(),
-                new Listener(
-                    target,
-                    bind(isStatic ? null : target, method),
-                    annotation.receiveCanceled(),
-                    method.toString()));
+            add(target, isStatic ? null : target, method);
             found++;
         }
         if (found == 0) throw new IllegalArgumentException(owner + " não tem métodos com @SubscribeEvent");
+    }
+
+    /** Inscreve um só método estático, para classes que têm métodos dos dois barramentos. */
+    public void registerMethod(Method method) {
+        if (!Modifier.isStatic(method.getModifiers()))
+            throw new IllegalArgumentException("@SubscribeEvent " + method + " tem de ser estático");
+        add(method.getDeclaringClass(), null, method);
+    }
+
+    private void add(Object owner, Object instance, Method method) {
+        SubscribeEvent annotation = method.getAnnotation(SubscribeEvent.class);
+        Class<?> type = eventType(method);
+        add(
+            type,
+            annotation.priority(),
+            new Listener(owner, bind(instance, method), annotation.receiveCanceled(), method.toString()));
+    }
+
+    /** Evento que um método com {@link SubscribeEvent} recebe. */
+    public static Class<?> eventType(Method method) {
+        Class<?>[] parameters = method.getParameterTypes();
+        if (parameters.length != 1 || !Event.class.isAssignableFrom(parameters[0]))
+            throw new IllegalArgumentException("@SubscribeEvent " + method + " tem de receber um evento, e só ele");
+        return parameters[0];
     }
 
     @Override

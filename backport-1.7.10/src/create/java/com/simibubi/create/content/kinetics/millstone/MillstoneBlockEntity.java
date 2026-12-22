@@ -130,8 +130,8 @@ public class MillstoneBlockEntity extends KineticBlockEntity implements Clearabl
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		invalidateCapabilities();
 	}
 

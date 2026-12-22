@@ -33,6 +33,7 @@ import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.alchemy.PotionItems;
 
 public class PotionMixingRecipes {
 
@@ -119,7 +120,7 @@ public class PotionMixingRecipes {
 		for (IBrewingRecipe recipe : potionBrewing.getRecipes()) {
 			if (recipe instanceof BrewingRecipe recipeImpl) {
 				ItemStack output = recipeImpl.getOutput();
-				if (!SUPPORTED_CONTAINERS.contains(output.getItem())) {
+				if (!SUPPORTED_CONTAINERS.contains(PotionItems.kind(output))) {
 					continue;
 				}
 

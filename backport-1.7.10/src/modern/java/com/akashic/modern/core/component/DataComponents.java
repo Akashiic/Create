@@ -13,11 +13,11 @@ import com.akashic.modern.util.Unit;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.JukeboxPlayable;
 import com.akashic.modern.world.item.armortrim.ArmorTrim;
-import com.akashic.modern.world.item.component.ItemAttributeModifiers;
 import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.component.DyedItemColor;
 import com.akashic.modern.world.item.component.FireworkExplosion;
 import com.akashic.modern.world.item.component.Fireworks;
+import com.akashic.modern.world.item.component.ItemAttributeModifiers;
 import com.akashic.modern.world.item.component.ItemContainerContents;
 import com.akashic.modern.world.item.component.ItemLore;
 import com.akashic.modern.world.item.component.SeededContainerLoot;
@@ -26,6 +26,7 @@ import com.akashic.modern.world.item.component.Unbreakable;
 import com.akashic.modern.world.item.component.WritableBookContent;
 import com.akashic.modern.world.item.component.WrittenBookContent;
 import com.akashic.modern.world.item.enchantment.ItemEnchantments;
+
 import com.mojang.serialization.Codec;
 
 /**

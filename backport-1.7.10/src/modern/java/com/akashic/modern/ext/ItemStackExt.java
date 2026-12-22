@@ -1,27 +1,28 @@
 package com.akashic.modern.ext;
 
-import com.akashic.modern.core.HolderLookup;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-
-import com.akashic.modern.tags.TagKey;
-import com.akashic.modern.tags.TagManager;
-import com.akashic.modern.world.item.ItemStacks;
-import com.akashic.modern.world.item.enchantment.Enchantment;
-import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
-import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+
+import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Flattening.FlatBlock;
 import com.akashic.modern.core.Flattening.FlatItem;
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.core.component.DataComponentType;
@@ -31,21 +32,23 @@ import com.akashic.modern.core.component.TypedDataComponent;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.nbt.NbtCodec;
 import com.akashic.modern.nbt.NbtOps;
+import com.akashic.modern.neoforge.capabilities.ItemCapability;
+import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import java.util.function.Consumer;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
-import com.akashic.modern.core.BlockPos;
-import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
 public interface ItemStackExt {
@@ -375,5 +378,14 @@ public interface ItemStackExt {
     /** Tira da pilha, menos para quem está no criativo. */
     default void consume(int amount, EntityLivingBase owner) {
         if (!(owner instanceof EntityPlayer p && p.capabilities.isCreativeMode)) stack().shrink(amount);
+    }
+
+    /** @return {@code null} se o item não oferece a capacidade */
+    default <T, C> T getCapability(ItemCapability<T, C> capability, C context) {
+        return capability.getCapability(stack(), context);
+    }
+
+    default <T> T getCapability(ItemCapability<T, Void> capability) {
+        return getCapability(capability, null);
     }
 }

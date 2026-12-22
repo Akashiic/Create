@@ -192,8 +192,8 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

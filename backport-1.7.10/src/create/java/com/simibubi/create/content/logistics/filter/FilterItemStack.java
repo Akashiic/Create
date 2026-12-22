@@ -89,7 +89,7 @@ public class FilterItemStack {
 		if (!matchNBT)
 			return filterFluidStack.getFluid()
 				.isSame(stack.getFluid());
-		return net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(filterFluidStack, stack);
+		return com.akashic.modern.neoforge.fluids.FluidStack.isSameFluidSameComponents(filterFluidStack, stack);
 	}
 
 	//

@@ -17,16 +17,16 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import com.akashic.modern.world.effect.MobEffect;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffectUtil;
-import com.akashic.modern.world.entity.ai.attributes.Attribute;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
 import com.akashic.modern.world.item.BucketItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
-import com.akashic.modern.world.item.PotionItem;
+import net.minecraft.item.ItemPotion;
 import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.alchemy.Potions;
@@ -40,12 +40,13 @@ import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.alchemy.PotionItems;
 
 public class PotionFluidHandler {
 	private static final Component NO_EFFECT = Component.translatable("effect.none").withStyle(EnumChatFormatting.GRAY);
 
 	public static boolean isPotionItem(ItemStack stack) {
-		return stack.getItem() instanceof PotionItem
+		return stack.getItem() instanceof ItemPotion
 			&& !(stack.getCraftingRemainingItem().getItem() instanceof BucketItem)
 			&& !AllItemTags.NOT_POTION.matches(stack);
 	}
@@ -65,7 +66,7 @@ public class PotionFluidHandler {
 
 	public static FluidStack getFluidFromPotionItem(ItemStack stack) {
 		PotionContents potion = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-		BottleType bottleTypeFromItem = bottleTypeFromItem(stack.getItem());
+		BottleType bottleTypeFromItem = bottleTypeFromItem(PotionItems.kind(stack));
 		if (potion.is(Potions.WATER) && potion.customEffects().isEmpty() && bottleTypeFromItem == BottleType.REGULAR)
 			return new FluidStack(Fluids.WATER, 250);
 		FluidStack fluid = getFluidFromPotion(potion, bottleTypeFromItem, 250);
@@ -109,15 +110,15 @@ public class PotionFluidHandler {
 	@SideOnly(Side.CLIENT)
 	public static void addPotionTooltip(FluidStack fs, Consumer<Component> tooltipAdder, float durationFactor) {
 		PotionContents contents = fs.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-		Iterable<MobEffectInstance> effects = contents.getAllEffects();
+		Iterable<PotionEffect> effects = contents.getAllEffects();
 
-		List<Pair<Holder<Attribute>, AttributeModifier>> list = Lists.newArrayList();
+		List<Pair<Holder<IAttribute>, AttributeModifier>> list = Lists.newArrayList();
 
 		boolean flag = true;
-		for (MobEffectInstance mobeffectinstance : effects) {
+		for (PotionEffect mobeffectinstance : effects) {
 			flag = false;
 			MutableComponent mutablecomponent = Component.translatable(mobeffectinstance.getDescriptionId());
-			Holder<MobEffect> holder = mobeffectinstance.getEffect();
+			Holder<Potion> holder = mobeffectinstance.getEffect();
 			holder.value().createModifiers(mobeffectinstance.getAmplifier(),
 				(h, m) -> list.add(Pair.of(h, m)));
 			if (mobeffectinstance.getAmplifier() > 0) {
@@ -141,7 +142,7 @@ public class PotionFluidHandler {
 			tooltipAdder.accept(CommonComponents.EMPTY);
 			tooltipAdder.accept((Component.translatable("potion.whenDrank")).withStyle(EnumChatFormatting.DARK_PURPLE));
 
-			for (Pair<Holder<Attribute>, AttributeModifier> pair : list) {
+			for (Pair<Holder<IAttribute>, AttributeModifier> pair : list) {
 				AttributeModifier attributemodifier = pair.getSecond();
 				double d1 = attributemodifier.amount();
 				double d0;

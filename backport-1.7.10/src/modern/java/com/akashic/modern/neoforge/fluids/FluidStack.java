@@ -19,15 +19,21 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.tags.TagKey;
-import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.level.material.Fluids;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 
 /** Quantidade de um fluido, com dados. Nunca é {@code null}: o vazio é {@link #EMPTY}. */
 public final class FluidStack {
 
     public static final FluidStack EMPTY = new FluidStack((Fluid) null, 0);
 
+    /** Só o nome do fluido, recusando a ausência dele. */
+    public static final Codec<Holder<Fluid>> FLUID_NON_EMPTY_CODEC = Codec
+        .lazyInitialized(BuiltInRegistries.FLUID::holderByNameCodec)
+        .validate(
+            fluid -> fluid.value() == Fluids.EMPTY ? DataResult.error(() -> "O fluido não pode ser vazio")
+                : DataResult.success(fluid));
     public static final Codec<FluidStack> OPTIONAL_CODEC = NbtCodec
         .of(tag -> parseOptional((NBTTagCompound) tag), FluidStack::saveOptional);
     public static final Codec<FluidStack> CODEC = NbtCodec.of(tag -> {
@@ -53,8 +59,9 @@ public final class FluidStack {
     private int amount;
     private DataComponentPatch components = DataComponentPatch.EMPTY;
 
+    /** Guarda sempre a fonte: o fluido correndo não tem número no 1.7.10 e não poderia ser gravado nem enviado. */
     public FluidStack(Fluid fluid, int amount) {
-        this.fluid = fluid;
+        this.fluid = fluid == null ? null : fluid.getSource();
         this.amount = amount;
     }
 
@@ -127,7 +134,7 @@ public final class FluidStack {
     }
 
     public boolean isEmpty() {
-        return this == EMPTY || fluid == null || amount <= 0;
+        return this == EMPTY || fluid == null || fluid == Fluids.EMPTY || amount <= 0;
     }
 
     public Fluid getFluid() {
@@ -143,7 +150,19 @@ public final class FluidStack {
     }
 
     public boolean is(TagKey<Fluid> tag) {
-        return !isEmpty() && TagManager.contains(tag, fluid, 0);
+        return !isEmpty() && fluid.is(tag);
+    }
+
+    public boolean is(Holder<Fluid> other) {
+        return is(other.value());
+    }
+
+    public boolean is(FluidType type) {
+        return getFluidType() == type;
+    }
+
+    public FluidType getFluidType() {
+        return getFluid().getFluidType();
     }
 
     public boolean is(Predicate<Holder<Fluid>> test) {
@@ -255,11 +274,11 @@ public final class FluidStack {
     }
 
     public Component getHoverName() {
-        return isEmpty() ? Component.empty() : Component.literal(fluid.getLocalizedName(toLegacy()));
+        return isEmpty() ? Component.empty() : getFluidType().getDescription(this);
     }
 
     public String getDescriptionId() {
-        return isEmpty() ? "" : fluid.getUnlocalizedName(toLegacy());
+        return isEmpty() ? "" : getFluidType().getDescriptionId(this);
     }
 
     public static boolean isSameFluid(FluidStack a, FluidStack b) {

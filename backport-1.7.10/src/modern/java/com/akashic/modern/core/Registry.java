@@ -120,6 +120,16 @@ public interface Registry<T> extends IdMap<T> {
         return register(registry, new ResourceLocation(name), value);
     }
 
+    static <T> Holder.Reference<T> registerForHolder(Registry<T> registry, ResourceKey<T> key, T value) {
+        registry.add(key.location(), value);
+        return registry.getHolder(key)
+            .orElseThrow();
+    }
+
+    static <T> Holder.Reference<T> registerForHolder(Registry<T> registry, ResourceLocation name, T value) {
+        return registerForHolder(registry, ResourceKey.create(registry.key(), name), value);
+    }
+
     default HolderLookup.RegistryLookup<T> asLookup() {
         Registry<T> self = this;
         return new HolderLookup.RegistryLookup<>() {
@@ -148,5 +158,15 @@ public interface Registry<T> extends IdMap<T> {
 
     default boolean containsValue(T value) {
         return getKey(value) != null;
+    }
+
+    /** Outro nome para um objeto, usado ao ler o que foi salvo antes de ele mudar de nome. */
+    default void addAlias(ResourceLocation from, ResourceLocation to) {
+        throw new UnsupportedOperationException(key().location() + " não aceita apelidos");
+    }
+
+    /** Referência que o próprio objeto guarda desde que é criado, e que ganha nome quando ele é registrado. */
+    default Holder.Reference<T> createIntrusiveHolder(T value) {
+        throw new UnsupportedOperationException(key().location() + " não aceita referências criadas pelo objeto");
     }
 }

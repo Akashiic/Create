@@ -51,7 +51,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.CraftingRecipe;
 import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.item.crafting.RecipeType;
-import net.minecraft.world.GameRules;
+import com.akashic.modern.world.level.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.DiodeBlock;
@@ -289,8 +289,7 @@ public class BlueprintEntity extends EntityHanging
 
 	@Override
 	public void dropItem(@Nullable Entity p_110128_1_) {
-		if (!level().getGameRules()
-			.getBoolean(GameRules.RULE_DOENTITYDROPS))
+		if (!GameRules.of(level()).getBoolean(GameRules.RULE_DOENTITYDROPS))
 			return;
 
 		playSound(SoundEvents.PAINTING_BREAK, 1.0F, 1.0F);

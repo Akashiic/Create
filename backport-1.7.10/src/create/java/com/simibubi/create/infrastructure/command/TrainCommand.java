@@ -56,7 +56,7 @@ public class TrainCommand {
 
 	private static int runTeleport(CommandSourceStack source, UUID argument) throws CommandSyntaxException {
 		EntityPlayerMP serverPlayer = source.getPlayerOrException();
-		GameType gameMode = serverPlayer.gameMode.getGameModeForPlayer();
+		GameType gameMode = serverPlayer.gameMode().getGameModeForPlayer();
 		if (gameMode != GameType.CREATIVE && gameMode != GameType.SPECTATOR) {
 			source.sendFailure(Component.literal("Can only teleport to train when in Creative or Spectator Mode!"));
 			return 0;

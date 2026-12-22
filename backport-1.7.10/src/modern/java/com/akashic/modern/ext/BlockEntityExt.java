@@ -79,4 +79,9 @@ public interface BlockEntityExt {
     default void setRemoved() {
         be().invalidate();
     }
+
+    /** Avisa quem guardou uma capacidade desta entidade de que ela mudou. */
+    default void invalidateCapabilities() {
+        if (hasLevel()) getLevel().invalidateCapabilities(getBlockPos());
+    }
 }

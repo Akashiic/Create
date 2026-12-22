@@ -39,6 +39,10 @@ public final class BlockEntityRenderers extends TileEntitySpecialRenderer {
             BlockEntityRenderer<TileEntity> renderer = get(be);
             return renderer == null ? 0 : renderer.getViewDistance();
         };
+        ModernBlockEntity.renderBounds = be -> {
+            BlockEntityRenderer<TileEntity> renderer = get(be);
+            return renderer == null ? be.getRenderBounds() : renderer.getRenderBoundingBox(be);
+        };
     }
 
     public static <T extends TileEntity> void register(BlockEntityType<? extends T> type,

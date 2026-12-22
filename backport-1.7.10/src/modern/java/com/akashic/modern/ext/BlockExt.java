@@ -11,12 +11,13 @@ import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.ItemLike;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.VanillaStates;
 
 /** Métodos do jogo moderno acrescentados a {@link Block}. */
 public interface BlockExt extends ItemLike {
 
     default BlockState defaultBlockState() {
-        return BlockState.of((Block) this);
+        return VanillaStates.defaultState((Block) this);
     }
 
     @Override

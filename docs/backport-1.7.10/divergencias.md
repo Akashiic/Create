@@ -12,6 +12,9 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Zinco e camadas de pedra, mundos antigos | Só chunks novos recebem | Igual; os chunks de antes do mod são reconhecidos pela falta da marca `create:features` | O 1.7.10 não guarda a etapa de geração de um chunk |
 | Zinco e camadas de pedra, onde | Biomas das tags `is_overworld` e `is_nether` | Dimensões 0 e −1; nada em mundo plano | O 1.7.10 não tem essas tags; no moderno o mundo plano não gera minérios |
 | Arquivos `.nbt` de estruturas | Nome e propriedades de cada bloco | O mesmo formato, com `LegacyName` e `LegacyMeta` a mais | Um bloco do 1.7.10 sem equivalente moderno se perderia ao salvar |
-| Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` não encontra ninguém | O 1.7.10 não tem esses sistemas |
+| Propriedades dos blocos do jogo | O bloco guarda todas | São lidas do metadata. O que o 1.7.10 descobre pelos vizinhos ou não tem lê sempre o mesmo valor: forma da escada reta, baú simples, repetidor destravado, alçapão e portão sem energia | O metadata tem 4 bits |
+| Portas em arquivos `.nbt` | Cada metade guarda lado, aberta, dobradiça e energia | Ler funciona. Um arquivo salvo aqui e aberto no jogo moderno traz a metade de cima sem o lado, e a de baixo sem a dobradiça | No 1.7.10 cada metade guarda só uma parte |
+| Crânios em arquivos `.nbt` do jogo moderno | Um bloco para cada tipo | Ainda viram ar; os salvos no 1.7.10 funcionam e giram | O tipo e a direção ficam no bloco de entidade |
+| Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` só encontra alguém se outro mod criar esse modo | O 1.7.10 não tem esses sistemas |
 | Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
 | Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |

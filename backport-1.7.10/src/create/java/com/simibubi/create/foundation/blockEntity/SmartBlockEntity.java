@@ -118,7 +118,7 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity
 	}
 
 	@Override
-	protected void loadAdditional(NBTTagCompound tag, HolderLookup.Provider registries) {
+	protected void loadAdditional(NBTTagCompound tag) {
 		read(tag, false);
 	}
 
@@ -133,13 +133,13 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity
 		super.setRemoved();
 		if (!chunkUnloaded)
 			remove();
-		invalidate();
+		onInvalidated();
 	}
 
 	/**
 	 * Block destroyed or Chunk unloaded. Usually invalidates capabilities
 	 */
-	public void invalidate() {
+	public void onInvalidated() {
 		forEachBehaviour(BlockEntityBehaviour::unload);
 	}
 

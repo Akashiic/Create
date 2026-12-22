@@ -18,7 +18,7 @@ import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
 import com.akashic.modern.world.MenuProvider;
 import net.minecraft.util.DamageSource;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityDimensions;
 import com.akashic.modern.world.entity.EquipmentSlot;
@@ -96,7 +96,7 @@ public class DeployerFakePlayer extends FakePlayer {
 	}
 
 	@Override
-	public boolean canBeAffected(MobEffectInstance pEffectInstance) {
+	public boolean canBeAffected(PotionEffect pEffectInstance) {
 		return false;
 	}
 
