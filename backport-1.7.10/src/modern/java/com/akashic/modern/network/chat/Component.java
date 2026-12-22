@@ -108,6 +108,20 @@ public interface Component extends FormattedText, Message {
             return fromJsonLenient(json, null);
         }
 
+        // O conversor tira o argumento dos registros, que aqui são globais; as formas com ele ficam para quem o passa.
+
+        public static String toJson(Component text) {
+            return toJson(text, null);
+        }
+
+        public static MutableComponent fromJson(String json) {
+            return fromJson(json, null);
+        }
+
+        public static MutableComponent fromJson(JsonElement json) {
+            return fromJson(json, null);
+        }
+
         public static String toJson(Component text, HolderLookup.Provider registries) {
             return ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, text)
                 .getOrThrow(JsonParseException::new)

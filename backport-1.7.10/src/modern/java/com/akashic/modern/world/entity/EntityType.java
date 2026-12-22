@@ -33,6 +33,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.registries.BuiltInRegistries;
@@ -164,6 +165,10 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
     }
 
     /** Aplica os dados extras de um item que cria entidade. */
+    public static void updateCustomEntityTag(World level, EntityPlayer player, Entity entity, CustomData data) {
+        updateCustomEntityTag(level, player, entity, data.copyTag());
+    }
+
     public static void updateCustomEntityTag(World level, EntityPlayer player, Entity entity, NBTTagCompound data) {
         if (level.isRemote || entity == null || data == null || data.hasNoTags()) return;
         if (data.hasKey("id") && by(data).orElse(null) != of(entity)) return;

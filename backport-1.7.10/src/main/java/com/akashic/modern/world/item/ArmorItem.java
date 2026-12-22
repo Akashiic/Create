@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.creativetab.CreativeTabs;
@@ -32,6 +33,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
@@ -225,6 +227,19 @@ public class ArmorItem extends ItemArmor implements ItemLogic, ArmorSlots, Equip
     public void damageArmor(EntityLivingBase wearer, ItemStack stack, DamageSource source, int damage, int slot) {
         if (source.isFireDamage() && stack.has(DataComponents.FIRE_RESISTANT)) return;
         stack.damageItem(damage, wearer);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final void renderHelmetOverlay(ItemStack stack, EntityPlayer player, ScaledResolution resolution,
+        float partialTick, boolean hasScreen, int mouseX, int mouseY) {
+        IClientItemExtensions.of(stack)
+            .renderHelmetOverlay(
+                stack,
+                player,
+                resolution.getScaledWidth(),
+                resolution.getScaledHeight(),
+                partialTick);
     }
 
     // Encaminhamento do 1.7.10. Precisa ser igual em ArmorItem, BlockItem, ModernItem e SwordItem; há um teste disso.

@@ -84,3 +84,31 @@ net.minecraft.world.item.ArmorItem.Type = com.akashic.modern.world.item.ArmorSlo
 
 # No original um mixin procura esta interface; no port quem a chama é a camada de armadura.
 troca \bpublic interface CustomRenderedArmorItem \{ => public interface CustomRenderedArmorItem extends HumanoidArmorLayer.SelfDrawn {
+
+# Nomes e campos do 1.7.10
+troca \bBlockItem\.BY_BLOCK\.containsKey\(block\.getBlock\(\)\) => (com.akashic.modern.world.item.BlockItems.get(block.getBlock()) != null)
+troca \bBlockItem\.BY_BLOCK\.getOrDefault\(blockState\.getBlock\(\), Items\.AIR\) => java.util.Objects.requireNonNullElse(com.akashic.modern.world.item.BlockItems.get(blockState.getBlock()), Items.AIR)
+troca \.getLanguageManager\(\)\s*\.getSelected\(\) => .getLanguageManager().getCurrentLanguage().getLanguageCode()
+troca \bJsonParser\.parseString\( => new JsonParser().parse(
+troca \bentity\.jumping\b => ((com.akashic.modern.mixin.accessor.JumpingAccessor) entity).modern$isJumping()
+troca \bentity\.verticalCollision\b => entity.isCollidedVertically
+troca \b(entity|livingEntity)\.zza\b => \1.moveForward
+troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing
+
+# Migalhas da lixa
+remove com.simibubi.create.foundation.mixin.accessor.LivingEntityAccessor
+troca \(\(LivingEntityAccessor\) entity\)\.create\$callSpawnItemParticles\( => com.akashic.modern.world.item.UseEffects.spawnItemParticles(entity, 
+
+# Os registros são globais, e o conversor tirou a linha que os guardava.
+troca (public static RegistryAccess getOrThrow\(\) \{\n) => \1\t\tRegistryAccess registryAccess = get();\n
+troca \bpacketListener\.registryAccess\(\) => RegistryAccess.GLOBAL
+troca \n\t\tif \(registries == null\)\n\t\t\treturn;\n => \n
+troca \bgetTypeForItem\(GlobalRegistryAccess\.getOrThrow\(\), => getTypeForItem(
+
+# A lista do NBT não é uma Collection no 1.7.10.
+troca return buffer\.readCollection\(size -> new NBTTagList\(\), COMPOUND_AS_TAG\); => NBTTagList list = new NBTTagList();\n\t\t\tfor (NBTBase tag : buffer.readList(COMPOUND_AS_TAG)) list.appendTag(tag);\n\t\t\treturn list;
+troca buffer\.writeCollection\(value, COMPOUND_AS_TAG\); => java.util.List<NBTBase> tags = new java.util.ArrayList<>();\n\t\t\tfor (int i = 0; i < value.tagCount(); i++) tags.add(value.getCompoundTagAt(i));\n\t\t\tbuffer.writeCollection(tags, COMPOUND_AS_TAG);
+
+# Só serve para gerar os arquivos de receita do original.
+remove com.simibubi.create.foundation.data.SimpleDatagenIngredient
+troca \n\tpublic S require\(DatagenMod mod, String id\) \{\n[^\n]*\n[^\n]*\n\t\}\n => \n
