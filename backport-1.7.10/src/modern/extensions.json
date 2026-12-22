@@ -19,5 +19,10 @@
   "net.minecraft.inventory.Slot": "com.akashic.modern.ext.SlotExt",
   "net.minecraft.client.gui.FontRenderer": "com.akashic.modern.ext.FontExt",
   "net.minecraft.client.settings.KeyBinding": "com.akashic.modern.ext.KeyMappingExt",
-  "net.minecraft.server.MinecraftServer": "com.akashic.modern.ext.ServerExt"
+  "net.minecraft.server.MinecraftServer": "com.akashic.modern.ext.ServerExt",
+  "net.minecraft.client.gui.GuiScreen": "com.akashic.modern.ext.ScreenExt",
+  "net.minecraft.client.gui.inventory.GuiContainer": "com.akashic.modern.ext.ContainerScreenExt",
+  "net.minecraft.client.gui.GuiIngame": "com.akashic.modern.ext.HudExt",
+  "net.minecraft.client.renderer.EntityRenderer": "com.akashic.modern.ext.GameRendererExt",
+  "net.minecraft.client.settings.GameSettings": "com.akashic.modern.ext.OptionsExt"
 }
