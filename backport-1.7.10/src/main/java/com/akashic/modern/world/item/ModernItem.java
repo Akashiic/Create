@@ -22,6 +22,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.item.context.UseOnContext;
+import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
@@ -51,6 +52,15 @@ public class ModernItem extends Item implements ItemLogic {
         // O 1.7.10 poria "item." na frente do que o registro gravou, que já é a chave moderna completa.
         String raw = super.getUnlocalizedName();
         return raw.startsWith("item.item.") ? raw.substring(5) : raw;
+    }
+
+    /** O que está na mira do jogador, até onde o braço alcança. */
+    public static BlockHitResult getPlayerPOVHitResult(World level, EntityPlayer player, ClipContext.Fluid fluids) {
+        Vec3 from = player.getEyePosition();
+        Vec3 to = from.add(
+            player.getLookAngle()
+                .scale(player.blockInteractionRange()));
+        return level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, fluids, player));
     }
 
     // Encaminhamento do 1.7.10. Precisa ser igual em ArmorItem, BlockItem, ModernItem e SwordItem; há um teste disso.

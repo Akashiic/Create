@@ -22,6 +22,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.fluids.BlockFluidFinite;
+import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.IFluidBlock;
 
 import com.akashic.modern.core.BlockPos;
@@ -239,6 +240,11 @@ public final class BlockState implements StateHolder<Block, BlockState> {
 
     public boolean canBeReplaced() {
         return block.isReplaceable(EmptyBlockGetter.INSTANCE, 0, 0, 0);
+    }
+
+    /** Se dá lugar a um fluido despejado aqui: mato, tochas, trilhos e outras coisas sem corpo são levados por ele. */
+    public boolean canBeReplaced(Fluid fluid) {
+        return canBeReplaced() || !getMaterial().isSolid();
     }
 
     public FluidState getFluidState() {

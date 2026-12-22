@@ -24,7 +24,7 @@ import com.akashic.modern.world.level.material.Fluids;
 
 /**
  * Bloco líquido. É uma interface porque no 1.7.10 a água e a lava, os fluidos do Forge e os do port vêm de classes
- * diferentes; o {@code BlockKinds} a acrescenta às duas primeiras. Os do port são {@link ModernLiquidBlock}.
+ * diferentes; o {@code ModernKinds} a acrescenta às duas primeiras. Os do port são {@link ModernLiquidBlock}.
  */
 public interface LiquidBlock extends BucketPickup {
 

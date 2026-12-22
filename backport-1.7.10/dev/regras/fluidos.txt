@@ -5,6 +5,9 @@ net.minecraft.world.item.PotionItem = net.minecraft.item.ItemPotion
 net.minecraft.world.item.BottleItem = net.minecraft.item.ItemGlassBottle
 net.minecraft.world.item.MilkBucketItem = net.minecraft.item.ItemBucketMilk
 
+net.minecraft.core.dispenser.DispenseItemBehavior = net.minecraft.dispenser.IBehaviorDispenseItem
+net.minecraft.core.dispenser.ProjectileDispenseBehavior = net.minecraft.dispenser.BehaviorProjectileDispense
+
 # Acessores de campos privados que na camada são públicos.
 com.simibubi.create.foundation.mixin.accessor.FlowingFluidAccessor = com.akashic.modern.world.level.material.FlowingFluid
 com.simibubi.create.foundation.mixin.accessor.FluidInteractionRegistryAccessor = com.akashic.modern.neoforge.fluids.FluidInteractionRegistry
@@ -13,6 +16,15 @@ com.simibubi.create.foundation.mixin.accessor.FluidInteractionRegistryAccessor =
 troca \bflowingFluid\.fluid\b(?!\() => flowingFluid.fluid()
 troca \bbucketItem\.content\b(?!\() => bucketItem.content()
 troca \bitem\.getClass\(\) != BucketItem\.class => !BucketItem.isPlain(item)
+
+# Ejetor: o que o Create lia por acessores está em DispenserBlock e em ProjectileDispenseExt.
+com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor = com.akashic.modern.world.level.block.DispenserBlock
+com.simibubi.create.foundation.mixin.accessor.ProjectileDispenseBehaviorAccessor = net.minecraft.dispenser.BehaviorProjectileDispense
+troca \.create\$callGetDispenseMethod\( => .getDispenseMethod(
+troca accessor\.create\$getProjectileItem\(\)\.asProjectile\(level, new Vec3\(x, y, z\), stack, facing\) => (Projectile) accessor.asProjectile(level, new Vec3(x, y, z))
+troca \baccessor\.create\$getDispenseConfig\(\) => accessor
+troca \bvanilla\.getClass\(\) == DefaultDispenseItemBehavior\.class => DefaultDispenseItemBehavior.isPlain(vanilla)
+troca \bMountedDispenseBehavior\.REGISTRY\.get\(stack\.getItem\(\)\) => MountedDispenseBehavior.REGISTRY.get(PotionItems.kind(stack))
 
 # A poção de beber e a de arremessar são o mesmo item no 1.7.10, separadas pelo dano.
 troca \bbottleTypeFromItem\(stack\.getItem\(\)\) => bottleTypeFromItem(PotionItems.kind(stack))
@@ -24,6 +36,10 @@ troca (?<!import )\bnet\.neoforged\.neoforge\.fluids\. => com.akashic.modern.neo
 
 # Blocos que a camada tem como classe e o 1.7.10 também, sem parentesco entre os dois. O papel comum está em kind.
 troca \binstanceof (BaseRailBlock|CrossCollisionBlock|DiodeBlock|DoorBlock|FaceAttachedHorizontalDirectionalBlock|IronBarsBlock|LadderBlock|SlabBlock|StairBlock|TrapDoorBlock|WallBlock)\b => instanceof com.akashic.modern.world.level.block.kind.\1
+
+net.neoforged.neoforge.common.extensions.IBaseRailBlockExtension = com.akashic.modern.world.level.block.kind.BaseRailBlock
+troca \(\(BaseRailBlock\) => ((com.akashic.modern.world.level.block.kind.BaseRailBlock)
+troca (?<![\w.])BaseRailBlock (\w+) = \(BaseRailBlock\) => com.akashic.modern.world.level.block.kind.BaseRailBlock \1 = (com.akashic.modern.world.level.block.kind.BaseRailBlock)
 
 # Tochas e placas: no 1.7.10 a do chão e a da parede são a mesma classe, e só a da parede tem direção.
 troca \binstanceof (WallTorchBlock|RedstoneWallTorchBlock|WallSignBlock)\) => instanceof \1 && state.hasProperty(\1.FACING))
