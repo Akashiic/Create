@@ -10,8 +10,11 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
@@ -20,6 +23,9 @@ import net.minecraft.util.ResourceLocation;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.akashic.modern.server.packs.repository.Pack;
+import com.akashic.modern.server.packs.repository.Pack.Position;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
@@ -48,32 +54,59 @@ public final class DataFiles {
     public record DataFile(ResourceLocation name, String mod, JsonElement json) {}
 
     /** Mod e o jar ou pasta onde ele está. */
-    private record Pack(String mod, Path path) {}
+    private record Jar(String mod, Path path) {}
 
-    private static List<Pack> packs;
+    private static final List<Pack> EXTRA = new ArrayList<>();
+    private static List<Jar> jars;
 
     private DataFiles() {}
 
     /**
      * Lê {@code data/<domínio>/<folder>/**.json} de todos os domínios. Um arquivo pode aparecer uma vez por mod, na
-     * ordem de carregamento deles; nas pastas em que só um vale, é o último.
+     * ordem de carregamento deles; nas pastas em que só um vale, é o último, como em {@link #top}.
      */
     public static List<DataFile> json(String folder) {
         List<DataFile> found = new ArrayList<>();
-        for (Pack pack : packs()) json(pack.mod, pack.path, folder, found::add);
+        extra(Position.BOTTOM, folder, found);
+        for (Jar jar : jars()) json(jar.mod, jar.path, folder, found::add);
+        extra(Position.TOP, folder, found);
         return found;
     }
 
+    /** Como {@link #json}, só com o arquivo que vale para cada nome. */
+    public static Collection<DataFile> top(String folder) {
+        Map<ResourceLocation, DataFile> found = new LinkedHashMap<>();
+        for (DataFile file : json(folder)) found.put(file.name, file);
+        return found.values();
+    }
+
+    /** Acrescenta arquivos que não estão em jar nenhum. */
+    public static synchronized void add(Pack pack) {
+        EXTRA.add(pack);
+    }
+
+    private static synchronized void extra(Position position, String folder, List<DataFile> found) {
+        for (Pack pack : EXTRA) if (pack.position() == position) pack.resources()
+            .listJson(
+                folder,
+                (name, json) -> found.add(
+                    new DataFile(
+                        name,
+                        pack.resources()
+                            .packId(),
+                        json)));
+    }
+
     /** Lê de um jar ou pasta só. Um arquivo com erro é avisado no log e fica de fora, como no jogo moderno. */
-    static void json(String mod, Path pack, String folder, Consumer<DataFile> found) {
-        if (Files.isDirectory(pack)) {
-            read(mod, pack, folder, found);
+    static void json(String mod, Path jar, String folder, Consumer<DataFile> found) {
+        if (Files.isDirectory(jar)) {
+            read(mod, jar, folder, found);
             return;
         }
-        try (FileSystem zip = FileSystems.newFileSystem(pack, (ClassLoader) null)) {
+        try (FileSystem zip = FileSystems.newFileSystem(jar, (ClassLoader) null)) {
             read(mod, zip.getPath("/"), folder, found);
         } catch (IOException e) {
-            throw new UncheckedIOException("Não foi possível abrir " + pack, e);
+            throw new UncheckedIOException("Não foi possível abrir " + jar, e);
         }
     }
 
@@ -119,18 +152,18 @@ public final class DataFiles {
         return text.endsWith("/") ? text.substring(0, text.length() - 1) : text;
     }
 
-    private static synchronized List<Pack> packs() {
-        if (packs != null) return packs;
-        List<Pack> found = new ArrayList<>();
+    private static synchronized List<Jar> jars() {
+        if (jars != null) return jars;
+        List<Jar> found = new ArrayList<>();
         Set<Path> seen = new LinkedHashSet<>();
         for (ModContainer mod : Loader.instance()
             .getActiveModList()) {
             if (!usesData(mod) || mod.getSource() == null) continue;
             Path path = mod.getSource()
                 .toPath();
-            if (Files.exists(path) && seen.add(path)) found.add(new Pack(mod.getModId(), path));
+            if (Files.exists(path) && seen.add(path)) found.add(new Jar(mod.getModId(), path));
         }
-        return packs = found;
+        return jars = found;
     }
 
     private static boolean usesData(ModContainer mod) {
