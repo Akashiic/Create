@@ -100,7 +100,7 @@ final class VanillaBlockCheck {
         if (block instanceof BlockTorch) return meta > 5;
         if (block instanceof BlockLadder) return meta > 5;
         // Quem guarda a direção em três bits só usa de 0 a 5. A alavanca usa os oito, e os outros, dois bits.
-        BlockState state = BlockState.of(block, meta);
+        BlockState state = BlockState.of(block, 2);
         boolean threeBits = block instanceof BlockButton || state.hasProperty(BlockStateProperties.FACING)
             || block instanceof BlockContainer && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING);
         return threeBits && (meta & 7) == 7;
@@ -119,7 +119,7 @@ final class VanillaBlockCheck {
             boolean leansForward = block instanceof BlockStairs || block instanceof BlockCocoa;
             for (int meta = 0; meta < 16; meta++) {
                 BlockState state = BlockState.of(block, meta);
-                if (!state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) continue;
+                if (neverHappens(block, meta) || !state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) continue;
                 // Aberta, a caixa vai para a dobradiça; a metade de cima da porta não sabe para onde olha.
                 if (block instanceof BlockDoor && meta >= 4 || block instanceof BlockTrapDoor && (meta & 4) == 0) continue;
                 put(world, block, meta);
