@@ -189,11 +189,6 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         updateCustomEntityTag(level, player, entity, data.getUnsafe());
     }
 
-    /** Aplica os dados extras de um item que cria entidade. */
-    public static void updateCustomEntityTag(World level, EntityPlayer player, Entity entity, CustomData data) {
-        updateCustomEntityTag(level, player, entity, data.copyTag());
-    }
-
     public static void updateCustomEntityTag(World level, EntityPlayer player, Entity entity, NBTTagCompound data) {
         if (level.isRemote || entity == null || data == null || data.hasNoTags()) return;
         if (data.hasKey("id") && by(data).orElse(null) != of(entity)) return;

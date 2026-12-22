@@ -2,6 +2,7 @@ package com.akashic.modern.neoforge.client.event;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import com.akashic.modern.neoforged.bus.api.Event;
 import com.akashic.modern.neoforged.fml.event.IModBusEvent;
@@ -13,7 +14,7 @@ public class RegisterClientReloadListenersEvent extends Event implements IModBus
     private final List<PreparableReloadListener> listeners = new ArrayList<>();
 
     public void registerReloadListener(PreparableReloadListener listener) {
-        listeners.add(listener);
+        listeners.add(Objects.requireNonNull(listener));
     }
 
     public List<PreparableReloadListener> getListeners() {

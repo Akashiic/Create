@@ -136,17 +136,6 @@ public abstract class EntityMixin implements EntityExt {
         create$noGravity = value;
     }
 
-    @Shadow
-    protected abstract void fall(float distance);
-
-    @Override
-    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        Entity self = (Entity) (Object) this;
-        float before = self instanceof EntityLivingBase living ? living.getHealth() : 0;
-        fall(distance > 3 ? 3 + (distance - 3) * multiplier : distance);
-        return self instanceof EntityLivingBase living && living.getHealth() < before;
-    }
-
     /** Nos blocos do port, quem decide se a queda machuca é o bloco. */
     @WrapOperation(
         method = "updateFallState",

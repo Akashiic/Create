@@ -71,3 +71,5 @@ troca \b(entity|livingEntity)\.xxa\b => \1.moveStrafing
 troca \bNetHandlerPlayClient handler = (.+)\.connection; => NetHandlerPlayClient handler = \1.sendQueue;
 troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList
 troca \bmc\.crosshairPickEntity = => mc.pointedEntity =
+# No 1.7.10 o boneco de neve nunca perde a abóbora.
+troca \bentity instanceof EntitySnowman snowGolem && snowGolem\.hasPumpkin\(\) => entity instanceof EntitySnowman

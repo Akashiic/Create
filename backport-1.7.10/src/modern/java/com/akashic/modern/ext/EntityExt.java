@@ -1034,17 +1034,6 @@ public interface EntityExt extends IAttachmentHolder {
         throw new AssertionError();
     }
 
-    /** Machuca por uma queda, como se a entidade tivesse acabado de tocar o chão. */
-    default boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
-        throw new AssertionError();
-    }
-
-    /** Muda de lugar e de rotação de uma vez, sem que o desenho mostre o caminho. */
-    default void absMoveTo(double x, double y, double z, float yaw, float pitch) {
-        absMoveTo(x, y, z);
-        absRotateTo(yaw, pitch);
-    }
-
     default boolean isInvulnerable() {
         return entity().isEntityInvulnerable();
     }
@@ -1071,11 +1060,6 @@ public interface EntityExt extends IAttachmentHolder {
     /** O item que o botão do meio do mouse dá. */
     default ItemStack getPickedResult(HitResult target) {
         return ItemStacks.wrap(entity().getPickedResult(new MovingObjectPosition(entity())));
-    }
-
-    /** Impede que um portal pegue a entidade de novo logo em seguida. */
-    default void setPortalCooldown() {
-        entity().timeUntilPortal = entity().getPortalCooldown();
     }
 
     default RegistryAccess registryAccess() {
