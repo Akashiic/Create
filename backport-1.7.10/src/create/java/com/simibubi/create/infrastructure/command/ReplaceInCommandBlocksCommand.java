@@ -11,10 +11,10 @@ import com.akashic.modern.commands.arguments.coordinates.BlockPosArgument;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
-import com.akashic.modern.world.level.BaseCommandBlock;
-import com.akashic.modern.world.level.block.CommandBlock;
+import net.minecraft.command.server.CommandBlockLogic;
+import net.minecraft.block.BlockCommandBlock;
 import net.minecraft.tileentity.TileEntity;
-import com.akashic.modern.world.level.block.entity.CommandBlockEntity;
+import net.minecraft.tileentity.TileEntityCommandBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class ReplaceInCommandBlocksCommand {
@@ -43,16 +43,16 @@ public class ReplaceInCommandBlocksCommand {
 		BlockPos.betweenClosedStream(from, to)
 			.forEach(pos -> {
 				BlockState blockState = world.getBlockState(pos);
-				if (!(blockState.getBlock() instanceof CommandBlock))
+				if (!(blockState.getBlock() instanceof BlockCommandBlock))
 					return;
 				TileEntity blockEntity = world.getBlockEntity(pos);
-				if (!(blockEntity instanceof CommandBlockEntity cb))
+				if (!(blockEntity instanceof TileEntityCommandBlock cb))
 					return;
-				BaseCommandBlock commandBlockLogic = cb.getCommandBlock();
-				String command = commandBlockLogic.getCommand();
+				CommandBlockLogic commandBlockLogic = cb.func_145993_a();
+				String command = commandBlockLogic.func_145753_i();
 				if (command.indexOf(toReplace) != -1)
 					blocks.increment();
-				commandBlockLogic.setCommand(command.replaceAll(toReplace, replaceWith));
+				commandBlockLogic.func_145752_a(command.replaceAll(toReplace, replaceWith));
 				cb.setChanged();
 				world.sendBlockUpdated(pos, blockState, blockState, 2);
 			});

@@ -9,7 +9,7 @@ import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.BiomeTags;
-import com.akashic.modern.world.level.biome.Biome;
+import net.minecraft.world.biome.BiomeGenBase;
 import com.akashic.modern.world.level.levelgen.GenerationStep.Decoration;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
 import com.akashic.modern.neoforge.common.world.BiomeModifier;
@@ -27,9 +27,9 @@ public class AllBiomeModifiers {
 	}
 
 	public static void bootstrap(BootstrapContext<BiomeModifier> ctx) {
-		HolderGetter<Biome> biomeLookup = ctx.lookup(Registries.BIOME);
-		HolderSet<Biome> isOverworld = biomeLookup.getOrThrow(BiomeTags.IS_OVERWORLD);
-		HolderSet<Biome> isNether = biomeLookup.getOrThrow(BiomeTags.IS_NETHER);
+		HolderGetter<BiomeGenBase> biomeLookup = ctx.lookup(Registries.BIOME);
+		HolderSet<BiomeGenBase> isOverworld = biomeLookup.getOrThrow(BiomeTags.IS_OVERWORLD);
+		HolderSet<BiomeGenBase> isNether = biomeLookup.getOrThrow(BiomeTags.IS_NETHER);
 
 		HolderGetter<PlacedFeature> featureLookup = ctx.lookup(Registries.PLACED_FEATURE);
 		Holder<PlacedFeature> zincOre = featureLookup.getOrThrow(AllPlacedFeatures.ZINC_ORE);
@@ -41,7 +41,7 @@ public class AllBiomeModifiers {
 		ctx.register(STRIATED_ORES_NETHER, addOre(isNether, striatedOresNether));
 	}
 
-	private static AddFeaturesBiomeModifier addOre(HolderSet<Biome> biomes, Holder<PlacedFeature> feature) {
+	private static AddFeaturesBiomeModifier addOre(HolderSet<BiomeGenBase> biomes, Holder<PlacedFeature> feature) {
 		return new AddFeaturesBiomeModifier(biomes, HolderSet.direct(feature), Decoration.UNDERGROUND_ORES);
 	}
 }

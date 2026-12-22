@@ -460,4 +460,24 @@ public interface EntityExt {
     default String getEncodeId() {
         return EntityList.getEntityString(entity());
     }
+
+    /** Direção do olhar depois de girar a estrutura em que a entidade está. Só calcula; quem chama aplica. */
+    default float rotate(com.akashic.modern.world.level.block.Rotation rotation) {
+        return com.akashic.modern.util.Mth.wrapDegrees(entity().rotationYaw) + switch (rotation) {
+            case NONE -> 0;
+            case CLOCKWISE_90 -> 90;
+            case CLOCKWISE_180 -> 180;
+            case COUNTERCLOCKWISE_90 -> 270;
+        };
+    }
+
+    /** Como {@link #rotate}, para o espelhamento. */
+    default float mirror(com.akashic.modern.world.level.block.Mirror mirror) {
+        float yaw = com.akashic.modern.util.Mth.wrapDegrees(entity().rotationYaw);
+        return switch (mirror) {
+            case NONE -> yaw;
+            case FRONT_BACK -> -yaw;
+            case LEFT_RIGHT -> 180 - yaw;
+        };
+    }
 }
