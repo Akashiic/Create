@@ -12,6 +12,7 @@ public final class Mth {
     public static final float TWO_PI = PI * 2;
     public static final float DEG_TO_RAD = PI / 180;
     public static final float RAD_TO_DEG = 180 / PI;
+    public static final float SQRT_OF_TWO = (float) Math.sqrt(2);
     public static final float EPSILON = 1.0E-5F;
 
     private Mth() {}
@@ -232,5 +233,36 @@ public final class Mth {
 
     public static float map(float v, float fromMin, float fromMax, float toMin, float toMax) {
         return lerp(inverseLerp(v, fromMin, fromMax), toMin, toMax);
+    }
+
+    public static boolean isPowerOfTwo(int v) {
+        return v != 0 && (v & v - 1) == 0;
+    }
+
+    /** Logaritmo de base 2 arredondado para baixo. Como no original, zero dá 31 e negativos seguem a conta deles. */
+    public static int log2(int v) {
+        return ceillog2(v) - (isPowerOfTwo(v) ? 0 : 1);
+    }
+
+    public static double clampedLerp(double a, double b, double t) {
+        return t < 0 ? a : t > 1 ? b : lerp(t, a, b);
+    }
+
+    public static float clampedLerp(float a, float b, float t) {
+        return t < 0 ? a : t > 1 ? b : lerp(t, a, b);
+    }
+
+    public static int floorDiv(int v, int by) {
+        return Math.floorDiv(v, by);
+    }
+
+    public static int positiveCeilDiv(int v, int by) {
+        return -Math.floorDiv(-v, by);
+    }
+
+    /** De {@code a} a {@code b} em degraus iguais; só chega em {@code b} com {@code t} igual a 1. */
+    public static int lerpDiscrete(float t, int a, int b) {
+        int range = b - a;
+        return a + floor(t * (range - 1)) + (t > 0 ? 1 : 0);
     }
 }

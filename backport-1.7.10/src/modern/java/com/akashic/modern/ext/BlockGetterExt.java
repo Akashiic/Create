@@ -10,6 +10,9 @@ import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.WaterBridge;
+import net.minecraft.world.World;
+import com.akashic.modern.neoforge.client.model.data.ModelData;
+import com.akashic.modern.neoforge.common.world.AuxiliaryLightManager;
 
 /** Métodos do jogo moderno acrescentados a {@link IBlockAccess}. */
 public interface BlockGetterExt {
@@ -44,5 +47,23 @@ public interface BlockGetterExt {
 
     default boolean isEmptyBlock(BlockPos pos) {
         return ((IBlockAccess) this).isAirBlock(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    default int getMinBuildHeight() {
+        return 0;
+    }
+
+    default int getMaxBuildHeight() {
+        return this instanceof World world ? world.getHeight() : 256;
+    }
+
+    /** Luz de blocos cuja intensidade depende da entidade deles, ou {@code null} se este mundo não a guarda. */
+    default AuxiliaryLightManager getAuxLightManager(BlockPos pos) {
+        return this instanceof World world ? AuxiliaryLightManager.of(world, pos) : null;
+    }
+
+    default ModelData getModelData(BlockPos pos) {
+        TileEntity be = getBlockEntity(pos);
+        return be == null ? ModelData.EMPTY : be.getModelData();
     }
 }

@@ -23,12 +23,23 @@ import com.akashic.modern.world.phys.AABB;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.core.component.DataComponentMap;
+import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.core.component.PatchedDataComponentMap;
+import com.akashic.modern.nbt.NbtOps;
+import net.minecraft.item.ItemStack;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * Entidade de bloco com a interface do jogo moderno sobre o {@link TileEntity} do 1.7.10: guarda posição e estado do
  * bloco, e é criada e lida pelo {@link BlockEntityType}.
  */
 public abstract class ModernBlockEntity extends TileEntity implements ModernBlock.BlockChangeListener {
+
+    private static final String PERSISTENT = "NeoForgeData";
 
     /** Até que distância, em blocos, cada entidade é desenhada. Definido pelo cliente. */
     public static ToIntFunction<ModernBlockEntity> renderDistance = be -> 64;
@@ -46,6 +57,8 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     private Block tickerBlock;
     private boolean loaded;
     private AABB renderBoundingBox;
+    private NBTTagCompound persistentData;
+    private DataComponentMap components = DataComponentMap.EMPTY;
 
     protected ModernBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         this.type = type;
@@ -112,12 +125,19 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     // Leitura e gravação
 
-    protected void loadAdditional(NBTTagCompound tag) {}
+    protected void loadAdditional(NBTTagCompound tag) {
+        if (tag.hasKey(PERSISTENT, 10)) persistentData = tag.getCompoundTag(PERSISTENT);
+    }
 
-    protected void saveAdditional(NBTTagCompound tag) {}
+    protected void saveAdditional(NBTTagCompound tag) {
+        if (persistentData != null) tag.setTag(PERSISTENT, persistentData.copy());
+    }
 
     public final void loadWithComponents(NBTTagCompound tag) {
         loadAdditional(tag);
+        components = tag.hasKey("components", 10) ? DataComponentMap.CODEC.parse(NbtOps.INSTANCE, tag.getTag("components"))
+            .result()
+            .orElse(DataComponentMap.EMPTY) : DataComponentMap.EMPTY;
     }
 
     public final void loadCustomOnly(NBTTagCompound tag) {
@@ -125,13 +145,80 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     }
 
     public final NBTTagCompound saveWithoutMetadata() {
+        NBTTagCompound tag = saveCustomOnly();
+        if (!components.isEmpty()) DataComponentMap.CODEC.encodeStart(NbtOps.INSTANCE, components)
+            .ifSuccess(saved -> tag.setTag("components", saved));
+        return tag;
+    }
+
+    public final NBTTagCompound saveCustomOnly() {
         NBTTagCompound tag = new NBTTagCompound();
         saveAdditional(tag);
         return tag;
     }
 
-    public final NBTTagCompound saveCustomOnly() {
-        return saveWithoutMetadata();
+    /** Dados livres que outros mods penduram nesta entidade. */
+    @Override
+    public NBTTagCompound getPersistentData() {
+        if (persistentData == null) persistentData = new NBTTagCompound();
+        return persistentData;
+    }
+
+    public static void addEntityType(NBTTagCompound tag, BlockEntityType<?> type) {
+        tag.setString("id", String.valueOf(BlockEntityType.getKey(type)));
+    }
+
+    // Componentes, que passam do item para o bloco colocado e de volta
+
+    /** O que a entidade recebeu do item e não usou em nenhum campo dela. */
+    public DataComponentMap components() {
+        return components;
+    }
+
+    public void setComponents(DataComponentMap components) {
+        this.components = components;
+    }
+
+    /** Lê do item os componentes que têm campo próprio aqui. */
+    protected void applyImplicitComponents(DataComponentInput input) {}
+
+    /** Inverso de {@link #applyImplicitComponents}. */
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {}
+
+    public final void applyComponentsFromItemStack(ItemStack stack) {
+        Set<DataComponentType<?>> used = new HashSet<>(List.of(DataComponents.BLOCK_ENTITY_DATA));
+        DataComponentMap values = stack.getComponents();
+        applyImplicitComponents(new DataComponentInput() {
+
+            @Override
+            public <T> T get(DataComponentType<T> type) {
+                used.add(type);
+                return values.get(type);
+            }
+
+            @Override
+            public <T> T getOrDefault(DataComponentType<? extends T> type, T fallback) {
+                used.add(type);
+                return values.getOrDefault(type, fallback);
+            }
+        });
+        DataComponentMap changed = PatchedDataComponentMap.fromPatch(DataComponentMap.EMPTY, stack.getComponentsPatch());
+        components = changed.filter(type -> !used.contains(type));
+    }
+
+    public final DataComponentMap collectComponents() {
+        DataComponentMap.Builder builder = DataComponentMap.builder()
+            .addAll(components);
+        collectImplicitComponents(builder);
+        return builder.build();
+    }
+
+    /** Os componentes do item de que o bloco saiu. */
+    protected interface DataComponentInput {
+
+        <T> T get(DataComponentType<T> type);
+
+        <T> T getOrDefault(DataComponentType<? extends T> type, T fallback);
     }
 
     public final NBTTagCompound saveWithId() {

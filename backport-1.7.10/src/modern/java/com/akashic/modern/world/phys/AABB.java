@@ -12,6 +12,15 @@ public final class AABB {
 
     private static final double EPSILON = 1.0E-7;
 
+    /** Para o que deve ser desenhado mesmo fora da tela. */
+    public static final AABB INFINITE = new AABB(
+        Double.NEGATIVE_INFINITY,
+        Double.NEGATIVE_INFINITY,
+        Double.NEGATIVE_INFINITY,
+        Double.POSITIVE_INFINITY,
+        Double.POSITIVE_INFINITY,
+        Double.POSITIVE_INFINITY);
+
     public final double minX;
     public final double minY;
     public final double minZ;
@@ -170,6 +179,24 @@ public final class AABB {
 
     public AABB move(Vec3 v) {
         return move(v.x, v.y, v.z);
+    }
+
+    /** Quadrado da distância até o ponto mais próximo da caixa, ou zero dentro dela. */
+    public double distanceToSqr(Vec3 p) {
+        double dx = Math.max(Math.max(minX - p.x, p.x - maxX), 0);
+        double dy = Math.max(Math.max(minY - p.y, p.y - maxY), 0);
+        double dz = Math.max(Math.max(minZ - p.z, p.z - maxZ), 0);
+        return dx * dx + dy * dy + dz * dz;
+    }
+
+    public boolean intersects(Vec3 a, Vec3 b) {
+        return intersects(
+            Math.min(a.x, b.x),
+            Math.min(a.y, b.y),
+            Math.min(a.z, b.z),
+            Math.max(a.x, b.x),
+            Math.max(a.y, b.y),
+            Math.max(a.z, b.z));
     }
 
     public boolean intersects(AABB o) {
