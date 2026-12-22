@@ -21,7 +21,7 @@ import com.akashic.modern.core.particles.ParticleTypes;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
-import com.akashic.modern.network.protocol.game.ClientboundGameEventPacket;
+import net.minecraft.network.play.server.S2BPacketChangeGameState;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.tags.DamageTypeTags;
@@ -251,8 +251,8 @@ public class PotatoProjectileEntity extends ModernHurtingProjectile implements I
 
 		if (livingentity != owner && livingentity instanceof EntityPlayer && owner instanceof EntityPlayerMP
 			&& !this.isSilent()) {
-			((EntityPlayerMP) owner).connection
-				.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.ARROW_HIT_PLAYER, 0.0F));
+			((EntityPlayerMP) owner).playerNetServerHandler
+				.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
 		}
 
 		if (onServer && owner instanceof EntityPlayerMP serverplayerentity) {

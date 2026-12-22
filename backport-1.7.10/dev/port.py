@@ -303,6 +303,9 @@ SKIPPED = re.compile(r"""
             |kinetics/base/RotatingInstance|processing/burner/Scroll(?:Transformed)?Instance|trains/bogey/BogeyVisualizer)
       | foundation/(?:render/(?:AllInstanceTypes|SpecialModels)|utility/flywheel/)
       | content/decoration/copycat/SpecialCopycatPanelBlockState
+      # Mundos de versões antigas do Create em jogos mais novos.
+      | infrastructure/RemapHelper
+      | foundation/utility/DataFixerHelper
     )
   | net/createmod/catnip/levelWrappers/
   | net/createmod/ponder/mixin/

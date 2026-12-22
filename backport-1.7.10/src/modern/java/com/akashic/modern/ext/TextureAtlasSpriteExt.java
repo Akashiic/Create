@@ -1,12 +1,19 @@
 package com.akashic.modern.ext;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.util.ResourceLocation;
 
 /** Métodos do jogo moderno acrescentados a {@link TextureAtlasSprite}. As coordenadas vão de 0 a 1. */
 public interface TextureAtlasSpriteExt {
 
     private TextureAtlasSprite sprite() {
         return (TextureAtlasSprite) this;
+    }
+
+    /** A textura em que este pedaço está. */
+    default ResourceLocation atlasLocation() {
+        return TextureMap.locationBlocksTexture;
     }
 
     default float getU0() {
