@@ -3,7 +3,7 @@ package com.akashic.modern.client.particle;
 import java.util.List;
 import java.util.Random;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 import com.akashic.modern.client.Camera;
@@ -23,7 +23,7 @@ public abstract class Particle {
     private static final double MAX_COLLIDING_SPEED_SQUARED = 100 * 100;
     private static final Random RANDOM = new Random();
 
-    protected final WorldClient level;
+    protected final World level;
     protected final Random rand = RANDOM;
     /** O mesmo, com o nome moderno: a conversão só troca o nome em parte dos lugares. */
     protected final Random random = RANDOM;
@@ -57,7 +57,7 @@ public abstract class Particle {
     protected boolean stoppedByCollision;
     private AABB box = new AABB(0, 0, 0, 0, 0, 0);
 
-    protected Particle(WorldClient level, double x, double y, double z) {
+    protected Particle(World level, double x, double y, double z) {
         this.level = level;
         setSize(0.2F, 0.2F);
         setPos(x, y, z);
@@ -68,7 +68,7 @@ public abstract class Particle {
     }
 
     /** Espalha: a velocidade dada só entorta uma direção sorteada, e o tamanho dela é sorteado também. */
-    public Particle(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+    public Particle(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
         this(level, x, y, z);
         Vec3 direction = new Vec3(xSpeed + jitter(0.4), ySpeed + jitter(0.4), zSpeed + jitter(0.4));
         double speed = (Math.random() + Math.random() + 1) * 0.15F * 0.4F / direction.length();

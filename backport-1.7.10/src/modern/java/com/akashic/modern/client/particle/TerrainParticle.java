@@ -1,7 +1,7 @@
 package com.akashic.modern.client.particle;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.IIcon;
 
@@ -18,12 +18,12 @@ public class TerrainParticle extends PieceParticle {
 
     private final BlockPos pos;
 
-    public TerrainParticle(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+    public TerrainParticle(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
         BlockState state) {
         this(level, x, y, z, xSpeed, ySpeed, zSpeed, state, BlockPos.containing(x, y, z));
     }
 
-    public TerrainParticle(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+    public TerrainParticle(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
         BlockState state, BlockPos pos) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         this.pos = pos;

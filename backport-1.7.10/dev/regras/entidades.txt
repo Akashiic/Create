@@ -71,3 +71,9 @@ troca \(\(ParticleEngineAccessor\) Minecraft\.getMinecraft\(\)\.effectRenderer\)
 remove net.minecraft.world.entity.Entity.collideBoundingBox
 troca (?<![\w.])collideBoundingBox\( => EntityCollisions.collideBoundingBox(
 importa EntityCollisions = com.akashic.modern.world.entity.EntityCollisions
+
+# Uma partícula aceita qualquer mundo: o das cenas do Ponder não é um WorldClient, e criar um avisaria os outros mods.
+troca (createParticle\(\w+ \w+,\s*)WorldClient\b => \1net.minecraft.world.World
+troca (Particle\()WorldClient\b => \1net.minecraft.world.World
+troca (FluidStackParticle create\(ParticleType<FluidParticleData> type, )WorldClient\b => \1net.minecraft.world.World
+troca (createParticleFromData\(T data, )WorldClient\b => \1net.minecraft.world.World

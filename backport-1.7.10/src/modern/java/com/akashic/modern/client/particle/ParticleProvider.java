@@ -1,6 +1,6 @@
 package com.akashic.modern.client.particle;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 
 import com.akashic.modern.core.particles.ParticleOptions;
 
@@ -8,14 +8,14 @@ import com.akashic.modern.core.particles.ParticleOptions;
 @FunctionalInterface
 public interface ParticleProvider<T extends ParticleOptions> {
 
-    Particle createParticle(T options, WorldClient level, double x, double y, double z, double xSpeed, double ySpeed,
+    Particle createParticle(T options, World level, double x, double y, double z, double xSpeed, double ySpeed,
         double zSpeed);
 
     /** Para partículas que só precisam de um dos desenhos, tirado na sorte por quem chama. */
     @FunctionalInterface
     interface Sprite<T extends ParticleOptions> {
 
-        TextureSheetParticle createParticle(T options, WorldClient level, double x, double y, double z, double xSpeed,
+        TextureSheetParticle createParticle(T options, World level, double x, double y, double z, double xSpeed,
             double ySpeed, double zSpeed);
     }
 }

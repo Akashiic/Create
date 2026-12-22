@@ -18,7 +18,7 @@ import java.util.Queue;
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResource;
@@ -167,14 +167,14 @@ public final class ParticleEngine {
     /** @return a partícula criada, ou {@code null} se o tipo dela não cria nenhuma aqui */
     public Particle createParticle(ParticleOptions options, double x, double y, double z, double xSpeed, double ySpeed,
         double zSpeed) {
-        WorldClient level = Minecraft.getMinecraft().theWorld;
+        World level = Minecraft.getMinecraft().theWorld;
         Particle particle = level == null ? null : make(options, level, x, y, z, xSpeed, ySpeed, zSpeed);
         if (particle != null) add(particle);
         return particle;
     }
 
     @SuppressWarnings("unchecked")
-    private <T extends ParticleOptions> Particle make(T options, WorldClient level, double x, double y, double z,
+    private <T extends ParticleOptions> Particle make(T options, World level, double x, double y, double z,
         double xSpeed, double ySpeed, double zSpeed) {
         ParticleProvider<T> provider = (ParticleProvider<T>) providers.get(name(options.getType()));
         return provider == null ? null : provider.createParticle(options, level, x, y, z, xSpeed, ySpeed, zSpeed);

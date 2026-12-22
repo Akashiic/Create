@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -193,7 +193,7 @@ final class VanillaParticles {
     @FunctionalInterface
     private interface Maker {
 
-        TextureSheetParticle make(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed,
+        TextureSheetParticle make(World level, double x, double y, double z, double xSpeed, double ySpeed,
             double zSpeed);
     }
 
@@ -230,7 +230,7 @@ final class VanillaParticles {
         return names;
     }
 
-    private static Particle fallingDust(BlockParticleOption option, WorldClient level, double x, double y, double z,
+    private static Particle fallingDust(BlockParticleOption option, World level, double x, double y, double z,
         SpriteSet sprites) {
         BlockState state = option.getState();
         if (state.isAir()) return null;
@@ -246,7 +246,7 @@ final class VanillaParticles {
         return (int) (ticks / (Math.random() * (high - low) + low));
     }
 
-    private static boolean inWater(WorldClient level, double x, double y, double z) {
+    private static boolean inWater(World level, double x, double y, double z) {
         return level.getFluidState(BlockPos.containing(x, y, z))
             .is(FluidTags.WATER);
     }
@@ -260,11 +260,11 @@ final class VanillaParticles {
         boolean popsIn;
         ParticleRenderType sheet = ParticleRenderType.PARTICLE_SHEET_OPAQUE;
 
-        Simple(WorldClient level, double x, double y, double z) {
+        Simple(World level, double x, double y, double z) {
             super(level, x, y, z);
         }
 
-        Simple(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Simple(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         }
 
@@ -313,7 +313,7 @@ final class VanillaParticles {
 
     private static final class Smoke extends Simple {
 
-        Smoke(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, float scale,
+        Smoke(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, float scale,
             SpriteSet sprites) {
             super(level, x, y, z, 0, 0, 0);
             friction = 0.96F;
@@ -331,7 +331,7 @@ final class VanillaParticles {
     /** Estouro de fumaça; também a cusparada, que cai. */
     private static final class Burst extends Simple {
 
-        Burst(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Burst(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             float gravity, SpriteSet sprites) {
             super(level, x, y, z);
             this.gravity = gravity;
@@ -346,7 +346,7 @@ final class VanillaParticles {
 
     private static final class Cloud extends Simple {
 
-        Cloud(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Cloud(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z, 0, 0, 0);
             sheet = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
@@ -377,7 +377,7 @@ final class VanillaParticles {
     /** Sobem na velocidade dada, quase sem se espalhar. */
     private abstract static class Rising extends Simple {
 
-        Rising(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Rising(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed);
             friction = 0.96F;
             speed(0.01F, xSpeed, ySpeed, zSpeed);
@@ -390,7 +390,7 @@ final class VanillaParticles {
 
     private static final class Flame extends Rising {
 
-        Flame(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Flame(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         }
 
@@ -413,7 +413,7 @@ final class VanillaParticles {
 
     private static final class Soul extends Rising {
 
-        Soul(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Soul(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed);
             sheet = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
@@ -424,7 +424,7 @@ final class VanillaParticles {
 
     private static final class Campfire extends Simple {
 
-        Campfire(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Campfire(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             int lifetime, float alpha) {
             super(level, x, y, z);
             sheet = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
@@ -453,7 +453,7 @@ final class VanillaParticles {
 
     private static final class Lava extends Simple {
 
-        Lava(WorldClient level, double x, double y, double z) {
+        Lava(World level, double x, double y, double z) {
             super(level, x, y, z, 0, 0, 0);
             gravity = 0.75F;
             friction = 0.999F;
@@ -484,7 +484,7 @@ final class VanillaParticles {
 
     private static final class Explosion extends Simple {
 
-        Explosion(WorldClient level, double x, double y, double z, double shrink, SpriteSet sprites) {
+        Explosion(World level, double x, double y, double z, double shrink, SpriteSet sprites) {
             super(level, x, y, z, 0, 0, 0);
             sheet = ParticleRenderType.PARTICLE_SHEET_LIT;
             lifetime = 6 + rand.nextInt(4);
@@ -504,7 +504,7 @@ final class VanillaParticles {
 
     private static final class ExplosionEmitter extends NoRenderParticle {
 
-        ExplosionEmitter(WorldClient level, double x, double y, double z) {
+        ExplosionEmitter(World level, double x, double y, double z) {
             super(level, x, y, z);
             lifetime = 8;
         }
@@ -525,7 +525,7 @@ final class VanillaParticles {
 
     private static final class Crit extends Simple {
 
-        Crit(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Crit(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z, 0, 0, 0);
             friction = 0.7F;
             gravity = 0.5F;
@@ -548,7 +548,7 @@ final class VanillaParticles {
 
     private static final class Spell extends Simple {
 
-        Spell(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Spell(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z, 0.5 - Math.random(), ySpeed, 0.5 - Math.random());
             sheet = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
@@ -574,7 +574,7 @@ final class VanillaParticles {
         private final double startY;
         private final double startZ;
 
-        Portal(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Portal(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z);
             setParticleSpeed(xSpeed, ySpeed, zSpeed);
             startX = x;
@@ -619,7 +619,7 @@ final class VanillaParticles {
         private final double toY;
         private final double toZ;
 
-        Letter(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Letter(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z);
             setParticleSpeed(xSpeed, ySpeed, zSpeed);
             toX = x;
@@ -656,7 +656,7 @@ final class VanillaParticles {
 
     private static final class EndRod extends SimpleAnimatedParticle {
 
-        EndRod(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        EndRod(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z, sprites, 0.0125F);
             setParticleSpeed(xSpeed, ySpeed, zSpeed);
@@ -674,7 +674,7 @@ final class VanillaParticles {
 
     private static final class Spark extends SimpleAnimatedParticle {
 
-        Spark(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Spark(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z, sprites, 0.1F);
             setParticleSpeed(xSpeed, ySpeed, zSpeed);
@@ -687,7 +687,7 @@ final class VanillaParticles {
 
     private static final class Flash extends Simple {
 
-        Flash(WorldClient level, double x, double y, double z) {
+        Flash(World level, double x, double y, double z) {
             super(level, x, y, z);
             sheet = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
             lifetime = 4;
@@ -707,7 +707,7 @@ final class VanillaParticles {
 
     private static final class Glow extends Simple {
 
-        Glow(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Glow(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites, int color) {
             super(level, x, y, z, 0, 0, 0);
             sheet = ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
@@ -729,7 +729,7 @@ final class VanillaParticles {
 
     private static final class Heart extends Simple {
 
-        Heart(WorldClient level, double x, double y, double z) {
+        Heart(World level, double x, double y, double z) {
             super(level, x, y, z, 0, 0, 0);
             speedUpWhenYMotionIsBlocked = true;
             friction = 0.86F;
@@ -744,7 +744,7 @@ final class VanillaParticles {
     /** Pontinho que flutua quase parado. */
     private static final class Mote extends Simple {
 
-        Mote(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Mote(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed);
             gray(rand.nextFloat() * 0.1F + 0.2F);
             setSize(0.02F, 0.02F);
@@ -762,7 +762,7 @@ final class VanillaParticles {
 
     private static final class Note extends Simple {
 
-        Note(WorldClient level, double x, double y, double z, double pitch) {
+        Note(World level, double x, double y, double z, double pitch) {
             super(level, x, y, z, 0, 0, 0);
             friction = 0.66F;
             speedUpWhenYMotionIsBlocked = true;
@@ -780,7 +780,7 @@ final class VanillaParticles {
 
     private static final class Bubble extends Simple {
 
-        Bubble(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Bubble(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z);
             setSize(0.02F, 0.02F);
             quadSize *= rand.nextFloat() * 0.6F + 0.2F;
@@ -807,7 +807,7 @@ final class VanillaParticles {
 
     private static final class RisingBubble extends Simple {
 
-        RisingBubble(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        RisingBubble(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z);
             gravity = -0.125F;
             friction = 0.85F;
@@ -829,7 +829,7 @@ final class VanillaParticles {
 
     private static final class BubblePop extends Simple {
 
-        BubblePop(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        BubblePop(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z);
             lifetime = 4;
@@ -852,7 +852,7 @@ final class VanillaParticles {
 
     private static final class Splash extends Simple {
 
-        Splash(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        Splash(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             super(level, x, y, z, 0, 0, 0);
             setSize(0.01F, 0.01F);
             if (ySpeed == 0 && (xSpeed != 0 || zSpeed != 0)) setParticleSpeed(xSpeed, 0.1, zSpeed);
@@ -885,7 +885,7 @@ final class VanillaParticles {
 
         private final SpriteSet sprites;
 
-        Wake(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Wake(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             SpriteSet sprites) {
             super(level, x, y, z);
             this.sprites = sprites;
@@ -922,7 +922,7 @@ final class VanillaParticles {
         private final int stage;
         private final ParticleOptions next;
 
-        Drip(WorldClient level, double x, double y, double z, Fluid fluid, int color, int stage,
+        Drip(World level, double x, double y, double z, Fluid fluid, int color, int stage,
             ParticleOptions next) {
             super(level, x, y, z);
             this.fluid = fluid;
@@ -963,7 +963,7 @@ final class VanillaParticles {
 
         private final ParticleRenderType sheet;
 
-        ItemPiece(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        ItemPiece(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             ItemStack stack) {
             super(level, x, y, z, 0, 0, 0);
             setParticleSpeed(xd * 0.1F + xSpeed, yd * 0.1F + ySpeed, zd * 0.1F + zSpeed);
@@ -988,7 +988,7 @@ final class VanillaParticles {
 
         private final float turn = ((float) Math.random() - 0.5F) * 0.1F;
 
-        FallingDust(WorldClient level, double x, double y, double z, int color, SpriteSet sprites) {
+        FallingDust(World level, double x, double y, double z, int color, SpriteSet sprites) {
             super(level, x, y, z);
             setColor((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F);
             popsIn = true;
@@ -1016,7 +1016,7 @@ final class VanillaParticles {
 
     private static final class Dust extends Simple {
 
-        Dust(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
+        Dust(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed,
             DustParticleOptions options, SpriteSet sprites) {
             super(level, x, y, z, xSpeed, ySpeed, zSpeed);
             friction = 0.96F;

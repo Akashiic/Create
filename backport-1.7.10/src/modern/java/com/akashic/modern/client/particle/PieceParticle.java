@@ -1,6 +1,6 @@
 package com.akashic.modern.client.particle;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.IIcon;
 
@@ -10,7 +10,7 @@ abstract class PieceParticle extends TextureSheetParticle {
     private final float left = rand.nextFloat() * 3 / 4;
     private final float top = rand.nextFloat() * 3 / 4;
 
-    PieceParticle(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+    PieceParticle(World level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         gravity = 1;
         quadSize /= 2;
