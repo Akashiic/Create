@@ -13,6 +13,7 @@ import com.akashic.modern.neoforge.client.extensions.common.IClientBlockExtensio
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.world.item.BlockItem;
 import com.akashic.modern.world.item.ItemProperties;
+import com.akashic.modern.world.level.block.BlockTemplates;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -48,7 +49,7 @@ public class BlockBuilder<T extends Block, P> extends AbstractBuilder<Block, T, 
 
     /** Parte das propriedades de outro bloco, e não das vazias. */
     public BlockBuilder<T, P> initialProperties(NonNullSupplier<? extends Block> block) {
-        initialProperties = () -> ModernBlock.Properties.ofFullCopy(block.get());
+        initialProperties = () -> ModernBlock.Properties.ofFullCopy(BlockTemplates.of(block.get()));
         return this;
     }
 

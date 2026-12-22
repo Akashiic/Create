@@ -21,7 +21,16 @@ public final class ModernSounds {
 
     /** Blocos do jogo moderno cujos sons os blocos do Create usam. */
     private static final List<String> BLOCKS = List
-        .of("netherite_block", "copper", "deepslate", "scaffolding", "chiseled_bookshelf", "amethyst_block");
+        .of(
+            "netherite_block",
+            "copper",
+            "deepslate",
+            "calcite",
+            "tuff",
+            "dripstone_block",
+            "scaffolding",
+            "chiseled_bookshelf",
+            "amethyst_block");
     private static final List<String> BLOCK_ACTIONS = List.of("break", "step", "place", "hit", "fall");
 
     private ModernSounds() {}

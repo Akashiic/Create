@@ -129,7 +129,6 @@ troca (\.getInventory\(\)\s*)\.load\( => \1.readFromNBT(
 troca (\.getInventory\(\)\s*)\.save\( => \1.writeToNBT(
 troca (\.getInventory\(\)\s*)\.dropAll\(\) => \1.dropAllItems()
 troca \bfilter = Predicates\.alwaysTrue\(\); => filter = any -> true;
-troca \bfilter\.test\(invBE\) => filter.apply(invBE)
 net.minecraft.world.level.GrassColor = net.minecraft.world.ColorizerGrass
 troca \bColorizerGrass\.get\( => ColorizerGrass.getGrassColor(
 troca \bsetSourceConfig\(configData\.copy\(\)\) => setSourceConfig((NBTTagCompound) configData.copy())

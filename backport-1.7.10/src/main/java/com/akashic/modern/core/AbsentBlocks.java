@@ -75,7 +75,8 @@ public final class AbsentBlocks {
             ModernBlock::new,
             p -> p.mapColor(MapColor.TERRACOTTA_BROWN)
                 .requiresCorrectToolForDrops()
-                .strength(1.5F, 1),
+                .strength(1.5F, 1)
+                .sound(SoundType.DRIPSTONE_BLOCK),
             CreativeTabs.tabBlock);
         block(
             "lightning_rod",

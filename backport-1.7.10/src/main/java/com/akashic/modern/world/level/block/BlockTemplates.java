@@ -1,8 +1,15 @@
 package com.akashic.modern.world.level.block;
 
+import java.util.Locale;
 import java.util.function.UnaryOperator;
 
+import net.minecraft.block.Block;
+import net.minecraft.util.ResourceLocation;
+
+import com.akashic.modern.core.Flattening;
+import com.akashic.modern.core.Flattening.FlatBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
+import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.MapColor;
 import com.akashic.modern.world.level.material.PushReaction;
 
@@ -21,6 +28,37 @@ public final class BlockTemplates {
         p -> p.mapColor(MapColor.STONE)
             .requiresCorrectToolForDrops()
             .strength(1.5F, 6));
+    public static final ModernBlock GRANITE = of(
+        p -> p.mapColor(MapColor.DIRT)
+            .requiresCorrectToolForDrops()
+            .strength(1.5F, 6));
+    public static final ModernBlock DIORITE = of(
+        p -> p.mapColor(MapColor.QUARTZ)
+            .requiresCorrectToolForDrops()
+            .strength(1.5F, 6));
+    public static final ModernBlock CALCITE = of(
+        p -> p.mapColor(MapColor.TERRACOTTA_WHITE)
+            .requiresCorrectToolForDrops()
+            .strength(0.75F)
+            .sound(SoundType.CALCITE));
+    public static final ModernBlock TUFF = of(
+        p -> p.mapColor(MapColor.TERRACOTTA_GRAY)
+            .requiresCorrectToolForDrops()
+            .strength(1.5F, 6)
+            .sound(SoundType.TUFF));
+    public static final ModernBlock SANDSTONE = of(
+        p -> p.mapColor(MapColor.SAND)
+            .requiresCorrectToolForDrops()
+            .strength(0.8F));
+    public static final ModernBlock BLACKSTONE = of(
+        p -> p.mapColor(MapColor.COLOR_BLACK)
+            .requiresCorrectToolForDrops()
+            .strength(1.5F, 6));
+    public static final ModernBlock BLACK_CARPET = of(
+        p -> p.mapColor(MapColor.COLOR_BLACK)
+            .strength(0.1F)
+            .sound(SoundType.WOOL)
+            .ignitedByLava());
     public static final ModernBlock GOLD_BLOCK = metal(p -> p.mapColor(MapColor.GOLD), 3, 6);
     public static final ModernBlock IRON_BLOCK = metal(p -> p.mapColor(MapColor.METAL), 5, 6);
     public static final ModernBlock COPPER_BLOCK = of(
@@ -28,6 +66,9 @@ public final class BlockTemplates {
             .requiresCorrectToolForDrops()
             .strength(3, 6)
             .sound(SoundType.COPPER));
+    public static final ModernBlock EXPOSED_COPPER = copper(MapColor.TERRACOTTA_LIGHT_GRAY);
+    public static final ModernBlock WEATHERED_COPPER = copper(MapColor.WARPED_STEM);
+    public static final ModernBlock OXIDIZED_COPPER = copper(MapColor.WARPED_NYLIUM);
     public static final ModernBlock NETHERITE_BLOCK = of(
         p -> p.mapColor(MapColor.COLOR_BLACK)
             .requiresCorrectToolForDrops()
@@ -120,6 +161,36 @@ public final class BlockTemplates {
             .pushReaction(PushReaction.DESTROY));
 
     private BlockTemplates() {}
+
+    /**
+     * De onde copiar as propriedades de {@code block}. O bloco do 1.7.10 que faz o papel de um moderno tem outra dureza e
+     * outro som, e o {@link FlatBlock} não tem nada disso.
+     */
+    public static Block of(Block block) {
+        if (block instanceof ModernBlock) return block;
+        String known = block instanceof FlatBlock flat ? flat.name : Flattening.blockName(BlockState.of(block));
+        // Os que têm no Et Futurum o mesmo nome do jogo moderno não estão na tabela.
+        if (known == null) known = Block.blockRegistry.getNameForObject(block);
+        if (known == null) return block;
+        ResourceLocation name = new ResourceLocation(known);
+        try {
+            return (Block) BlockTemplates.class.getField(
+                name.getResourcePath()
+                    .toUpperCase(Locale.ROOT))
+                .get(null);
+        } catch (NoSuchFieldException e) {
+            if (block instanceof FlatBlock) throw new IllegalStateException("Falta em BlockTemplates: " + name, e);
+            return block;
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static ModernBlock copper(net.minecraft.block.material.MapColor color) {
+        return new ModernBlock(
+            Properties.ofFullCopy(COPPER_BLOCK)
+                .mapColor(color));
+    }
 
     private static ModernBlock of(UnaryOperator<Properties> properties) {
         return new ModernBlock(properties.apply(Properties.of()));

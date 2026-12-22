@@ -27,6 +27,9 @@ public class SoundType extends Block.SoundType {
     public static final SoundType NETHERITE_BLOCK = named("netherite_block");
     public static final SoundType COPPER = named("copper");
     public static final SoundType DEEPSLATE = named("deepslate");
+    public static final SoundType CALCITE = named("calcite");
+    public static final SoundType TUFF = named("tuff");
+    public static final SoundType DRIPSTONE_BLOCK = named("dripstone_block");
     public static final SoundType SCAFFOLDING = named("scaffolding");
     public static final SoundType CHISELED_BOOKSHELF = named("chiseled_bookshelf");
     public static final SoundType AMETHYST = named("amethyst_block");
