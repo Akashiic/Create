@@ -84,6 +84,7 @@ public final class CommonModLoader {
     private static void registerPayloads() {
         RegisterPayloadHandlersEvent event = new RegisterPayloadHandlersEvent();
         ConfigSync.registerPayload(event);
+        EntityClicks.registerPayload(event);
         ModLoader.postEvent(event);
         ConfigSync.init();
         FMLCommonHandler.instance()

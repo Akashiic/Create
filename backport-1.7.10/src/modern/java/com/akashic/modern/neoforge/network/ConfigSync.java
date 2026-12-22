@@ -19,6 +19,7 @@ import org.apache.logging.log4j.Logger;
 import com.akashic.modern.neoforge.internal.PayloadChannel;
 import com.akashic.modern.neoforge.network.event.RegisterPayloadHandlersEvent;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
 import com.akashic.modern.neoforged.fml.config.ConfigTracker;
 import com.akashic.modern.neoforged.fml.config.ModConfig;
 import com.akashic.modern.neoforged.fml.event.config.ModConfigEvent;
@@ -63,11 +64,14 @@ public final class ConfigSync {
 
     /** Depois de os mods registrarem as configurações. */
     public static void init() {
-        for (ModConfig config : ConfigTracker.INSTANCE.ofType(ModConfig.Type.SERVER)) config.getContainer()
-            .getEventBus()
-            .addListener((ModConfigEvent.Reloading event) -> {
+        for (ModConfig config : ConfigTracker.INSTANCE.ofType(ModConfig.Type.SERVER)) {
+            IEventBus bus = config.getContainer()
+                .getEventBus();
+            // Só um mod da camada moderna recebe estes avisos.
+            if (bus != null) bus.addListener((ModConfigEvent.Reloading event) -> {
                 if (event.getConfig() == config) CHANGED.add(config);
             });
+        }
     }
 
     public static void registerPayload(RegisterPayloadHandlersEvent event) {
