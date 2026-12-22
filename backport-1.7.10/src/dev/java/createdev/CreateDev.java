@@ -29,6 +29,11 @@ public class CreateDev {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        if (Boolean.getBoolean("createdev.menus")) {
+            RemoteMenus.register();
+            if (event.getSide()
+                .isClient()) RemoteMenusClient.register();
+        }
         if (PROVAS) {
             ProvaBlocos.rodar();
             ProvaPocoes.rodar();

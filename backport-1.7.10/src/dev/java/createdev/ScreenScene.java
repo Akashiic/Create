@@ -191,7 +191,7 @@ public class ScreenScene {
         Mouse.setCursorPosition(left * size.getScaleFactor(), top * size.getScaleFactor());
     }
 
-    private static void click(Minecraft mc, int slot, int button, int mode) {
+    static void click(Minecraft mc, int slot, int button, int mode) {
         mc.playerController.windowClick(mc.thePlayer.openContainer.windowId, slot, button, mode, mc.thePlayer);
     }
 
