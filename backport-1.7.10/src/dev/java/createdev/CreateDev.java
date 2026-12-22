@@ -12,6 +12,7 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
 @Mod(modid = "createdev", name = "Create Dev", version = "1", dependencies = "required-after:create")
 public class CreateDev {
 
+    private static final boolean EVENTS = Boolean.getBoolean("createdev.events");
     private static final boolean PROVAS = Boolean.getBoolean("createdev.provas");
 
     @Mod.EventHandler
@@ -36,7 +37,7 @@ public class CreateDev {
         if (Boolean.getBoolean("createdev.scene") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
-                .register(new ClientScene());
+                .register(EVENTS ? new ClientEventCheck() : new ClientScene());
         if (Boolean.getBoolean("createdev.screens") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
@@ -46,6 +47,7 @@ public class CreateDev {
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
-        if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
+        if (EVENTS && event.getSide()
+            .isServer()) EventCheck.run(MinecraftServer.getServer());
     }
 }
