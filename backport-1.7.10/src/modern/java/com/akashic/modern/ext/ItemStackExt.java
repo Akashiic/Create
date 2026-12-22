@@ -29,6 +29,7 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.neoforge.capabilities.ItemCapability;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 
@@ -258,5 +259,14 @@ public interface ItemStackExt {
     default boolean is(Block block) {
         if (block instanceof FlatBlock) return is(block.asItem());
         return !isEmpty() && Block.getBlockFromItem(stack().getItem()) == block && stack().getItem() != null;
+    }
+
+    /** @return {@code null} se o item não oferece a capacidade */
+    default <T, C> T getCapability(ItemCapability<T, C> capability, C context) {
+        return capability.getCapability(stack(), context);
+    }
+
+    default <T> T getCapability(ItemCapability<T, Void> capability) {
+        return getCapability(capability, null);
     }
 }

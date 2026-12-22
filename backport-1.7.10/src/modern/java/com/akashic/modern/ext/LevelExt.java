@@ -42,6 +42,9 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.ticks.LevelTicks;
 import com.akashic.modern.world.ticks.TickPriority;
+import com.akashic.modern.neoforge.capabilities.BlockCapability;
+import com.akashic.modern.neoforge.capabilities.CapabilityListeners;
+import com.akashic.modern.neoforge.capabilities.ICapabilityInvalidationListener;
 
 /** Métodos do jogo moderno acrescentados a {@link World}. */
 public interface LevelExt {
@@ -444,13 +447,36 @@ public interface LevelExt {
         return Vec3.atCenterOf(pos);
     }
 
-    /** O jogo moderno guarda as capacidades dos blocos; o port pergunta de novo a cada vez. */
-    default void invalidateCapabilities(BlockPos pos) {}
-
     default void neighborChanged(BlockState state, BlockPos pos, Block block, BlockPos from, boolean isMoving) {
         if (state.getBlock() instanceof ModernBlock modern)
             modern.neighborChanged(state, (World) this, pos, block, from, isMoving);
         else state.getBlock()
             .onNeighborBlockChange((World) this, pos.getX(), pos.getY(), pos.getZ(), block);
+    }
+
+    /** @return {@code null} se o bloco não oferece a capacidade */
+    default <T, C> T getCapability(BlockCapability<T, C> capability, BlockPos pos, C context) {
+        return capability.getCapability(self(), pos, null, null, context);
+    }
+
+    /** O mesmo, para quem já tem o estado e a entidade do bloco. Os dois podem ser {@code null}. */
+    default <T, C> T getCapability(BlockCapability<T, C> capability, BlockPos pos, BlockState state, TileEntity be,
+        C context) {
+        return capability.getCapability(self(), pos, state, be, context);
+    }
+
+    default <T> T getCapability(BlockCapability<T, Void> capability, BlockPos pos) {
+        return getCapability(capability, pos, null);
+    }
+
+    /** Avisa quem guardou uma capacidade deste bloco de que ela mudou. */
+    default void invalidateCapabilities(BlockPos pos) {
+        CapabilityListeners.invalidate(self(), pos);
+    }
+
+    /** O ouvinte tem de ficar guardado por quem o criou, senão some. */
+    default void registerCapabilityListener(BlockPos pos, ICapabilityInvalidationListener listener) {
+        CapabilityListeners.of(self())
+            .add(pos, listener);
     }
 }
