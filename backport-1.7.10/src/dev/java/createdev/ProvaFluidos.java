@@ -115,6 +115,7 @@ public final class ProvaFluidos {
             new ProvaPortal().comecar();
             Prova.resumo("portais");
             ProvaCorais.rodar();
+            ProvaReinicio.rodar();
         }
     }
 
