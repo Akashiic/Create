@@ -7,6 +7,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Registry;
+import io.netty.buffer.ByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
 
 /** Nome de um objeto junto com o registro a que ele pertence. Chaves iguais são sempre o mesmo objeto. */
 public final class ResourceKey<T> {
@@ -56,5 +59,14 @@ public final class ResourceKey<T> {
     @Override
     public String toString() {
         return "ResourceKey[" + registry + " / " + location + "]";
+    }
+
+    public static <T> StreamCodec<ByteBuf, ResourceKey<T>> streamCodec(ResourceKey<? extends Registry<T>> registry) {
+        return StreamCodec.of(
+            (buffer, key) -> ByteBufCodecs.STRING_UTF8.encode(
+                buffer,
+                key.location()
+                    .toString()),
+            buffer -> create(registry, new ResourceLocation(ByteBufCodecs.STRING_UTF8.decode(buffer))));
     }
 }

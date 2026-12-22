@@ -28,7 +28,7 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.dispenser.BlockSource;
 import com.akashic.modern.core.dispenser.DefaultDispenseItemBehavior;
-import com.akashic.modern.core.dispenser.DispenseItemBehavior;
+import net.minecraft.dispenser.IBehaviorDispenseItem;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
@@ -86,7 +86,7 @@ public class MinecartContraptionItem extends ModernItem {
 	}
 
 	// Taken and adjusted from MinecartItem
-	private static final DispenseItemBehavior DISPENSER_BEHAVIOR = new DefaultDispenseItemBehavior() {
+	private static final IBehaviorDispenseItem DISPENSER_BEHAVIOR = new DefaultDispenseItemBehavior() {
 		private final DefaultDispenseItemBehavior behaviourDefaultDispenseItem = new DefaultDispenseItemBehavior();
 		@Override
 		public ItemStack execute(BlockSource source, ItemStack stack) {
@@ -101,7 +101,7 @@ public class MinecartContraptionItem extends ModernItem {
 				.relative(direction);
 			BlockState blockstate = world.getBlockState(blockpos);
 			RailShape railshape = blockstate.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock
-				? ((BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
+				? ((com.akashic.modern.world.level.block.kind.BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
 				: RailShape.NORTH_SOUTH;
 			double d3;
 			if (blockstate.is(BlockTags.RAILS)) {
@@ -118,7 +118,7 @@ public class MinecartContraptionItem extends ModernItem {
 
 				BlockState blockstate1 = world.getBlockState(blockpos.below());
 				RailShape railshape1 = blockstate1.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock
-					? ((BaseRailBlock) blockstate1.getBlock()).getRailDirection(blockstate1, world, blockpos.below(),
+					? ((com.akashic.modern.world.level.block.kind.BaseRailBlock) blockstate1.getBlock()).getRailDirection(blockstate1, world, blockpos.below(),
 					null)
 					: RailShape.NORTH_SOUTH;
 				if (direction != Direction.DOWN && railshape1.isAscending()) {
@@ -158,7 +158,7 @@ public class MinecartContraptionItem extends ModernItem {
 			ItemStack itemstack = context.getItemInHand();
 			if (world instanceof WorldServer serverlevel) {
 				RailShape railshape = blockstate.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock
-					? ((BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
+					? ((com.akashic.modern.world.level.block.kind.BaseRailBlock) blockstate.getBlock()).getRailDirection(blockstate, world, blockpos, null)
 					: RailShape.NORTH_SOUTH;
 				double d0 = 0.0D;
 				if (railshape.isAscending()) {

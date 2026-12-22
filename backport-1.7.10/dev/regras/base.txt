@@ -1,0 +1,44 @@
+# Regras da base: nomes do jogo que valem para o mod inteiro.
+net.minecraft.client.multiplayer.MultiPlayerGameMode = net.minecraft.client.multiplayer.PlayerControllerMP
+org.apache.commons.lang3.mutable.MutableInt = com.akashic.modern.util.MutableInt
+# Teclas e opções do cliente
+troca \.hideGui\b => .hideGUI
+troca \b((?:game)?[sS]ettings|bindings)\.keyUp\b => \1.keyBindForward
+troca \b((?:game)?[sS]ettings|bindings)\.keyDown\b => \1.keyBindBack
+troca \b((?:game)?[sS]ettings|bindings)\.keyShift\b => \1.keyBindSneak
+troca \b((?:game)?[sS]ettings|bindings)\.keyUse\b => \1.keyBindUseItem
+troca \b((?:game)?[sS]ettings|bindings)\.keyPickItem\b => \1.keyBindPickBlock
+troca \b((?:game)?[sS]ettings|bindings)\.keyHotbarSlots\b => \1.keyBindsHotbar
+troca \b((?:game)?[sS]ettings|bindings)\.key(Left|Right|Jump|Inventory|Drop|Attack|Sprint|Chat)\b => \1.keyBind\2
+troca \bMinecraft\.getMinecraft\(\)\.getResourceManager\(\) => ClientResources.INSTANCE
+importa ClientResources = com.akashic.modern.client.resources.ClientResources
+# Jogador e conexão
+troca \bplayer\.clientLevel\b => ((net.minecraft.client.multiplayer.WorldClient) player.worldObj)
+troca \.connection\.aboveGroundTickCount = 0; => .playerNetServerHandler.resetAboveGroundTicks();
+troca ^.*\.connection\.aboveGroundVehicleTickCount = 0;\n => 
+troca \b(inv|inventory|[gG]etInventory\(\))\.(items|offhand|armor)\b(?!\() => \1.\2()
+troca \b((?:getInventory\(\)|inventory)\s*)\.getContainerSize\(\) => \1.getSizeInventory()
+# Entidades de bloco
+troca \bTileEntity\.(addEntityType|loadStatic|getPosFromTag)\( => ModernBlockEntity.\1(
+importa ModernBlockEntity = com.akashic.modern.world.level.block.entity.ModernBlockEntity
+troca \(\((?:ItemStackHandlerAccessor)\) (\w+)\)\.create\$getStacks\(\) => \1.getStacks()
+remove com.simibubi.create.foundation.mixin.accessor.ItemStackHandlerAccessor
+# NBT: o copy do 1.7.10 devolve o tipo geral.
+troca \b(NBTTag(?:Compound|List)) (\w+)\s*=\s*(\w+)\.copy\(\); => \1 \2 = (\1) \3.copy();
+# Registros
+troca \bRegistryOps< => DynamicOps<
+importa DynamicOps = com.mojang.serialization.DynamicOps
+# Estados de bloco
+troca \(\(StateHolderAccessor<[^>]*>\) state\)\.getOwner\(\) => state.getOwner()
+troca \bByteBufCodecs\.idMapper\(Block\.BLOCK_STATE_REGISTRY\) => BlockState.STREAM_CODEC
+troca \bblock\.getStateDefinition\(\)\.getProperties\(\) => block.defaultBlockState().getProperties()
+troca \bBlock\.updateOrDestroy\( => BlockLogic.updateOrDestroy(
+troca \b(level)\.getChunkSource\(\)\s*\.getLightEngine\(\)\s*\.checkBlock\( => \1.checkLight(
+# Pacote que só o depurador do jogo lê.
+troca ^[ \t]*DebugPackets\.sendNeighborsUpdatePacket\([^;]*;\n => 
+remove net.minecraft.network.protocol.game.DebugPackets
+# Bibliotecas mais antigas
+troca \bcountMatches\((\w+), '(.)'\) => countMatches(\1, "\2")
+troca \bResourceLocation::(?:parse|tryParse|withDefaultNamespace)\b => ResourceLocation::new
+troca \bobjects\.rand\b => objects.random
+troca \bRandom\.createNewThreadLocalInstance\(\) => new Random()

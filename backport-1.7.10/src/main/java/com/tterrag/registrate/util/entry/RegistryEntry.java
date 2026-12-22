@@ -4,9 +4,10 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.resources.ResourceKey;
 import com.tterrag.registrate.AbstractRegistrate;
+import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 /** Objeto declarado por um registrate. */
-public class RegistryEntry<R, S extends R> extends DeferredHolder<R, S> {
+public class RegistryEntry<R, S extends R> extends DeferredHolder<R, S> implements NonNullSupplier<S> {
 
     private final AbstractRegistrate<?> owner;
 

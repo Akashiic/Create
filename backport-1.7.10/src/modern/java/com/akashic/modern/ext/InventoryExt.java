@@ -4,6 +4,8 @@ import com.akashic.modern.world.item.ItemStacks;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.core.NonNullList;
+import com.akashic.modern.world.InteractionHand;
 
 /** Métodos do jogo moderno acrescentados a {@link InventoryPlayer}. */
 public interface InventoryExt {
@@ -69,5 +71,26 @@ public interface InventoryExt {
 
     default void setChanged() {
         self().markDirty();
+    }
+
+    /** As 36 pilhas do jogador, que mudam junto com a lista. */
+    default NonNullList<ItemStack> items() {
+        return NonNullList.view(ItemStacks.EMPTY, self().mainInventory.length, this::getItem, this::setItem);
+    }
+
+    /** Armadura, dos pés à cabeça. */
+    default NonNullList<ItemStack> armor() {
+        int first = self().mainInventory.length;
+        return NonNullList
+            .view(ItemStacks.EMPTY, self().armorInventory.length, i -> getItem(first + i), (i, s) -> setItem(first + i, s));
+    }
+
+    /** A outra mão, que fica onde o Backhand a guarda. */
+    default NonNullList<ItemStack> offhand() {
+        return NonNullList.view(
+            ItemStacks.EMPTY,
+            1,
+            i -> self().player.getItemInHand(InteractionHand.OFF_HAND),
+            (i, s) -> self().player.setItemInHand(InteractionHand.OFF_HAND, s));
     }
 }

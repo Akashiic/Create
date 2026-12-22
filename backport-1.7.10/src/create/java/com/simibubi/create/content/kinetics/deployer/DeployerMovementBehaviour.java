@@ -48,7 +48,7 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import com.akashic.modern.neoforge.common.extensions.IBaseRailBlockExtension;
+import com.akashic.modern.world.level.block.kind.BaseRailBlock;
 import com.akashic.modern.neoforge.common.util.BlockSnapshot;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.items.IItemHandler;
@@ -165,7 +165,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 
 		if (EventHooks.onBlockPlace(player, blocksnapshot, Direction.UP))
 			blocksnapshot.restore(LevelExt.UPDATE_CLIENTS);
-		else if (blockState.getBlock() instanceof IBaseRailBlockExtension || blockState.getBlock() instanceof ITrackBlock)
+		else if (blockState.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock || blockState.getBlock() instanceof ITrackBlock)
 			player.placedTracks = true;
 	}
 
