@@ -2,6 +2,7 @@ package com.akashic.modern.world.level.block.entity;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
@@ -25,8 +26,12 @@ public class BlockEntityType<T extends TileEntity> {
         T create(BlockPos pos, BlockState state);
     }
 
+    /** Recebe a classe de cada tipo quando ele cria a primeira entidade. Definido pelo cliente. */
+    public static Consumer<Class<?>> onFirstCreated = type -> {};
+
     private final BlockEntitySupplier<? extends T> factory;
     private final Set<Block> validBlocks;
+    private boolean created;
 
     public BlockEntityType(BlockEntitySupplier<? extends T> factory, Set<Block> validBlocks) {
         this.factory = factory;
@@ -39,7 +44,12 @@ public class BlockEntityType<T extends TileEntity> {
     }
 
     public T create(BlockPos pos, BlockState state) {
-        return factory.create(pos, state);
+        T be = factory.create(pos, state);
+        if (!created && be != null) {
+            created = true;
+            onFirstCreated.accept(be.getClass());
+        }
+        return be;
     }
 
     public boolean isValid(BlockState state) {

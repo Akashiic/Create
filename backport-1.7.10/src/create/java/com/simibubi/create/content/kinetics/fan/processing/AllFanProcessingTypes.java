@@ -33,7 +33,7 @@ import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.tags.BlockTags;
 import java.util.Random;
-import com.akashic.modern.world.effect.MobEffectInstance;
+import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
@@ -56,6 +56,7 @@ import com.akashic.modern.world.level.block.CampfireBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.effect.MobEffectInstances;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class AllFanProcessingTypes {
@@ -272,8 +273,8 @@ public class AllFanProcessingTypes {
 			}
 
 			if (entity instanceof EntityLivingBase livingEntity) {
-				livingEntity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0, false, false));
-				livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1, false, false));
+				livingEntity.addEffect(MobEffectInstances.of(MobEffects.BLINDNESS, 30, 0, false, false));
+				livingEntity.addEffect(MobEffectInstances.of(MobEffects.MOVEMENT_SLOWDOWN, 20, 1, false, false));
 			}
 			if (entity instanceof EntityHorse horse) {
 				int progress = horse.getPersistentData()

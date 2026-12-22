@@ -366,8 +366,8 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

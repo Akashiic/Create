@@ -24,7 +24,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import com.akashic.modern.world.entity.ai.attributes.Attribute;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.entity.item.EntityItemFrame;
@@ -68,10 +68,10 @@ public class ExtendoGripItem extends ModernItem {
 		new AttributeModifier(Create.asResource("double_range_attribute_modifier"), 5,
 			AttributeModifier.Operation.ADD_VALUE);
 
-	private static final Supplier<Multimap<Holder<Attribute>, AttributeModifier>> rangeModifier = Suppliers.memoize(() ->
+	private static final Supplier<Multimap<Holder<IAttribute>, AttributeModifier>> rangeModifier = Suppliers.memoize(() ->
 		// Holding an ExtendoGrip
 		ImmutableMultimap.of(Attributes.BLOCK_INTERACTION_RANGE, singleRangeAttributeModifier));
-	private static final Supplier<Multimap<Holder<Attribute>, AttributeModifier>> doubleRangeModifier = Suppliers.memoize(() ->
+	private static final Supplier<Multimap<Holder<IAttribute>, AttributeModifier>> doubleRangeModifier = Suppliers.memoize(() ->
 		// Holding two ExtendoGrips o.O
 		ImmutableMultimap.of(Attributes.BLOCK_INTERACTION_RANGE, doubleRangeAttributeModifier));
 

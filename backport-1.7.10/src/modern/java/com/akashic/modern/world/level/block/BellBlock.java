@@ -39,8 +39,7 @@ public class BellBlock extends ModernBlock implements EntityBlock {
     }
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final EnumProperty<BellAttachType> ATTACHMENT = EnumProperty
-        .create("attachment", BellAttachType.class);
+    public static final EnumProperty<BellAttachType> ATTACHMENT = BlockStateProperties.BELL_ATTACHMENT;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     /** Acima desta altura o clique pega o suporte, e não o sino. */

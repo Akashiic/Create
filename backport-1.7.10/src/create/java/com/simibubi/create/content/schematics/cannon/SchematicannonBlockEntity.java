@@ -889,7 +889,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public AABB getRenderBoundingBox() {
+	public AABB getRenderBounds() {
 		return AABB.INFINITE;
 	}
 

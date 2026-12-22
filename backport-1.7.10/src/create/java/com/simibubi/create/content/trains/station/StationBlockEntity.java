@@ -920,10 +920,10 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public AABB getRenderBoundingBox() {
+	public AABB getRenderBounds() {
 		if (isAssembling())
 			return AABB.INFINITE;
-		return super.getRenderBoundingBox();
+		return super.getRenderBounds();
 	}
 
 	@Override
@@ -936,8 +936,8 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

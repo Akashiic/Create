@@ -30,7 +30,7 @@ public class ScaffoldingBlock extends ModernBlock implements SimpleWaterloggedBl
     public static final int STABILITY_MAX_DISTANCE = 7;
 
     /** De 0 a 7. A das folhas tem o mesmo nome, mas começa em 1. */
-    public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 0, STABILITY_MAX_DISTANCE);
+    public static final IntegerProperty DISTANCE = BlockStateProperties.STABILITY_DISTANCE;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty BOTTOM = BlockStateProperties.BOTTOM;
 

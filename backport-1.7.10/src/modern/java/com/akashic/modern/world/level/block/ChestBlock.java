@@ -18,7 +18,7 @@ import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 public interface ChestBlock {
 
     DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    EnumProperty<ChestType> TYPE = EnumProperty.create("type", ChestType.class);
+    EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
 
     /** Lado em que está a outra metade de um baú duplo. */
     static Direction getConnectedDirection(BlockState state) {

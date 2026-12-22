@@ -241,8 +241,8 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		invalidateCapabilities();
 	}
 

@@ -79,6 +79,38 @@ public final class BlockStateProperties {
     public static final EnumProperty<WallSide> SOUTH_WALL = EnumProperty.create("south", WallSide.class);
     public static final EnumProperty<WallSide> WEST_WALL = EnumProperty.create("west", WallSide.class);
     public static final EnumProperty<PistonType> PISTON_TYPE = EnumProperty.create("type", PistonType.class);
+    public static final EnumProperty<ChestType> CHEST_TYPE = EnumProperty.create("type", ChestType.class);
+    public static final EnumProperty<BedPart> BED_PART = EnumProperty.create("part", BedPart.class);
+    public static final EnumProperty<BellAttachType> BELL_ATTACHMENT = EnumProperty
+        .create("attachment", BellAttachType.class);
+    public static final EnumProperty<ComparatorMode> MODE_COMPARATOR = EnumProperty
+        .create("mode", ComparatorMode.class);
 
+    public static final BooleanProperty DISARMED = BooleanProperty.create("disarmed");
+    public static final BooleanProperty EYE = BooleanProperty.create("eye");
     public static final BooleanProperty HAS_BOOK = BooleanProperty.create("has_book");
+    public static final BooleanProperty HAS_BOTTLE_0 = BooleanProperty.create("has_bottle_0");
+    public static final BooleanProperty HAS_BOTTLE_1 = BooleanProperty.create("has_bottle_1");
+    public static final BooleanProperty HAS_BOTTLE_2 = BooleanProperty.create("has_bottle_2");
+    public static final BooleanProperty HAS_RECORD = BooleanProperty.create("has_record");
+    public static final BooleanProperty SHORT = BooleanProperty.create("short");
+    public static final BooleanProperty UNSTABLE = BooleanProperty.create("unstable");
+
+    public static final IntegerProperty AGE_1 = IntegerProperty.create("age", 0, 1);
+    public static final IntegerProperty AGE_2 = IntegerProperty.create("age", 0, 2);
+    public static final IntegerProperty AGE_3 = IntegerProperty.create("age", 0, 3);
+    public static final IntegerProperty AGE_5 = IntegerProperty.create("age", 0, 5);
+    public static final IntegerProperty AGE_7 = IntegerProperty.create("age", 0, 7);
+    public static final IntegerProperty AGE_15 = IntegerProperty.create("age", 0, 15);
+    public static final IntegerProperty AGE_25 = IntegerProperty.create("age", 0, 25);
+    public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 6);
+    public static final IntegerProperty CANDLES = IntegerProperty.create("candles", 1, 4);
+    public static final IntegerProperty EGGS = IntegerProperty.create("eggs", 1, 4);
+    public static final IntegerProperty HATCH = IntegerProperty.create("hatch", 0, 2);
+    public static final IntegerProperty LAYERS = IntegerProperty.create("layers", 1, 8);
+    public static final IntegerProperty LEVEL_COMPOSTER = IntegerProperty.create("level", 0, 8);
+    public static final IntegerProperty MOISTURE = IntegerProperty.create("moisture", 0, 7);
+    public static final IntegerProperty PICKLES = IntegerProperty.create("pickles", 1, 4);
+    public static final IntegerProperty STABILITY_DISTANCE = IntegerProperty.create("distance", 0, 7);
+    public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 1);
 }

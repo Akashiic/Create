@@ -5,7 +5,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityItem}. */
-public interface ItemEntityExt {
+public interface ItemEntityExt extends EntityExt {
 
     private EntityItem self() {
         return (EntityItem) this;

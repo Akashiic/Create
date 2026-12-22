@@ -39,6 +39,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.common.ItemAbilities;
 import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
@@ -133,7 +134,7 @@ public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
 			}
 
 			stack.remove(AllDataComponents.SAND_PAPER_POLISHING);
-			stack.hurtAndBreak(1, entityLiving, EntityLivingBase.getSlotForHand(entityLiving.getUsedItemHand()));
+			stack.hurtAndBreak(1, entityLiving, LivingEntityExt.getSlotForHand(entityLiving.getUsedItemHand()));
 		}
 
 		return stack;
@@ -184,7 +185,7 @@ public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
 		if (newState != null) {
 			level.setBlockAndUpdate(pos, newState);
 			if (player != null)
-				stack.hurtAndBreak(1, player, EntityLivingBase.getSlotForHand(player.getUsedItemHand()));
+				stack.hurtAndBreak(1, player, LivingEntityExt.getSlotForHand(player.getUsedItemHand()));
 			return InteractionResult.sidedSuccess(level.isRemote);
 		}
 

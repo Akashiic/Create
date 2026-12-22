@@ -182,8 +182,8 @@ public class SignalBlockEntity extends SmartBlockEntity implements Transformable
 	}
 
 	@Override
-	public void invalidate() {
-		super.invalidate();
+	public void onInvalidated() {
+		super.onInvalidated();
 		computerBehaviour.removePeripheral();
 	}
 

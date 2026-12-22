@@ -37,6 +37,7 @@ public final class ModernClient {
         ModernBlock.modelRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new BlockModelRenderer(ModernBlock.modelRenderId));
         BlockEntityRenderers.init();
+        AngelicaBounds.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
     }
 

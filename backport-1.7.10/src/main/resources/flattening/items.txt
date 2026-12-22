@@ -36,6 +36,7 @@ melon_slice minecraft:melon
 glistering_melon_slice minecraft:speckled_melon
 repeater minecraft:repeater
 comparator minecraft:comparator
+anvil minecraft:anvil@0
 chipped_anvil minecraft:anvil@1
 damaged_anvil minecraft:anvil@2
 raw_copper etfuturum:raw_ore@0

@@ -7,3 +7,11 @@ troca \bcb\.getCommandBlock\(\) => cb.func_145993_a()
 troca \bcommandBlockLogic\.getCommand\(\) => commandBlockLogic.func_145753_i()
 troca \bcommandBlockLogic\.setCommand\( => commandBlockLogic.func_145752_a(
 troca \bplayer\.server\.getCommands\(\) => player.mcServer.getCommands()
+net.minecraft.world.level.GameRules = com.akashic.modern.world.level.GameRules
+troca (\w+(?:\(\))?)\.getGameRules\(\)\s*\.get(Boolean|Int)\( => GameRules.of(\1).get\2(
+troca \b(player|serverPlayer)\.gameMode\b(?!\() => \1.gameMode()
+troca \bEnumChatFormatting\.([A-Z_]+)\.getColor\(\) => TextColor.fromLegacyFormat(EnumChatFormatting.\1).getValue()
+importa TextColor = com.akashic.modern.network.chat.TextColor
+troca \babilities\.setFlyingSpeed\(speed\) => player.setFlyingSpeed(speed)
+troca \bplayer\.connection\.send\(new ClientboundPlayerAbilitiesPacket\(abilities\)\) => player.onUpdateAbilities()
+remove net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket

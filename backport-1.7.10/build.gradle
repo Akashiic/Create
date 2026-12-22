@@ -31,7 +31,7 @@ def extensions = new groovy.json.JsonSlurper().parse(file('src/modern/extensions
 
 def joml = configurations.detachedConfiguration(dependencies.create("org.joml:joml:${jomlVersion}"))
 
-// Bibliotecas do jogo moderno que o 1.7.10 não tem e que vão dentro do jar (MIT e Apache 2).
+// Bibliotecas do jogo moderno que o 1.7.10 não tem e que vão dentro do jar (MIT, Apache 2 e LGPL 3).
 configurations {
     embedded { transitive = false }
     compileOnly.extendsFrom embedded
@@ -83,6 +83,9 @@ dependencies {
     embedded 'com.mojang:datafixerupper:8.0.16'
     embedded 'com.mojang:brigadier:1.3.10'
     embedded 'it.unimi.dsi:fastutil-core:8.5.15'
+    // A API de configuração do NeoForge usa esta biblioteca, e o código do Create fala direto com ela.
+    embedded 'com.electronwill.night-config:core:3.8.1'
+    embedded 'com.electronwill.night-config:toml:3.8.1'
 
     // Mixin 0.8.7 (com MixinExtras) do pacote; o processador gera o refmap para nomes SRG.
     def mixins = modUtils.enableMixins("io.github.legacymoddingmc:unimixins:${unimixinsVersion}:dev", 'mixins.create.refmap.json')
