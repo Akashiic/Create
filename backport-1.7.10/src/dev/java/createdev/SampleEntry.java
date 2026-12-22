@@ -128,6 +128,7 @@ public class SampleEntry implements Runnable {
                     .requiresCorrectToolForDrops())
             .simpleItem()
             .register();
+        TestToolbox.register(REGISTRATE);
     }
 
     /** Criar a classe já declara os blocos. */

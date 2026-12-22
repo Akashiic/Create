@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import java.util.Locale;
 import java.util.function.Function;
 
 import net.minecraft.client.Minecraft;
@@ -153,5 +154,14 @@ public interface MinecraftExt {
     /** Deixa para o próximo tick do cliente. */
     default void tell(Runnable task) {
         ((Minecraft) this).func_152344_a(task);
+    }
+
+    /** O idioma escolhido, para partir linhas e escrever números. */
+    default Locale getLocale() {
+        String[] parts = ((Minecraft) this).getLanguageManager()
+            .getCurrentLanguage()
+            .getLanguageCode()
+            .split("_", 2);
+        return parts.length == 1 ? new Locale(parts[0]) : new Locale(parts[0], parts[1]);
     }
 }

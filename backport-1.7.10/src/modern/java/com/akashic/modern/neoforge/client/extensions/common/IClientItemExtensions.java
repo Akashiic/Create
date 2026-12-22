@@ -3,6 +3,7 @@ package com.akashic.modern.neoforge.client.extensions.common;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -33,4 +34,7 @@ public interface IClientItemExtensions {
     default BlockEntityWithoutLevelRenderer getCustomRenderer() {
         throw new IllegalStateException("O item não tem desenho por código");
     }
+
+    /** Cobre a tela de quem veste o item na cabeça, em primeira pessoa. O tamanho é o da interface. */
+    default void renderHelmetOverlay(ItemStack stack, EntityPlayer player, int width, int height, float partialTick) {}
 }

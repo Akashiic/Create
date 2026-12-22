@@ -1,5 +1,6 @@
 package createdev;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
 
@@ -20,8 +21,14 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.WorldSettings.GameType;
+
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.world.item.component.ItemLore;
 
 /** Bigorna, bancada de ferraria e quebra de blocos, pelas mesmas portas que o jogador usa. */
 final class WorkstationChecks {
@@ -43,6 +50,7 @@ final class WorkstationChecks {
         world.setBlock(0, 200, 0, Blocks.air, 0, 2);
         smithing(world, player);
         breaking(world, player);
+        carriedData(world, player);
         player.inventory.clearInventory(null, -1);
     }
 
@@ -246,8 +254,72 @@ final class WorkstationChecks {
             "sorte: proporção " + java.util.Arrays.toString(seen),
             seen[1] > 50 && seen[1] < 110 && seen[2] > 15 && seen[3] > 15 && seen[4] > 15,
             true);
-        player.theItemInWorldManager.setGameType(net.minecraft.world.WorldSettings.GameType.CREATIVE);
+        player.theItemInWorldManager.setGameType(GameType.CREATIVE);
         Prova.igual("no criativo nada cai", mine(world, player, "cogwheel", 0, null), "{}");
-        player.theItemInWorldManager.setGameType(net.minecraft.world.WorldSettings.GameType.SURVIVAL);
+        player.theItemInWorldManager.setGameType(GameType.SURVIVAL);
+    }
+
+    private static String describeBox(ItemStack stack) {
+        return describe(stack) + " " + stack.get(TestToolbox.ID) + " " + stack.get(TestToolbox.CONTENTS)
+            + (stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY)
+                .lines()
+                .isEmpty() ? "" : " com descrição");
+    }
+
+    /** O que está no item passa para o bloco, sobrevive ao mundo salvo e volta para o item, uma vez só. */
+    private static void carriedData(WorldServer world, EntityPlayerMP player) {
+        for (String how : List.of("quebrado", "no criativo", "explodido")) {
+            world.setBlock(0, 199, 0, Blocks.stone, 0, 2);
+            world.setBlock(0, 200, 0, Blocks.air, 0, 2);
+            ItemStack box = ItemChecks.stack(TestToolbox.NAME);
+            box.set(TestToolbox.ID, "id-7");
+            box.set(TestToolbox.CONTENTS, "64 engrenagens");
+            box.set(DataComponents.CUSTOM_NAME, Component.literal("Minha caixa"));
+            box.set(DataComponents.LORE, new ItemLore(List.of(Component.literal("Velha"))));
+            player.setPosition(0.5, 203, 3.5);
+            player.inventory.setInventorySlotContents(player.inventory.currentItem, box);
+            player.theItemInWorldManager.activateBlockOrUseItem(player, world, box, 0, 199, 0, 1, 0.5F, 1, 0.5F);
+            if (!(world.getTileEntity(0, 200, 0) instanceof TestToolbox.Entity placed)) {
+                Prova.igual("pôr o bloco que guarda dados", Block.blockRegistry.getNameForObject(world.getBlock(0, 200, 0)), "create:brown_toolbox");
+                return;
+            }
+            Prova.igual("dados no bloco posto", placed.id + " " + placed.contents, "id-7 64 engrenagens");
+            Prova.igual("o que o bloco não usa fica guardado", placed.components().has(DataComponents.LORE), true);
+            Prova.igual("o que o bloco usa não fica em dobro", placed.components().has(TestToolbox.CONTENTS), false);
+            // Quem passa o nome para o bloco é o código da caixa, e não o jogo.
+            placed.setCustomName(box.get(DataComponents.CUSTOM_NAME));
+
+            NBTTagCompound saved = new NBTTagCompound();
+            placed.writeToNBT(saved);
+            world.setTileEntity(0, 200, 0, TileEntity.createAndLoadEntity(saved));
+            TestToolbox.Entity loaded = (TestToolbox.Entity) world.getTileEntity(0, 200, 0);
+            Prova.igual("a entidade foi mesmo recriada", loaded != placed, true);
+            Prova.igual("descrição depois de salvar", loaded.components().has(DataComponents.LORE), true);
+
+            boolean creative = how.equals("no criativo");
+            player.theItemInWorldManager.setGameType(creative ? GameType.CREATIVE : GameType.SURVIVAL);
+            player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+            if (how.equals("explodido")) world.createExplosion(null, 0.5, 201.2, 0.5, 1, true);
+            else player.theItemInWorldManager.tryHarvestBlock(0, 200, 0);
+            Prova.igual("bloco com dados " + how, world.isAirBlock(0, 200, 0), true);
+            List<String> drops = new ArrayList<>();
+            for (Object o : world
+                .getEntitiesWithinAABB(EntityItem.class, AxisAlignedBB.getBoundingBox(-3, 195, -3, 4, 206, 4))) {
+                ItemStack stack = ((EntityItem) o).getEntityItem();
+                if (Item.itemRegistry.getNameForObject(stack.getItem())
+                    .equals("create:brown_toolbox")) drops.add(describeBox(stack));
+                ((EntityItem) o).setDead();
+            }
+            world.updateEntities();
+            String whole = "1 brown_toolbox chamado Minha caixa id-7 64 engrenagens";
+            // A tabela dela só deixa a caixa cair se resistir à explosão, então pode cair uma ou nenhuma.
+            if (how.equals("explodido")) Prova.igual(
+                "caixa explodida " + drops,
+                drops.isEmpty() || drops.equals(List.of(whole)),
+                true);
+            else Prova.igual("caixa " + how, drops, creative ? List.of() : List.of(whole));
+        }
+        world.setBlock(0, 199, 0, Blocks.air, 0, 2);
+        player.theItemInWorldManager.setGameType(GameType.SURVIVAL);
     }
 }

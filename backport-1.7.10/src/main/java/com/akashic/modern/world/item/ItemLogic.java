@@ -2,6 +2,7 @@ package com.akashic.modern.world.item;
 
 import java.util.List;
 
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -10,6 +11,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.RegistryAccess;
@@ -176,6 +178,15 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
 
     default String getDescriptionId() {
         return item().getUnlocalizedName();
+    }
+
+    /** O nome pelo próprio item, mesmo nos que colocam blocos. */
+    default String getOrCreateDescriptionId() {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item());
+        return "item." + id.getResourceDomain()
+            + "."
+            + id.getResourcePath()
+                .replace('/', '.');
     }
 
     default String getDescriptionId(ItemStack stack) {
