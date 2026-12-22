@@ -53,6 +53,11 @@ public class BakedQuad {
         return Float.intBitsToFloat(vertices[vertex * STRIDE + 2]);
     }
 
+    /** Cor do vértice, do byte mais baixo para o mais alto: vermelho, verde, azul e opacidade. */
+    public int color(int vertex) {
+        return vertices[vertex * STRIDE + COLOR];
+    }
+
     public float u(int vertex) {
         return Float.intBitsToFloat(vertices[vertex * STRIDE + UV]);
     }

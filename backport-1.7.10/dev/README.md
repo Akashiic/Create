@@ -17,6 +17,7 @@ Preparar uma máquina nova (Ubuntu, com Java 8, 17 e 21 instalados pelo próprio
 | `dev/servidor.sh` | Sobe o servidor dedicado com o mod e mostra os erros. |
 | `FICAR=9 dev/servidor.sh -Dcreatedev.provas=true` | Roda também as provas de `src/dev/java/createdev/Prova*.java`; o resultado sai em `run.log` nas linhas `CREATEDEV`. Rode duas vezes: a segunda confere o que voltou do disco. |
 | `dev/servidor.sh -Dcreatedev.virtuais=true` | Confere os mundos virtuais (esquemas, geringonças, Ponder). Precisa das classes do Create no jar. |
+| `dev/cena.sh -Dcreatedev.blocosantigos=true -Dcreatedev.scene=false` | Desenha blocos do próprio 1.7.10 pelos modelos do port, ao lado dos de verdade. |
 | `dev/menus.sh` | Entra com um cliente no servidor dedicado e mexe em um baú, conferindo os itens dos dois lados. |
 
 `FICAR` é quantos segundos o servidor fica no ar depois de carregar.

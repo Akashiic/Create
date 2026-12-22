@@ -12,7 +12,9 @@ import com.akashic.modern.client.assets.OfficialAssetPack;
 import com.akashic.modern.client.assets.OfficialJar;
 import com.akashic.modern.client.model.BlockModelRenderer;
 import com.akashic.modern.client.model.ItemModelRenderer;
+import com.akashic.modern.client.model.LegacyBlockCapture;
 import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.client.model.RenderBlocksCapture;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.client.renderer.entity.EntityRenderers;
 import com.akashic.modern.client.sounds.ClientSoundPlayer;
@@ -41,6 +43,7 @@ public final class ModernClient {
         }
         ModernBlock.modelRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new BlockModelRenderer(ModernBlock.modelRenderId));
+        LegacyBlockCapture.install(new RenderBlocksCapture());
         BlockEntityRenderers.init();
         EntityRenderers.init(ModernEntity.class, ModernLivingEntity.class);
         SoundPlayer.install(new ClientSoundPlayer());

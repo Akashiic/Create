@@ -93,7 +93,12 @@ public final class ModelManager {
         BakedModel found = byState.get(state);
         if (found != null) return found;
         BlockStateModel states = blockStates.get(state.getBlock());
-        if (states == null) return missing();
+        if (states == null) {
+            if (state.getBlock() instanceof ModernBlock || state.isAir()) return missing();
+            BakedModel legacy = new LegacyBlockModel(state);
+            byState.put(state, legacy);
+            return legacy;
+        }
         BakedModel model = states.resolve(state, this::bake, missing());
         UnaryOperator<BakedModel> wrapper = blockWrappers.get(state.getBlock());
         if (wrapper != null) model = wrapper.apply(model);
@@ -231,6 +236,7 @@ public final class ModelManager {
         if (event.map.getTextureType() != 0) return;
         baked.clear();
         byState.clear();
+        LegacyBlockModel.clearCache();
         missing = null;
         generation++;
     }

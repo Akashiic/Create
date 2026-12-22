@@ -17,6 +17,10 @@ public class CreateDev {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ProvaFluidos.registrar();
+        if (Boolean.getBoolean("createdev.blocosantigos") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new LegacyBlockScene());
         if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
     }
 

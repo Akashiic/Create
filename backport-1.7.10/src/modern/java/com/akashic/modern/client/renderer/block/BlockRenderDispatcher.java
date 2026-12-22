@@ -7,13 +7,17 @@ import net.minecraft.world.IBlockAccess;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
+import com.akashic.modern.client.model.LegacyBlockCapture;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
+import com.akashic.modern.client.renderer.LevelRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
+import com.akashic.modern.world.level.block.RenderShape;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.material.FluidState;
 
 /** Modelos de bloco para quem os desenha fora do chunk. */
 public class BlockRenderDispatcher {
@@ -64,5 +68,52 @@ public class BlockRenderDispatcher {
             random,
             state.getSeed(pos),
             0);
+    }
+
+    /** Desenha o bloco com a textura de {@code consumer}, que calcula a posição dela pelas normais. */
+    public void renderBreakingTexture(BlockState state, BlockPos pos, IBlockAccess level, PoseStack poseStack,
+        VertexConsumer consumer) {
+        if (state.getRenderShape() != RenderShape.MODEL) return;
+        renderer.tesselateBlock(
+            level,
+            getBlockModel(state),
+            state,
+            pos,
+            poseStack,
+            consumer,
+            true,
+            new Random(),
+            state.getSeed(pos),
+            0);
+    }
+
+    /** Escreve o líquido como o 1.7.10 o desenha, com as posições contadas do canto da seção de 16 blocos. */
+    public void renderLiquid(BlockPos pos, IBlockAccess level, VertexConsumer consumer, BlockState state,
+        FluidState fluid) {
+        BlockState liquid = fluid.createLegacyBlock();
+        int light = LevelRenderer.getLightColor(level, pos);
+        for (int[] raw : LegacyBlockCapture.get()
+            .capture(
+                liquid,
+                level,
+                pos,
+                liquid.getBlock()
+                    .getRenderBlockPass(),
+                false)) {
+            for (int i = 0; i < 4; i++) {
+                int at = i * LegacyBlockCapture.STRIDE, color = raw[at + LegacyBlockCapture.COLOR];
+                consumer
+                    .addVertex(
+                        Float.intBitsToFloat(raw[at]) + (pos.getX() & 15),
+                        Float.intBitsToFloat(raw[at + 1]) + (pos.getY() & 15),
+                        Float.intBitsToFloat(raw[at + 2]) + (pos.getZ() & 15))
+                    .setColor(color & 255, color >> 8 & 255, color >> 16 & 255, color >>> 24)
+                    .setUv(
+                        Float.intBitsToFloat(raw[at + LegacyBlockCapture.U]),
+                        Float.intBitsToFloat(raw[at + LegacyBlockCapture.V]))
+                    .setLight(light)
+                    .setNormal(0, 1, 0);
+            }
+        }
     }
 }

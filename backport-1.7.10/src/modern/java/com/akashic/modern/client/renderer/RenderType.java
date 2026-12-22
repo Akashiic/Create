@@ -46,7 +46,8 @@ public final class RenderType {
     private final Runnable texture;
     private final int mode;
     private final boolean translucent;
-    private final boolean additive;
+    private final int blendSource;
+    private final int blendTarget;
     private final boolean cull;
     private final boolean light;
     private final boolean diffuse;
@@ -63,7 +64,8 @@ public final class RenderType {
         texture = b.texture;
         mode = b.mode;
         translucent = b.translucent;
-        additive = b.additive;
+        blendSource = b.blendSource;
+        blendTarget = b.blendTarget;
         cull = b.cull;
         light = b.light;
         diffuse = b.diffuse;
@@ -153,6 +155,28 @@ public final class RenderType {
                 .build());
     }
 
+    public static RenderType entitySmoothCutout(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "entity_smooth_cutout:" + texture,
+            n -> builder(n).texture(texture)
+                .diffuse()
+                .cutout(0.5F)
+                .noCull()
+                .build());
+    }
+
+    /** As rachaduras de um bloco sendo quebrado, que escurecem ou clareiam o que está embaixo. */
+    public static RenderType crumbling(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "crumbling:" + texture,
+            n -> builder(n).texture(texture)
+                .blend(GL11.GL_DST_COLOR, GL11.GL_SRC_COLOR)
+                .cutout(0.1F)
+                .noDepthWrite()
+                .polygonOffset()
+                .build());
+    }
+
     public static RenderType entityTranslucent(ResourceLocation texture) {
         return BY_TEXTURE.computeIfAbsent(
             "entity_translucent:" + texture,
@@ -235,7 +259,7 @@ public final class RenderType {
         if (translucent) {
             GL11.glEnable(GL11.GL_BLEND);
             OpenGlHelper
-                .glBlendFunc(GL11.GL_SRC_ALPHA, additive ? GL11.GL_ONE : GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+                .glBlendFunc(blendSource, blendTarget, 1, 0);
         } else GL11.glDisable(GL11.GL_BLEND);
         if (cutout > 0) {
             GL11.glEnable(GL11.GL_ALPHA_TEST);
@@ -311,7 +335,8 @@ public final class RenderType {
         private Runnable texture = bind(TextureMap.locationBlocksTexture);
         private int mode = GL11.GL_QUADS;
         private boolean translucent;
-        private boolean additive;
+        private int blendSource = GL11.GL_SRC_ALPHA;
+        private int blendTarget = GL11.GL_ONE_MINUS_SRC_ALPHA;
         private boolean cull = true;
         private boolean light = true;
         private boolean diffuse;
@@ -360,8 +385,14 @@ public final class RenderType {
         }
 
         public Builder additive() {
+            return blend(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
+        }
+
+        /** Mistura com o que já está na tela usando estes pesos do OpenGL. */
+        public Builder blend(int source, int target) {
             translucent = true;
-            additive = true;
+            blendSource = source;
+            blendTarget = target;
             return this;
         }
 

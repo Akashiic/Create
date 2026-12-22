@@ -5,6 +5,7 @@ import net.minecraft.block.Block;
 import com.akashic.modern.client.model.BlockLayers;
 import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.material.FluidState;
 
 /** Camada de desenho dos blocos cujo modelo não declara uma. */
 public final class ItemBlockRenderTypes {
@@ -22,6 +23,12 @@ public final class ItemBlockRenderTypes {
 
     public static ChunkRenderTypeSet getRenderLayers(BlockState state) {
         return ChunkRenderTypeSet.of(getChunkRenderType(state));
+    }
+
+    public static RenderType getRenderLayer(FluidState state) {
+        Block block = state.createLegacyBlock()
+            .getBlock();
+        return block.getRenderBlockPass() == 1 ? RenderType.translucent() : RenderType.solid();
     }
 
     /** O tipo para desenhar o bloco como item ou solto em uma tela. */
