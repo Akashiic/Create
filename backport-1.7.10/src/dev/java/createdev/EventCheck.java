@@ -289,7 +289,8 @@ final class EventCheck {
             probes[0] = probe(LivingExperienceDropEvent.class, e -> e.setDroppedExperience(0));
             probes[1] = probe(LivingDropsEvent.class, e -> e.setCanceled(true));
             probes[2] = probe(AttackEntityEvent.class, e -> {});
-            dying[0].setHealth(1);
+            // A armadura natural do zumbi segura parte do soco, então ele fica com menos vida do que o soco tira.
+            dying[0].setHealth(0.5F);
             player.attackTargetEntityWithCurrentItem(dying[0]);
             same("golpe de jogador", dying[0], ((AttackEntityEvent) probes[2].last).getTarget());
         });
