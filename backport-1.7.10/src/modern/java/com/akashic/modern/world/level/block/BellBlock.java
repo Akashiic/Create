@@ -12,7 +12,11 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.entity.projectile.Projectile;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
+import com.akashic.modern.world.level.block.entity.BellBlockEntity;
+import com.akashic.modern.world.level.block.entity.BlockEntityTicker;
+import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition;
 import com.akashic.modern.world.level.block.state.properties.BellAttachType;
@@ -197,8 +201,20 @@ public class BellBlock extends ModernBlock implements EntityBlock {
     }
 
     @Override
+    public void onProjectileHit(World level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        onHit(level, state, hit, projectile.getOwner() instanceof EntityPlayer player ? player : null, true);
+    }
+
+    @Override
     public TileEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return null;
+        return new BellBlockEntity(pos, state);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends TileEntity> BlockEntityTicker<T> getTicker(World level, BlockState state, BlockEntityType<T> type) {
+        BlockEntityTicker<BellBlockEntity> ticker = BellBlockEntity::tick;
+        return type == BlockEntityType.BELL ? (BlockEntityTicker<T>) ticker : null;
     }
 
     @Override

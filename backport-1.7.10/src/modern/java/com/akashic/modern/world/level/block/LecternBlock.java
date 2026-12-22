@@ -2,6 +2,11 @@ package com.akashic.modern.world.level.block;
 
 import java.util.Random;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -9,20 +14,28 @@ import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
+import com.akashic.modern.tags.ItemTags;
+import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
+import com.akashic.modern.world.level.block.entity.LecternBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.block.state.properties.DirectionProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
+import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 /**
- * Forma, giro e sinal do atril, para blocos que têm o corpo dele. O atril de livros do mundo é o do Et Futurum; este não
- * guarda livro, e a entidade de bloco fica por conta de quem herda.
+ * Atril, que o 1.7.10 não tem. Mostra um livro a vários leitores, dá um pulso de redstone a cada página virada e diz ao
+ * comparador em que altura do livro está.
  */
 public class LecternBlock extends ModernBlock implements EntityBlock {
 
@@ -98,21 +111,108 @@ public class LecternBlock extends ModernBlock implements EntityBlock {
 
     @Override
     public TileEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return null;
+        return new LecternBlockEntity(pos, state);
+    }
+
+    /** Põe em um atril vazio um livro de {@code stack}. */
+    public static boolean tryPlaceBook(EntityLivingBase entity, World level, BlockPos pos, BlockState state,
+        ItemStack stack) {
+        if (state.getValue(HAS_BOOK)) return false;
+        if (!level.isRemote && level.getBlockEntity(pos) instanceof LecternBlockEntity lectern) {
+            ItemStack book = stack.copyWithCount(1);
+            stack.consume(1, entity);
+            lectern.setBook(book, entity instanceof EntityPlayer player ? player : null);
+            resetBookState(entity, level, pos, state, true);
+            level.playSound(null, pos, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1, 1);
+        }
+        return true;
+    }
+
+    public static void resetBookState(Entity entity, World level, BlockPos pos, BlockState state, boolean hasBook) {
+        level.setBlock(
+            pos,
+            state.setValue(POWERED, false)
+                .setValue(HAS_BOOK, hasBook),
+            3);
+        updateBelow(level, pos, state);
+    }
+
+    public static void signalPageChange(World level, BlockPos pos, BlockState state) {
+        changePowered(level, pos, state, true);
+        level.scheduleTick(pos, state.getBlock(), 2);
+        level.playSound(
+            null,
+            pos,
+            SoundEvents.BOOK_PAGE_TURN,
+            SoundSource.BLOCKS,
+            1,
+            level.rand.nextFloat() * 0.1F + 0.9F);
+    }
+
+    private static void changePowered(World level, BlockPos pos, BlockState state, boolean powered) {
+        level.setBlock(pos, state.setValue(POWERED, powered), 3);
+        updateBelow(level, pos, state);
+    }
+
+    /** O sinal forte alimenta o bloco de baixo, que precisa saber quando ele muda. */
+    private static void updateBelow(World level, BlockPos pos, BlockState state) {
+        level.updateNeighborsAt(pos.below(), state.getBlock());
+    }
+
+    @Override
+    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos,
+        EntityPlayer player, InteractionHand hand, BlockHitResult hit) {
+        if (state.getValue(HAS_BOOK)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (stack.is(ItemTags.LECTERN_BOOKS))
+            return tryPlaceBook(player, level, pos, state, stack) ? ItemInteractionResult.sidedSuccess(level.isRemote)
+                : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        return stack.isEmpty() && hand == InteractionHand.MAIN_HAND
+            ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+            : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player,
+        BlockHitResult hit) {
+        if (!state.getValue(HAS_BOOK)) return InteractionResult.CONSUME;
+        if (!level.isRemote && level.getBlockEntity(pos) instanceof LecternBlockEntity lectern) player.openMenu(lectern);
+        return InteractionResult.sidedSuccess(level.isRemote);
+    }
+
+    /** O livro salta para o lado de quem lê. */
+    private static void popBook(BlockState state, World level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof LecternBlockEntity lectern) || !lectern.hasBook()) return;
+        Direction facing = state.getValue(FACING);
+        EntityItem item = new EntityItem(
+            level,
+            pos.getX() + 0.5 + 0.25 * facing.getStepX(),
+            pos.getY() + 1,
+            pos.getZ() + 0.5 + 0.25 * facing.getStepZ(),
+            lectern.getBook()
+                .copy());
+        item.delayBeforeCanPickup = 10;
+        level.spawnEntityInWorld(item);
+        lectern.clearContent();
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, World level, BlockPos pos) {
+        return state.getValue(HAS_BOOK) && level.getBlockEntity(pos) instanceof LecternBlockEntity lectern
+            ? lectern.getRedstoneSignal()
+            : 0;
     }
 
     @Override
     public void onRemove(BlockState state, World level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (state.is(newState.getBlock())) return;
+        if (state.getValue(HAS_BOOK) && !level.isRemote) popBook(state, level, pos);
         super.onRemove(state, level, pos, newState, isMoving);
-        // O sinal forte alimenta o bloco de baixo, que precisa saber que ele acabou.
-        if (state.getValue(POWERED)) level.updateNeighborsAt(pos.below(), this);
+        if (state.getValue(POWERED)) updateBelow(level, pos, state);
     }
 
     @Override
     public void tick(BlockState state, WorldServer level, BlockPos pos, Random random) {
-        level.setBlock(pos, state.setValue(POWERED, false), 3);
-        level.updateNeighborsAt(pos.below(), this);
+        changePowered(level, pos, state, false);
     }
 
     @Override

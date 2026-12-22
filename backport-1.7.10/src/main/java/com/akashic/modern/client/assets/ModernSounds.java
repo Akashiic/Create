@@ -16,7 +16,7 @@ import com.akashic.modern.sounds.SoundEvents;
  */
 public final class ModernSounds {
 
-    private static final String DOWNLOADER = "makamys.mclib.ext.assetdirector.";
+    static final String DOWNLOADER = "makamys.mclib.ext.assetdirector.";
     private static final String DEFAULT_VERSION = "1.21.10";
 
     /** Blocos do jogo moderno cujos sons os blocos do Create usam. */

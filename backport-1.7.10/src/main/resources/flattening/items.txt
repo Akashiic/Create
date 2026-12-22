@@ -96,3 +96,5 @@ music_disc_ward minecraft:record_ward
 music_disc_11 minecraft:record_11
 music_disc_wait minecraft:record_wait
 oak_boat minecraft:boat
+kelp allthemodiumlegacy:kelp
+dried_kelp allthemodiumlegacy:dried_kelp create:dried_kelp

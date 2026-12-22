@@ -68,3 +68,9 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Brilho de encantado | Desenho e velocidade do jogo moderno | Igual ao de qualquer item encantado do 1.7.10, nos itens e nas armaduras do Create | Um brilho diferente destoaria dos outros itens do modpack |
 | Quem vai montado em veículos do jogo base | O veículo grava todos os passageiros | Só os veículos e passageiros do port seguem essa regra; um porco em um carrinho comum continua gravado como o 1.7.10 faz | Mudar os do jogo base mexeria com os outros mods |
 | Bichos montados depois de abrir o mundo | Já aparecem montados | Montam no primeiro tick do veículo, antes de alguém ver | O 1.7.10 lê as entidades antes de os blocos em volta existirem |
+| Fogueira, sino, atril, andaime, para-raios, corais e espeleotema | São do jogo | São do port, registrados como `create:`; o que se faz com eles é igual | Nem o 1.7.10 nem o Et Futurum os têm |
+| Textura desses blocos | Vem com o jogo | O Et Futurum baixa o jar da 1.21.1 da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, ficam sem textura | Não podem ir no nosso jar |
+| Alga seca | É do jogo | É a do mod All the Modium do pacote; sem esse mod, o port traz a sua. Um mundo que tinha a do port passa a usar a do mod | Evita duas algas no mesmo jogo |
+| Receitas da fogueira | Lista própria | As do Create, mais tudo o que o defumador assa, em 30 segundos | O 1.7.10 não tem fogueira; no jogo moderno as duas listas são iguais |
+| Origem do sino | Vilas e troca por 36 esmeraldas | Só a troca, com quatro em cada dez ferreiros | As vilas do 1.7.10 não têm sino |
+| Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |

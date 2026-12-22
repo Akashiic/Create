@@ -80,6 +80,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new SoundScene());
+        if (Boolean.getBoolean("createdev.ausentes") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new CenaAusentes());
     }
 
     @Mod.EventHandler

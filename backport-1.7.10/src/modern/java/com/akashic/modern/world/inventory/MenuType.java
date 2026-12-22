@@ -21,6 +21,10 @@ public class MenuType<T extends Container> {
         "generic_3x3",
         new MenuType<>((MenuSupplier<DispenserMenu>) DispenserMenu::new));
 
+    public static final MenuType<LecternMenu> LECTERN = register(
+        "lectern",
+        new MenuType<>((MenuSupplier<LecternMenu>) (id, inventory) -> new LecternMenu(id)));
+
     private final Factory<T> factory;
 
     public MenuType(MenuSupplier<T> constructor) {
