@@ -30,6 +30,8 @@ public final class CreativeModeTabs {
     private static final Field BLOCK_TAB = ReflectionHelper
         .findField(Block.class, "displayOnCreativeTab", "field_149772_a");
 
+    private static boolean built;
+
     private CreativeModeTabs() {}
 
     /** Todas as abas, inclusive as do jogo e as dos outros mods. */
@@ -44,8 +46,14 @@ public final class CreativeModeTabs {
      * itens só aparecem se outro mod tiver o metal deles.
      */
     public static void rebuild() {
+        built = true;
         for (CreativeModeTab tab : tabs()) if (tab.isOwn())
             tab.buildContents(new CreativeModeTab.ItemDisplayParameters(FeatureFlagSet.ALL, true));
+    }
+
+    /** O Create põe na frente os itens com volume, e isso só se sabe depois de ler os modelos. */
+    public static void modelsLoaded() {
+        if (built) rebuild();
     }
 
     /** Aba do 1.7.10 em que o item diz estar, ou {@code null}. */

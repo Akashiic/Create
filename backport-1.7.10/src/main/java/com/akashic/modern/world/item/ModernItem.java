@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -15,12 +16,14 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.InteractionResultHolder;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -83,7 +86,11 @@ public class ModernItem extends Item implements ItemLogic {
 
     @Override
     public final ItemStack onItemRightClick(ItemStack stack, World level, EntityPlayer player) {
-        return handBack(stack, use(level, player, Hands.using(player, stack)).getObject());
+        InteractionResultHolder<ItemStack> used = use(level, player, Hands.using(player, stack));
+        // No jogo moderno o braço balança em todo uso que dá certo, e quem começa é o cliente.
+        if (level.isRemote && used.getResult()
+            .shouldSwing()) player.swingItem();
+        return handBack(stack, used.getObject());
     }
 
     @Override
@@ -240,6 +247,14 @@ public class ModernItem extends Item implements ItemLogic {
     @SideOnly(Side.CLIENT)
     public final void getSubItems(Item item, CreativeTabs tab, List list) {
         CreativeModeTabs.addSubItems(item, tab, list);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final void registerIcons(IIconRegister register) {
+        // O item é desenhado pelo modelo. O ícone fica para as migalhas e para os mods que desenham por conta própria.
+        String texture = ModelManager.INSTANCE.getItemTexture(this);
+        itemIcon = texture == null ? null : register.registerIcon(texture);
     }
 
     /** O 1.7.10 espera a pilha usada com quantidade zero, e não uma pilha vazia. */

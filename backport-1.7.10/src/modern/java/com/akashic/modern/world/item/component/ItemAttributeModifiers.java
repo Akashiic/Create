@@ -75,6 +75,17 @@ public record ItemAttributeModifiers(List<Entry> modifiers, boolean showInToolti
         return table;
     }
 
+    /** Só as mudanças que valem com o item neste lugar do corpo. */
+    public Multimap<String, net.minecraft.entity.ai.attributes.AttributeModifier> toLegacy(EquipmentSlot slot) {
+        return new ItemAttributeModifiers(
+            modifiers.stream()
+                .filter(
+                    e -> e.slot()
+                        .test(slot))
+                .toList(),
+            showInTooltip).toLegacy();
+    }
+
     private static net.minecraft.entity.ai.attributes.AttributeModifier legacy(AttributeModifier modifier) {
         if (!modifier.is(BASE_ATTACK_DAMAGE_ID)) return modifier.toLegacy();
         return new net.minecraft.entity.ai.attributes.AttributeModifier(

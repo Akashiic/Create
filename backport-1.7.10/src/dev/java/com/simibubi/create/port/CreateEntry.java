@@ -21,6 +21,7 @@ import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import createdev.StubItems;
+import createdev.TestItems;
 
 /**
  * Blocos de prova, com os modelos do jar oficial, usados enquanto o código do Create não entra no jar. Cobrem as
@@ -125,6 +126,8 @@ public class CreateEntry implements Runnable {
                 e -> e.getId()
                     .getResourcePath())
             .collect(Collectors.toSet());
+        blocks.addAll(TestItems.register(REGISTRATE));
         StubItems.register(REGISTRATE, blocks);
+        TestItems.registerTab();
     }
 }
