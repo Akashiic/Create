@@ -61,6 +61,11 @@ public interface LivingEntityExt extends EntityExt {
 
     // Efeitos
 
+    /** Se poções arremessadas fazem algo nela. */
+    default boolean isAffectedByPotions() {
+        return true;
+    }
+
     default boolean hasEffect(Holder<Potion> effect) {
         return living().isPotionActive(effect.value().id);
     }
@@ -331,18 +336,17 @@ public interface LivingEntityExt extends EntityExt {
         return hasEffect(MobEffects.GLOWING);
     }
 
-    /** @return o que fica na mão depois de comer */
-    default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
-        return Eating.eat(living(), level, stack, food);
-    }
-
     default SoundEvent getEatingSound(ItemStack stack) {
         return stack.getEatingSound();
     }
 
-    /** Se a nuvem ou o jato de uma poção alcança a entidade. */
-    default boolean isAffectedByPotions() {
-        return true;
+    default SoundEvent getDrinkingSound(ItemStack stack) {
+        return stack.getDrinkingSound();
+    }
+
+    /** @return o que fica na mão depois de comer */
+    default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
+        return Eating.eat(living(), level, stack, food);
     }
 
     default boolean canDrownInFluidType(FluidType type) {

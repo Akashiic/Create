@@ -445,4 +445,10 @@ public interface ItemStackExt {
                 .withStyle(lines.isEmpty() ? stack().getRarity().rarityColor : EnumChatFormatting.GRAY));
         return lines;
     }
+
+    default SoundEvent getDrinkingSound() {
+        return isEmpty() ? SoundEvents.GENERIC_DRINK
+            : stack().getItem()
+                .getDrinkingSound();
+    }
 }

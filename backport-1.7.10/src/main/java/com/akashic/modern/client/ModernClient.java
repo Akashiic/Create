@@ -15,7 +15,10 @@ import com.akashic.modern.client.model.ItemModelRenderer;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.client.renderer.entity.EntityRenderers;
+import com.akashic.modern.client.sounds.ClientSoundPlayer;
+import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.world.entity.ModernEntity;
+import com.akashic.modern.world.entity.ModernLivingEntity;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -39,7 +42,8 @@ public final class ModernClient {
         ModernBlock.modelRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new BlockModelRenderer(ModernBlock.modelRenderId));
         BlockEntityRenderers.init();
-        EntityRenderers.init(ModernEntity.class);
+        EntityRenderers.init(ModernEntity.class, ModernLivingEntity.class);
+        SoundPlayer.install(new ClientSoundPlayer());
         AngelicaBounds.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
     }

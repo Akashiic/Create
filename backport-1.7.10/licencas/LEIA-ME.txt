@@ -1,11 +1,10 @@
 O código deste mod vem do Create e do Ponder (Create Team) e de partes do Flywheel (Jozufozu), todos MIT.
 
 Bibliotecas dentro do jar, sem nenhuma alteração:
-  DataFixerUpper 8.0.16      MIT          https://github.com/Mojang/DataFixerUpper
-  Brigadier 1.3.10           MIT          https://github.com/Mojang/brigadier
-  fastutil 8.5.15 (core)     Apache 2.0   https://github.com/vigna/fastutil
   Night Config 3.8.1         LGPL 3.0     https://github.com/TheElectronWill/night-config
                                           (módulos core e toml; a LGPL complementa a GPL 3, que também está aqui)
+
+DataFixerUpper, Brigadier e fastutil não vão no jar: o jogo usa as cópias que o GTNHLib carrega.
 
 As classes do Night Config ficam no pacote original, então podem ser trocadas por outra versão compatível.
 As texturas, modelos e sons do Create não estão neste jar: são lidos do jar oficial.

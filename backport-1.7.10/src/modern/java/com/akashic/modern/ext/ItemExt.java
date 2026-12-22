@@ -62,6 +62,14 @@ public interface ItemExt extends ItemLike {
         return true;
     }
 
+    default SoundEvent getEatingSound() {
+        return SoundEvents.GENERIC_EAT;
+    }
+
+    default SoundEvent getDrinkingSound() {
+        return SoundEvents.GENERIC_DRINK;
+    }
+
     default int getDefaultMaxStackSize() {
         return ((Item) this).getItemStackLimit();
     }
@@ -140,10 +148,6 @@ public interface ItemExt extends ItemLike {
     /** Se o dano destrói o item largado no chão. */
     default boolean canBeHurtBy(ItemStack stack, DamageSource source) {
         return !stack.has(DataComponents.FIRE_RESISTANT) || !source.is(DamageTypeTags.IS_FIRE);
-    }
-
-    default SoundEvent getEatingSound() {
-        return SoundEvents.GENERIC_EAT;
     }
 
     /**

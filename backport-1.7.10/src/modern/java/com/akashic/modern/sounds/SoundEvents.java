@@ -1,9 +1,15 @@
 package com.akashic.modern.sounds;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.util.ResourceLocation;
 
 /** Sons do jogo pelo nome moderno. {@link SoundEvent#id} acha o equivalente instalado. */
 public final class SoundEvents {
+
+    private static final List<SoundEvent> ALL = new ArrayList<>();
 
     public static final SoundEvent AMETHYST_BLOCK_BREAK = of("block.amethyst_block.break");
     public static final SoundEvent AMETHYST_BLOCK_FALL = of("block.amethyst_block.fall");
@@ -22,7 +28,6 @@ public final class SoundEvents {
     public static final SoundEvent BLAZE_AMBIENT = of("entity.blaze.ambient");
     public static final SoundEvent BLAZE_HURT = of("entity.blaze.hurt");
     public static final SoundEvent BLAZE_SHOOT = of("entity.blaze.shoot");
-    public static final SoundEvent BLOCK_STONE_BREAK = of("block.block_stone.break");
     public static final SoundEvent BOAT_PADDLE_LAND = of("entity.boat.paddle_land");
     public static final SoundEvent BOOK_PAGE_TURN = of("item.book.page_turn");
     public static final SoundEvent BOOK_PUT = of("item.book.put");
@@ -52,6 +57,7 @@ public final class SoundEvents {
     public static final SoundEvent FLINTANDSTEEL_USE = of("item.flintandsteel.use");
     public static final SoundEvent FOX_TELEPORT = of("entity.fox.teleport");
     public static final SoundEvent FROG_TONGUE = of("entity.frog.tongue");
+    public static final SoundEvent GENERIC_DRINK = of("entity.generic.drink");
     public static final SoundEvent GENERIC_EAT = of("entity.generic.eat");
     public static final SoundEvent GENERIC_EXPLODE = of("entity.generic.explode");
     public static final SoundEvent GENERIC_EXTINGUISH_FIRE = of("entity.generic.extinguish_fire");
@@ -140,6 +146,13 @@ public final class SoundEvents {
     private SoundEvents() {}
 
     private static SoundEvent of(String name) {
-        return new SoundEvent(new ResourceLocation(name));
+        SoundEvent sound = new SoundEvent(new ResourceLocation(name));
+        ALL.add(sound);
+        return sound;
+    }
+
+    /** Todos os sons daqui. */
+    public static List<SoundEvent> all() {
+        return Collections.unmodifiableList(ALL);
     }
 }
