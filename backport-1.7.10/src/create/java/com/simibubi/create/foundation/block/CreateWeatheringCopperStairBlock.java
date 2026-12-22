@@ -1,11 +1,12 @@
 package com.simibubi.create.foundation.block;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChangeOverTimeBlock;
-import net.minecraft.world.level.block.WeatheringCopper;
-import net.minecraft.world.level.block.WeatheringCopperStairBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.ChangeOverTimeBlock;
+import com.akashic.modern.world.level.block.WeatheringCopper;
+import com.akashic.modern.world.level.block.WeatheringCopperStairBlock;
 
 public class CreateWeatheringCopperStairBlock extends WeatheringCopperStairBlock {
 

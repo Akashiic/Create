@@ -10,11 +10,11 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.common.Tags.Items;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber
 public class WrenchEventHandler {

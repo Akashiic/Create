@@ -1,6 +1,6 @@
 package net.createmod.catnip.layout;
 
-import net.minecraft.client.renderer.Rect2i;
+import com.akashic.modern.client.renderer.Rect2i;
 
 public interface LayoutHelper {
 

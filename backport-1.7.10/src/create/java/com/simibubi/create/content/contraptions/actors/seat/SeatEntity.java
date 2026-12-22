@@ -3,34 +3,34 @@ package com.simibubi.create.content.contraptions.actors.seat;
 import com.simibubi.create.AllEntityTypes;
 import com.simibubi.create.content.logistics.box.PackageEntity;
 
-import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.akashic.modern.client.renderer.culling.Frustum;
+import com.akashic.modern.client.renderer.entity.EntityRenderer;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.syncher.SynchedEntityData;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.syncher.SynchedEntityData;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.Cat;
-import net.minecraft.world.entity.animal.Cod;
-import net.minecraft.world.entity.animal.Parrot;
-import net.minecraft.world.entity.animal.Pufferfish;
-import net.minecraft.world.entity.animal.Salmon;
-import net.minecraft.world.entity.animal.TropicalFish;
-import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.entity.animal.frog.Frog;
-import net.minecraft.world.entity.monster.Skeleton;
-import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.monster.Spider;
+import com.akashic.modern.world.entity.TamableAnimal;
+import com.akashic.modern.world.entity.animal.Cat;
+import com.akashic.modern.world.entity.animal.Cod;
+import com.akashic.modern.world.entity.animal.Parrot;
+import com.akashic.modern.world.entity.animal.Pufferfish;
+import com.akashic.modern.world.entity.animal.Salmon;
+import com.akashic.modern.world.entity.animal.TropicalFish;
+import com.akashic.modern.world.entity.animal.Wolf;
+import com.akashic.modern.world.entity.animal.frog.Frog;
+import com.akashic.modern.world.entity.monster.Skeleton;
+import com.akashic.modern.world.entity.monster.Slime;
+import com.akashic.modern.world.entity.monster.Spider;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import com.akashic.modern.neoforge.common.util.FakePlayer;
+import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
 
 public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
 	public SeatEntity(EntityType<?> entityType, World level) {

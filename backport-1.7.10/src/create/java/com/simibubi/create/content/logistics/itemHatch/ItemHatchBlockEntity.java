@@ -7,7 +7,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

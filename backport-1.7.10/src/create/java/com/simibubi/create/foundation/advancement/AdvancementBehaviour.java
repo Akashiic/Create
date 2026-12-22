@@ -10,6 +10,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.EntityLivingBase;
@@ -17,7 +18,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.akashic.modern.neoforge.common.util.FakePlayer;
 
 public class AdvancementBehaviour extends BlockEntityBehaviour {
 

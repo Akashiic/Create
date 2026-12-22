@@ -26,10 +26,10 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEntity>, ICogWheel {

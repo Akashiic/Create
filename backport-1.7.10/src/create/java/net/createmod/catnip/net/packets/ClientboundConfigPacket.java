@@ -8,9 +8,9 @@ import net.createmod.ponder.Ponder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.fml.config.ModConfig;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
 
 public record ClientboundConfigPacket(String path, String value) implements ClientboundPacketPayload {
 	public static final StreamCodec<ByteBuf, ClientboundConfigPacket> STREAM_CODEC = StreamCodec.composite(

@@ -4,17 +4,17 @@ import java.util.function.BiConsumer;
 
 import org.lwjgl.glfw.GLFW;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 
 import net.createmod.catnip.client.ConflictSafeKeyMapping;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.settings.KeyModifier;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RegisterKeyMappingsEvent;
+import com.akashic.modern.neoforge.client.settings.KeyModifier;
 
 @EventBusSubscriber(Side.CLIENT)
 public enum AllKeys {

@@ -2,7 +2,7 @@ package com.simibubi.create.content.kinetics.belt.transport;
 
 import static com.akashic.modern.core.Direction.AxisDirection.NEGATIVE;
 import static com.akashic.modern.core.Direction.AxisDirection.POSITIVE;
-import static net.minecraft.world.entity.MoverType.SELF;
+import static com.akashic.modern.world.entity.MoverType.SELF;
 
 import java.util.List;
 
@@ -17,12 +17,12 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import com.akashic.modern.world.effect.MobEffectInstance;
+import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.HangingEntity;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.decoration.HangingEntity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;

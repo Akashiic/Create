@@ -30,11 +30,12 @@ import net.createmod.catnip.math.Pointing;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.particles.ItemParticleOption;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
@@ -44,10 +45,10 @@ import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.common.Tags.Items;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements TransformableBlockEntity {

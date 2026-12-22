@@ -2,6 +2,7 @@ package com.simibubi.create.content.fluids.tank.storage.creative;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllMountedStorageTypes;
 import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
 import com.simibubi.create.api.contraption.storage.fluid.WrapperMountedFluidStorage;
@@ -9,13 +10,14 @@ import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
 import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity.CreativeSmartFluidTank;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.templates.FluidTank;
 
 public class CreativeFluidTankMountedStorage extends WrapperMountedFluidStorage<CreativeSmartFluidTank> {
 

@@ -19,18 +19,19 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.BBHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.material.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class FluidDrainingBehaviour extends FluidManipulationBehaviour {
 

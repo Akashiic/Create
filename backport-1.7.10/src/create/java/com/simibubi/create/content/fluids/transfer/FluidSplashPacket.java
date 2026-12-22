@@ -6,12 +6,12 @@ import net.createmod.catnip.net.base.ClientboundPacketPayload;
 
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public record FluidSplashPacket(BlockPos pos, FluidStack fluid) implements ClientboundPacketPayload {
 	public static final StreamCodec<RegistryFriendlyByteBuf, FluidSplashPacket> STREAM_CODEC = StreamCodec.composite(

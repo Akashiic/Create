@@ -22,16 +22,16 @@ import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RenderHighlightEvent;
 import com.akashic.modern.neoforge.common.Tags;
 
 @EventBusSubscriber(Side.CLIENT)

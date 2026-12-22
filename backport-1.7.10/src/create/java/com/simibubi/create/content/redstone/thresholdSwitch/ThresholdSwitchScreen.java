@@ -23,13 +23,13 @@ import net.createmod.catnip.gui.element.GuiGameElement;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
 import net.createmod.ponder.foundation.ui.PonderTagScreen;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RedstoneTorchBlock;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.RedstoneTorchBlock;
 
 public class ThresholdSwitchScreen extends AbstractSimiScreen {
 

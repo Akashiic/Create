@@ -5,7 +5,8 @@ import java.util.function.UnaryOperator;
 
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder;
 
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 
 /**
  * The base class for Sequenced Assembly recipe generation.

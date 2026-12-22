@@ -1,13 +1,14 @@
 package com.simibubi.create.infrastructure.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import com.akashic.modern.core.BlockPos;
 import java.util.Random;
-import net.minecraft.world.level.levelgen.placement.PlacementContext;
-import net.minecraft.world.level.levelgen.placement.PlacementFilter;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
+import com.akashic.modern.world.level.levelgen.placement.PlacementContext;
+import com.akashic.modern.world.level.levelgen.placement.PlacementFilter;
+import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
 
 public class ConfigPlacementFilter extends PlacementFilter {
 	public static final ConfigPlacementFilter INSTANCE = new ConfigPlacementFilter();

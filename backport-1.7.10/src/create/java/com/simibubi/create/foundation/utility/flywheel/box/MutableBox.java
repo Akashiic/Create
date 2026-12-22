@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.utility.flywheel.box;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.SectionPos;
+import com.akashic.modern.core.SectionPos;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.phys.AABB;

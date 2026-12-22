@@ -1,14 +1,16 @@
 package com.simibubi.create.foundation.particle;
 
-import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
+import com.mojang.serialization.MapCodec;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.client.particle.ParticleProvider;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleType;
+
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import com.akashic.modern.neoforge.client.event.RegisterParticleProvidersEvent;
 
 
 public interface ICustomParticleData<T extends ParticleOptions> {

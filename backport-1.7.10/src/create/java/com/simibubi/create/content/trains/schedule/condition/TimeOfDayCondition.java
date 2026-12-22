@@ -14,14 +14,14 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.data.Pair;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

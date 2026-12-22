@@ -19,12 +19,12 @@ import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.InputEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.InputEvent;
 import com.akashic.modern.neoforge.common.Tags;
 
 @EventBusSubscriber(Side.CLIENT)

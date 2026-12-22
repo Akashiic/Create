@@ -8,9 +8,9 @@ import net.createmod.catnip.net.packets.ClientboundConfigPacket;
 import net.createmod.catnip.net.packets.ClientboundSimpleActionPacket;
 import net.createmod.catnip.net.packets.ServerboundConfigPacket;
 import net.createmod.ponder.Ponder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
 
 public enum CatnipPackets implements BasePacketPayload.PacketTypeProvider {
 	// C2S

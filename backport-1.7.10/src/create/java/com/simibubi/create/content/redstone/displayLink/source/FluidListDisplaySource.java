@@ -22,9 +22,9 @@ import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.IntAttached;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.world.level.material.Fluid;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 
 public class FluidListDisplaySource extends ValueListDisplaySource {
 

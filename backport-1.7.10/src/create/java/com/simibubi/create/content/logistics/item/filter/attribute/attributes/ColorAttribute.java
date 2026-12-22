@@ -8,21 +8,22 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.logistics.item.filter.attribute.AllItemAttributeTypes;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
 
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.client.resources.language.I18n;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.FireworkRocketItem;
-import net.minecraft.world.item.FireworkStarItem;
+import com.akashic.modern.client.resources.language.I18n;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.world.item.DyeColor;
+import com.akashic.modern.world.item.FireworkRocketItem;
+import com.akashic.modern.world.item.FireworkStarItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.FireworkExplosion;
+import com.akashic.modern.world.item.component.FireworkExplosion;
 import net.minecraft.world.World;
 
 public record ColorAttribute(DyeColor color) implements ItemAttribute {

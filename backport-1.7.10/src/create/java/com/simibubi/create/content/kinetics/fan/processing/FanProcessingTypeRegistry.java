@@ -4,7 +4,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map.Entry;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.UnmodifiableView;
 
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
@@ -15,8 +14,6 @@ public class FanProcessingTypeRegistry {
 	private static final List<FanProcessingType> SORTED_TYPES = new ReferenceArrayList<>();
 	@UnmodifiableView
 	public static final List<FanProcessingType> SORTED_TYPES_VIEW = Collections.unmodifiableList(SORTED_TYPES);
-
-	@Internal
 	public static void init() {
 		SORTED_TYPES.clear();
 		CreateBuiltInRegistries.FAN_PROCESSING_TYPE.forEach(SORTED_TYPES::add);

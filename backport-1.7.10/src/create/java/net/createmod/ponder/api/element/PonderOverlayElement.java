@@ -2,7 +2,7 @@ package net.createmod.ponder.api.element;
 
 import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.ui.PonderUI;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 
 public interface PonderOverlayElement extends PonderElement {
 

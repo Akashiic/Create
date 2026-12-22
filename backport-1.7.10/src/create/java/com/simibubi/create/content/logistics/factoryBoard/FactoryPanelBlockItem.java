@@ -9,13 +9,13 @@ import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
+import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;

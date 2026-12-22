@@ -20,20 +20,21 @@ import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class ItemDrainBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, Clearable {

@@ -5,21 +5,21 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.potion.PotionFluidHandler;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 
-import net.minecraft.world.item.BucketItem;
+import com.akashic.modern.world.item.BucketItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.MilkBucketItem;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.MilkBucketItem;
+import com.akashic.modern.world.item.alchemy.PotionContents;
+import com.akashic.modern.world.item.alchemy.Potions;
 import net.minecraft.world.World;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandlerItem;
+import com.akashic.modern.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class GenericItemFilling {

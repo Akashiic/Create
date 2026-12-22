@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.item.render;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import com.akashic.modern.client.renderer.BlockEntityWithoutLevelRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;

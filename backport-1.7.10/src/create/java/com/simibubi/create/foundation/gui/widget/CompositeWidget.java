@@ -1,12 +1,12 @@
 package com.simibubi.create.foundation.gui.widget;
 
 import net.createmod.catnip.gui.TickableGuiEventListener;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.Renderable;
+import com.akashic.modern.client.gui.components.events.AbstractContainerEventHandler;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.gui.narration.NarratableEntry;
+import com.akashic.modern.client.gui.narration.NarrationElementOutput;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -11,7 +11,7 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.phys.Vec3;

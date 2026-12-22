@@ -15,10 +15,10 @@ import com.simibubi.create.foundation.item.ItemHelper.ExtractionCountMode;
 
 import com.akashic.modern.core.Direction;
 import net.minecraft.item.ItemStack;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.capabilities.BlockCapability;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class InvManipulationBehaviour extends CapManipulationBehaviourBase<IItemHandler, InvManipulationBehaviour> {

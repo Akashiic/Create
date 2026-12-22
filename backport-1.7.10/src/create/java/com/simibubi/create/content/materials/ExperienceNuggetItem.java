@@ -2,12 +2,12 @@ package com.simibubi.create.content.materials;
 
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResultHolder;
-import net.minecraft.world.entity.ExperienceOrb;
+import com.akashic.modern.world.entity.ExperienceOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

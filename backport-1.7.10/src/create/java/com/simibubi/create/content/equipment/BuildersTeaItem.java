@@ -4,7 +4,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.UseAnim;
 import net.minecraft.world.World;
 import com.akashic.modern.world.item.ModernItem;

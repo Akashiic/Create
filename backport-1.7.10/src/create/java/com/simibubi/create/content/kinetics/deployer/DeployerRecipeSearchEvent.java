@@ -5,12 +5,12 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeInput;
+import com.akashic.modern.neoforged.bus.api.Event;
+import com.akashic.modern.neoforged.bus.api.ICancellableEvent;
+import com.akashic.modern.neoforge.items.wrapper.RecipeWrapper;
 
 public class DeployerRecipeSearchEvent extends Event implements ICancellableEvent {
 	private final DeployerBlockEntity blockEntity;

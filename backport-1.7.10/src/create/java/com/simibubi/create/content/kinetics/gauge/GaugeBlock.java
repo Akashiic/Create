@@ -16,7 +16,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
-import net.minecraft.core.particles.DustParticleOptions;
+import com.akashic.modern.core.particles.DustParticleOptions;
 import com.akashic.modern.util.Mth;
 import java.util.Random;
 import com.akashic.modern.util.StringRepresentable;

@@ -5,7 +5,7 @@ import java.util.function.Function;
 
 import javax.annotation.Nullable;
 
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import com.akashic.modern.neoforge.capabilities.BlockCapabilityCache;
 
 public interface ICapabilityProvider<T> {
 	@Nullable

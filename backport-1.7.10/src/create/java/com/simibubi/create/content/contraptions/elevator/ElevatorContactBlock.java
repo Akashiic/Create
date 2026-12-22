@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -33,7 +34,7 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

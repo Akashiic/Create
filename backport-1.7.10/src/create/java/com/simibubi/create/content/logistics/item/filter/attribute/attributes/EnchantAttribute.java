@@ -5,16 +5,17 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.logistics.item.filter.attribute.AllItemAttributeTypes;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
 
 import com.akashic.modern.core.Holder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.World;
 
 public record EnchantAttribute(@Nullable Holder<Enchantment> enchantment) implements ItemAttribute {

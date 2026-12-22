@@ -5,15 +5,15 @@ import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.block.DoorBlock;
+import com.akashic.modern.world.level.block.DoorBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.DoorHingeSide;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class DoorMovingInteraction extends SimpleBlockMovingInteraction {
 

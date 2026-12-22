@@ -2,21 +2,22 @@ package com.simibubi.create.content.equipment.bell;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.particle.AirParticleData;
 import com.simibubi.create.foundation.particle.ICustomParticleDataWithSprite;
 
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.particle.ParticleEngine;
-import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.client.particle.ParticleEngine;
+import com.akashic.modern.client.particle.SpriteSet;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.network.FriendlyByteBuf;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 public abstract class BasicParticleData<T extends EntityFX> implements ParticleOptions, ICustomParticleDataWithSprite<BasicParticleData<T>> {

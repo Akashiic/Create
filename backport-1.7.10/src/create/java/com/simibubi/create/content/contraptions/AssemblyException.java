@@ -4,6 +4,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.level.block.state.BlockState;

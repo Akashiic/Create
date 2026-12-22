@@ -9,12 +9,13 @@ import java.util.function.Function;
 import javax.annotation.Nullable;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.Vec3i;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagFloat;
 import net.minecraft.nbt.NBTTagInt;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;

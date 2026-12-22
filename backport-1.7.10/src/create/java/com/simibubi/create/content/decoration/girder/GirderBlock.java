@@ -1,6 +1,6 @@
 package com.simibubi.create.content.decoration.girder;
 
-import static net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock.FACE;
+import static com.akashic.modern.world.level.block.FaceAttachedHorizontalDirectionalBlock.FACE;
 import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
 
 import com.simibubi.create.AllBlocks;
@@ -27,8 +27,8 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
 import net.minecraft.world.WorldServer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
@@ -41,12 +41,12 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.ChainBlock;
-import net.minecraft.world.level.block.LanternBlock;
+import com.akashic.modern.world.level.block.ChainBlock;
+import com.akashic.modern.world.level.block.LanternBlock;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.WallBlock;
+import com.akashic.modern.world.level.block.WallBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;

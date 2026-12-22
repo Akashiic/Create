@@ -8,8 +8,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 
-import net.neoforged.neoforge.common.EffectCures;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.common.EffectCures;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class MilkEffectHandler implements OpenPipeEffectHandler {
 	@Override

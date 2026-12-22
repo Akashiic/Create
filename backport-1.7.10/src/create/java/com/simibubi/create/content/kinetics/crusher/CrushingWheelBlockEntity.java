@@ -17,9 +17,9 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.living.LivingDropsEvent;
 
 @EventBusSubscriber
 public class CrushingWheelBlockEntity extends KineticBlockEntity {

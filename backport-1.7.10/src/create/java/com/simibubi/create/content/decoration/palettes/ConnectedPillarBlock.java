@@ -14,7 +14,7 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.ticks.LevelTickAccess;
+import com.akashic.modern.world.ticks.LevelTickAccess;
 import com.akashic.modern.ext.LevelExt;
 
 public class ConnectedPillarBlock extends LayeredBlock {

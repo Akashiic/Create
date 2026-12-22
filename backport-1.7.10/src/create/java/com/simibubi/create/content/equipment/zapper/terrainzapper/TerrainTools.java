@@ -14,11 +14,11 @@ import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 import io.netty.buffer.ByteBuf;

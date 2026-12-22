@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Set;
 
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;

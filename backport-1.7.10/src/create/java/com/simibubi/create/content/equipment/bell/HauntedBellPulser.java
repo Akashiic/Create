@@ -9,10 +9,10 @@ import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.ChunkPos;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import com.akashic.modern.world.level.ChunkPos;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;

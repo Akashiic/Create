@@ -7,18 +7,18 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.core.particles.ParticleTypes;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.tags.ItemTags;
 import java.util.Random;
 import com.akashic.modern.util.StringRepresentable;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.ItemInteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.ShovelItem;
+import com.akashic.modern.world.item.ShovelItem;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
@@ -32,7 +32,7 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.common.ItemAbility;
+import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class LitBlazeBurnerBlock extends ModernBlock implements IWrenchable {

@@ -11,7 +11,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import com.akashic.modern.client.resources.sounds.SimpleSoundInstance;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 

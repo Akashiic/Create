@@ -9,8 +9,8 @@ import javax.annotation.Nullable;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.advancements.critereon.ContextAwarePredicate;
-import net.minecraft.advancements.critereon.EntityPredicate;
+import com.akashic.modern.advancements.critereon.ContextAwarePredicate;
+import com.akashic.modern.advancements.critereon.EntityPredicate;
 import net.minecraft.entity.player.EntityPlayerMP;
 public class SimpleCreateTrigger extends CriterionTriggerBase<SimpleCreateTrigger.Instance> {
 	public SimpleCreateTrigger(String id) {

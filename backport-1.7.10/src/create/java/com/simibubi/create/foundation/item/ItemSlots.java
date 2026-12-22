@@ -11,14 +11,14 @@ import com.simibubi.create.foundation.codec.CreateCodecs;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.ExtraCodecs;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.util.ExtraCodecs;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 /**
  * Utility class representing non-empty slots in an item inventory.

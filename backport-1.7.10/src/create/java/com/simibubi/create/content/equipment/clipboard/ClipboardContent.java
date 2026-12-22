@@ -9,9 +9,9 @@ import com.simibubi.create.content.equipment.clipboard.ClipboardOverrides.Clipbo
 
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public record ClipboardContent(ClipboardType type, List<List<ClipboardEntry>> pages, boolean readOnly,
 							   int previouslyOpenedPage, Optional<NBTTagCompound> copiedValues) {

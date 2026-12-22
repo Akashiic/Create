@@ -9,8 +9,8 @@ import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.nbt.NbtUtils;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public class BlockFace extends Pair<BlockPos, Direction> {
 	public static Codec<BlockFace> CODEC = RecordCodecBuilder.create(instance -> instance.group(

@@ -6,9 +6,9 @@ import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.ControlledContraptionEntity;
 import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.EntityArgument;
 import net.minecraft.entity.Entity;
 
 public class PassengerCommand {

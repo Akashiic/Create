@@ -24,19 +24,20 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagInt;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.world.WorldServer;
-import net.minecraft.world.level.ChunkPos;
+import com.akashic.modern.world.level.ChunkPos;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 public class BeltTunnelBlockEntity extends SmartBlockEntity {
 

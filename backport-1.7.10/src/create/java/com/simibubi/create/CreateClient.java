@@ -1,7 +1,7 @@
 package com.simibubi.create;
 
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.platform.GlStateManager;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.simibubi.create.compat.Mods;
 import com.simibubi.create.compat.ftb.FTBIntegration;
 import com.simibubi.create.compat.pojav.PojavChecker;
@@ -33,20 +33,20 @@ import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBufferCache;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.GraphicsStatus;
+import com.akashic.modern.client.GraphicsStatus;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.Direction;
-import net.minecraft.network.chat.ClickEvent;
+import com.akashic.modern.network.chat.ClickEvent;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.ComponentUtils;
-import net.minecraft.network.chat.HoverEvent;
+import com.akashic.modern.network.chat.ComponentUtils;
+import com.akashic.modern.network.chat.HoverEvent;
 import com.akashic.modern.network.chat.MutableComponent;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforged.fml.common.Mod;
+import com.akashic.modern.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import com.akashic.modern.neoforge.common.NeoForge;
 
 @Mod(value = Create.ID, dist = Side.CLIENT)
 public class CreateClient {

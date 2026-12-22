@@ -13,6 +13,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
@@ -21,8 +22,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 
 public class FluidThresholdCondition extends CargoThresholdCondition {
 

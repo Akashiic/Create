@@ -17,8 +17,8 @@ import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.block.Block;
 
-import net.neoforged.neoforge.common.ModConfigSpec.Builder;
-import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
+import com.akashic.modern.neoforge.common.ModConfigSpec.Builder;
+import com.akashic.modern.neoforge.common.ModConfigSpec.ConfigValue;
 
 public class CStress extends ConfigBase {
 	// bump this version to reset configured values.

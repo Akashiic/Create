@@ -8,15 +8,15 @@ import com.simibubi.create.content.fluids.potion.PotionFluidHandler;
 
 import net.createmod.catnip.data.Pair;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.World;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandlerItem;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class GenericItemEmptying {

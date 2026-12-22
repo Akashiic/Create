@@ -17,26 +17,27 @@ import com.simibubi.create.foundation.sound.SoundScapes.AmbienceGroup;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.particles.ItemParticleOption;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
+import com.akashic.modern.neoforge.items.wrapper.RecipeWrapper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class MillstoneBlockEntity extends KineticBlockEntity implements Clearable {

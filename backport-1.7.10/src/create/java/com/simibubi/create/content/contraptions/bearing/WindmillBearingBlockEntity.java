@@ -12,6 +12,7 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;

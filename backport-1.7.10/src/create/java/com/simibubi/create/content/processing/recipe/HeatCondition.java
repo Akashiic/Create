@@ -9,7 +9,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import net.createmod.catnip.lang.Lang;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.util.StringRepresentable;
 
 public enum HeatCondition implements StringRepresentable {

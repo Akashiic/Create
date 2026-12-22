@@ -5,9 +5,9 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import net.createmod.catnip.data.Couple;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.level.ItemLike;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class DyeHelper {
 

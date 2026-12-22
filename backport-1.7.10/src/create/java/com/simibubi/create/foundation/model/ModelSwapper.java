@@ -11,15 +11,15 @@ import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
 import com.simibubi.create.foundation.item.render.CustomRenderedItems;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.client.renderer.block.BlockModelShaper;
+import com.akashic.modern.client.renderer.block.BlockModelShaper;
 import com.akashic.modern.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import com.akashic.modern.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ModelEvent;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.client.event.ModelEvent;
 
 public class ModelSwapper {
 

@@ -6,13 +6,13 @@ import javax.annotation.Nullable;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import net.minecraft.world.level.ChunkPos;
+import com.akashic.modern.world.level.ChunkPos;
 import net.minecraft.world.World;
-import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkSource;
-import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.lighting.LevelLightEngine;
+import com.akashic.modern.world.level.chunk.ChunkAccess;
+import com.akashic.modern.world.level.chunk.ChunkSource;
+import com.akashic.modern.world.level.chunk.LevelChunk;
+import com.akashic.modern.world.level.chunk.status.ChunkStatus;
+import com.akashic.modern.world.level.lighting.LevelLightEngine;
 
 public class VirtualChunkSource extends ChunkSource {
 	private final VirtualRenderWorld world;

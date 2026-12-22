@@ -7,8 +7,8 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
 
 public class ChestMountedStorageType extends SimpleMountedStorageType<ChestMountedStorage> {
 	public ChestMountedStorageType() {

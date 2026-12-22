@@ -2,7 +2,7 @@ package net.createmod.catnip.render;
 
 import java.nio.ByteBuffer;
 
-import com.mojang.blaze3d.vertex.MeshData;
+import com.akashic.modern.blaze3d.vertex.MeshData;
 
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 

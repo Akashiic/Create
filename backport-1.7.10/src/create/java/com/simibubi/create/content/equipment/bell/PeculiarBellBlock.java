@@ -6,12 +6,12 @@ import com.simibubi.create.AllSoundEvents;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import java.util.Random;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;

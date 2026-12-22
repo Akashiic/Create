@@ -2,10 +2,10 @@ package net.createmod.catnip.gui.element;
 
 import org.lwjgl.opengl.GL11;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 
 public interface StencilElement extends RenderElement {
 

@@ -11,8 +11,8 @@ import net.createmod.catnip.data.Iterate;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,10 +22,10 @@ import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.LogicalSide;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.LogicalSide;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber
 public class EdgeInteractionHandler {

@@ -13,9 +13,10 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.component.DataComponentMap;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtOps;
+import com.akashic.modern.nbt.NbtOps;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

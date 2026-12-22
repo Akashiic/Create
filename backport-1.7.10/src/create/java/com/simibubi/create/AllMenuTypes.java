@@ -34,7 +34,7 @@ import com.tterrag.registrate.util.entry.MenuEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import com.akashic.modern.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.inventory.Container;
 
 public class AllMenuTypes {

@@ -5,24 +5,24 @@ import java.util.List;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 
 import com.akashic.modern.core.Holder;
-import net.minecraft.core.HolderLookup.RegistryLookup;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.HolderLookup.RegistryLookup;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorMaterial;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.Enchantments;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.World;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.living.LivingBreatheEvent;
 import com.akashic.modern.world.item.ItemStacks;
 
 @EventBusSubscriber

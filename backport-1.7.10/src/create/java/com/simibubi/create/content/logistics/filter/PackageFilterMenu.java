@@ -3,13 +3,13 @@ package com.simibubi.create.content.logistics.filter;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllMenuTypes;
 
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.client.gui.components.EditBox;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.MenuType;
 import net.minecraft.item.ItemStack;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PackageFilterMenu extends AbstractFilterMenu {

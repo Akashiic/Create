@@ -17,15 +17,15 @@ import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.block.BellBlock;
-import net.minecraft.world.level.block.NoteBlock;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
+import com.akashic.modern.world.level.block.BellBlock;
+import com.akashic.modern.world.level.block.NoteBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class ArrivalSoundQueue {
 

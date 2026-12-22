@@ -9,10 +9,10 @@ import net.createmod.catnip.gui.TickableGuiEventListener;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.AbstractWidget;
+import com.akashic.modern.client.gui.narration.NarrationElementOutput;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 
 public abstract class AbstractSimiWidget extends AbstractWidget implements TickableGuiEventListener {

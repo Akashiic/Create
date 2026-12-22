@@ -2,8 +2,10 @@ package com.simibubi.create.content.logistics.item.filter.attribute;
 
 import java.util.List;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.mojang.serialization.MapCodec;
+
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 

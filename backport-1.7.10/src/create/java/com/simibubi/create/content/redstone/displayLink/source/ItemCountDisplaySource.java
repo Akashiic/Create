@@ -10,7 +10,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 public class ItemCountDisplaySource extends NumericSingleLineDisplaySource {
 

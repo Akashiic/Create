@@ -1,17 +1,18 @@
 package com.simibubi.create.content.trains;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllParticleTypes;
 import com.simibubi.create.foundation.particle.ICustomParticleData;
 
-import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
+import com.akashic.modern.client.particle.ParticleProvider;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
 
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

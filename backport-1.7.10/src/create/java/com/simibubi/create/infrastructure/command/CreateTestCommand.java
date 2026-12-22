@@ -1,7 +1,7 @@
 package com.simibubi.create.infrastructure.command;
 
-import static net.minecraft.commands.Commands.argument;
-import static net.minecraft.commands.Commands.literal;
+import static com.akashic.modern.commands.Commands.argument;
+import static com.akashic.modern.commands.Commands.literal;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +22,7 @@ import com.simibubi.create.content.schematics.client.SchematicAndQuillHandler;
 import com.simibubi.create.foundation.utility.CreatePaths;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.commands.CommandSourceStack;
+import com.akashic.modern.commands.CommandSourceStack;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
 

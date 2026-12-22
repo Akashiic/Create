@@ -1,7 +1,7 @@
 package com.simibubi.create.api.contraption.storage.fluid;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * Partial implementation of a MountedFluidStorage that wraps a fluid handler.

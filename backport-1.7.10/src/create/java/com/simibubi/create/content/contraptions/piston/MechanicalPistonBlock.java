@@ -11,7 +11,7 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.world.WorldServer;
 import java.util.Random;
 import com.akashic.modern.util.StringRepresentable;

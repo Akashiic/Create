@@ -1,6 +1,6 @@
 package com.simibubi.create.content.fluids.particle;
 
-import net.minecraft.core.particles.ColorParticleOption;
+import com.akashic.modern.core.particles.ColorParticleOption;
 
 import com.simibubi.create.AllParticleTypes;
 import com.simibubi.create.content.fluids.potion.PotionFluid;
@@ -8,13 +8,13 @@ import com.simibubi.create.content.fluids.potion.PotionFluid;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.inventory.InventoryMenu;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.client.particle.ParticleRenderType;
+import com.akashic.modern.client.particle.TextureSheetParticle;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.core.particles.ParticleTypes;
+import com.akashic.modern.world.inventory.InventoryMenu;
+import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class FluidStackParticle extends TextureSheetParticle {
 	private final float uo;

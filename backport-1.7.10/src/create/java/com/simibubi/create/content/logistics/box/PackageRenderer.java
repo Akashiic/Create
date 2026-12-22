@@ -11,14 +11,14 @@ import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
+import com.akashic.modern.client.renderer.entity.EntityRenderer;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider.Context;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class PackageRenderer extends EntityRenderer<PackageEntity> {
 

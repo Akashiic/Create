@@ -6,16 +6,16 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.foundation.mixin.accessor.HumanoidArmorLayerAccessor;
 
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.Model;
+import com.akashic.modern.client.model.HumanoidModel;
+import com.akashic.modern.client.model.Model;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import com.akashic.modern.client.renderer.entity.layers.HumanoidArmorLayer;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.relauncher.Side;

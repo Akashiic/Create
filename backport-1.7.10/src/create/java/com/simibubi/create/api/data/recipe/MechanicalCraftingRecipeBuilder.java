@@ -11,19 +11,19 @@ import com.google.common.collect.Sets;
 import com.simibubi.create.content.kinetics.crafter.MechanicalCraftingRecipe;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.data.recipes.RecipeOutput;
+import com.akashic.modern.data.recipes.RecipeOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import com.akashic.modern.world.item.crafting.CraftingBookCategory;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.ShapedRecipePattern;
 import com.akashic.modern.world.level.ItemLike;
 
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
-import net.neoforged.neoforge.common.conditions.NotCondition;
+import com.akashic.modern.neoforge.common.conditions.ICondition;
+import com.akashic.modern.neoforge.common.conditions.ModLoadedCondition;
+import com.akashic.modern.neoforge.common.conditions.NotCondition;
 
 /**
  * The builder for building Mechanical Crafting recipes.

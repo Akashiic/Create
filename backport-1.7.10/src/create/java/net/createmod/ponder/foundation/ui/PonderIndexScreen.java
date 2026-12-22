@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
 
-import com.mojang.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.platform.Window;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.gui.NavigatableSimiScreen;
@@ -21,9 +21,9 @@ import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.createmod.ponder.enums.PonderGuiTextures;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.createmod.ponder.foundation.registration.PonderIndexExclusionHelper;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.renderer.Rect2i;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.renderer.Rect2i;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;

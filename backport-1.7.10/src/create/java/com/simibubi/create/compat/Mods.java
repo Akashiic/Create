@@ -11,7 +11,7 @@ import net.minecraft.item.Item;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
 
-import net.neoforged.fml.loading.LoadingModList;
+import com.akashic.modern.neoforged.fml.loading.LoadingModList;
 
 /**
  * For compatibility with and without another mod present, we have to define load conditions of the specific code

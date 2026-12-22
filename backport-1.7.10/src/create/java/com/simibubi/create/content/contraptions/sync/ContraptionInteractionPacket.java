@@ -9,12 +9,12 @@ import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import io.netty.buffer.ByteBuf;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import com.akashic.modern.world.phys.AABB;
 
 public record ContraptionInteractionPacket(InteractionHand hand, int target, BlockPos localPos, Direction face) implements ServerboundPacketPayload {

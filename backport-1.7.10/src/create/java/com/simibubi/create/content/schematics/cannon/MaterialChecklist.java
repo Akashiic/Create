@@ -18,16 +18,16 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
+import com.akashic.modern.network.chat.HoverEvent;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.network.chat.Style;
-import net.minecraft.server.network.Filterable;
+import com.akashic.modern.server.network.Filterable;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.WrittenBookContent;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.component.WrittenBookContent;
 
 public class MaterialChecklist {
 

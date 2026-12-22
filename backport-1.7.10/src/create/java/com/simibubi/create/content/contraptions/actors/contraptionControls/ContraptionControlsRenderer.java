@@ -28,7 +28,7 @@ import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvide
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 

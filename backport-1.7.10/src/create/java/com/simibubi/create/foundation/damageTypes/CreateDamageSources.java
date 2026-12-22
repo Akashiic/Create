@@ -8,7 +8,7 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.DamageSource;
-import net.minecraft.world.damagesource.DamageType;
+import com.akashic.modern.world.damagesource.DamageType;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 

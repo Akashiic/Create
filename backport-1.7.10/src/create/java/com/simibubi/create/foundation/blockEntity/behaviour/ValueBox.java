@@ -14,7 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;

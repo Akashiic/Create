@@ -8,7 +8,7 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.ScaffoldingBlockItem;
+import com.akashic.modern.world.item.ScaffoldingBlockItem;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;

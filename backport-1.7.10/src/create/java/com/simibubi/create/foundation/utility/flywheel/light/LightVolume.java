@@ -5,10 +5,10 @@ import com.simibubi.create.foundation.utility.flywheel.box.MutableBox;
 
 import dev.engine_room.flywheel.lib.memory.MemoryBlock;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.SectionPos;
+import com.akashic.modern.core.SectionPos;
 import net.minecraft.world.IBlockAccess;
 
-import net.minecraft.world.level.LightLayer;
+import com.akashic.modern.world.level.LightLayer;
 
 import org.lwjgl.system.MemoryUtil;
 

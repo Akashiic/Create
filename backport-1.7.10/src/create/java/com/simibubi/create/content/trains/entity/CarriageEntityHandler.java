@@ -1,11 +1,11 @@
 package com.simibubi.create.content.trains.entity;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.SectionPos;
+import com.akashic.modern.core.SectionPos;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
-import net.neoforged.neoforge.event.entity.EntityEvent;
+import com.akashic.modern.neoforge.event.entity.EntityEvent;
 
 /**
  * Removes all Carriage entities in chunks that aren't ticking

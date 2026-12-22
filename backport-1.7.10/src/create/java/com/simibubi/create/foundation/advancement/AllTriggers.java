@@ -5,10 +5,10 @@ import java.util.List;
 
 import com.simibubi.create.Create;
 
-import net.minecraft.advancements.CriterionTrigger;
+import com.akashic.modern.advancements.CriterionTrigger;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.akashic.modern.neoforge.registries.DeferredRegister;
 
 public class AllTriggers {
 

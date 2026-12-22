@@ -2,6 +2,8 @@ package com.simibubi.create.content.contraptions.bearing;
 
 import java.util.List;
 
+import com.akashic.modern.core.HolderLookup;
+
 import org.apache.commons.lang3.tuple.Pair;
 
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;

@@ -21,6 +21,7 @@ import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.createmod.catnip.data.Couple;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
@@ -28,7 +29,7 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 public class NixieTubeBlockEntity extends SmartBlockEntity {
 	public static final class ComputerSignal {

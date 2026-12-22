@@ -10,19 +10,19 @@ import org.joml.Matrix4fStack;
 import com.google.common.collect.EvictingQueue;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Queues;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.MeshData;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.vertex.BufferBuilder;
+import com.akashic.modern.blaze3d.vertex.BufferUploader;
+import com.akashic.modern.blaze3d.vertex.MeshData;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
+import com.akashic.modern.blaze3d.vertex.Tesselator;
 
 import net.createmod.ponder.api.level.PonderLevel;
-import net.minecraft.client.Camera;
+import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.GameRenderer;
+import com.akashic.modern.client.particle.ParticleRenderType;
+import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 

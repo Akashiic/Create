@@ -13,8 +13,8 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.RedStoneWireBlock;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.phys.Vec3;
 

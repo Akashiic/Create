@@ -18,7 +18,7 @@ import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import java.util.Random;

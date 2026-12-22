@@ -11,7 +11,7 @@ import io.netty.buffer.ByteBuf;
 
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public enum InstructionSpeedModifiers {
 

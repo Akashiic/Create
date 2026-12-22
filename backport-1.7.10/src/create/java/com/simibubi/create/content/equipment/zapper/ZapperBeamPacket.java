@@ -6,8 +6,8 @@ import com.simibubi.create.content.equipment.zapper.ZapperRenderHandler.LaserBea
 
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;

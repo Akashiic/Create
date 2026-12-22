@@ -16,11 +16,11 @@ import net.createmod.ponder.api.scene.Selection;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoublePlantBlock;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.DoublePlantBlock;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.PistonType;
+import com.akashic.modern.world.level.block.state.properties.PistonType;
 import com.akashic.modern.world.phys.Vec3;
 
 public class PistonScenes {

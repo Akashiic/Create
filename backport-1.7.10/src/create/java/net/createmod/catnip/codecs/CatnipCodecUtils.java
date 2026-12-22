@@ -8,9 +8,10 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DynamicOps;
 
-import net.minecraft.nbt.NbtOps;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.nbt.NbtOps;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.resources.RegistryOps;
+import com.akashic.modern.resources.RegistryOps;
 
 public interface CatnipCodecUtils {
 	// Decode and return Optional<T>

@@ -5,19 +5,19 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
 import com.simibubi.create.content.logistics.stockTicker.StockTickerBlock;
 
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.coordinates.BlockPosArgument;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 
 public class DebugHatsCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {

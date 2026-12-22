@@ -24,7 +24,7 @@ import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
 
 import net.createmod.catnip.nbt.NBTProcessors;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.util.ResourceLocation;

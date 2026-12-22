@@ -16,25 +16,26 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 import java.util.Random;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeInput;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
 import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.akashic.modern.neoforge.event.entity.player.ItemTooltipEvent;
+import com.akashic.modern.neoforge.items.wrapper.RecipeWrapper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class SequencedAssemblyRecipe implements Recipe<RecipeWrapper> {

@@ -4,7 +4,7 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 

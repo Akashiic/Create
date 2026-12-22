@@ -10,9 +10,9 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 /**
  * An implementation of {@link BlockSpoutingBehaviour} that allows for easily modifying a BlockState through spouting.

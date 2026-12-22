@@ -4,8 +4,8 @@ import java.util.function.Consumer;
 
 import org.lwjgl.glfw.GLFW;
 
-import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.simibubi.create.AllKeys;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsBehaviour.ValueSettings;
@@ -19,13 +19,13 @@ import net.createmod.catnip.gui.AbstractSimiScreen;
 import net.createmod.catnip.gui.UIRenderHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.animation.AnimationTickHolder;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.resources.sounds.SimpleSoundInstance;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.phys.Vec2;
+import com.akashic.modern.world.phys.Vec2;
 
 public class ValueSettingsScreen extends AbstractSimiScreen {
 

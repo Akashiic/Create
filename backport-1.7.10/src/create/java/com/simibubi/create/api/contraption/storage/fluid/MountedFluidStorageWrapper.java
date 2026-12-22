@@ -5,7 +5,7 @@ import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 
 import com.akashic.modern.core.BlockPos;
 
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * Wrapper around many MountedFluidStorages, providing access to all of them as one storage.

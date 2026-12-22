@@ -10,10 +10,10 @@ import com.simibubi.create.AllTags.AllItemTags;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelPart;
+import com.akashic.modern.client.model.HumanoidModel;
+import com.akashic.modern.client.model.geom.ModelPart;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.HumanoidArm;
 import net.minecraft.entity.player.EntityPlayer;
 
 public class PlayerSkyhookRenderer {

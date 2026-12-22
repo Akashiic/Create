@@ -8,6 +8,7 @@ import com.google.common.base.Strings;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.nbt.NBTHelper;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;

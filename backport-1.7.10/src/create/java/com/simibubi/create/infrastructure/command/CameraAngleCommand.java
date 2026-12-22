@@ -6,11 +6,11 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.simibubi.create.foundation.utility.CameraAngleAnimationService;
 import com.simibubi.create.foundation.utility.CameraAngleAnimationService.Mode;
 
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.EntityArgument;
 
-import net.neoforged.neoforge.server.command.EnumArgument;
+import com.akashic.modern.neoforge.server.command.EnumArgument;
 
 public class CameraAngleCommand {
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {

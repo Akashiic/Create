@@ -11,7 +11,7 @@ import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -21,10 +21,10 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 @EventBusSubscriber
 public class ValveHandleBlock extends HandCrankBlock {
 

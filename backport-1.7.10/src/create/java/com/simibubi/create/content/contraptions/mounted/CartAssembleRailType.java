@@ -9,7 +9,7 @@ import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public enum CartAssembleRailType implements StringRepresentable {

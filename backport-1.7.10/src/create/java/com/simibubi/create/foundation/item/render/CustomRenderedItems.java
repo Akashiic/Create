@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.item.Item;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class CustomRenderedItems {
 

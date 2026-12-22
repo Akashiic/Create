@@ -5,8 +5,8 @@ import java.util.Locale;
 
 import javax.annotation.Nullable;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.akashic.modern.blaze3d.pipeline.RenderTarget;
+import com.akashic.modern.blaze3d.vertex.BufferBuilder;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 
@@ -18,14 +18,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.particle.EntityFX;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleOptions;
 import java.util.Random;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;

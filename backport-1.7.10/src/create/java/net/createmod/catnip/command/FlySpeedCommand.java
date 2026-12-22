@@ -6,13 +6,13 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.EntityArgument;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket;
+import com.akashic.modern.network.protocol.game.ClientboundPlayerAbilitiesPacket;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.world.entity.player.Abilities;
+import com.akashic.modern.world.entity.player.Abilities;
 
 public class FlySpeedCommand {
 

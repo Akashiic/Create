@@ -12,7 +12,7 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.DSL;
 import com.mojang.serialization.Dynamic;
 
-import net.minecraft.util.datafix.fixes.References;
+import com.akashic.modern.util.datafix.fixes.References;
 public class DataFixerHelper {
 	private static final Set<BlockPosFixer> BLOCK_POS_FIXERS = new HashSet<>();
 	public static final Set<BlockPosFixer> BLOCK_POS_FIXERS_VIEW = Collections.unmodifiableSet(BLOCK_POS_FIXERS);

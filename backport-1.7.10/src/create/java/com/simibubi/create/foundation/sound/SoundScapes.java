@@ -17,7 +17,7 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundEvents;
 import net.minecraft.entity.Entity;
 
 public class SoundScapes {

@@ -7,12 +7,12 @@ import java.util.function.Supplier;
 import com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemblySubCategory;
 
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public interface IAssemblyRecipe {
 	default boolean supportsAssembly() {

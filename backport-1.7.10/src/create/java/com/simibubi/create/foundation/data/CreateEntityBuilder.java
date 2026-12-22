@@ -13,9 +13,9 @@ import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import dev.engine_room.flywheel.lib.visualization.SimpleEntityVisualizer;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.MobCategory;
+import com.akashic.modern.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 public class CreateEntityBuilder<T extends Entity, P> extends EntityBuilder<T, P> {
 
 	@Nullable

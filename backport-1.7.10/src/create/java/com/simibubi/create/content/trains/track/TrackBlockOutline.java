@@ -25,8 +25,8 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.GameType;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.level.GameType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -35,9 +35,9 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RenderHighlightEvent;
 
 @EventBusSubscriber(Side.CLIENT)
 public class TrackBlockOutline {

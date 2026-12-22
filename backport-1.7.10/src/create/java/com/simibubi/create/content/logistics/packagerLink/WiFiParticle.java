@@ -6,11 +6,11 @@ import com.simibubi.create.AllParticleTypes;
 import com.simibubi.create.content.equipment.bell.BasicParticleData;
 import com.simibubi.create.content.equipment.bell.CustomRotationParticle;
 
-import net.minecraft.client.Camera;
+import com.akashic.modern.client.Camera;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
+import com.akashic.modern.client.particle.SpriteSet;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleType;
 import com.akashic.modern.util.Mth;
 
 public class WiFiParticle extends CustomRotationParticle {

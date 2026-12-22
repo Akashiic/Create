@@ -7,7 +7,8 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
 import com.simibubi.create.foundation.data.recipe.Mods;
 
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.block.Block;
 
 /**

@@ -15,13 +15,14 @@ import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.ext.LevelExt;
 
 public class SequencedGearshiftBlockEntity extends SplitShaftBlockEntity {

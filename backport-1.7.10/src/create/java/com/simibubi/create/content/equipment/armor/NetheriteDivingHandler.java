@@ -2,15 +2,15 @@ package com.simibubi.create.content.equipment.armor;
 
 import com.simibubi.create.AllTags.AllItemTags;
 
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorItem;
 import net.minecraft.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 
 @EventBusSubscriber
 public final class NetheriteDivingHandler {

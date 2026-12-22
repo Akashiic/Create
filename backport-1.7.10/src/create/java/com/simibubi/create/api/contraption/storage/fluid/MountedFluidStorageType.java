@@ -3,6 +3,7 @@ package com.simibubi.create.api.contraption.storage.fluid;
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.registry.SimpleRegistry;

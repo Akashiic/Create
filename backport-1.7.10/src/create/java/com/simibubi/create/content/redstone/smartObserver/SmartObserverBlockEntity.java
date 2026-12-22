@@ -22,13 +22,14 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.BlockFace;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.ShulkerBoxBlock;
+import com.akashic.modern.world.level.block.ShulkerBoxBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
+import com.akashic.modern.world.level.block.entity.ShulkerBoxBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.item.ItemStacks;
 

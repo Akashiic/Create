@@ -21,20 +21,20 @@ import com.simibubi.create.content.logistics.item.filter.attribute.attributes.Sh
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Registry;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.item.BlockItem;
-import net.minecraft.world.item.Equipable;
+import com.akashic.modern.world.item.Equipable;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.crafting.SingleRecipeInput;
+import com.akashic.modern.world.item.enchantment.Enchantment;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.ComposterBlock;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import com.akashic.modern.world.level.block.ComposterBlock;
+import com.akashic.modern.world.level.block.entity.AbstractFurnaceBlockEntity;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
 
 // TODO - Documentation
 public class AllItemAttributeTypes {

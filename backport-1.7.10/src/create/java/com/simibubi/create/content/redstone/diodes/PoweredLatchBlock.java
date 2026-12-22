@@ -3,19 +3,19 @@ package com.simibubi.create.content.redstone.diodes;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.world.WorldServer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import java.util.Random;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.RedStoneWireBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.ticks.TickPriority;
 import com.akashic.modern.ext.LevelExt;
 
 public class PoweredLatchBlock extends ToggleLatchBlock {

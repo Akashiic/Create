@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 import javax.annotation.Nullable;
 import org.joml.Vector3f;
 
@@ -24,36 +23,36 @@ import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.theme.Color;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Registry;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.RegistryAccess;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.core.particles.BlockParticleOption;
+import com.akashic.modern.core.particles.DustParticleOptions;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.tags.BlockTags;
 import java.util.Random;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import com.akashic.modern.world.effect.MobEffectInstance;
+import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.entity.animal.horse.Horse;
-import net.minecraft.world.entity.animal.horse.SkeletonHorse;
-import net.minecraft.world.entity.monster.EnderMan;
+import com.akashic.modern.world.entity.animal.horse.Horse;
+import com.akashic.modern.world.entity.animal.horse.SkeletonHorse;
+import com.akashic.modern.world.entity.monster.EnderMan;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.AbstractCookingRecipe;
-import net.minecraft.world.item.crafting.BlastingRecipe;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.item.crafting.SmeltingRecipe;
-import net.minecraft.world.item.crafting.SmokingRecipe;
+import com.akashic.modern.world.item.crafting.AbstractCookingRecipe;
+import com.akashic.modern.world.item.crafting.BlastingRecipe;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.crafting.SingleRecipeInput;
+import com.akashic.modern.world.item.crafting.SmeltingRecipe;
+import com.akashic.modern.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CampfireBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.CampfireBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.Vec3;
@@ -80,8 +79,6 @@ public class AllFanProcessingTypes {
 	private static <T extends FanProcessingType> T register(String name, T type) {
 		return Registry.register(CreateBuiltInRegistries.FAN_PROCESSING_TYPE, Create.asResource(name), type);
 	}
-
-	@Internal
 	public static void init() {
 	}
 

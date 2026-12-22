@@ -9,7 +9,7 @@ import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.gui.element.AbstractRenderElement;
 import net.createmod.catnip.gui.element.RenderElement;
 import net.createmod.catnip.gui.element.ScreenElement;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 
 public class ElementWidget extends AbstractSimiWidget {
 

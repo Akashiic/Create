@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.gui.widget;
 import java.util.List;
 
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.network.chat.Component;
 
 public class TooltipArea extends AbstractSimiWidget {

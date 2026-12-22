@@ -3,7 +3,7 @@ package com.simibubi.create.content.logistics.depot;
 import java.util.Random;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.logistics.box.PackageItem;
@@ -15,7 +15,7 @@ import net.createmod.catnip.math.VecHelper;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;

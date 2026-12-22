@@ -3,6 +3,7 @@ package com.simibubi.create.content.processing.burner;
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -17,10 +18,10 @@ import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUs
 import com.simibubi.create.foundation.block.IBE;
 
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import com.akashic.modern.advancements.critereon.StatePropertiesPredicate;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import java.util.Random;
 import com.akashic.modern.util.StringRepresentable;
 import com.akashic.modern.world.InteractionHand;
@@ -29,7 +30,7 @@ import com.akashic.modern.world.InteractionResultHolder;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.FlintAndSteelItem;
+import com.akashic.modern.world.item.FlintAndSteelItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
@@ -37,20 +38,20 @@ import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import com.akashic.modern.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import com.akashic.modern.world.level.storage.loot.LootPool;
+import com.akashic.modern.world.level.storage.loot.LootTable;
+import com.akashic.modern.world.level.storage.loot.entries.LootItem;
+import com.akashic.modern.world.level.storage.loot.predicates.ExplosionCondition;
+import com.akashic.modern.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import com.akashic.modern.world.level.storage.loot.predicates.LootItemCondition;
+import com.akashic.modern.world.level.storage.loot.providers.number.ConstantValue;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
@@ -58,7 +59,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.world.item.ItemStacks;
 public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<BlazeBurnerBlockEntity>, IWrenchable, SpecialBlockItemRequirement {
 

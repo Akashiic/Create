@@ -15,8 +15,8 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 
 import net.createmod.catnip.config.ui.ConfigHelper;
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.SharedSuggestionProvider;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
 

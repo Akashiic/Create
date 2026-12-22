@@ -4,7 +4,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.stats.Stats;
+import com.akashic.modern.stats.Stats;
 
 public class DeathCounterDisplaySource extends StatTrackingDisplaySource {
 

@@ -5,8 +5,8 @@ import com.simibubi.create.CreateClient;
 import net.createmod.catnip.net.base.ClientboundPacketPayload;
 
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 

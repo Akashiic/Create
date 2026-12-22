@@ -11,8 +11,8 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import net.createmod.catnip.config.ConfigBase;
 import net.createmod.ponder.config.CClient;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class PonderConfig {
 

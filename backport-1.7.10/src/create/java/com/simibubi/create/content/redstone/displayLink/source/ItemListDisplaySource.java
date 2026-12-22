@@ -11,7 +11,7 @@ import com.simibubi.create.foundation.item.CountedItemStackList;
 import net.createmod.catnip.data.IntAttached;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.tileentity.TileEntity;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 public class ItemListDisplaySource extends ValueListDisplaySource {
 

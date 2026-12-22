@@ -10,17 +10,17 @@ import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.StringRepresentable;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
+import com.akashic.modern.world.item.alchemy.Potion;
+import com.akashic.modern.world.item.alchemy.PotionContents;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ItemLike;
 import com.akashic.modern.world.level.material.FluidState;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class PotionFluid extends VirtualFluid {
 

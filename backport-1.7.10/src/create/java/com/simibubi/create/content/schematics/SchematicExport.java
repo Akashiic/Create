@@ -14,11 +14,11 @@ import com.simibubi.create.foundation.utility.FilesHelper;
 
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtIo;
+import com.akashic.modern.nbt.NbtIo;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 

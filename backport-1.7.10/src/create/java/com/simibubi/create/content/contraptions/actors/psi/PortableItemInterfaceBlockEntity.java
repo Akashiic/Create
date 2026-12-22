@@ -8,10 +8,10 @@ import com.akashic.modern.core.BlockPos;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PortableItemInterfaceBlockEntity extends PortableStorageInterfaceBlockEntity {

@@ -1,7 +1,7 @@
 package com.simibubi.create.content.trains.bogey;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
 
 import com.akashic.modern.client.renderer.MultiBufferSource;

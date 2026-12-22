@@ -20,7 +20,7 @@ import com.simibubi.create.foundation.utility.GlobCache;
 
 import net.createmod.catnip.data.Pair;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.EditBox;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;

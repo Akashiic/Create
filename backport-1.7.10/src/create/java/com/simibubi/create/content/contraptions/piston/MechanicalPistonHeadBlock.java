@@ -20,7 +20,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.block.state.properties.PistonType;
+import com.akashic.modern.world.level.block.state.properties.PistonType;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.material.PushReaction;

@@ -10,8 +10,8 @@ import io.netty.buffer.ByteBuf;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.core.UUIDUtil;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public record RemoveTrainPacket(UUID id) implements ClientboundPacketPayload {
 	public static final StreamCodec<ByteBuf, RemoveTrainPacket> STREAM_CODEC = UUIDUtil.STREAM_CODEC.map(RemoveTrainPacket::new, RemoveTrainPacket::id);

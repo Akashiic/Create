@@ -7,8 +7,8 @@ import com.akashic.modern.core.Direction;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.IFluidTank;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.IFluidTank;
 
 public interface IMultiBlockEntityContainer {
 

@@ -12,10 +12,10 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
+import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 

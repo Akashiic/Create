@@ -4,8 +4,8 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 
 public class SchematicannonInventory extends ItemStackHandler {
 	private final SchematicannonBlockEntity blockEntity;

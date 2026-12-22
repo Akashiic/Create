@@ -14,16 +14,16 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Builder;
 
-import net.minecraft.data.recipes.RecipeOutput;
+import com.akashic.modern.data.recipes.RecipeOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.level.ItemLike;
 
-import net.neoforged.neoforge.common.conditions.ICondition;
+import com.akashic.modern.neoforge.common.conditions.ICondition;
 
 public class SequencedAssemblyRecipeBuilder {
 

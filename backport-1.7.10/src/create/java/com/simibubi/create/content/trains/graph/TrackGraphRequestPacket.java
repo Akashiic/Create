@@ -5,8 +5,8 @@ import com.simibubi.create.Create;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public record TrackGraphRequestPacket(int netId) implements ServerboundPacketPayload {

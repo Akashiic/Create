@@ -16,32 +16,32 @@ import com.simibubi.create.infrastructure.config.CKinetics;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
-import net.minecraft.world.MenuProvider;
+import com.akashic.modern.world.MenuProvider;
 import net.minecraft.util.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
+import com.akashic.modern.world.effect.MobEffectInstance;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.food.FoodProperties;
+import com.akashic.modern.world.entity.Pose;
+import com.akashic.modern.world.entity.monster.Creeper;
+import com.akashic.modern.world.food.FoodProperties;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.UsernameCache;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.entity.EntityEvent;
-import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.common.UsernameCache;
+import com.akashic.modern.neoforge.common.util.FakePlayer;
+import com.akashic.modern.neoforge.event.entity.EntityEvent;
+import com.akashic.modern.neoforge.event.entity.living.LivingChangeTargetEvent;
+import com.akashic.modern.neoforge.event.entity.living.LivingDropsEvent;
+import com.akashic.modern.neoforge.event.entity.living.LivingExperienceDropEvent;
 
 @EventBusSubscriber
 public class DeployerFakePlayer extends FakePlayer {

@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.BlockItem;

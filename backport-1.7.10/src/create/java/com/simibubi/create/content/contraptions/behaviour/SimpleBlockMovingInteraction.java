@@ -5,12 +5,12 @@ import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
 import com.simibubi.create.content.contraptions.Contraption;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public abstract class SimpleBlockMovingInteraction extends MovingInteractionBehaviour {
 

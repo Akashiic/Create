@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.inventory.InventoryMenu;
+import com.akashic.modern.world.inventory.InventoryMenu;
 
 public class StitchedSprite {
 	private static final Map<ResourceLocation, List<StitchedSprite>> ALL = new ConcurrentHashMap<>();

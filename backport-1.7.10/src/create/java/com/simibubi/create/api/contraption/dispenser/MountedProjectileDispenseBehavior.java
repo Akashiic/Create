@@ -7,11 +7,11 @@ import com.simibubi.create.foundation.mixin.accessor.ProjectileDispenseBehaviorA
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
-import net.minecraft.world.entity.projectile.Projectile;
+import com.akashic.modern.core.dispenser.ProjectileDispenseBehavior;
+import com.akashic.modern.world.entity.projectile.Projectile;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.phys.Vec3;
 
 /**

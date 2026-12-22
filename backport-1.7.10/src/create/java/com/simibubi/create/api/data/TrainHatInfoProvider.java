@@ -9,12 +9,13 @@ import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.schedule.hat.TrainHatInfo;
 import com.simibubi.create.content.trains.schedule.hat.TrainHatInfoReloadListener;
 
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.data.CachedOutput;
+import com.akashic.modern.data.DataProvider;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.phys.Vec3;
 
 public abstract class TrainHatInfoProvider implements DataProvider {

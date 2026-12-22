@@ -10,7 +10,7 @@ import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import com.simibubi.create.content.trains.station.GlobalStation;
 
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.util.ResourceLocation;
 
 public class EdgePointType<T extends TrackEdgePoint> {

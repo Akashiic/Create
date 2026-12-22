@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.utility;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
 
 /**
  * Specialized combined inventory wrapper with faster slot -> inv lookup

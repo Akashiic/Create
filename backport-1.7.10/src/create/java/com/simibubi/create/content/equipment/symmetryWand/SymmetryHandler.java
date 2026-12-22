@@ -9,7 +9,7 @@ import com.simibubi.create.content.equipment.symmetryWand.mirror.EmptyMirror;
 import com.simibubi.create.content.equipment.symmetryWand.mirror.SymmetryMirror;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
-import net.minecraft.client.Camera;
+import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.entity.EntityClientPlayerMP;
@@ -18,27 +18,27 @@ import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.DustParticleOptions;
+import com.akashic.modern.core.particles.ParticleTypes;
 import com.akashic.modern.util.Mth;
 import java.util.Random;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.ClientTickEvent;
+import com.akashic.modern.neoforge.client.event.RenderLevelStageEvent;
+import com.akashic.modern.neoforge.client.event.RenderLevelStageEvent.Stage;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
-import net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent;
+import com.akashic.modern.neoforge.event.level.BlockEvent.BreakEvent;
+import com.akashic.modern.neoforge.event.level.BlockEvent.EntityPlaceEvent;
 
 @EventBusSubscriber
 public class SymmetryHandler {

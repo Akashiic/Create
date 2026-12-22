@@ -4,10 +4,10 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import com.akashic.modern.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.World;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class EmptyingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {
 

@@ -2,13 +2,13 @@ package com.simibubi.create.content.contraptions;
 
 import net.createmod.catnip.levelWrappers.WrappedLevel;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 public class ContraptionWorld extends WrappedLevel {
 	final Contraption contraption;

@@ -17,7 +17,7 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.core.Direction;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 
 public class AllPartialModels {
 

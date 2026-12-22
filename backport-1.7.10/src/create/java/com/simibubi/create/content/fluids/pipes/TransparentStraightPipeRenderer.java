@@ -12,7 +12,7 @@ import net.createmod.catnip.animation.LerpedFloat;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
 import com.akashic.modern.core.Direction;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class TransparentStraightPipeRenderer extends SafeBlockEntityRenderer<StraightPipeBlockEntity> {
 

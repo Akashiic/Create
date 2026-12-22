@@ -18,23 +18,23 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.InteractionResultHolder;
-import net.minecraft.world.MenuProvider;
+import com.akashic.modern.world.MenuProvider;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
+import com.akashic.modern.world.item.component.ItemContainerContents;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LecternBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.LecternBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ModernItem;
 
 public class LinkedControllerItem extends ModernItem implements MenuProvider {

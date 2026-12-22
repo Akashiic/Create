@@ -22,24 +22,25 @@ import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.foundation.advancement.CreateAdvancement.Builder;
 
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.advancements.Advancement;
+import com.akashic.modern.advancements.AdvancementHolder;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.PackOutput.PathProvider;
+import com.akashic.modern.data.CachedOutput;
+import com.akashic.modern.data.DataProvider;
+import com.akashic.modern.data.PackOutput;
+import com.akashic.modern.data.PackOutput.PathProvider;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.armortrim.ArmorTrim;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.item.armortrim.TrimMaterials;
-import net.minecraft.world.item.armortrim.TrimPattern;
-import net.minecraft.world.item.armortrim.TrimPatterns;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.armortrim.ArmorTrim;
+import com.akashic.modern.world.item.armortrim.TrimMaterial;
+import com.akashic.modern.world.item.armortrim.TrimMaterials;
+import com.akashic.modern.world.item.armortrim.TrimPattern;
+import com.akashic.modern.world.item.armortrim.TrimPatterns;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllAdvancements implements DataProvider {
 

@@ -71,21 +71,21 @@ import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.tags.ItemTags;
 import com.akashic.modern.tags.TagKey;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorItem.Type;
-import net.minecraft.world.item.ArmorMaterials;
+import com.akashic.modern.world.effect.MobEffectInstance;
+import com.akashic.modern.world.effect.MobEffects;
+import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorItem.Type;
+import com.akashic.modern.world.item.ArmorMaterials;
 import net.minecraft.item.Item;
 import com.akashic.modern.world.item.Rarity;
-import net.minecraft.world.item.SwordItem;
+import com.akashic.modern.world.item.SwordItem;
 
-import net.minecraft.world.item.component.Unbreakable;
+import com.akashic.modern.world.item.component.Unbreakable;
 
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.neoforge.common.Tags.Items;

@@ -23,7 +23,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class WorldshaperItem extends ZapperItem {
 

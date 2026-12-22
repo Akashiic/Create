@@ -6,16 +6,17 @@ import com.google.gson.JsonParser;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.simibubi.create.Create;
 
-import net.minecraft.commands.CommandSource;
-import net.minecraft.commands.CommandSourceStack;
+import com.akashic.modern.commands.CommandSource;
+import com.akashic.modern.commands.CommandSourceStack;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.ComponentUtils;
+import com.akashic.modern.network.chat.ComponentUtils;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
-import net.minecraft.world.phys.Vec2;
+import com.akashic.modern.world.phys.Vec2;
 import com.akashic.modern.world.phys.Vec3;
 
 public class DynamicComponent {

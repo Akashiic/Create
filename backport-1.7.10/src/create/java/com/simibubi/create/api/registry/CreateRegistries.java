@@ -1,5 +1,6 @@
 package com.simibubi.create.api.registry;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.behaviour.display.DisplayTarget;

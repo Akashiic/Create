@@ -12,7 +12,7 @@ import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 /**
  * MovingInteractionBehaviors define behavior of blocks on contraptions

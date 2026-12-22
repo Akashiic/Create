@@ -13,8 +13,9 @@ import com.simibubi.create.content.trains.signal.SingleBlockEntityEdgePoint;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;

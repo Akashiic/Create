@@ -18,8 +18,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.akashic.modern.ext.LevelExt;
 
 public class SchematicInstances {

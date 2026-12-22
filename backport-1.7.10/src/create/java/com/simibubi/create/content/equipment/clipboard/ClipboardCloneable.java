@@ -1,6 +1,7 @@
 package com.simibubi.create.content.equipment.clipboard;
 
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.player.EntityPlayer;
 

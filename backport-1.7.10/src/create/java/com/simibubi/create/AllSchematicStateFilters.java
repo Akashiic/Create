@@ -2,8 +2,8 @@ package com.simibubi.create;
 
 import com.simibubi.create.api.schematic.state.SchematicStateFilterRegistry;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChiseledBookShelfBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.ChiseledBookShelfBlock;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 
 public class AllSchematicStateFilters {

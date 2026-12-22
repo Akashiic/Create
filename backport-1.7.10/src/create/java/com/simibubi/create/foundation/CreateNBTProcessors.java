@@ -9,15 +9,15 @@ import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
 
 import net.createmod.catnip.codecs.CatnipCodecUtils;
 import net.createmod.catnip.nbt.NBTProcessors;
-import net.minecraft.core.component.DataComponentMap;
+import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.server.network.Filterable;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.WrittenBookContent;
+import com.akashic.modern.server.network.Filterable;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.component.WrittenBookContent;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
 public class CreateNBTProcessors {

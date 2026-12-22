@@ -6,8 +6,8 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 
 import net.createmod.catnip.command.CatnipCommands;
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
 
 public class AllCommands {
 	// Client Commands

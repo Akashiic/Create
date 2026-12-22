@@ -9,7 +9,7 @@ import net.createmod.catnip.platform.CatnipServices;
 
 import org.lwjgl.glfw.GLFW;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -23,15 +23,15 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.lang.FontHelper.Palette;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.DeltaTracker;
+import com.akashic.modern.client.DeltaTracker;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.LayeredDraw;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.shapes.VoxelShape;

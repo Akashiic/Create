@@ -3,7 +3,7 @@ package com.simibubi.create.content.equipment.zapper.terrainzapper;
 import static java.lang.Math.max;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.equipment.zapper.ZapperItemRenderer;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
@@ -16,7 +16,7 @@ import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
 

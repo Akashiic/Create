@@ -11,9 +11,9 @@ import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
-import net.neoforged.neoforge.common.extensions.IBlockExtension;
+import com.akashic.modern.neoforge.common.extensions.IBlockExtension;
 
 /**
  * Defines whether a block is movable by contraptions.

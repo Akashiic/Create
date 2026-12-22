@@ -32,7 +32,7 @@ import com.akashic.modern.world.level.block.ModernBlock.Properties;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class PaletteBlockPattern {

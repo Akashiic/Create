@@ -20,14 +20,15 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel.ArmPose;
-import net.minecraft.client.player.AbstractClientPlayer;
+import com.akashic.modern.client.model.HumanoidModel.ArmPose;
+import com.akashic.modern.client.player.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
@@ -37,21 +38,21 @@ import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.InteractionResultHolder;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.entity.projectile.Projectile;
+import com.akashic.modern.world.entity.projectile.Projectile;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.ProjectileWeaponItem;
+import com.akashic.modern.world.item.ProjectileWeaponItem;
 import com.akashic.modern.world.item.TooltipFlag;
 import com.akashic.modern.world.item.UseAnim;
 import com.akashic.modern.world.item.context.UseOnContext;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.Enchantments;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmPoseItem {
 	private static final Predicate<ItemStack> AMMO_PREDICATE = s ->

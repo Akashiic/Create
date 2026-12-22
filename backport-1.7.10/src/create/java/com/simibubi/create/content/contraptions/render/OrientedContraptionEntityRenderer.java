@@ -3,8 +3,8 @@ package com.simibubi.create.content.contraptions.render;
 import com.simibubi.create.AllTags.AllContraptionTypeTags;
 import com.simibubi.create.content.contraptions.OrientedContraptionEntity;
 
-import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.akashic.modern.client.renderer.culling.Frustum;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider;
 
 public class OrientedContraptionEntityRenderer extends ContraptionEntityRenderer<OrientedContraptionEntity> {
 	public OrientedContraptionEntityRenderer(EntityRendererProvider.Context context) {

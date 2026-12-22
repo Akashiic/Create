@@ -1,5 +1,7 @@
 package com.simibubi.create.api.contraption.storage.item;
 
+import com.mojang.serialization.MapCodec;
+
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
@@ -11,7 +13,7 @@ import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
 
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.tags.TagKey;

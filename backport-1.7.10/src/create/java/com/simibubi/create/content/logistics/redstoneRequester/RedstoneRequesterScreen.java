@@ -19,14 +19,14 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.Rect2i;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.renderer.Rect2i;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.akashic.modern.neoforge.items.SlotItemHandler;
 
 public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<RedstoneRequesterMenu> {
 

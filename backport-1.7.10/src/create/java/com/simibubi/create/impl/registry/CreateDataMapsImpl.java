@@ -2,9 +2,9 @@ package com.simibubi.create.impl.registry;
 
 import com.simibubi.create.api.registry.CreateDataMaps;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 @EventBusSubscriber
 public class CreateDataMapsImpl {

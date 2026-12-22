@@ -11,8 +11,8 @@ import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import io.netty.buffer.ByteBuf;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public class TunnelFlapPacket extends BlockEntityDataPacket<BeltTunnelBlockEntity> {
 	public static final StreamCodec<ByteBuf, TunnelFlapPacket> STREAM_CODEC = StreamCodec.composite(

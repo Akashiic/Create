@@ -8,8 +8,8 @@ import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.catnip.gui.element.DelegatedStencilElement;
 import net.createmod.catnip.gui.widget.BoxWidget;
 import net.createmod.ponder.enums.PonderGuiTextures;
-import net.minecraft.client.gui.GuiGraphics;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class SubMenuEntry extends ConfigScreenList.LabeledEntry {
 

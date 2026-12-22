@@ -13,12 +13,12 @@ import com.simibubi.create.content.equipment.potatoCannon.AllPotatoProjectileEnt
 import com.simibubi.create.content.equipment.potatoCannon.AllPotatoProjectileEntityHitActions.SetOnFire;
 import com.simibubi.create.content.equipment.potatoCannon.AllPotatoProjectileEntityHitActions.SuspiciousStew;
 
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.food.Foods;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.effect.MobEffects;
+import com.akashic.modern.world.food.Foods;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllPotatoProjectileTypes {
 	public static final ResourceKey<PotatoCannonProjectileType> FALLBACK = ResourceKey.create(CreateRegistries.POTATO_PROJECTILE_TYPE, Create.asResource("fallback"));

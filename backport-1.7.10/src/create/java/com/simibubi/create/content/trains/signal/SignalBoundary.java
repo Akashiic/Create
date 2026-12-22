@@ -20,10 +20,11 @@ import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 

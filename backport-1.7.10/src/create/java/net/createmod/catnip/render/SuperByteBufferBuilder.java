@@ -1,6 +1,6 @@
 package net.createmod.catnip.render;
 
-import com.mojang.blaze3d.vertex.MeshData;
+import com.akashic.modern.blaze3d.vertex.MeshData;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;

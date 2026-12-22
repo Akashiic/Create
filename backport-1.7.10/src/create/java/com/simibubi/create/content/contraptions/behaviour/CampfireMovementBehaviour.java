@@ -2,9 +2,9 @@ package com.simibubi.create.content.contraptions.behaviour;
 
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import java.util.Random;
-import net.minecraft.world.level.block.CampfireBlock;
+import com.akashic.modern.world.level.block.CampfireBlock;
 
 public class CampfireMovementBehaviour implements MovementBehaviour {
 	@Override

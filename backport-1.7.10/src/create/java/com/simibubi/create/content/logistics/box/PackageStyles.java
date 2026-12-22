@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.Unmodifiable;
 
 import com.google.common.collect.ImmutableList;
@@ -32,7 +31,6 @@ public class PackageStyles {
 	 * Instead, you should handle registration yourself
 	 * and use the PackageItem class so your packages end up in the correct lists.
 	 */
-	@Internal
 	@Unmodifiable
 	public static final List<PackageStyle> STYLES = ImmutableList.of(
 		new PackageStyle("cardboard", 12, 12, 23f, false),

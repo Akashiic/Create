@@ -9,8 +9,8 @@ import com.simibubi.create.content.redstone.deskBell.DeskBellBlock;
 import com.simibubi.create.content.trains.entity.CarriageContraption;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.phys.Vec3;

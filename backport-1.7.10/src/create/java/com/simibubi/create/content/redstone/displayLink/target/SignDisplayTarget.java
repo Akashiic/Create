@@ -9,8 +9,8 @@ import net.createmod.catnip.data.Couple;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.world.level.block.entity.SignText;
+import com.akashic.modern.world.level.block.entity.SignBlockEntity;
+import com.akashic.modern.world.level.block.entity.SignText;
 
 public class SignDisplayTarget extends DisplayTarget {
 

@@ -16,17 +16,17 @@ import com.simibubi.create.foundation.recipe.trie.RecipeTrie;
 import com.simibubi.create.foundation.recipe.trie.RecipeTrieFinder;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeInput;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeInput;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities.FluidHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 public abstract class BasinOperatingBlockEntity extends KineticBlockEntity {
 

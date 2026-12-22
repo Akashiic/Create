@@ -7,13 +7,13 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
-import net.neoforged.neoforge.common.ModConfigSpec.Builder;
-import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
-import net.neoforged.neoforge.common.ModConfigSpec.DoubleValue;
-import net.neoforged.neoforge.common.ModConfigSpec.EnumValue;
-import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
+import com.akashic.modern.neoforge.common.ModConfigSpec.BooleanValue;
+import com.akashic.modern.neoforge.common.ModConfigSpec.Builder;
+import com.akashic.modern.neoforge.common.ModConfigSpec.ConfigValue;
+import com.akashic.modern.neoforge.common.ModConfigSpec.DoubleValue;
+import com.akashic.modern.neoforge.common.ModConfigSpec.EnumValue;
+import com.akashic.modern.neoforge.common.ModConfigSpec.IntValue;
 
 public abstract class ConfigBase {
 

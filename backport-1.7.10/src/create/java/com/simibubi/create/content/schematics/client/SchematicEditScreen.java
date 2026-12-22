@@ -15,16 +15,16 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.gui.AbstractSimiScreen;
 import net.createmod.catnip.gui.element.GuiGameElement;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.EditBox;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.nbt.NbtUtils;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 
 public class SchematicEditScreen extends AbstractSimiScreen {
 

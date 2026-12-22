@@ -1,14 +1,14 @@
 package com.simibubi.create.foundation.damageTypes;
 
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
-import net.minecraft.world.damagesource.CombatEntry;
-import net.minecraft.world.damagesource.CombatTracker;
-import net.minecraft.world.damagesource.DamageEffects;
-import net.minecraft.world.damagesource.DamageScaling;
+import com.akashic.modern.world.damagesource.CombatEntry;
+import com.akashic.modern.world.damagesource.CombatTracker;
+import com.akashic.modern.world.damagesource.DamageEffects;
+import com.akashic.modern.world.damagesource.DamageScaling;
 import net.minecraft.util.DamageSource;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.damagesource.DeathMessageType;
+import com.akashic.modern.world.damagesource.DamageType;
+import com.akashic.modern.world.damagesource.DeathMessageType;
 import net.minecraft.entity.Entity;
 
 public class DamageTypeBuilder {

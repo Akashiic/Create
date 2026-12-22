@@ -6,7 +6,7 @@ import com.simibubi.create.content.contraptions.behaviour.CampfireMovementBehavi
 import com.simibubi.create.content.contraptions.behaviour.dispenser.DispenserMovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.dispenser.DropperMovementBehaviour;
 
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllMovementBehaviours {
 	static void registerDefaults() {

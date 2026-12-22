@@ -10,12 +10,12 @@ import com.simibubi.create.foundation.gui.widget.TooltipArea;
 import net.createmod.catnip.gui.UIRenderHelper;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.AbstractWidget;
+import com.akashic.modern.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.Renderable;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.gui.narration.NarratableEntry;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class ModularGuiLine {

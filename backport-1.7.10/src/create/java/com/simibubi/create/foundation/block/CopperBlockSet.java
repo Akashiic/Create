@@ -20,21 +20,21 @@ import com.tterrag.registrate.util.nullness.NonNullFunction;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import com.akashic.modern.data.recipes.RecipeCategory;
+import com.akashic.modern.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
-import net.minecraft.world.level.block.WeatheringCopperFullBlock;
-import net.minecraft.world.level.block.WeatheringCopperSlabBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.SlabBlock;
+import com.akashic.modern.world.level.block.StairBlock;
+import com.akashic.modern.world.level.block.WeatheringCopper.WeatherState;
+import com.akashic.modern.world.level.block.WeatheringCopperFullBlock;
+import com.akashic.modern.world.level.block.WeatheringCopperSlabBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
 
-import net.neoforged.neoforge.client.model.generators.ModelProvider;
+import com.akashic.modern.neoforge.client.model.generators.ModelProvider;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class CopperBlockSet {

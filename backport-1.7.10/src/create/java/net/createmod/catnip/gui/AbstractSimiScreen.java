@@ -9,13 +9,13 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.gui.widget.AbstractSimiWidget;
 import net.createmod.catnip.theme.Color;
 import net.createmod.ponder.mixin.client.accessor.ScreenAccessor;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.AbstractWidget;
+import com.akashic.modern.client.gui.components.Renderable;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 
 public abstract class AbstractSimiScreen extends GuiScreen {

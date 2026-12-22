@@ -11,11 +11,11 @@ import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
-import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.ScoreHolder;
-import net.minecraft.world.scores.Scoreboard;
-import net.minecraft.world.scores.criteria.ObjectiveCriteria;
-import net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType;
+import com.akashic.modern.world.scores.Objective;
+import com.akashic.modern.world.scores.ScoreHolder;
+import com.akashic.modern.world.scores.Scoreboard;
+import com.akashic.modern.world.scores.criteria.ObjectiveCriteria;
+import com.akashic.modern.world.scores.criteria.ObjectiveCriteria.RenderType;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

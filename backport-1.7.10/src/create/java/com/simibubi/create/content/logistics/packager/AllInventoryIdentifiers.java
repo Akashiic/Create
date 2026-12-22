@@ -15,13 +15,13 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.BlockFace;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.world.WorldlyContainer;
-import net.minecraft.world.WorldlyContainerHolder;
+import com.akashic.modern.world.WorldlyContainer;
+import com.akashic.modern.world.WorldlyContainerHolder;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.ChestBlock;
+import com.akashic.modern.world.level.block.ChestBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.ChestType;
+import com.akashic.modern.world.level.block.state.properties.ChestType;
 import com.akashic.modern.world.level.block.state.properties.Property;
 
 public class AllInventoryIdentifiers {

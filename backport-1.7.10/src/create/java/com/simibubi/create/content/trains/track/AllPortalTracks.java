@@ -16,11 +16,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Portal;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Portal;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.portal.DimensionTransition;
+import com.akashic.modern.world.level.portal.DimensionTransition;
 import com.akashic.modern.world.phys.AABB;
 
 /**

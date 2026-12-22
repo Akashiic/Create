@@ -26,7 +26,7 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
+import com.akashic.modern.world.level.block.entity.SignBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.shapes.VoxelShape;

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.crusher;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
@@ -13,17 +14,17 @@ import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import java.util.Random;
-import net.minecraft.world.Difficulty;
+import com.akashic.modern.world.Difficulty;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -33,7 +34,7 @@ import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 

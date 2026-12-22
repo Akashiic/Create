@@ -1,6 +1,6 @@
 package net.createmod.ponder.enums;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 
 import net.createmod.catnip.render.BindableTexture;
 import net.createmod.ponder.Ponder;

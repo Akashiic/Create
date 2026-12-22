@@ -6,8 +6,8 @@ import com.simibubi.create.api.data.datamaps.BlazeBurnerFuel;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.item.Item;
 
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+import com.akashic.modern.neoforge.registries.datamaps.DataMapType;
+import com.akashic.modern.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 /**
  * @see DataMapType

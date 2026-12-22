@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.virtualWorld;
 
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunkSection;
+import com.akashic.modern.world.level.chunk.LevelChunkSection;
 import com.akashic.modern.world.level.material.FluidState;
 
 public class VirtualChunkSection extends LevelChunkSection {

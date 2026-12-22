@@ -8,7 +8,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.fml.util.thread.EffectiveSide;
+import com.akashic.modern.neoforged.fml.util.thread.EffectiveSide;
 
 /** Deprecated so simi doensn't forget to remove debug calls **/
 @OnlyIn(value = Side.CLIENT)

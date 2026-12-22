@@ -1,8 +1,8 @@
 package net.createmod.catnip.components;
 
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.component.TypedDataComponent;
+import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.core.component.TypedDataComponent;
 import net.minecraft.item.ItemStack;
 
 public class ComponentProcessors {

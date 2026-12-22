@@ -17,12 +17,12 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 

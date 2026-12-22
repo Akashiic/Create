@@ -9,12 +9,12 @@ import javax.annotation.Nullable;
 import com.mojang.datafixers.util.Pair;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.core.NonNullList;
+import com.akashic.modern.core.NonNullList;
 import com.akashic.modern.core.Registry;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.VarInt;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.FriendlyByteBuf;
+import com.akashic.modern.network.VarInt;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;

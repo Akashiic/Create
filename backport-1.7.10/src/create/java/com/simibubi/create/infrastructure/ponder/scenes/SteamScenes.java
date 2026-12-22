@@ -22,7 +22,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 

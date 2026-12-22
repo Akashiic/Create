@@ -21,7 +21,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
-import net.minecraft.core.particles.DustParticleOptions;
+import com.akashic.modern.core.particles.DustParticleOptions;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -36,9 +36,9 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.Objects;
 

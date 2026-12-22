@@ -13,13 +13,13 @@ import com.simibubi.create.foundation.item.ItemHelper;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.core.BlockPos;
 import java.util.Random;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class DropperMovementBehaviour implements MovementBehaviour {

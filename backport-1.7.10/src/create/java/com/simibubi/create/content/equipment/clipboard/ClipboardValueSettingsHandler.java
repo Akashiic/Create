@@ -32,16 +32,16 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.bus.api.ICancellableEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent.Block;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem;
+import com.akashic.modern.neoforged.bus.api.ICancellableEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RenderHighlightEvent.Block;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem;
 
 @EventBusSubscriber
 public class ClipboardValueSettingsHandler {

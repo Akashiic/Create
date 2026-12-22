@@ -5,8 +5,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllDataComponents;
@@ -16,14 +14,15 @@ import com.simibubi.create.foundation.item.ItemSlots;
 
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.nbt.NBTHelper;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
+import com.akashic.modern.world.item.component.ItemContainerContents;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 // TODO - This should use NonNullList<ItemStack>
@@ -39,8 +38,6 @@ public class ToolboxInventory extends ItemStackHandler {
 		CatnipStreamCodecBuilders.list(ItemStack.OPTIONAL_STREAM_CODEC), toolbox -> toolbox.filters,
 		ToolboxInventory::deserialize
 	);
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.6", forRemoval = true)
 	public static final Codec<ToolboxInventory> BACKWARDS_COMPAT_CODEC = Codec.withAlternative(
 		CODEC,

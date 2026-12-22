@@ -25,13 +25,14 @@ import com.simibubi.create.content.trains.schedule.destination.ScheduleInstructi
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.data.Pair;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 
 public class Schedule {

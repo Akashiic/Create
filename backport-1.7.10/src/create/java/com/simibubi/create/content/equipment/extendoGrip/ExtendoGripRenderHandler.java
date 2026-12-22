@@ -1,6 +1,6 @@
 package com.simibubi.create.content.equipment.extendoGrip;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllPartialModels;
@@ -9,21 +9,21 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
+import com.akashic.modern.client.player.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import com.akashic.modern.client.renderer.ItemInHandRenderer;
+import com.akashic.modern.client.renderer.entity.player.PlayerRenderer;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.item.BlockItem;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.ClientHooks;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.ClientHooks;
+import com.akashic.modern.neoforge.client.event.RenderHandEvent;
 
 @EventBusSubscriber(value = Side.CLIENT)
 public class ExtendoGripRenderHandler {

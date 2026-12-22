@@ -8,19 +8,19 @@ import com.simibubi.create.AllMenuTypes;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.ClickType;
+import com.akashic.modern.world.inventory.MenuType;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.SlotItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class AttributeFilterMenu extends AbstractFilterMenu {

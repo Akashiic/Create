@@ -1,7 +1,6 @@
 package com.simibubi.create.api.registry;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
-
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.behaviour.display.DisplayTarget;
 import com.simibubi.create.api.contraption.ContraptionType;
@@ -16,13 +15,13 @@ import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointTyp
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
 import com.simibubi.create.content.logistics.packagePort.PackagePortTargetType;
 
-import net.minecraft.core.RegistrationInfo;
+import com.akashic.modern.core.RegistrationInfo;
 import com.akashic.modern.core.Registry;
-import net.minecraft.core.WritableRegistry;
+import com.akashic.modern.core.WritableRegistry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.resources.ResourceKey;
 
-import net.neoforged.neoforge.registries.RegistryBuilder;
+import com.akashic.modern.neoforge.registries.RegistryBuilder;
 
 /**
  * Static registries added by Create.
@@ -70,8 +69,6 @@ public class CreateBuiltInRegistries {
 			.register(key, registry, RegistrationInfo.BUILT_IN);
 		return registry;
 	}
-
-	@Internal
 	public static void init() {
 		// make sure the class is loaded.
 		// this method is called at the tail of BuiltInRegistries, injected by BuiltInRegistriesMixin.

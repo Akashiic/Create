@@ -2,10 +2,11 @@ package com.simibubi.create.content.processing.recipe;
 
 import java.util.function.Consumer;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class ProcessingInventory extends ItemStackHandler {

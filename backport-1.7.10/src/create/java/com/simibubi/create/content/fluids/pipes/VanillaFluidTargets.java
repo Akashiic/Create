@@ -7,13 +7,13 @@ import com.simibubi.create.AllFluids;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LayeredCauldronBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.LayeredCauldronBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.material.Fluids;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.ext.LevelExt;
 
 public class VanillaFluidTargets {

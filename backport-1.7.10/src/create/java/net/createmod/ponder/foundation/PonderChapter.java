@@ -1,10 +1,10 @@
 package net.createmod.ponder.foundation;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.gui.element.ScreenElement;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.util.ResourceLocation;
 
 public class PonderChapter implements ScreenElement {

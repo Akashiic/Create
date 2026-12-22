@@ -15,6 +15,7 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;

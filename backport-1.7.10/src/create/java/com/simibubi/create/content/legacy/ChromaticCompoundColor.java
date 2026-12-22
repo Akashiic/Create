@@ -3,8 +3,8 @@ package com.simibubi.create.content.legacy;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemColor;
-import net.minecraft.util.FastColor.ARGB32;
+import com.akashic.modern.client.color.item.ItemColor;
+import com.akashic.modern.util.FastColor.ARGB32;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;
 

@@ -6,7 +6,7 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
+import com.akashic.modern.world.item.crafting.CraftingInput;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class MechanicalCraftingInput extends CraftingInput {

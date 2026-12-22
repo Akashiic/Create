@@ -22,7 +22,7 @@ import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.IntAttached;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import com.akashic.modern.world.level.block.entity.LecternBlockEntity;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

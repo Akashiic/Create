@@ -2,7 +2,7 @@ package com.simibubi.create.content.legacy;
 
 import com.simibubi.create.AllDataComponents;
 
-import net.minecraft.core.component.DataComponentMap;
+import com.akashic.modern.core.component.DataComponentMap;
 
 import org.apache.commons.lang3.mutable.MutableBoolean;
 
@@ -18,7 +18,7 @@ import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.theme.Color;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import java.util.Random;
@@ -26,15 +26,15 @@ import net.minecraft.entity.item.EntityItem;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.ClipContext.Block;
-import net.minecraft.world.level.ClipContext.Fluid;
+import com.akashic.modern.world.level.ClipContext;
+import com.akashic.modern.world.level.ClipContext.Block;
+import com.akashic.modern.world.level.ClipContext.Fluid;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BeaconBlockEntity;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
+import com.akashic.modern.world.level.levelgen.Heightmap;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ModernItem;
 

@@ -19,7 +19,7 @@ import net.minecraft.util.EnumChatFormatting;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import com.akashic.modern.world.level.block.entity.LecternBlockEntity;
 
 public class BoilerDisplaySource extends DisplaySource {
 

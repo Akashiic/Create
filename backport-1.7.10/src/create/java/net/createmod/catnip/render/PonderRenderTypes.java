@@ -2,13 +2,13 @@ package net.createmod.catnip.render;
 
 import java.util.function.BiFunction;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
 
 import net.createmod.ponder.Ponder;
 import net.createmod.ponder.enums.PonderSpecialTextures;
 import net.createmod.ponder.mixin.client.accessor.RenderTypeAccessor;
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.client.renderer.RenderType;
 import net.minecraft.util.ResourceLocation;
 

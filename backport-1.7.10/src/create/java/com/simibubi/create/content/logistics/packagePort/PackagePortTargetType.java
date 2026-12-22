@@ -1,7 +1,9 @@
 package com.simibubi.create.content.logistics.packagePort;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.mojang.serialization.MapCodec;
+
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public interface PackagePortTargetType {
 	MapCodec<? extends PackagePortTarget> codec();

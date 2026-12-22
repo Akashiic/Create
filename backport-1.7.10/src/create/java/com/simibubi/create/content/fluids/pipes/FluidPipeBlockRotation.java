@@ -7,7 +7,7 @@ import com.simibubi.create.content.contraptions.StructureTransform;
 import net.createmod.catnip.data.Iterate;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.world.level.block.Mirror;
-import net.minecraft.world.level.block.PipeBlock;
+import com.akashic.modern.world.level.block.PipeBlock;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;

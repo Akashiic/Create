@@ -4,6 +4,7 @@ import static com.akashic.modern.world.level.block.state.properties.BlockStatePr
 
 import java.util.function.Predicate;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
@@ -31,7 +32,7 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
+import com.akashic.modern.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import com.akashic.modern.world.level.block.SimpleWaterloggedBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

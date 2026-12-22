@@ -19,12 +19,12 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.WallBlock;
-import net.minecraft.world.level.block.state.properties.WallSide;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.WallBlock;
+import com.akashic.modern.world.level.block.state.properties.WallSide;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 

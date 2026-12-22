@@ -16,7 +16,7 @@ import com.simibubi.create.foundation.utility.GlobCache;
 import dan200.computercraft.api.detail.VanillaDetailRegistries;
 import dan200.computercraft.api.lua.LuaException;
 
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 public class ComputerUtil {
 

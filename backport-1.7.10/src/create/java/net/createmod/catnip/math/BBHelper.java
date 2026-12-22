@@ -1,7 +1,7 @@
 package net.createmod.catnip.math;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 
 public class BBHelper {
 

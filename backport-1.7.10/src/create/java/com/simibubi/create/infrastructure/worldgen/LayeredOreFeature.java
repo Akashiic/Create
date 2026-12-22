@@ -9,19 +9,19 @@ import com.simibubi.create.infrastructure.worldgen.LayerPattern.Layer;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.BlockPos.MutableBlockPos;
-import net.minecraft.core.SectionPos;
+import com.akashic.modern.core.SectionPos;
 import com.akashic.modern.util.Mth;
 import java.util.Random;
-import net.minecraft.world.level.WorldGenLevel;
+import com.akashic.modern.world.level.WorldGenLevel;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.BulkSectionAccess;
-import net.minecraft.world.level.chunk.LevelChunkSection;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
-import net.minecraft.world.level.levelgen.synth.SimplexNoise;
+import com.akashic.modern.world.level.chunk.BulkSectionAccess;
+import com.akashic.modern.world.level.chunk.LevelChunkSection;
+import com.akashic.modern.world.level.levelgen.Heightmap;
+import com.akashic.modern.world.level.levelgen.feature.Feature;
+import com.akashic.modern.world.level.levelgen.feature.FeaturePlaceContext;
+import com.akashic.modern.world.level.levelgen.feature.configurations.OreConfiguration;
+import com.akashic.modern.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
+import com.akashic.modern.world.level.levelgen.synth.SimplexNoise;
 
 public class LayeredOreFeature extends Feature<LayeredOreConfiguration> {
 	public LayeredOreFeature() {

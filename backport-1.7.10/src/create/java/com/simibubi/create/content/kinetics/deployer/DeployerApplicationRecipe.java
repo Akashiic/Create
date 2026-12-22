@@ -15,8 +15,8 @@ import net.minecraft.client.Minecraft;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.level.ItemLike;
 
 import cpw.mods.fml.relauncher.Side;

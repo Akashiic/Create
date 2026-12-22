@@ -12,8 +12,8 @@ import net.createmod.catnip.platform.CatnipServices;
 import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.Rect2i;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.renderer.Rect2i;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.InventoryPlayer;
 

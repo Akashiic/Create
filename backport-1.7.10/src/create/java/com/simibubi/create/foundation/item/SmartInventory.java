@@ -6,13 +6,14 @@ import java.util.function.Consumer;
 import com.simibubi.create.foundation.blockEntity.ItemHandlerContainer;
 import com.simibubi.create.foundation.blockEntity.SyncedBlockEntity;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.common.util.INBTSerializable;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.common.util.INBTSerializable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class SmartInventory extends ItemHandlerContainer

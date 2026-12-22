@@ -15,7 +15,7 @@ import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.core.Direction;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

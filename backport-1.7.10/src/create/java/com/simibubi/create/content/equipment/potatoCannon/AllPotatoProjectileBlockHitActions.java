@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.potatoCannon;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.equipment.potatoCannon.PotatoProjectileBlockHitAction;
@@ -11,13 +12,13 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.minecraft.world.entity.item.FallingBlockEntity;
+import com.akashic.modern.world.entity.item.FallingBlockEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.phys.BlockHitResult;
 
-import net.neoforged.neoforge.common.SpecialPlantable;
+import com.akashic.modern.neoforge.common.SpecialPlantable;
 import com.akashic.modern.ext.LevelExt;
 
 public class AllPotatoProjectileBlockHitActions {

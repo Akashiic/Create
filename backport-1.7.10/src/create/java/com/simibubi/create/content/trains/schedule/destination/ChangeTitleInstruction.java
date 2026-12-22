@@ -16,7 +16,7 @@ import net.minecraft.util.EnumChatFormatting;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
 
 public class ChangeTitleInstruction extends TextScheduleInstruction {

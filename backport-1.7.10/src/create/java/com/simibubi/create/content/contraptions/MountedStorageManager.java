@@ -35,23 +35,24 @@ import com.simibubi.create.impl.contraption.storage.FallbackMountedStorage;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtOps;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.resources.RegistryOps;
+import com.akashic.modern.resources.RegistryOps;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
 
 public class MountedStorageManager {
 	// builders used during assembly, null afterward

@@ -21,15 +21,16 @@ import net.createmod.catnip.nbt.NBTHelper;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements TransformableBlockEntity {
 

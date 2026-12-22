@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class ZapperLog {
 

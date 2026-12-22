@@ -17,7 +17,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
-import net.minecraft.network.protocol.game.DebugPackets;
+import com.akashic.modern.network.protocol.game.DebugPackets;
 import net.minecraft.world.WorldServer;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
@@ -36,7 +36,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
-import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.ticks.TickPriority;
 
 public class AxisPipeBlock extends RotatedPillarBlock implements IWrenchableWithBracket, IAxisPipe {
 

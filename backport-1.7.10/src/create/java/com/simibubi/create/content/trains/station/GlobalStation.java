@@ -19,21 +19,22 @@ import com.simibubi.create.content.trains.signal.SingleBlockEntityEdgePoint;
 
 import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class GlobalStation extends SingleBlockEntityEdgePoint {

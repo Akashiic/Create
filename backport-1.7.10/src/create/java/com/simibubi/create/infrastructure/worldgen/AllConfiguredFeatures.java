@@ -1,6 +1,6 @@
 package com.simibubi.create.infrastructure.worldgen;
 
-import static net.minecraft.data.worldgen.features.FeatureUtils.register;
+import static com.akashic.modern.data.worldgen.features.FeatureUtils.register;
 
 import java.util.List;
 
@@ -8,15 +8,15 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.Create;
 
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.BlockTags;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
+import com.akashic.modern.world.level.levelgen.feature.Feature;
+import com.akashic.modern.world.level.levelgen.feature.configurations.OreConfiguration;
+import com.akashic.modern.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.RuleTest;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 public class AllConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>>

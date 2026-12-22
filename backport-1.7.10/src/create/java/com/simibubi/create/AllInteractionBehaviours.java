@@ -7,7 +7,7 @@ import com.simibubi.create.content.contraptions.behaviour.LeverMovingInteraction
 import com.simibubi.create.content.contraptions.behaviour.TrapdoorMovingInteraction;
 
 import com.akashic.modern.tags.BlockTags;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllInteractionBehaviours {
 	static void registerDefaults() {

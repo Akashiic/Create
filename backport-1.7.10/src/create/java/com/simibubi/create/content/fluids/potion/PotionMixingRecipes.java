@@ -19,19 +19,19 @@ import com.akashic.modern.core.registries.Registries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.alchemy.Potion;
+import com.akashic.modern.world.item.alchemy.PotionBrewing;
+import com.akashic.modern.world.item.alchemy.PotionContents;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
 import net.minecraft.world.World;
 
-import net.neoforged.neoforge.common.brewing.BrewingRecipe;
-import net.neoforged.neoforge.common.brewing.IBrewingRecipe;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.akashic.modern.neoforge.common.brewing.BrewingRecipe;
+import com.akashic.modern.neoforge.common.brewing.IBrewingRecipe;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.crafting.DataComponentFluidIngredient;
+import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public class PotionMixingRecipes {
 

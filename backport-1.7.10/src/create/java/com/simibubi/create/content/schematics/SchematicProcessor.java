@@ -4,20 +4,21 @@ import java.util.Optional;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllStructureProcessorTypes;
 
 import net.createmod.catnip.nbt.NBTProcessors;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.EntityBlock;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 public class SchematicProcessor extends StructureProcessor {
 	public static final SchematicProcessor INSTANCE = new SchematicProcessor();

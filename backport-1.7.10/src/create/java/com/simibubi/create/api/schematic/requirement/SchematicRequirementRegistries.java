@@ -6,7 +6,7 @@ import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;

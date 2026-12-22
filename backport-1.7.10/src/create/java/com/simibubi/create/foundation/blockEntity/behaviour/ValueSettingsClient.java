@@ -7,10 +7,10 @@ import com.simibubi.create.AllBlocks;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.theme.Color;
-import net.minecraft.client.DeltaTracker;
+import com.akashic.modern.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.LayeredDraw;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.network.chat.MutableComponent;
@@ -19,7 +19,7 @@ import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 
 public class ValueSettingsClient implements LayeredDraw.Layer {
 	private Minecraft mc;

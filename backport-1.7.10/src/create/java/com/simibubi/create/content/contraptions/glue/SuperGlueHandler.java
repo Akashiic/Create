@@ -12,25 +12,25 @@ import net.createmod.catnip.placement.IPlacementHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.ai.attributes.AttributeInstance;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.ClipContext;
+import com.akashic.modern.world.item.component.CustomData;
+import com.akashic.modern.world.level.ClipContext;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult.Type;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.level.BlockEvent.EntityPlaceEvent;
 
 @EventBusSubscriber
 public class SuperGlueHandler {

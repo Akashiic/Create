@@ -12,15 +12,16 @@ import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
 
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.Item;
 import com.akashic.modern.world.level.ItemLike;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
-import net.neoforged.neoforge.common.conditions.NotCondition;
-import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
+import com.akashic.modern.neoforge.common.conditions.NotCondition;
+import com.akashic.modern.neoforge.common.conditions.TagEmptyCondition;
 
 /**
  * The base class for Crushing recipe generation.

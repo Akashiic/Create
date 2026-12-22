@@ -28,9 +28,9 @@ import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(value = Side.CLIENT)
 public class ArmInteractionPointHandler {

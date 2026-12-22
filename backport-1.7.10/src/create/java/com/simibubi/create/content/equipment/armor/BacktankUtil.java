@@ -18,19 +18,19 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.Holder;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import com.akashic.modern.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import com.akashic.modern.network.protocol.game.ClientboundSetTitleTextPacket;
+import com.akashic.modern.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 
 public class BacktankUtil {
 

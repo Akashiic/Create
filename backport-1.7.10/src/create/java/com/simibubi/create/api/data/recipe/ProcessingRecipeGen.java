@@ -13,9 +13,10 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
 
 /**

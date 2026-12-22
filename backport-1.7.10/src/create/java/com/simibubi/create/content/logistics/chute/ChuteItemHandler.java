@@ -5,7 +5,7 @@ import com.simibubi.create.foundation.item.ItemHelper;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 public class ChuteItemHandler implements IItemHandler {
 	private ChuteBlockEntity blockEntity;

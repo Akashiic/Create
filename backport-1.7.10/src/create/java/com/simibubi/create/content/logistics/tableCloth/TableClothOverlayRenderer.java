@@ -10,9 +10,9 @@ import com.simibubi.create.content.logistics.tableCloth.ShoppingListItem.Shoppin
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.GameType;
+import com.akashic.modern.world.level.GameType;
 import com.akashic.modern.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
+import com.akashic.modern.world.phys.EntityHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.HitResult.Type;
 

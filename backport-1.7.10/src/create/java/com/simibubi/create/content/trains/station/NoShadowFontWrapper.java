@@ -6,12 +6,12 @@ import org.joml.Matrix4f;
 
 import com.simibubi.create.foundation.mixin.accessor.FontAccessor;
 
-import net.minecraft.client.StringSplitter;
+import com.akashic.modern.client.StringSplitter;
 import net.minecraft.client.gui.FontRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.util.FormattedCharSequence;
+import com.akashic.modern.network.chat.FormattedText;
+import com.akashic.modern.util.FormattedCharSequence;
 
 public class NoShadowFontWrapper extends FontRenderer {
 

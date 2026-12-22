@@ -19,14 +19,14 @@ import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.client.player.RemotePlayer;
+import com.akashic.modern.client.player.RemotePlayer;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
@@ -34,10 +34,10 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.InputEvent;
+import com.akashic.modern.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(Side.CLIENT)
 public class ContraptionHandlerClient {

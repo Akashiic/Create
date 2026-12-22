@@ -6,7 +6,6 @@ import static com.simibubi.create.AllTags.NameSpace.MOD;
 import static com.simibubi.create.AllTags.NameSpace.QUARK;
 import static com.simibubi.create.AllTags.NameSpace.TIC;
 
-import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.api.contraption.ContraptionType;
@@ -25,44 +24,35 @@ import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+import com.akashic.modern.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 public class AllTags {
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static <T> TagKey<T> optionalTag(Registry<T> registry, ResourceLocation id) {
 		return TagKey.create(registry.key(), id);
 	}
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static <T> TagKey<T> commonTag(Registry<T> registry, String path) {
 		return optionalTag(registry, new ResourceLocation("c", path));
 	}
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static TagKey<Block> commonBlockTag(String path) {
 		return commonTag(BuiltInRegistries.BLOCK, path);
 	}
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static TagKey<Item> commonItemTag(String path) {
 		return commonTag(BuiltInRegistries.ITEM, path);
 	}
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static TagKey<Fluid> commonFluidTag(String path) {
 		return commonTag(BuiltInRegistries.FLUID, path);
@@ -176,13 +166,11 @@ public class AllTags {
 		/**
 		 * @deprecated <p> Use {@link NeoForgeDataMaps#FURNACE_FUELS} or {@link CreateDataMaps#REGULAR_BLAZE_BURNER_FUELS} instead.
 		 */
-		@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 		@Deprecated(since = "6.0.7", forRemoval = true)
 		BLAZE_BURNER_FUEL_REGULAR(MOD, "blaze_burner_fuel/regular"),
 		/**
 		 * @deprecated <p> Use {@link CreateDataMaps#SUPERHEATED_BLAZE_BURNER_FUELS} instead.
 		 */
-		@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 		@Deprecated(since = "6.0.7", forRemoval = true)
 		BLAZE_BURNER_FUEL_SPECIAL(MOD, "blaze_burner_fuel/special"),
 		CASING,

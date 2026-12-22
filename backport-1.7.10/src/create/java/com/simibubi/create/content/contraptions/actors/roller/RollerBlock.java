@@ -2,6 +2,7 @@ package com.simibubi.create.content.contraptions.actors.roller;
 
 import java.util.function.Predicate;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.contraptions.actors.AttachedActorBlock;
@@ -22,7 +23,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import com.akashic.modern.world.level.block.HorizontalDirectionalBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;

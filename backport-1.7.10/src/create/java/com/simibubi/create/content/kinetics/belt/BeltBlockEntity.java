@@ -33,15 +33,16 @@ import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.Vec3i;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.nbt.NbtUtils;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -49,10 +50,10 @@ import com.akashic.modern.world.level.block.state.properties.BlockStatePropertie
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class BeltBlockEntity extends KineticBlockEntity implements Clearable {

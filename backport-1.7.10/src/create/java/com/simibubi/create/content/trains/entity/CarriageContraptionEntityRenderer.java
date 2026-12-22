@@ -7,10 +7,10 @@ import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.akashic.modern.client.renderer.culling.Frustum;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.level.LightLayer;
+import com.akashic.modern.world.level.LightLayer;
 import com.akashic.modern.world.phys.Vec3;
 
 public class CarriageContraptionEntityRenderer extends ContraptionEntityRenderer<CarriageContraptionEntity> {

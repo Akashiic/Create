@@ -15,20 +15,20 @@ import com.google.gson.JsonObject;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.data.CachedOutput;
+import com.akashic.modern.data.DataGenerator;
+import com.akashic.modern.data.DataProvider;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import com.akashic.modern.neoforge.registries.RegisterEvent;
 
 public class AllSoundEvents {
 

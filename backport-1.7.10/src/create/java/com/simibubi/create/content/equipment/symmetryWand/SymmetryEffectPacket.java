@@ -9,7 +9,7 @@ import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

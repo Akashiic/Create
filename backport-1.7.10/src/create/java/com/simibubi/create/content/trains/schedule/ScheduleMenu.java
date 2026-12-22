@@ -2,16 +2,16 @@ package com.simibubi.create.content.trains.schedule;
 
 import com.simibubi.create.foundation.gui.menu.HeldItemGhostItemMenu;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.MenuType;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.SlotItemHandler;
 
 public class ScheduleMenu extends HeldItemGhostItemMenu {
 

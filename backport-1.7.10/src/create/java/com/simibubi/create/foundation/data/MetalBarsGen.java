@@ -14,15 +14,15 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.data.recipes.RecipeCategory;
+import com.akashic.modern.data.recipes.RecipeCategory;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.IronBarsBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.IronBarsBlock;
 import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.material.MapColor;
 
-import net.neoforged.neoforge.client.model.generators.ModelFile;
+import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 
 public class MetalBarsGen {
 

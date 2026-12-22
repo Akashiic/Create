@@ -23,7 +23,7 @@ import com.akashic.modern.core.Direction.Axis;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.StairBlock;
+import com.akashic.modern.world.level.block.StairBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;

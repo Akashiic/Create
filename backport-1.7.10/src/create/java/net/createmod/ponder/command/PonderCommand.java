@@ -8,10 +8,10 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 
 import net.createmod.catnip.net.packets.ClientboundSimpleActionPacket;
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceLocationArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.EntityArgument;
+import com.akashic.modern.commands.arguments.ResourceLocationArgument;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public class PonderCommand {

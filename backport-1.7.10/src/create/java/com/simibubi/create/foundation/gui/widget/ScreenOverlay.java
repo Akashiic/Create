@@ -1,6 +1,6 @@
 package com.simibubi.create.foundation.gui.widget;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 
 /**
  * A set of widgets that are offset on the Z axis, allowing them to render above/below other "layers".

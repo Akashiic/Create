@@ -20,7 +20,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

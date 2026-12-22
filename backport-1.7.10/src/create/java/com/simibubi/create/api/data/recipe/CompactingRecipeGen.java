@@ -6,7 +6,8 @@ import com.simibubi.create.AllRecipeTypes;
 
 import com.simibubi.create.content.kinetics.mixer.CompactingRecipe;
 
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 
 /**
  * The base class for Compacting recipe generation.

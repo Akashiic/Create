@@ -7,16 +7,16 @@ import com.simibubi.create.Create;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.client.renderer.item.ItemProperties;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.item.Item;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile;
+import com.akashic.modern.neoforge.client.model.generators.ItemModelBuilder;
+import com.akashic.modern.neoforge.client.model.generators.ModelFile.UncheckedModelFile;
 
 public class ClipboardOverrides {
 

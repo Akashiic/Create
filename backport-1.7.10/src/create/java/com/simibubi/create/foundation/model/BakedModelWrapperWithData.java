@@ -4,7 +4,7 @@ import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import com.akashic.modern.neoforge.client.model.BakedModelWrapper;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelData.Builder;
 

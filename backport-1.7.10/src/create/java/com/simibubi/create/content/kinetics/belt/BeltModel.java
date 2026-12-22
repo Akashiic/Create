@@ -17,7 +17,7 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import java.util.Random;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import com.akashic.modern.neoforge.client.model.BakedModelWrapper;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelProperty;
 

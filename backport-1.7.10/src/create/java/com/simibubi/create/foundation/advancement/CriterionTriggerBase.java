@@ -12,10 +12,10 @@ import javax.annotation.Nullable;
 import com.google.common.collect.Maps;
 import com.simibubi.create.Create;
 
-import net.minecraft.advancements.CriterionTrigger;
-import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
+import com.akashic.modern.advancements.CriterionTrigger;
+import com.akashic.modern.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.server.PlayerAdvancements;
+import com.akashic.modern.server.PlayerAdvancements;
 import net.minecraft.entity.player.EntityPlayerMP;
 public abstract class CriterionTriggerBase<T extends CriterionTriggerBase.Instance> implements CriterionTrigger<T> {
 

@@ -16,7 +16,7 @@ import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.phys.AABB;
-import net.minecraft.world.phys.Vec2;
+import com.akashic.modern.world.phys.Vec2;
 import com.akashic.modern.world.phys.Vec3;
 
 public class TrackPaverV2 {

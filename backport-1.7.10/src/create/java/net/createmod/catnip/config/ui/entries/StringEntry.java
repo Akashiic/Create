@@ -2,10 +2,10 @@ package net.createmod.catnip.config.ui.entries;
 
 import net.createmod.catnip.config.ui.ConfigTextField;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.EditBox;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.EditBox;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class StringEntry extends ValueEntry<String> {
 

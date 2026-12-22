@@ -16,12 +16,12 @@ import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.station.GlobalStation;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.ClickEvent;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.network.chat.ClickEvent;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.ComponentUtils;
-import net.minecraft.network.chat.HoverEvent;
+import com.akashic.modern.network.chat.ComponentUtils;
+import com.akashic.modern.network.chat.HoverEvent;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.world.WorldServer;
 import com.akashic.modern.util.Mth;

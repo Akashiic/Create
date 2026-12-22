@@ -35,6 +35,8 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ResourceLocationMixin",
                 "ext.FluidMixin",
                 "ext.ItemMixin",
+                "ext.ListTagMixin",
+                "ext.TagMixin",
                 "accessor.MapColorAccessor",
                 "TileEntityMixin",
                 "ChunkMixin",

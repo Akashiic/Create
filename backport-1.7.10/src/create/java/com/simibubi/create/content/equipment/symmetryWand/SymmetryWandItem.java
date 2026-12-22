@@ -34,8 +34,8 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.LevelEvent;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
@@ -44,9 +44,9 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
-import net.neoforged.neoforge.event.EventHooks;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.common.util.BlockSnapshot;
+import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ModernItem;
 

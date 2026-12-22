@@ -5,7 +5,7 @@ import com.simibubi.create.foundation.events.CommonEvents;
 
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public enum LeftClickPacket implements ServerboundPacketPayload {

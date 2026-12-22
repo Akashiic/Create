@@ -2,10 +2,10 @@ package com.simibubi.create.content.decoration.copycat;
 
 import com.simibubi.create.content.decoration.palettes.GlassPaneBlock;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.StainedGlassPaneBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.IronBarsBlock;
+import com.akashic.modern.world.level.block.StainedGlassPaneBlock;
+import com.akashic.modern.world.level.block.TrapDoorBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class CopycatSpecialCases {

@@ -2,7 +2,7 @@ package net.createmod.catnip.render;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.platform.CatnipServices;

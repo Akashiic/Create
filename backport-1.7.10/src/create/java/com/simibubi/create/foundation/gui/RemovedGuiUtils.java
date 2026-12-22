@@ -5,21 +5,21 @@ import java.util.List;
 
 import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.network.chat.FormattedText;
+import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.network.chat.Style;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.client.ClientHooks;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
-import net.neoforged.neoforge.client.extensions.IGuiGraphicsExtension;
-import net.neoforged.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.client.ClientHooks;
+import com.akashic.modern.neoforge.client.event.RenderTooltipEvent;
+import com.akashic.modern.neoforge.client.extensions.IGuiGraphicsExtension;
+import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class RemovedGuiUtils {

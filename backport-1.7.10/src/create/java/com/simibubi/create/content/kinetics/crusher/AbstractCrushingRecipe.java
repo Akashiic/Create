@@ -4,7 +4,7 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
-import net.minecraft.world.item.crafting.RecipeInput;
+import com.akashic.modern.world.item.crafting.RecipeInput;
 
 public abstract class AbstractCrushingRecipe extends StandardProcessingRecipe<RecipeInput> {
 

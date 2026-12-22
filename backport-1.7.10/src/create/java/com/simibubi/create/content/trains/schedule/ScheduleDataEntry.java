@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.schedule;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 
 public abstract class ScheduleDataEntry implements IScheduleInput {

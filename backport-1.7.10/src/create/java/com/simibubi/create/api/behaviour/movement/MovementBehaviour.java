@@ -1,6 +1,5 @@
 package com.simibubi.create.api.behaviour.movement;
 
-import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.api.registry.SimpleRegistry;
@@ -21,7 +20,7 @@ import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 
 /**
  * MovementBehaviors, also known as Actors, provide behavior to blocks mounted on contraptions.
@@ -72,7 +71,6 @@ public interface MovementBehaviour {
 	 * No behaviours altered, simply a rename to reflect that we do collect items when
 	 * applicable before considering dropping the remainder into the world.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.9", forRemoval = true)
 	default void dropItem(MovementContext context, ItemStack stack) {
 		collectOrDropItem(context, stack);

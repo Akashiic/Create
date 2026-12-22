@@ -2,6 +2,7 @@ package com.simibubi.create.content.equipment.potatoCannon;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.equipment.potatoCannon.PotatoProjectileRenderMode;

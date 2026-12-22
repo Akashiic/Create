@@ -1,7 +1,7 @@
 package com.simibubi.create.content.equipment.symmetryWand;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModelRenderer;

@@ -22,27 +22,27 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.syncher.SynchedEntityData;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.syncher.SynchedEntityData;
 import net.minecraft.world.WorldServer;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.util.DamageSource;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.Pose;
+import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.LightningBolt;
+import com.akashic.modern.world.entity.MoverType;
+import com.akashic.modern.world.entity.Pose;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.Explosion;
+import com.akashic.modern.world.level.Explosion;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
@@ -50,7 +50,7 @@ import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
 
 public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, SpecialEntityItemRequirement {
 	public static AABB span(BlockPos startPos, BlockPos endPos) {

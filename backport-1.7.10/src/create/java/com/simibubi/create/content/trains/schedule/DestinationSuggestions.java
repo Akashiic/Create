@@ -9,8 +9,8 @@ import com.mojang.brigadier.suggestion.Suggestion;
 import net.createmod.catnip.data.IntAttached;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.components.CommandSuggestions;
-import net.minecraft.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.CommandSuggestions;
+import com.akashic.modern.client.gui.components.EditBox;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.util.Mth;
 

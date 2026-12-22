@@ -61,12 +61,12 @@ import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.common.NeoForgeMod;
+import com.akashic.modern.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber
 public class RemapHelper {

@@ -9,10 +9,11 @@ import com.simibubi.create.api.contraption.storage.item.MountedItemStorageWrappe
 import com.simibubi.create.content.contraptions.Contraption;
 import com.simibubi.create.content.contraptions.MountedStorageManager;
 
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class TrainCargoManager extends MountedStorageManager {
 

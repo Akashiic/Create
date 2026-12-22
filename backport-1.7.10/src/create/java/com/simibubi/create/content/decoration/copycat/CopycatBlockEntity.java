@@ -16,19 +16,20 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import net.createmod.catnip.data.Iterate;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.component.DataComponentPatch;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.component.DataComponentPatch;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.nbt.NbtUtils;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.TrapDoorBlock;
+import com.akashic.modern.world.level.block.TrapDoorBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 
 import com.akashic.modern.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
+import com.akashic.modern.neoforge.common.world.AuxiliaryLightManager;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class CopycatBlockEntity extends SmartBlockEntity

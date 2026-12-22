@@ -1,14 +1,14 @@
 package com.simibubi.create.foundation.gui.menu;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.ClickType;
+import com.akashic.modern.world.inventory.MenuType;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public abstract class GhostItemMenu<T> extends MenuBase<T> implements IClearableMenu {

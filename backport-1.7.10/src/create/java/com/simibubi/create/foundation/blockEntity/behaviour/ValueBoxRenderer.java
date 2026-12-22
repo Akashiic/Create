@@ -8,7 +8,7 @@ import com.simibubi.create.content.kinetics.simpleRelays.AbstractSimpleShaftBloc
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.tags.BlockTags;
@@ -18,8 +18,8 @@ import net.minecraft.item.Item;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FenceBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.FenceBlock;
 
 public class ValueBoxRenderer {
 

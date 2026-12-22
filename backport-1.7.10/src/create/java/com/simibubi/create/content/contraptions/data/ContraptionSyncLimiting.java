@@ -2,9 +2,9 @@ package com.simibubi.create.content.contraptions.data;
 
 import com.simibubi.create.compat.Mods;
 
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 
 public class ContraptionSyncLimiting {
 	/**

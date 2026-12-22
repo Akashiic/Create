@@ -3,15 +3,15 @@ package com.simibubi.create.foundation.block.render;
 import org.apache.commons.lang3.mutable.MutableInt;
 
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.ParticleEngine;
-import net.minecraft.client.particle.TerrainParticle;
+import com.akashic.modern.client.particle.ParticleEngine;
+import com.akashic.modern.client.particle.TerrainParticle;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
-import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientBlockExtensions;
 
 public class ReducedDestroyEffects implements IClientBlockExtensions {
 

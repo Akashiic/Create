@@ -4,21 +4,21 @@ import java.io.IOException;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
 import com.simibubi.create.Create;
 
-import net.minecraft.Util;
-import net.minecraft.client.renderer.RenderStateShard;
+import com.akashic.modern.Util;
+import com.akashic.modern.client.renderer.RenderStateShard;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.ShaderInstance;
+import com.akashic.modern.client.renderer.ShaderInstance;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceProvider;
+import com.akashic.modern.server.packs.resources.ResourceProvider;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RegisterShadersEvent;
 
 public class RenderTypes extends RenderStateShard {
 	public static final RenderStateShard.ShaderStateShard GLOWING_SHADER = new RenderStateShard.ShaderStateShard(() -> Shaders.glowingShader);

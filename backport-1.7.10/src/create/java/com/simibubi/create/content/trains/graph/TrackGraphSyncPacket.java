@@ -18,8 +18,8 @@ import com.simibubi.create.content.trains.track.TrackMaterial;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.math.VecHelper;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.FriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.phys.Vec3;
 
 public class TrackGraphSyncPacket extends TrackGraphPacket {

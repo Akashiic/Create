@@ -3,7 +3,7 @@ package com.simibubi.create.infrastructure.debugInfo.element;
 import java.util.function.Consumer;
 
 import javax.annotation.Nullable;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 
 public sealed interface InfoElement permits DebugInfoSection, InfoEntry {

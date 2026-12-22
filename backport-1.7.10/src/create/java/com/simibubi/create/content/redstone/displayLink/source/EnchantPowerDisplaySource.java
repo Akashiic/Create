@@ -8,11 +8,11 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import java.util.Random;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.EnchantingTableBlock;
-import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
+import com.akashic.modern.world.level.block.EnchantingTableBlock;
+import com.akashic.modern.world.level.block.entity.EnchantingTableBlockEntity;
 
 public class EnchantPowerDisplaySource extends NumericSingleLineDisplaySource {
 

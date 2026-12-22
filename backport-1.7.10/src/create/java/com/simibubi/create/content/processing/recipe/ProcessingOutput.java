@@ -1,25 +1,23 @@
 package com.simibubi.create.content.processing.recipe;
 
-import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
-
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.createmod.catnip.data.Pair;
-import net.minecraft.core.component.DataComponentPatch;
+import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.ExtraCodecs;
+import com.akashic.modern.util.ExtraCodecs;
 import java.util.Random;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class ProcessingOutput {
@@ -98,8 +96,6 @@ public class ProcessingOutput {
 			return getStack();
 		}
 	}
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.3", forRemoval = true)
 	private static final Codec<Either<ItemStack, Pair<ResourceLocation, Integer>>> ITEM_CODEC_OLD = Codec.either(
 		ItemStack.SINGLE_ITEM_CODEC,
@@ -108,8 +104,6 @@ public class ProcessingOutput {
 			Pair::getFirst
 		)
 	);
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.3", forRemoval = true)
 	public static final Codec<ProcessingOutput> CODEC_OLD = RecordCodecBuilder.create(i -> i.group(
 		ITEM_CODEC_OLD.fieldOf("item").forGetter(s -> s.datagenOutput != null ? Either.right(Pair.of(s.datagenOutput, s.count)) : Either.left(s.item.getDefaultInstance())),
@@ -138,8 +132,6 @@ public class ProcessingOutput {
 		stack -> new ProcessingOutput(stack, count, components, chance),
 		compat -> new ProcessingOutput(compat, count, chance)
 	)));
-
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.3", forRemoval = true)
 	public static final Codec<ProcessingOutput> CODEC = Codec.withAlternative(CODEC_NEW, CODEC_OLD);
 

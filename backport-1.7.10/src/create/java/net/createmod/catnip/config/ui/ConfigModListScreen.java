@@ -17,7 +17,7 @@ import net.createmod.catnip.lang.FontHelper;
 import net.createmod.catnip.lang.FontHelper.Palette;
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.ponder.enums.PonderGuiTextures;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.Component;
 

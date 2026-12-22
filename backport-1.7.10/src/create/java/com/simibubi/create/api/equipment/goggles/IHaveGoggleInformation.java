@@ -9,8 +9,8 @@ import net.minecraft.util.EnumChatFormatting;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.tileentity.TileEntity;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * Implement this interface on the {@link TileEntity} that wants to add info to the goggle overlay

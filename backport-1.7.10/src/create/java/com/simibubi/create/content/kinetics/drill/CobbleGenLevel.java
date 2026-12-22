@@ -8,8 +8,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.level.material.Fluid;
+import com.akashic.modern.world.ticks.TickPriority;
 
 public class CobbleGenLevel extends WrappedLevel {
 

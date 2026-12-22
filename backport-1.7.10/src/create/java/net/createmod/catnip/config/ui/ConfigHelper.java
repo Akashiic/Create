@@ -23,9 +23,9 @@ import com.google.common.cache.LoadingCache;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.net.packets.ServerboundConfigPacket;
 import net.createmod.ponder.Ponder;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfigs;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforged.fml.config.ModConfigs;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class ConfigHelper {
 

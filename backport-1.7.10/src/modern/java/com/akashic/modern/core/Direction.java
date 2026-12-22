@@ -16,6 +16,10 @@ import org.joml.Vector3f;
 
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.util.StringRepresentable;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
 
 /** Direções na mesma ordem (e com os mesmos índices) do jogo moderno, que é também a ordem dos lados no 1.7.10. */
 public enum Direction implements StringRepresentable {
@@ -26,6 +30,10 @@ public enum Direction implements StringRepresentable {
     SOUTH("south", Axis.Z, AxisDirection.POSITIVE, 0, new Vec3i(0, 0, 1)),
     WEST("west", Axis.X, AxisDirection.NEGATIVE, 1, new Vec3i(-1, 0, 0)),
     EAST("east", Axis.X, AxisDirection.POSITIVE, 3, new Vec3i(1, 0, 0));
+
+    public static final Codec<Direction> CODEC = StringRepresentable.fromEnum(Direction::values);
+    public static final StreamCodec<ByteBuf, Direction> STREAM_CODEC = ByteBufCodecs
+        .idMapper(Direction::from3DDataValue, Direction::get3DDataValue);
 
     private static final Direction[] VALUES = values();
     private static final Direction[] BY_2D = { SOUTH, WEST, NORTH, EAST };
@@ -262,6 +270,7 @@ public enum Direction implements StringRepresentable {
         Z("z");
 
         public static final Axis[] VALUES = values();
+        public static final StringRepresentable.EnumCodec<Axis> CODEC = StringRepresentable.fromEnum(Axis::values);
 
         private final String name;
 

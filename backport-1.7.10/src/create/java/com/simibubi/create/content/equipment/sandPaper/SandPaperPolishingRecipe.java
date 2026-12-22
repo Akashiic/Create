@@ -7,9 +7,9 @@ import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
 public class SandPaperPolishingRecipe extends StandardProcessingRecipe<SingleRecipeInput> {

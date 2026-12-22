@@ -4,10 +4,10 @@ import java.util.Collections;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import net.minecraft.util.AbortableIterationConsumer;
-import net.minecraft.world.level.entity.EntityAccess;
-import net.minecraft.world.level.entity.EntityTypeTest;
-import net.minecraft.world.level.entity.LevelEntityGetter;
+import com.akashic.modern.util.AbortableIterationConsumer;
+import com.akashic.modern.world.level.entity.EntityAccess;
+import com.akashic.modern.world.level.entity.EntityTypeTest;
+import com.akashic.modern.world.level.entity.LevelEntityGetter;
 import com.akashic.modern.world.phys.AABB;
 
 public class VirtualLevelEntityGetter<T extends EntityAccess> implements LevelEntityGetter<T> {

@@ -11,24 +11,24 @@ import com.simibubi.create.foundation.data.SimpleDatagenIngredient;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
-import net.minecraft.core.NonNullList;
-import net.minecraft.data.recipes.RecipeOutput;
+import com.akashic.modern.core.NonNullList;
+import com.akashic.modern.data.recipes.RecipeOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
-import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.FlowingFluid;
+import com.akashic.modern.world.level.material.Fluid;
 
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
-import net.neoforged.neoforge.common.conditions.NotCondition;
-import net.neoforged.neoforge.common.crafting.ICustomIngredient;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.akashic.modern.neoforge.common.conditions.ICondition;
+import com.akashic.modern.neoforge.common.conditions.ModLoadedCondition;
+import com.akashic.modern.neoforge.common.conditions.NotCondition;
+import com.akashic.modern.neoforge.common.crafting.ICustomIngredient;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.crafting.FluidIngredient;
+import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
 
 public abstract class ProcessingRecipeBuilder<P extends ProcessingRecipeParams, R extends ProcessingRecipe<?, P>, S extends ProcessingRecipeBuilder<P, R, S>> {
 	protected ResourceLocation recipeId;

@@ -4,13 +4,13 @@ import java.util.List;
 
 import com.simibubi.create.api.effect.OpenPipeEffectHandler;
 
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import com.akashic.modern.world.effect.MobEffectInstance;
+import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class TeaEffectHandler implements OpenPipeEffectHandler {
 	@Override

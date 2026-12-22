@@ -1,12 +1,13 @@
 package com.simibubi.create.content.logistics.crate;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
 
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.shapes.CollisionContext;

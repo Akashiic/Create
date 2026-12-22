@@ -3,8 +3,8 @@ package com.simibubi.create.content.schematics.client.tools;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.render.SuperRenderTypeBuffer;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.Gui;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.world.phys.Vec3;
 
 public interface ISchematicTool {

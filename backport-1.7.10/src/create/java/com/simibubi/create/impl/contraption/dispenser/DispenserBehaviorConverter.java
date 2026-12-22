@@ -13,10 +13,10 @@ import com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
+import com.akashic.modern.core.dispenser.BlockSource;
+import com.akashic.modern.core.dispenser.DefaultDispenseItemBehavior;
+import com.akashic.modern.core.dispenser.DispenseItemBehavior;
+import com.akashic.modern.core.dispenser.ProjectileDispenseBehavior;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -24,14 +24,14 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import com.akashic.modern.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
+import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 
 public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, MountedDispenseBehavior> {
 	INSTANCE;

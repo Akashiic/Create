@@ -17,10 +17,10 @@ import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.TagKey;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 
 public class SimpleBuilder<R, T extends R, P> extends AbstractBuilder<R, T, P, SimpleBuilder<R, T, P>> {
 	private final Supplier<T> value;

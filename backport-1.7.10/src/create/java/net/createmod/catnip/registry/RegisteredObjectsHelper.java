@@ -3,19 +3,19 @@ package net.createmod.catnip.registry;
 import javax.annotation.Nullable;
 
 import com.akashic.modern.core.Registry;
-import net.minecraft.core.particles.ParticleType;
+import com.akashic.modern.core.particles.ParticleType;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.alchemy.Potion;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 
 public class RegisteredObjectsHelper {
 	public static <V> ResourceLocation getKeyOrThrow(Registry<V> registry, V value) {

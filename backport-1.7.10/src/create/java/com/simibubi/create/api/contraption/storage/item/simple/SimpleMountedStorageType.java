@@ -2,6 +2,8 @@ package com.simibubi.create.api.contraption.storage.item.simple;
 
 import java.util.Optional;
 
+import com.mojang.serialization.MapCodec;
+
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
@@ -12,9 +14,9 @@ import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 public abstract class SimpleMountedStorageType<T extends SimpleMountedStorage> extends MountedItemStorageType<SimpleMountedStorage> {
 	protected SimpleMountedStorageType(MapCodec<T> codec) {

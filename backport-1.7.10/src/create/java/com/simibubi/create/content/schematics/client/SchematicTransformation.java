@@ -13,7 +13,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 

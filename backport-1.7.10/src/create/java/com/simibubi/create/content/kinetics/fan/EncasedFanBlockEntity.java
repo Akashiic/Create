@@ -12,6 +12,7 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;

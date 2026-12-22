@@ -23,11 +23,11 @@ import java.util.Random;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelData.Builder;
 import com.akashic.modern.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.common.util.TriState;
+import com.akashic.modern.neoforge.common.util.TriState;
 
 public class PipeAttachmentModel extends BakedModelWrapperWithData {
 

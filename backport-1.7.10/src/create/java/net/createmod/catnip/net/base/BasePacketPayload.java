@@ -1,6 +1,6 @@
 package net.createmod.catnip.net.base;
 
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
 
 public sealed interface BasePacketPayload extends CustomPacketPayload permits ClientboundPacketPayload, ServerboundPacketPayload {
 	PacketTypeProvider getTypeProvider();

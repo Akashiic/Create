@@ -11,18 +11,18 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import com.akashic.modern.client.resources.sounds.SimpleSoundInstance;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.core.particles.BlockParticleOption;
+import com.akashic.modern.core.particles.ParticleTypes;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.InputEvent;
+import com.akashic.modern.neoforge.client.event.InputEvent;
 
 public class CurvedTrackInteraction {
 

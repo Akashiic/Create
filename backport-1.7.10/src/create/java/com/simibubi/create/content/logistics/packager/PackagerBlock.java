@@ -33,8 +33,8 @@ import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.BlockHitResult;
 
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
+import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 

@@ -10,7 +10,7 @@ import net.createmod.ponder.api.registration.LangRegistryAccess;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.createmod.ponder.foundation.PonderTooltipHandler;
 import net.createmod.ponder.foundation.ui.AbstractPonderScreen;
-import net.minecraft.client.resources.language.I18n;
+import com.akashic.modern.client.resources.language.I18n;
 import net.minecraft.util.ResourceLocation;
 
 public class PonderLocalization implements LangRegistryAccess {

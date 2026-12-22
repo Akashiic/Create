@@ -8,8 +8,8 @@ import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Builder;
 
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup.Provider;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
 
 /**

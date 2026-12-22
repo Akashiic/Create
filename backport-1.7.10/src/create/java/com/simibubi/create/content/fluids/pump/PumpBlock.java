@@ -13,7 +13,7 @@ import net.createmod.catnip.data.Iterate;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.network.protocol.game.DebugPackets;
+import com.akashic.modern.network.protocol.game.DebugPackets;
 import net.minecraft.world.WorldServer;
 import java.util.Random;
 import net.minecraft.entity.player.EntityPlayer;
@@ -33,7 +33,7 @@ import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
-import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.ticks.TickPriority;
 
 public class PumpBlock extends DirectionalKineticBlock
 	implements SimpleWaterloggedBlock, ICogWheel, IBE<PumpBlockEntity> {

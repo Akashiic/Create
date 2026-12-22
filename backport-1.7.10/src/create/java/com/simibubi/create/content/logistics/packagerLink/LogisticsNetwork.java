@@ -7,10 +7,11 @@ import java.util.UUID;
 import com.simibubi.create.Create;
 
 import net.createmod.catnip.nbt.NBTHelper;
-import net.minecraft.core.GlobalPos;
+import com.akashic.modern.core.GlobalPos;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.world.World;

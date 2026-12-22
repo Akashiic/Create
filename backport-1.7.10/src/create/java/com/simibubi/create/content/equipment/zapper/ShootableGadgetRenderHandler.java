@@ -1,23 +1,23 @@
 package com.simibubi.create.content.equipment.zapper;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
+import com.akashic.modern.client.player.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import com.akashic.modern.client.renderer.ItemInHandRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import com.akashic.modern.client.renderer.entity.player.PlayerRenderer;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.client.event.RenderHandEvent;
 
 public abstract class ShootableGadgetRenderHandler {
 

@@ -7,8 +7,9 @@ import com.google.common.base.Supplier;
 import com.simibubi.create.Create;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
+import com.akashic.modern.data.recipes.RecipeOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.world.level.ItemLike;
 

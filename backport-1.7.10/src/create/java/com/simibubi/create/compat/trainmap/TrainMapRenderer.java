@@ -5,7 +5,7 @@ import java.util.Set;
 
 import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.platform.NativeImage;
+import com.akashic.modern.blaze3d.platform.NativeImage;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.foundation.render.RenderTypes;
@@ -15,17 +15,17 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.MultiBufferSource.BufferSource;
-import net.minecraft.client.renderer.Rect2i;
+import com.akashic.modern.client.renderer.Rect2i;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.TextureManager;
+import com.akashic.modern.client.renderer.texture.DynamicTexture;
+import com.akashic.modern.client.renderer.texture.TextureManager;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.FastColor;
+import com.akashic.modern.util.FastColor;
 import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
 

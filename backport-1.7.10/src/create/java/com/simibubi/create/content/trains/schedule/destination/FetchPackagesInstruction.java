@@ -25,7 +25,7 @@ import com.simibubi.create.foundation.utility.GlobCache;
 
 import net.createmod.catnip.data.Pair;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.EditBox;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
@@ -36,7 +36,7 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 public class FetchPackagesInstruction extends TextScheduleInstruction {
 

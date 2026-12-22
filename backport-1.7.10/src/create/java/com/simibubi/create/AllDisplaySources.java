@@ -36,12 +36,12 @@ import com.simibubi.create.content.redstone.displayLink.source.TrainStatusDispla
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.item.DyeColor;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
 public class AllDisplaySources {

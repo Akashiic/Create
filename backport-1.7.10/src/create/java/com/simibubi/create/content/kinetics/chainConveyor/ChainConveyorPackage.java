@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.utility.TickBasedCache;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.data.WorldAttached;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;

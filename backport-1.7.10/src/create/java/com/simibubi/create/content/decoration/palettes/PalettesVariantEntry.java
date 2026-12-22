@@ -13,7 +13,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.data.recipes.RecipeCategory;
+import com.akashic.modern.data.recipes.RecipeCategory;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;

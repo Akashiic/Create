@@ -1,17 +1,17 @@
 package com.simibubi.create.compat.trainmap;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 import com.simibubi.create.compat.Mods;
 
 import net.minecraft.client.Minecraft;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.ClientTickEvent;
+import com.akashic.modern.neoforge.client.event.InputEvent;
+import com.akashic.modern.neoforge.client.event.RenderTooltipEvent;
+import com.akashic.modern.neoforge.client.event.ScreenEvent;
 
 @EventBusSubscriber(value = Side.CLIENT)
 public class TrainMapEvents {

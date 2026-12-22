@@ -32,7 +32,7 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
 import net.minecraft.tileentity.TileEntity;

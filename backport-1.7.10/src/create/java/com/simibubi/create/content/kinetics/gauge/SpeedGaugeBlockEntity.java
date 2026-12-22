@@ -19,7 +19,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 public class SpeedGaugeBlockEntity extends GaugeBlockEntity {
 

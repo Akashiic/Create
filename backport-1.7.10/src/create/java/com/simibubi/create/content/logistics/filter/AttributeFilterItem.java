@@ -13,7 +13,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.util.EnumChatFormatting;
 import com.akashic.modern.core.Holder;
-import net.minecraft.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.tags.TagKey;

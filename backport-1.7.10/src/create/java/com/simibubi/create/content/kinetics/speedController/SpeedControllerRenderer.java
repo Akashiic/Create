@@ -11,7 +11,7 @@ import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import com.akashic.modern.client.renderer.LevelRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
+import com.akashic.modern.client.renderer.Sheets;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;

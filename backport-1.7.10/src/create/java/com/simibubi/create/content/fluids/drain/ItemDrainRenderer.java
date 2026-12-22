@@ -3,7 +3,7 @@ package com.simibubi.create.content.fluids.drain;
 import java.util.Random;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.content.fluids.transfer.GenericItemEmptying;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
@@ -17,7 +17,7 @@ import net.createmod.catnip.platform.NeoForgeCatnipServices;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;
@@ -26,7 +26,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class ItemDrainRenderer extends SmartBlockEntityRenderer<ItemDrainBlockEntity> {
 

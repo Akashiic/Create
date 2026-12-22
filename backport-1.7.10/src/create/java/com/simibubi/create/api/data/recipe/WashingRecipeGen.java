@@ -7,7 +7,8 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.fan.processing.SplashingRecipe;
 import com.tterrag.registrate.util.entry.ItemEntry;
 
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.item.Item;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;

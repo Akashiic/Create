@@ -1,7 +1,7 @@
 package com.simibubi.create.content.equipment.potatoCannon;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.Create;
 import com.simibubi.create.CreateClient;
@@ -16,11 +16,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.client.IItemDecorator;
+import com.akashic.modern.neoforge.client.IItemDecorator;
 
 public class PotatoCannonItemRenderer extends CustomRenderedItemModelRenderer {
 	public static final IItemDecorator DECORATOR = (guiGraphics, font, stack, xOffset, yOffset) -> {

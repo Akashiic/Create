@@ -12,11 +12,11 @@ import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
 import com.akashic.modern.core.Holder;
-import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.data.tags.TagsProvider.TagAppender;
+import com.akashic.modern.data.tags.TagsProvider;
+import com.akashic.modern.data.tags.TagsProvider.TagAppender;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.BlockTags;
-import net.minecraft.tags.TagBuilder;
+import com.akashic.modern.tags.TagBuilder;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;

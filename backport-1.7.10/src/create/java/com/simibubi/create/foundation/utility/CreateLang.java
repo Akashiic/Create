@@ -12,7 +12,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class CreateLang extends Lang {
 

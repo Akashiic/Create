@@ -5,16 +5,16 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.coordinates.BlockPosArgument;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.WorldServer;
-import net.minecraft.world.level.BaseCommandBlock;
-import net.minecraft.world.level.block.CommandBlock;
+import com.akashic.modern.world.level.BaseCommandBlock;
+import com.akashic.modern.world.level.block.CommandBlock;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.block.entity.CommandBlockEntity;
+import com.akashic.modern.world.level.block.entity.CommandBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class ReplaceInCommandBlocksCommand {

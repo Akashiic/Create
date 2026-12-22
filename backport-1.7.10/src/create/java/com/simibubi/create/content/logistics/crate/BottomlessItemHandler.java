@@ -4,7 +4,7 @@ import java.util.function.Supplier;
 
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 public class BottomlessItemHandler extends ItemStackHandler {
 

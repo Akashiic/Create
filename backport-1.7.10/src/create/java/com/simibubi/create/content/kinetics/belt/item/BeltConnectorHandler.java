@@ -13,7 +13,7 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.core.particles.DustParticleOptions;
+import com.akashic.modern.core.particles.DustParticleOptions;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.player.EntityPlayer;

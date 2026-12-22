@@ -5,18 +5,18 @@ import com.akashic.modern.core.Holder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.FluidTags;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.entity.Pose;
+import com.akashic.modern.world.entity.Pose;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorMaterial;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.tick.EntityTickEvent;
 import com.akashic.modern.world.item.ItemStacks;
 
 @EventBusSubscriber

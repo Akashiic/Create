@@ -3,10 +3,10 @@ package com.simibubi.create.content.contraptions.behaviour;
 import com.simibubi.create.content.contraptions.Contraption;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.block.TrapDoorBlock;
+import com.akashic.modern.world.level.block.TrapDoorBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class TrapdoorMovingInteraction extends SimpleBlockMovingInteraction {

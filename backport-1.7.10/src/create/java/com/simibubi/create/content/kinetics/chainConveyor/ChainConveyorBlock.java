@@ -17,7 +17,7 @@ import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;

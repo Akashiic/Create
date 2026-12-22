@@ -3,10 +3,11 @@ package com.simibubi.create.api.equipment.potatoCannon;
 import java.util.function.Function;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.phys.EntityHitResult;
+import com.akashic.modern.world.phys.EntityHitResult;
 
 public interface PotatoProjectileEntityHitAction {
 	Codec<PotatoProjectileEntityHitAction> CODEC = CreateBuiltInRegistries.POTATO_PROJECTILE_ENTITY_HIT_ACTION.byNameCodec()

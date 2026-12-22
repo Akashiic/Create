@@ -1,7 +1,7 @@
 package com.simibubi.create.content.legacy;
 
 import net.createmod.catnip.math.VecHelper;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.item.EntityItem;

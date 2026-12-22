@@ -31,7 +31,7 @@ import com.akashic.modern.world.level.block.state.properties.AttachFace;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.ext.LevelExt;
 
 public class SmartObserverBlock extends DirectedDirectionalBlock implements IBE<SmartObserverBlockEntity> {

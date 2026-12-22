@@ -14,7 +14,7 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
+import com.akashic.modern.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.client.resources.model.SimpleBakedModel;

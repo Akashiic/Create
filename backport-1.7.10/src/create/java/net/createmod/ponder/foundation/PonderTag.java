@@ -7,7 +7,7 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.createmod.catnip.gui.element.ScreenElement;
 import net.createmod.ponder.Ponder;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 

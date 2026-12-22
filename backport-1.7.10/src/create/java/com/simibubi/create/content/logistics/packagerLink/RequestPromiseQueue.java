@@ -10,6 +10,7 @@ import java.util.Map;
 import com.mojang.serialization.Codec;
 
 import net.createmod.catnip.codecs.CatnipCodecUtils;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

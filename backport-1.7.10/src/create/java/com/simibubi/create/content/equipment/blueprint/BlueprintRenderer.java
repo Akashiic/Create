@@ -13,15 +13,15 @@ import net.createmod.catnip.render.SuperByteBuffer;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.akashic.modern.client.renderer.Sheets;
+import com.akashic.modern.client.renderer.entity.EntityRenderer;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class BlueprintRenderer extends EntityRenderer<BlueprintEntity> {
 

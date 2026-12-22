@@ -1,13 +1,24 @@
 package com.akashic.modern.world.level.block;
 
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.util.StringRepresentable;
+import com.mojang.serialization.Codec;
 
-public enum Rotation {
+public enum Rotation implements StringRepresentable {
 
     NONE,
     CLOCKWISE_90,
     CLOCKWISE_180,
     COUNTERCLOCKWISE_90;
+
+    public static final Codec<Rotation> CODEC = StringRepresentable.fromEnum(Rotation::values);
+
+    private static final String[] NAMES = { "none", "clockwise_90", "180", "counterclockwise_90" };
+
+    @Override
+    public String getSerializedName() {
+        return NAMES[ordinal()];
+    }
 
     public Rotation getRotated(Rotation other) {
         return values()[ordinal() + other.ordinal() & 3];

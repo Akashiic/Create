@@ -12,7 +12,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import net.neoforged.neoforge.event.EventHooks;
+import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.world.item.ItemStacks;
 
 public abstract class AbstractBlockBreakQueue {

@@ -52,7 +52,7 @@ import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.event.InputEvent;
+import com.akashic.modern.neoforge.client.event.InputEvent;
 
 public class TrainRelocator {
 

@@ -9,7 +9,7 @@ import net.createmod.ponder.api.scene.VectorUtil;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 import com.akashic.modern.world.phys.Vec3;
 
 /**

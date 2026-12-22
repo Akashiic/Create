@@ -5,7 +5,7 @@ import java.util.List;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import com.akashic.modern.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 public class LayeredOreConfiguration implements FeatureConfiguration {
 	public static final Codec<LayeredOreConfiguration> CODEC = RecordCodecBuilder.create(instance -> {

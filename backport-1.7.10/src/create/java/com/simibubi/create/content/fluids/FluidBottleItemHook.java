@@ -7,17 +7,17 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.tags.FluidTags;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.BottleItem;
+import com.akashic.modern.world.item.BottleItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.ClipContext;
+import com.akashic.modern.world.level.ClipContext;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.world.item.ModernItem;
 
 @EventBusSubscriber

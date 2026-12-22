@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.data;
 
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 public class SharedProperties {
 
 	public static Block wooden() {

@@ -5,9 +5,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
 
 public class CatnipPacketRegistry {
 	public final String modId;

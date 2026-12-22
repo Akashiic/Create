@@ -8,13 +8,13 @@ import com.simibubi.create.content.processing.basin.BasinBlock;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 
 import net.createmod.catnip.math.VecHelper;
-import net.minecraft.client.Camera;
+import com.akashic.modern.client.Camera;
 import net.minecraft.client.multiplayer.WorldClient;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class BasinFluidParticle extends FluidStackParticle {
 

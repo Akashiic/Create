@@ -5,12 +5,12 @@ import com.mojang.serialization.DataResult;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 
 import io.netty.handler.codec.DecoderException;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Recipe;
 
-import net.neoforged.neoforge.common.crafting.CompoundIngredient;
+import com.akashic.modern.neoforge.common.crafting.CompoundIngredient;
 
 public class SequencedRecipe<T extends ProcessingRecipe<?, ?>> {
 	public static final Codec<SequencedRecipe<?>> CODEC = Recipe.CODEC

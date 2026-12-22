@@ -7,8 +7,8 @@ import com.simibubi.create.content.equipment.zapper.PlacementPatterns;
 import net.createmod.catnip.codecs.stream.CatnipLargerStreamCodecs;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.item.ItemStack;
 

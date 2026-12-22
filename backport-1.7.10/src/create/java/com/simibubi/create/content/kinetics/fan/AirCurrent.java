@@ -26,7 +26,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Vec3i;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;

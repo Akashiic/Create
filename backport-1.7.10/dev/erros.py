@@ -5,6 +5,8 @@ Uso:
   dev/erros.py                      # total por parte do mod
   dev/erros.py content/kinetics     # erros de uma parte, um por linha
   dev/erros.py --tipos | --metodos  # o que mais falta na camada de compatibilidade
+  dev/erros.py --resumo [parte]     # mensagens mais comuns
+  dev/erros.py --classes            # classes modernas que ainda não existem, por pacote, com o número de arquivos
 
 Usa o compilador do Eclipse, que gera as classes mesmo com erros: um método com problema só falha quando é chamado.
 Rode antes `./gradlew createClasspath`, e de novo quando mexer na camada.
@@ -44,6 +46,21 @@ def parse(log):
             yield str(path), int(m.group(2)), m.group(3).strip().splitlines()[-1]
 
 
+def missing_classes():
+    wanted, have = collections.Counter(), set()
+    for f in SRC.rglob('*.java'):
+        for m in re.finditer(r'^import (?:static )?(com\.akashic\.modern(?:\.[a-z_0-9]+)*\.[A-Z]\w*)', f.read_text('utf-8'), re.M):
+            wanted[m.group(1)] += 1
+    for base in ('src/modern/java', 'src/main/java'):
+        have |= {str(f.relative_to(ROOT / base))[:-5].replace('/', '.') for f in (ROOT / base).rglob('*.java')}
+    groups = collections.defaultdict(list)
+    for name, n in wanted.most_common():
+        if name not in have:
+            package, simple = name.rsplit('.', 1)
+            groups[package.removeprefix('com.akashic.modern.')].append(f'{simple} {n}')
+    return groups
+
+
 def part(path):
     p = path.replace('com/simibubi/create/', '').replace('net/createmod/', '').split('/')
     return '/'.join(p[:-1][:2]) or '(raiz)'
@@ -54,9 +71,22 @@ def main():
     ap.add_argument('filtro', nargs='?')
     ap.add_argument('--tipos', action='store_true')
     ap.add_argument('--metodos', action='store_true')
+    ap.add_argument('--resumo', action='store_true', help='as mensagens de erro mais comuns')
+    ap.add_argument('--classes', action='store_true')
     ap.add_argument('-n', type=int, default=80)
     args = ap.parse_args()
+    if args.classes:
+        groups = missing_classes()
+        for package in sorted(groups):
+            print(f'{package}: ' + ', '.join(groups[package]))
+        print(sum(map(len, groups.values())), 'classes')
+        return
     errors = list(parse(compile_all()))
+    if args.resumo:
+        wanted = [e for e in errors if not args.filtro or args.filtro in e[0]]
+        for text, n in collections.Counter(e[2] for e in wanted).most_common(args.n):
+            print(f'{n:5} {text}')
+        return
     if args.filtro:
         for path, line, text in errors:
             if args.filtro in path:

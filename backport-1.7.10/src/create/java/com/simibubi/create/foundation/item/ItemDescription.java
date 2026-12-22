@@ -20,14 +20,14 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.lang.FontHelper.Palette;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.resources.language.I18n;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.client.resources.language.I18n;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.item.Item;
 import com.akashic.modern.world.level.ItemLike;
 
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import com.akashic.modern.neoforge.event.entity.player.ItemTooltipEvent;
 
 public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Component> linesOnShift,
 							  ImmutableList<Component> linesOnCtrl) {

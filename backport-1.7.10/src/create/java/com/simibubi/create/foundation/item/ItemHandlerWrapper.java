@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.item;
 
 import net.minecraft.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 public class ItemHandlerWrapper implements IItemHandlerModifiable {
 

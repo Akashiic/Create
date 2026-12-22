@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.AllSoundEvents;
 
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.item.ItemStack;

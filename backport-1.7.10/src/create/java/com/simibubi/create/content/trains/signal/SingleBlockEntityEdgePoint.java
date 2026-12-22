@@ -4,8 +4,9 @@ import com.simibubi.create.content.trains.graph.DimensionPalette;
 
 import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;

@@ -20,8 +20,8 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import com.akashic.modern.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.event.level.BlockEvent;
 import com.akashic.modern.world.item.ItemStacks;
 
 public interface IWrenchable {

@@ -9,8 +9,8 @@ import javax.annotation.Nonnull;
 
 import org.lwjgl.glfw.GLFW;
 
-import com.mojang.blaze3d.platform.ClipboardManager;
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.ClipboardManager;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 
 import net.createmod.catnip.config.ui.ConfigAnnotations;
 import net.createmod.catnip.config.ui.ConfigHelper;
@@ -25,10 +25,10 @@ import net.createmod.ponder.enums.PonderGuiTextures;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.network.chat.Component;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class ValueEntry<T> extends ConfigScreenList.LabeledEntry {
 

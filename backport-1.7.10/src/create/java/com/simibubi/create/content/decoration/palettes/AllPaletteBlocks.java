@@ -19,13 +19,13 @@ import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.data.recipes.RecipeCategory;
+import com.akashic.modern.data.recipes.RecipeCategory;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.TransparentBlock;
-import net.minecraft.world.level.block.state.properties.WoodType;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.TransparentBlock;
+import com.akashic.modern.world.level.block.state.properties.WoodType;
 import com.akashic.modern.world.level.material.MapColor;
 
 import com.akashic.modern.neoforge.common.Tags;

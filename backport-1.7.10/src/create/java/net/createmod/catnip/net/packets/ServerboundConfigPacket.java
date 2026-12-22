@@ -7,11 +7,11 @@ import net.createmod.catnip.config.ui.ConfigHelper;
 import net.createmod.catnip.net.CatnipPackets;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.createmod.ponder.Ponder;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class ServerboundConfigPacket<T> implements ServerboundPacketPayload {
 	@SuppressWarnings("rawtypes")

@@ -4,7 +4,7 @@ import java.util.concurrent.Callable;
 import java.util.function.Supplier;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.fml.loading.FMLLoader;
+import com.akashic.modern.neoforged.fml.loading.FMLLoader;
 @Deprecated(forRemoval = true, since = "1.21")
 public class DistExecutor {
 	/**

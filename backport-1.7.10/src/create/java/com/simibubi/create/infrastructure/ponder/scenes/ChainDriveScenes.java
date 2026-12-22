@@ -16,7 +16,7 @@ import net.createmod.ponder.api.scene.Selection;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import com.akashic.modern.world.level.block.RedStoneWireBlock;
 import com.akashic.modern.world.phys.AABB;
 
 public class ChainDriveScenes {

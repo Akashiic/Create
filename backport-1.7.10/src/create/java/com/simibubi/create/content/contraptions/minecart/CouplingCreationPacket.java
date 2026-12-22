@@ -3,10 +3,10 @@ package com.simibubi.create.content.contraptions.minecart;
 import com.simibubi.create.AllPackets;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
 
 public record CouplingCreationPacket(int id1, int id2) implements ServerboundPacketPayload {
 	public static final StreamCodec<ByteBuf, CouplingCreationPacket> STREAM_CODEC = StreamCodec.composite(

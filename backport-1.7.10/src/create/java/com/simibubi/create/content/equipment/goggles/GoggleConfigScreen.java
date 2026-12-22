@@ -10,10 +10,10 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.createmod.catnip.gui.AbstractSimiScreen;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
+import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;
 

@@ -8,13 +8,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.BlockPos.MutableBlockPos;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.ai.attributes.AttributeInstance;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForgeMod;
+import com.akashic.modern.neoforge.common.NeoForgeMod;
 
 
 /**

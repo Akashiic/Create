@@ -1,12 +1,23 @@
 package com.akashic.modern.world.level.block;
 
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.util.StringRepresentable;
+import com.mojang.serialization.Codec;
 
-public enum Mirror {
+public enum Mirror implements StringRepresentable {
 
     NONE,
     LEFT_RIGHT,
     FRONT_BACK;
+
+    public static final Codec<Mirror> CODEC = StringRepresentable.fromEnum(Mirror::values);
+
+    private static final String[] NAMES = { "none", "left_right", "front_back" };
+
+    @Override
+    public String getSerializedName() {
+        return NAMES[ordinal()];
+    }
 
     public Rotation getRotation(Direction direction) {
         Direction.Axis axis = direction.getAxis();

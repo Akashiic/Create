@@ -1,5 +1,9 @@
 package com.akashic.modern.world.level.material;
 
+import net.minecraft.world.IBlockAccess;
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.world.phys.shapes.Shapes;
+import com.akashic.modern.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.tags.TagKey;
@@ -40,5 +44,12 @@ public record FluidState(Fluid type, int amount, boolean source) {
 
     public float getOwnHeight() {
         return amount / 9F;
+    }
+
+    public VoxelShape getShape(IBlockAccess level, BlockPos pos) {
+        if (isEmpty()) return Shapes.empty();
+        boolean full = level.getFluidState(pos.above())
+            .is(type);
+        return Shapes.box(0, 0, 0, 1, full ? 1 : getOwnHeight(), 1);
     }
 }

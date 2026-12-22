@@ -9,7 +9,7 @@ import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import com.akashic.modern.world.level.block.state.BlockState;

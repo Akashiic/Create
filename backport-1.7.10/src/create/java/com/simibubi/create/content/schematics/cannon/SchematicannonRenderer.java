@@ -2,7 +2,7 @@ package com.simibubi.create.content.schematics.cannon;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.schematics.cannon.LaunchedItem.ForBelt;
@@ -20,7 +20,7 @@ import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import com.akashic.modern.util.Mth;
 import java.util.Random;
 import com.akashic.modern.world.item.ItemDisplayContext;

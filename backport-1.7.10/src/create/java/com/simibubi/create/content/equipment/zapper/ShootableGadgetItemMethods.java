@@ -10,7 +10,7 @@ import net.createmod.catnip.platform.CatnipServices;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.HumanoidArm;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.Vec3;

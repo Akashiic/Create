@@ -6,7 +6,7 @@ import java.util.List;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.client.model.geom.ModelPart;
+import com.akashic.modern.client.model.geom.ModelPart;
 import com.akashic.modern.world.phys.Vec3;
 
 public record TrainHatInfo(String part, int cubeIndex, Vec3 offset, float scale) {

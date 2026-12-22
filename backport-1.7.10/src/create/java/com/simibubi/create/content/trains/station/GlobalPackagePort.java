@@ -2,8 +2,8 @@ package com.simibubi.create.content.trains.station;
 
 import com.simibubi.create.Create;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 
 public class GlobalPackagePort {
 	public String address = "";

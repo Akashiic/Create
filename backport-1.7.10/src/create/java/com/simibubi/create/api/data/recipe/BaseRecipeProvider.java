@@ -6,9 +6,10 @@ import java.util.concurrent.CompletableFuture;
 
 import com.simibubi.create.Create;
 
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
+import com.akashic.modern.data.recipes.RecipeOutput;
+import com.akashic.modern.data.recipes.RecipeProvider;
 import net.minecraft.util.ResourceLocation;
 
 /**

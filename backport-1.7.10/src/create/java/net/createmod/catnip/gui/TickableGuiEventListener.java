@@ -1,6 +1,6 @@
 package net.createmod.catnip.gui;
 
-import net.minecraft.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
 
 public interface TickableGuiEventListener extends GuiEventListener {
 	void tick();

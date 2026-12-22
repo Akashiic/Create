@@ -1,11 +1,12 @@
 package com.simibubi.create.foundation.block;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.BlockState;

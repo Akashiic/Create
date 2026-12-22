@@ -8,14 +8,14 @@ import com.simibubi.create.AllItems;
 
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResultHolder;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.Equipable;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.Equipable;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.DispenserBlock;
+import com.akashic.modern.world.level.block.DispenserBlock;
 import com.akashic.modern.world.item.ModernItem;
 
 public class GogglesItem extends ModernItem implements Equipable {

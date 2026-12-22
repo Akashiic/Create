@@ -5,8 +5,8 @@ import java.util.Map;
 
 import com.simibubi.create.Create;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 import io.netty.buffer.ByteBuf;
 import cpw.mods.fml.relauncher.Side;

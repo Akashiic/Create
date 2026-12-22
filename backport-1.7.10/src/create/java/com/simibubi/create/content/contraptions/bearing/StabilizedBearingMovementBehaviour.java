@@ -4,7 +4,7 @@ import javax.annotation.Nullable;
 
 import org.joml.Quaternionf;
 
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.AbstractContraptionEntity;

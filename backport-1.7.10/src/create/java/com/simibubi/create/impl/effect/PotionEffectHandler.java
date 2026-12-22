@@ -5,17 +5,17 @@ import java.util.List;
 import com.simibubi.create.api.effect.OpenPipeEffectHandler;
 import com.simibubi.create.content.fluids.potion.PotionFluidHandler;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.world.effect.MobEffect;
+import com.akashic.modern.world.effect.MobEffectInstance;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.alchemy.PotionContents;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class PotionEffectHandler implements OpenPipeEffectHandler {
 	@Override

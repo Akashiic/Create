@@ -14,16 +14,16 @@ import com.simibubi.create.content.equipment.potatoCannon.AllPotatoProjectileRen
 
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Holder.Reference;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.RegistryCodecs;
+import com.akashic.modern.core.HolderSet;
+import com.akashic.modern.core.RegistryAccess;
+import com.akashic.modern.core.RegistryCodecs;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.BlockHitResult;
-import net.minecraft.world.phys.EntityHitResult;
+import com.akashic.modern.world.phys.EntityHitResult;
 import com.akashic.modern.world.item.ItemStacks;
 
 public record PotatoCannonProjectileType(HolderSet<Item> items, int reloadTicks, int damage, int split, float knockback,

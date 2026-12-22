@@ -3,6 +3,7 @@ package com.simibubi.create.content.kinetics.chainDrive;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

@@ -10,12 +10,13 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 
 import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.nbt.NbtUtils;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import com.akashic.modern.world.level.saveddata.maps.MapDecoration;
 
 public class StationMarker {
 	private final BlockPos source;

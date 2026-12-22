@@ -3,7 +3,7 @@ package com.simibubi.create.content.kinetics.saw;
 import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.FACING;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.content.contraptions.render.ContraptionMatrices;
@@ -26,7 +26,7 @@ import com.akashic.modern.client.renderer.LevelRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;

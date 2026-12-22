@@ -13,12 +13,13 @@ import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipeParams
 import com.simibubi.create.foundation.block.CopperBlockSet;
 import com.simibubi.create.foundation.block.CopperBlockSet.Variant;
 
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.ItemTags;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.ItemLike;
-import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
+import com.akashic.modern.world.level.block.WeatheringCopper.WeatherState;
 
 /**
  * The base class for Deploying recipe generation.

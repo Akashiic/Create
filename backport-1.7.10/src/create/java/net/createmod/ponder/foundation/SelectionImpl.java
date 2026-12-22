@@ -10,7 +10,7 @@ import net.createmod.catnip.outliner.Outline.OutlineParams;
 import net.createmod.catnip.outliner.Outliner;
 import net.createmod.ponder.api.scene.Selection;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 

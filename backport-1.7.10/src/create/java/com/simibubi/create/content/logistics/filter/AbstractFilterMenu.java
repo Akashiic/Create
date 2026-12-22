@@ -4,9 +4,9 @@ import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.foundation.gui.menu.HeldItemGhostItemMenu;
 import com.simibubi.create.foundation.item.ItemHelper;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.MenuType;
 import net.minecraft.item.ItemStack;
 
 public abstract class AbstractFilterMenu extends HeldItemGhostItemMenu {

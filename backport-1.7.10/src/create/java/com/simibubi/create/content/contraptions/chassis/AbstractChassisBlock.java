@@ -11,7 +11,7 @@ import com.simibubi.create.foundation.block.IBE;
 import net.createmod.catnip.data.Iterate;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;

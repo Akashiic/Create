@@ -2,7 +2,7 @@ package com.simibubi.create.compat.trainmap;
 
 import java.util.List;
 
-import com.mojang.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.platform.Window;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.gui.RemovedGuiUtils;
@@ -19,13 +19,13 @@ import journeymap.api.v2.client.util.UIState;
 import journeymap.api.v2.common.event.FullscreenEventRegistry;
 import journeymap.client.ui.fullscreen.Fullscreen;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.network.chat.FormattedText;
+import com.akashic.modern.client.renderer.Rect2i;
+import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.util.Mth;
 
-import net.neoforged.neoforge.client.event.InputEvent.MouseButton.Pre;
+import com.akashic.modern.neoforge.client.event.InputEvent.MouseButton.Pre;
 
 @JourneyMapPlugin(apiVersion = "2.0.0")
 public class JourneyTrainMap implements IClientPlugin {

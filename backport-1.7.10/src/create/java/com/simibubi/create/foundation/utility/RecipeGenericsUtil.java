@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.utility;
 
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
 
 import java.util.Collection;
 import java.util.List;

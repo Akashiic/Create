@@ -3,7 +3,6 @@ package com.simibubi.create.content.kinetics.mechanicalArm;
 import java.util.Collections;
 import java.util.List;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 import javax.annotation.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 
@@ -18,8 +17,6 @@ public abstract class ArmInteractionPointType {
 	private static final List<ArmInteractionPointType> SORTED_TYPES = new ReferenceArrayList<>();
 	@UnmodifiableView
 	public static final List<ArmInteractionPointType> SORTED_TYPES_VIEW = Collections.unmodifiableList(SORTED_TYPES);
-
-	@Internal
 	public static void init() {
 		SORTED_TYPES.clear();
 		CreateBuiltInRegistries.ARM_INTERACTION_POINT_TYPE.forEach(SORTED_TYPES::add);

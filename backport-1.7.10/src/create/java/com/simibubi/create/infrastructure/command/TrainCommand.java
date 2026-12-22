@@ -10,15 +10,15 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.entity.Train;
 
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.UuidArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.UuidArgument;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.world.level.GameType;
+import com.akashic.modern.world.level.GameType;
 import net.minecraft.world.World;
 
 public class TrainCommand {

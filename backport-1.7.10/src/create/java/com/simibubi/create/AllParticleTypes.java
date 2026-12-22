@@ -14,17 +14,16 @@ import com.simibubi.create.foundation.particle.AirParticleData;
 import com.simibubi.create.foundation.particle.ICustomParticleData;
 
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleType;
 import com.akashic.modern.core.registries.Registries;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.client.event.RegisterParticleProvidersEvent;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.akashic.modern.neoforge.registries.DeferredRegister;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 
 public enum AllParticleTypes {
 	ROTATION_INDICATOR(RotationIndicatorParticleData::new),
@@ -47,8 +46,6 @@ public enum AllParticleTypes {
 		String name = Lang.asId(name());
 		entry = new ParticleEntry<>(name, typeFactory);
 	}
-
-	@Internal
 	public static void register(IEventBus modEventBus) {
 		ParticleEntry.REGISTER.register(modEventBus);
 	}

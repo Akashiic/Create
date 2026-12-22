@@ -6,9 +6,9 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllKeys;
@@ -25,10 +25,10 @@ import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.settings.KeyBinding;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 
 public class RadialToolboxMenu extends AbstractSimiScreen {

@@ -7,7 +7,7 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.phys.Vec3;
 
 /**

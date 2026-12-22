@@ -16,7 +16,7 @@ import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
@@ -24,7 +24,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.AttachFace;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class SmartFluidPipeBlockEntity extends SmartBlockEntity implements Clearable {

@@ -10,7 +10,7 @@ import com.simibubi.create.foundation.item.ItemHelper;
 
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.Recipe;
 import net.minecraft.world.World;
 import com.akashic.modern.world.item.ItemStacks;
 

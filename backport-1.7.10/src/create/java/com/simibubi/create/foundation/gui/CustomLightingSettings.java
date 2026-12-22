@@ -2,8 +2,8 @@ package com.simibubi.create.foundation.gui;
 
 import org.joml.Vector3f;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.math.Axis;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
+import com.akashic.modern.math.Axis;
 
 import net.createmod.catnip.gui.ILightingSettings;
 

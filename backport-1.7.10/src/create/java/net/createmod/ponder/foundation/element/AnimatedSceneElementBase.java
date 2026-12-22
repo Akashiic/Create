@@ -5,7 +5,7 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.ponder.api.element.AnimatedSceneElement;
 import net.createmod.ponder.api.level.PonderLevel;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;

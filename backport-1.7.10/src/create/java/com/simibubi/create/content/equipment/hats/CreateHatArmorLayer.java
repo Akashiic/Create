@@ -12,22 +12,22 @@ import com.simibubi.create.foundation.mixin.accessor.EntityRenderDispatcherAcces
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.render.CachedBuffers;
-import net.minecraft.client.model.AgeableListModel;
-import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.ModelPart.Cube;
+import com.akashic.modern.client.model.AgeableListModel;
+import com.akashic.modern.client.model.EntityModel;
+import com.akashic.modern.client.model.HierarchicalModel;
+import com.akashic.modern.client.model.geom.ModelPart;
+import com.akashic.modern.client.model.geom.ModelPart.Cube;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.akashic.modern.client.renderer.Sheets;
+import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
+import com.akashic.modern.client.renderer.entity.EntityRenderer;
+import com.akashic.modern.client.renderer.entity.LivingEntityRenderer;
+import com.akashic.modern.client.renderer.entity.RenderLayerParent;
+import com.akashic.modern.client.renderer.entity.layers.RenderLayer;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class CreateHatArmorLayer<T extends EntityLivingBase, M extends EntityModel<T>> extends RenderLayer<T, M> {

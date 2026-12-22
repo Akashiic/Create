@@ -8,7 +8,7 @@ import javax.annotation.Nonnull;
 
 import org.lwjgl.opengl.GL30;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.gui.element.BoxElement;
@@ -17,10 +17,10 @@ import net.createmod.catnip.gui.widget.AbstractSimiWidget;
 import net.createmod.catnip.gui.widget.BoxWidget;
 import net.createmod.catnip.platform.CatnipClientServices;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
+import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.network.chat.Style;
 
 public class ConfirmationScreen extends AbstractSimiScreen {

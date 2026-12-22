@@ -5,7 +5,7 @@ import com.simibubi.create.content.trains.track.TrackBlock;
 
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import com.akashic.modern.world.level.block.state.BlockBehaviour;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.ModernBlock;
 

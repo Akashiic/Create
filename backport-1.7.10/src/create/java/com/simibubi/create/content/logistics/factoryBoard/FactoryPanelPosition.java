@@ -6,7 +6,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.Pane
 
 import io.netty.buffer.ByteBuf;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public record FactoryPanelPosition(BlockPos pos, PanelSlot slot) {
 	public static final Codec<FactoryPanelPosition> CODEC = RecordCodecBuilder.create(instance -> instance.group(

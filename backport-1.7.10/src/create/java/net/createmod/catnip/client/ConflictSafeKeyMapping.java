@@ -1,6 +1,6 @@
 package net.createmod.catnip.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 
 import net.createmod.catnip.platform.services.ModClientHooksHelper;
 import net.minecraft.client.settings.KeyBinding;

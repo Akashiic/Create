@@ -5,14 +5,15 @@ import javax.annotation.Nullable;
 import com.simibubi.create.AllRecipeTypes;
 
 import net.createmod.catnip.data.IntAttached;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CustomRecipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import com.akashic.modern.world.item.crafting.CraftingBookCategory;
+import com.akashic.modern.world.item.crafting.CraftingInput;
+import com.akashic.modern.world.item.crafting.CustomRecipe;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.World;
 import com.akashic.modern.world.item.ItemStacks;
 

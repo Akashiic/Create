@@ -16,7 +16,7 @@ import net.createmod.catnip.theme.Color;
 import net.createmod.ponder.foundation.PonderTag;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;
 

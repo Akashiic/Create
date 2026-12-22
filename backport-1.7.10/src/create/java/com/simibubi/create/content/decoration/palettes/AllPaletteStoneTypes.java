@@ -15,7 +15,7 @@ import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.material.MapColor;
 
 public enum AllPaletteStoneTypes {

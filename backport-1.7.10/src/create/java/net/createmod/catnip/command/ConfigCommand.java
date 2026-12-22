@@ -10,11 +10,11 @@ import net.createmod.catnip.net.packets.ClientboundConfigPacket;
 import net.createmod.catnip.net.packets.ClientboundSimpleActionPacket;
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.ponder.Ponder;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
 
 /**
  * Examples:

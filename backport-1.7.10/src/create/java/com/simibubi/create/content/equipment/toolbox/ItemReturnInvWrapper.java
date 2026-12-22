@@ -2,7 +2,7 @@ package com.simibubi.create.content.equipment.toolbox;
 
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
-import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
+import com.akashic.modern.neoforge.items.wrapper.PlayerMainInvWrapper;
 
 /**
  * For inserting items into a players' inventory anywhere except the hotbar

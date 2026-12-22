@@ -5,8 +5,8 @@ import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.world.phys.Vec3;
 

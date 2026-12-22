@@ -12,7 +12,7 @@ import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.Item;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 
 public class CustomItemModels {
 

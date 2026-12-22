@@ -4,7 +4,7 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.world.item.ItemDisplayContext;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import com.akashic.modern.neoforge.client.model.BakedModelWrapper;
 
 public class CustomRenderedItemModel extends BakedModelWrapper<BakedModel> {
 

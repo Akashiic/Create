@@ -1,5 +1,7 @@
 package com.simibubi.create.content.redstone.analogLever;
 
+import com.mojang.serialization.MapCodec;
+
 import com.simibubi.create.foundation.mixin.accessor.BlockBehaviourAccessor;
 
 import org.joml.Vector3f;
@@ -9,9 +11,9 @@ import com.simibubi.create.foundation.block.IBE;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.core.particles.DustParticleOptions;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
@@ -19,8 +21,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;

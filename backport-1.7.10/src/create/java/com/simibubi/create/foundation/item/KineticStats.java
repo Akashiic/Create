@@ -22,14 +22,14 @@ import com.simibubi.create.infrastructure.config.CKinetics;
 
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.lang.LangBuilder;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
 
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import com.akashic.modern.neoforge.event.entity.player.ItemTooltipEvent;
 
 public class KineticStats implements TooltipModifier {
 	protected final Block block;

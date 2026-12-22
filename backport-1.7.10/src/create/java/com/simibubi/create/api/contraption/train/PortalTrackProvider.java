@@ -11,7 +11,7 @@ import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Portal;
+import com.akashic.modern.world.level.block.Portal;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 /**

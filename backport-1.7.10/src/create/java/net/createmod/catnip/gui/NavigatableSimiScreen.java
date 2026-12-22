@@ -10,8 +10,8 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 
-import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.animation.LerpedFloat;
@@ -22,7 +22,7 @@ import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.theme.Color;
 import net.createmod.ponder.enums.PonderGuiTextures;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;

@@ -13,9 +13,11 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.util.ExtraCodecs;
+import com.mojang.serialization.Codec;
 
 /** Conjunto de objetos com nome e número. Os de blocos e itens são uma vista dos registros do 1.7.10. */
-public interface Registry<T> extends Iterable<T> {
+public interface Registry<T> extends IdMap<T> {
 
     ResourceKey<? extends Registry<T>> key();
 
@@ -69,6 +71,14 @@ public interface Registry<T> extends Iterable<T> {
 
     default int size() {
         return keySet().size();
+    }
+
+    default Codec<T> byNameCodec() {
+        return ExtraCodecs.idResolverCodec(ResourceLocation.CODEC, this::get, this::getKey);
+    }
+
+    default Codec<Holder<T>> holderByNameCodec() {
+        return byNameCodec().xmap(this::wrapAsHolder, Holder::value);
     }
 
     default Holder<T> wrapAsHolder(T value) {

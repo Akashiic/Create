@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.item.render;
 
 import net.minecraft.item.Item;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class SimpleCustomRenderer implements IClientItemExtensions {
 

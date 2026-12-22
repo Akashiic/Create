@@ -11,7 +11,7 @@ import java.util.Random;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.ScaffoldingBlock;
+import com.akashic.modern.world.level.block.ScaffoldingBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;

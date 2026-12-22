@@ -6,14 +6,14 @@ import com.simibubi.create.foundation.mixin.accessor.GuiAccessor;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.Gui;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class CardboardArmorStealthOverlay extends Gui implements IClientItemExtensions {
 

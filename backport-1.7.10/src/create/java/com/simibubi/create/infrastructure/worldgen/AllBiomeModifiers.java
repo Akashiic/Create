@@ -3,18 +3,18 @@ package com.simibubi.create.infrastructure.worldgen;
 import com.simibubi.create.Create;
 
 import com.akashic.modern.core.Holder;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderSet;
+import com.akashic.modern.core.HolderGetter;
+import com.akashic.modern.core.HolderSet;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
-import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.BiomeModifiers.AddFeaturesBiomeModifier;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import com.akashic.modern.tags.BiomeTags;
+import com.akashic.modern.world.level.biome.Biome;
+import com.akashic.modern.world.level.levelgen.GenerationStep.Decoration;
+import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
+import com.akashic.modern.neoforge.common.world.BiomeModifier;
+import com.akashic.modern.neoforge.common.world.BiomeModifiers.AddFeaturesBiomeModifier;
+import com.akashic.modern.neoforge.registries.NeoForgeRegistries;
 
 public class AllBiomeModifiers {
 	public static final ResourceKey<BiomeModifier>

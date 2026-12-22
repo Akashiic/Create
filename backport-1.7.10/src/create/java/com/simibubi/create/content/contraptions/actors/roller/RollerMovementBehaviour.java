@@ -45,7 +45,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.util.Mth;
@@ -54,12 +54,12 @@ import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.SlabBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.FallingBlock;
+import com.akashic.modern.world.level.block.SlabBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.akashic.modern.world.phys.Vec3;
 
 public class RollerMovementBehaviour extends BlockBreakingMovementBehaviour {

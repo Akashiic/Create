@@ -2,6 +2,7 @@ package com.simibubi.create.content.redstone.rail;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
@@ -14,15 +15,15 @@ import com.akashic.modern.core.Direction.AxisDirection;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionResult;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
-import net.minecraft.world.entity.vehicle.MinecartFurnace;
+import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import com.akashic.modern.world.entity.vehicle.MinecartFurnace;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.BaseRailBlock;
+import com.akashic.modern.world.level.block.BaseRailBlock;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.BlockState;

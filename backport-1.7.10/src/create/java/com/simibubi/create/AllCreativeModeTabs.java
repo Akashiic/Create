@@ -10,7 +10,7 @@ import java.util.function.Predicate;
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.network.chat.Component;
 
@@ -40,22 +40,21 @@ import it.unimi.dsi.fastutil.objects.ReferenceLinkedOpenHashSet;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTab.DisplayItemsGenerator;
-import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
-import net.minecraft.world.item.CreativeModeTab.Output;
-import net.minecraft.world.item.CreativeModeTab.TabVisibility;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.CreativeModeTab;
+import com.akashic.modern.world.item.CreativeModeTab.DisplayItemsGenerator;
+import com.akashic.modern.world.item.CreativeModeTab.ItemDisplayParameters;
+import com.akashic.modern.world.item.CreativeModeTab.Output;
+import com.akashic.modern.world.item.CreativeModeTab.TabVisibility;
+import com.akashic.modern.world.item.CreativeModeTabs;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import net.minecraft.block.Block;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.registries.DeferredRegister;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class AllCreativeModeTabs {
 	private static final DeferredRegister<CreativeModeTab> REGISTER =
@@ -76,8 +75,6 @@ public class AllCreativeModeTabs {
 			.icon(() -> AllPaletteBlocks.ORNATE_IRON_WINDOW.asStack())
 			.displayItems(new RegistrateDisplayItemsGenerator(false, AllCreativeModeTabs.PALETTES_CREATIVE_TAB))
 			.build());
-
-	@Internal
 	public static void register(IEventBus modEventBus) {
 		REGISTER.register(modEventBus);
 	}

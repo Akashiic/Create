@@ -17,7 +17,7 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.impl.contraption.storage.FallbackMountedStorageType;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllMountedStorageTypes {
 	private static final CreateRegistrate REGISTRATE = Create.registrate();

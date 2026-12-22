@@ -8,7 +8,7 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.lang.FontHelper.Palette;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 
 public interface IDisplayAssemblyExceptions {

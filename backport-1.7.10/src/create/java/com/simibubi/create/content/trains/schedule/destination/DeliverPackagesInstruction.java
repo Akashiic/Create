@@ -25,11 +25,11 @@ import net.minecraft.util.EnumChatFormatting;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 public class DeliverPackagesInstruction extends ScheduleInstruction {
 

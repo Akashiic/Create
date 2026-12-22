@@ -15,13 +15,13 @@ import com.simibubi.create.content.contraptions.minecart.capability.CapabilityMi
 import com.simibubi.create.content.contraptions.minecart.capability.MinecartController;
 
 import net.createmod.catnip.data.Iterate;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
+import com.akashic.modern.commands.arguments.EntityArgument;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
 
 public class CouplingCommand {
 

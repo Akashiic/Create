@@ -4,9 +4,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.UnaryOperator;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
-import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
-
 import com.mojang.serialization.Codec;
 import com.simibubi.create.content.equipment.clipboard.ClipboardContent;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
@@ -34,24 +31,24 @@ import com.simibubi.create.content.trains.track.TrackPlacement.ConnectingFrom;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.UUIDUtil;
+import com.akashic.modern.core.UUIDUtil;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponentType.Builder;
+import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponentType.Builder;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Unit;
-import net.minecraft.world.item.component.ItemContainerContents;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.util.ExtraCodecs;
+import com.akashic.modern.util.Unit;
+import com.akashic.modern.world.item.component.ItemContainerContents;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.registries.DeferredRegister;
 
 public class AllDataComponents {
 	private static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Create.ID);
@@ -321,7 +318,6 @@ public class AllDataComponents {
 	/**
 	 * @deprecated Use {@link AllDataComponents#CLIPBOARD_CONTENT} instead.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static final DataComponentType<ClipboardType> CLIPBOARD_TYPE = register(
 		"clipboard_type",
@@ -332,7 +328,6 @@ public class AllDataComponents {
 	/**
 	 * @deprecated Use {@link AllDataComponents#CLIPBOARD_CONTENT} instead.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static final DataComponentType<List<List<ClipboardEntry>>> CLIPBOARD_PAGES = register(
 		"clipboard_pages",
@@ -342,7 +337,6 @@ public class AllDataComponents {
 	/**
 	 * @deprecated Use {@link AllDataComponents#CLIPBOARD_CONTENT} instead.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static final DataComponentType<Unit> CLIPBOARD_READ_ONLY = register(
 		"clipboard_read_only",
@@ -352,7 +346,6 @@ public class AllDataComponents {
 	/**
 	 * @deprecated Use {@link AllDataComponents#CLIPBOARD_CONTENT} instead.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static final DataComponentType<NBTTagCompound> CLIPBOARD_COPIED_VALUES = register(
 		"clipboard_copied_values",
@@ -362,7 +355,6 @@ public class AllDataComponents {
 	/**
 	 * @deprecated Use {@link AllDataComponents#CLIPBOARD_CONTENT} instead.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public static final DataComponentType<Integer> CLIPBOARD_PREVIOUSLY_OPENED_PAGE = register(
 		"clipboard_previously_opened_page",
@@ -374,8 +366,6 @@ public class AllDataComponents {
 		DATA_COMPONENTS.register(name, () -> type);
 		return type;
 	}
-
-	@Internal
 	public static void register(IEventBus modEventBus) {
 		DATA_COMPONENTS.register(modEventBus);
 	}

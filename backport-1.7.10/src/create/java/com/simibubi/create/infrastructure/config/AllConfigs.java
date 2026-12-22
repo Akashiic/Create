@@ -11,13 +11,13 @@ import com.simibubi.create.api.stress.BlockStressValues;
 
 import net.createmod.catnip.config.ConfigBase;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.ModContainer;
+import com.akashic.modern.neoforged.fml.ModLoadingContext;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforged.fml.event.config.ModConfigEvent;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 @EventBusSubscriber
 public class AllConfigs {

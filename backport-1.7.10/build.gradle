@@ -15,6 +15,11 @@ minecraft {
 }
 
 repositories {
+    maven {
+        name = 'Mojang'
+        url = 'https://libraries.minecraft.net/'
+        content { includeModule('com.mojang', 'datafixerupper'); includeModule('com.mojang', 'brigadier') }
+    }
     maven { name = 'GTNH'; url = 'https://nexus.gtnewhorizons.com/repository/public/' }
     mavenCentral()
 }
@@ -26,9 +31,16 @@ def extensions = new groovy.json.JsonSlurper().parse(file('src/modern/extensions
 
 def joml = configurations.detachedConfiguration(dependencies.create("org.joml:joml:${jomlVersion}"))
 
+// Bibliotecas do jogo moderno que o 1.7.10 não tem e que vão dentro do jar (MIT e Apache 2).
+configurations {
+    embedded { transitive = false }
+    compileOnly.extendsFrom embedded
+    testImplementation.extendsFrom embedded
+}
+
 sourceSets {
     patchedMc.java.srcDir modernDir
-    patchedMc.compileClasspath += joml
+    patchedMc.compileClasspath += joml + configurations.embedded
     main.java.srcDir modernDir
 }
 
@@ -68,6 +80,10 @@ tasks.named('compilePatchedMcJava', JavaCompile) {
 }
 
 dependencies {
+    embedded 'com.mojang:datafixerupper:8.0.16'
+    embedded 'com.mojang:brigadier:1.3.10'
+    embedded 'it.unimi.dsi:fastutil-core:8.5.15'
+
     // Mixin 0.8.7 (com MixinExtras) do pacote; o processador gera o refmap para nomes SRG.
     def mixins = modUtils.enableMixins("io.github.legacymoddingmc:unimixins:${unimixinsVersion}:dev", 'mixins.create.refmap.json')
     annotationProcessor 'org.ow2.asm:asm-debug-all:5.0.3'
@@ -94,6 +110,11 @@ processResources {
 
 // A licença MIT do Create, do Ponder e do Flywheel precisa acompanhar o jar.
 jar {
+    from({ configurations.embedded.collect { zipTree(it) } }) {
+        exclude 'META-INF/**'
+        // Da DataFixerUpper só interessam os codecs; o conversor de mundos antigos não é usado.
+        exclude 'com/mojang/datafixers/schemas/**'
+    }
     from('../LICENSE.md') { rename { 'LICENSE-Create.md' } }
     from('licencas') { into 'licencas' }
     manifest.attributes(

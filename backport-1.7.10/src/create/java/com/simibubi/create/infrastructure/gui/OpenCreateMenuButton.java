@@ -12,22 +12,22 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.createmod.catnip.gui.ScreenOpener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.screens.PauseScreen;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.AbstractWidget;
+import com.akashic.modern.client.gui.components.Button;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.resources.language.I18n;
+import com.akashic.modern.client.gui.screens.TitleScreen;
+import com.akashic.modern.client.resources.language.I18n;
 import com.akashic.modern.client.resources.model.BakedModel;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.ScreenEvent;
 
 public class OpenCreateMenuButton extends Button {
 

@@ -17,13 +17,13 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
-import net.neoforged.neoforge.fluids.FluidInteractionRegistry.FluidInteraction;
-import net.neoforged.neoforge.fluids.FluidInteractionRegistry.HasFluidInteraction;
-import net.neoforged.neoforge.fluids.FluidInteractionRegistry.InteractionInformation;
-import net.neoforged.neoforge.fluids.FluidType;
+import com.akashic.modern.neoforge.fluids.FluidInteractionRegistry.FluidInteraction;
+import com.akashic.modern.neoforge.fluids.FluidInteractionRegistry.HasFluidInteraction;
+import com.akashic.modern.neoforge.fluids.FluidInteractionRegistry.InteractionInformation;
+import com.akashic.modern.neoforge.fluids.FluidType;
 
 public class CobbleGenOptimisation {
 

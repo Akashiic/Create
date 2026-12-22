@@ -4,10 +4,10 @@ import javax.annotation.Nullable;
 
 import net.createmod.catnip.annotations.ClientOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import com.akashic.modern.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.inventory.InventoryMenu;
+import com.akashic.modern.world.inventory.InventoryMenu;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.material.FluidState;
 

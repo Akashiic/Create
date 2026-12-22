@@ -14,7 +14,8 @@ import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.particles.ParticleOptions;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagFloat;
 import net.minecraft.nbt.NBTTagList;
@@ -23,12 +24,12 @@ import com.akashic.modern.util.Mth;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
+import com.akashic.modern.world.level.chunk.status.ChunkStatus;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class PipeConnection {
 

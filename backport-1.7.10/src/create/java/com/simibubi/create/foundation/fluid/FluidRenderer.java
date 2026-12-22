@@ -14,14 +14,14 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import com.akashic.modern.core.Direction;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.inventory.InventoryMenu;
+import com.akashic.modern.world.level.material.Fluid;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidType;
 
 @OnlyIn(Side.CLIENT)
 public class FluidRenderer {

@@ -1,24 +1,24 @@
 package com.simibubi.create.infrastructure.worldgen;
 
-import static net.minecraft.data.worldgen.placement.PlacementUtils.register;
+import static com.akashic.modern.data.worldgen.placement.PlacementUtils.register;
 
 import java.util.List;
 
 import com.simibubi.create.Create;
 
 import com.akashic.modern.core.Holder;
-import net.minecraft.core.HolderGetter;
+import com.akashic.modern.core.HolderGetter;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
-import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import com.akashic.modern.world.level.levelgen.VerticalAnchor;
+import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
+import com.akashic.modern.world.level.levelgen.placement.CountPlacement;
+import com.akashic.modern.world.level.levelgen.placement.HeightRangePlacement;
+import com.akashic.modern.world.level.levelgen.placement.InSquarePlacement;
+import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
+import com.akashic.modern.world.level.levelgen.placement.PlacementModifier;
+import com.akashic.modern.world.level.levelgen.placement.RarityFilter;
 
 public class AllPlacedFeatures {
 	public static final ResourceKey<PlacedFeature>

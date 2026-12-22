@@ -8,11 +8,12 @@ import com.simibubi.create.content.trains.schedule.destination.ScheduleInstructi
 
 import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public class ScheduleEntry {
 	public static final StreamCodec<RegistryFriendlyByteBuf, ScheduleEntry> STREAM_CODEC = StreamCodec.composite(

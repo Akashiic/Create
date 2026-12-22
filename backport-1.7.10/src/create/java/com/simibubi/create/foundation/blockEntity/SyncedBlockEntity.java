@@ -1,12 +1,13 @@
 package com.simibubi.create.foundation.blockEntity;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.HolderGetter;
+import com.akashic.modern.core.HolderGetter;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import com.akashic.modern.network.Connection;
+import com.akashic.modern.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.WorldServer;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;

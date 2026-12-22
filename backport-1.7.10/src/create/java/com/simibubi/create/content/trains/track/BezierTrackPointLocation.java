@@ -5,8 +5,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.netty.buffer.ByteBuf;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public record BezierTrackPointLocation(BlockPos curveTarget, int segment) {
 	public static final Codec<BezierTrackPointLocation> CODEC = RecordCodecBuilder.create(i -> i.group(

@@ -7,15 +7,15 @@ import javax.annotation.Nullable;
 import com.mojang.serialization.Codec;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.RegistryOps;
+import com.akashic.modern.nbt.NbtOps;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.resources.RegistryOps;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 
 public abstract class MountedFluidStorage implements IFluidHandler {
 	public static final Codec<MountedFluidStorage> CODEC = MountedFluidStorageType.CODEC.dispatch(

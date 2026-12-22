@@ -7,20 +7,21 @@ import java.util.Optional;
 import org.apache.commons.lang3.StringUtils;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.logistics.item.filter.attribute.AllItemAttributeTypes;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforgespi.language.IModInfo;
+import com.akashic.modern.neoforged.fml.ModContainer;
+import com.akashic.modern.neoforged.fml.ModList;
+import com.akashic.modern.neoforged.neoforgespi.language.IModInfo;
 
 public record AddedByAttribute(String modId) implements ItemAttribute {
 

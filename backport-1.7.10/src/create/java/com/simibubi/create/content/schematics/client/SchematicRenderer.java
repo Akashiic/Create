@@ -16,8 +16,8 @@ import net.createmod.catnip.render.SuperByteBuffer;
 import net.createmod.catnip.render.SuperRenderTypeBuffer;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.renderer.block.ModelBlockRenderer;
+import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
+import com.akashic.modern.client.renderer.block.ModelBlockRenderer;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
@@ -25,7 +25,7 @@ import java.util.Random;
 import com.akashic.modern.world.level.block.RenderShape;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 

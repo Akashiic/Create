@@ -11,7 +11,7 @@ import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
 
 import cpw.mods.fml.relauncher.Side;

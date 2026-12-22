@@ -4,10 +4,10 @@ import com.simibubi.create.compat.Mods;
 import com.simibubi.create.foundation.mixin.accessor.NbtAccounterAccessor;
 
 import io.netty.buffer.Unpooled;
-import net.minecraft.Util;
-import net.minecraft.nbt.NbtAccounter;
+import com.akashic.modern.Util;
+import com.akashic.modern.nbt.NbtAccounter;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 
 public class ContraptionPickupLimiting {
 	/// The default NBT limit, defined by {@link FriendlyByteBuf#readNbt()}.

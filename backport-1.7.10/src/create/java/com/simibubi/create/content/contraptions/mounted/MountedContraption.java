@@ -19,19 +19,20 @@ import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.RailShape;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.akashic.modern.world.phys.AABB;
 
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
 
 public class MountedContraption extends Contraption {
 

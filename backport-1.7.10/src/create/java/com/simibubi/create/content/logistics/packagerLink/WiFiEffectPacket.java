@@ -9,7 +9,7 @@ import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;

@@ -10,7 +10,7 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.platform.CatnipClientServices;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 

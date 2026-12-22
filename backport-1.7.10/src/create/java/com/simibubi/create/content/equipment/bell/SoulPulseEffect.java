@@ -10,12 +10,12 @@ import com.simibubi.create.content.equipment.bell.SoulParticle.ExpandingPerimete
 
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.SpawnPlacements;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.SpawnPlacementTypes;
+import com.akashic.modern.world.entity.SpawnPlacements;
 import net.minecraft.world.World;
-import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.NaturalSpawner;
+import com.akashic.modern.world.level.LightLayer;
+import com.akashic.modern.world.level.NaturalSpawner;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.VoxelShape;

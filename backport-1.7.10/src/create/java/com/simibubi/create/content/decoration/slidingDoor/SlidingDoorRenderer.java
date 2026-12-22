@@ -17,7 +17,7 @@ import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvide
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.level.block.DoorBlock;
+import com.akashic.modern.world.level.block.DoorBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.DoorHingeSide;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;

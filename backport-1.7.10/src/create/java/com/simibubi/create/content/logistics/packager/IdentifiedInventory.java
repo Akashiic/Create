@@ -4,7 +4,7 @@ import javax.annotation.Nullable;
 
 import com.simibubi.create.api.packager.InventoryIdentifier;
 
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 
 /**
  * An item inventory, possibly with an associated InventoryIdentifier.

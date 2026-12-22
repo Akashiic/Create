@@ -10,11 +10,11 @@ import net.minecraft.client.gui.FontRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.MapDecorationTextureManager;
+import com.akashic.modern.client.resources.MapDecorationTextureManager;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
-import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer;
+import com.akashic.modern.world.level.saveddata.maps.MapDecoration;
+import com.akashic.modern.world.level.saveddata.maps.MapItemSavedData;
+import com.akashic.modern.neoforge.client.gui.map.IMapDecorationRenderer;
 
 public class StationMapDecorationRenderer implements IMapDecorationRenderer {
 	@Override

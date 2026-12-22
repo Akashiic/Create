@@ -121,4 +121,14 @@ public final class TagManager {
             .toList()
             .stream();
     }
+
+    @SuppressWarnings("unchecked")
+    public static synchronized <T> Stream<TagKey<T>> tagsOf(T value, int meta) {
+        return TAGS.keySet()
+            .stream()
+            .filter(t -> contains((TagKey<T>) t, value, meta))
+            .map(t -> (TagKey<T>) t)
+            .toList()
+            .stream();
+    }
 }

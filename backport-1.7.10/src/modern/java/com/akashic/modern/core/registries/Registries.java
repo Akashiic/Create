@@ -8,6 +8,9 @@ import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
+import com.akashic.modern.core.component.DataComponentType;
+import net.minecraft.world.World;
+import com.akashic.modern.sounds.SoundEvent;
 
 /** Chaves dos registros do jogo. */
 public final class Registries {
@@ -16,6 +19,11 @@ public final class Registries {
     public static final ResourceKey<Registry<Item>> ITEM = key("item");
     public static final ResourceKey<Registry<Fluid>> FLUID = key("fluid");
     public static final ResourceKey<Registry<BlockEntityType<?>>> BLOCK_ENTITY_TYPE = key("block_entity_type");
+
+    public static final ResourceKey<Registry<DataComponentType<?>>> DATA_COMPONENT_TYPE = key("data_component_type");
+
+    public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
+    public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
 
     private Registries() {}
 

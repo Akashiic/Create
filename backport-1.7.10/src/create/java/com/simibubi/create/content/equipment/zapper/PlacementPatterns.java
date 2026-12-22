@@ -12,7 +12,7 @@ import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import java.util.Random;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.item.ItemStack;

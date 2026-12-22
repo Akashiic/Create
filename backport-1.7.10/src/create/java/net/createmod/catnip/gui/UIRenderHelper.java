@@ -11,27 +11,27 @@ import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.platform.GlConst;
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.pipeline.RenderTarget;
+import com.akashic.modern.blaze3d.platform.GlConst;
+import com.akashic.modern.blaze3d.platform.GlStateManager;
+import com.akashic.modern.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.vertex.BufferBuilder;
+import com.akashic.modern.blaze3d.vertex.BufferUploader;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexSorting;
-import com.mojang.math.Axis;
+import com.akashic.modern.blaze3d.vertex.Tesselator;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.blaze3d.vertex.VertexSorting;
+import com.akashic.modern.math.Axis;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.platform.CatnipClientServices;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.ShaderInstance;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.renderer.GameRenderer;
+import com.akashic.modern.client.renderer.ShaderInstance;
 import com.akashic.modern.util.Mth;
 
 public class UIRenderHelper {

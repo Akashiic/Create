@@ -9,7 +9,7 @@ import javax.annotation.Nullable;
 import com.simibubi.create.infrastructure.debugInfo.DebugInformation;
 import com.simibubi.create.infrastructure.debugInfo.InfoProvider;
 
-import net.minecraft.network.FriendlyByteBuf;
+import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 
 public record InfoEntry(String name, InfoProvider provider) implements InfoElement {

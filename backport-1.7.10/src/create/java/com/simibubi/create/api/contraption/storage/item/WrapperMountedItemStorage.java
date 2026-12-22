@@ -2,9 +2,9 @@ package com.simibubi.create.api.contraption.storage.item;
 
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 
 /**
  * Partial implementation of a MountedItemStorage that wraps an item handler.

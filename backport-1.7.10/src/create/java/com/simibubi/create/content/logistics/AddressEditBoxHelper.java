@@ -15,10 +15,10 @@ import com.simibubi.create.foundation.utility.TickBasedCache;
 
 import net.createmod.catnip.data.IntAttached;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.EditBox;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
+import com.akashic.modern.core.component.DataComponentMap;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

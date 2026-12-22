@@ -10,7 +10,7 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.level.block.SlabBlock;
+import com.akashic.modern.world.level.block.SlabBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.SlabType;
 import com.akashic.modern.world.phys.Vec3;

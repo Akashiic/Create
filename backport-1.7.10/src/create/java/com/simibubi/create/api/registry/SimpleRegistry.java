@@ -10,12 +10,12 @@ import com.simibubi.create.impl.registry.TagProviderImpl;
 
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.tags.TagKey;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.StateHolder;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.block.state.StateHolder;
+import com.akashic.modern.world.level.material.Fluid;
 
 /**
  * A simple registry mapping between objects with identity semantics.

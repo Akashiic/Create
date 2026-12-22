@@ -18,7 +18,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.ticks.TickPriority;
 import com.akashic.modern.ext.LevelExt;
 
 public class GearshiftBlock extends AbstractEncasedShaftBlock implements IBE<SplitShaftBlockEntity> {

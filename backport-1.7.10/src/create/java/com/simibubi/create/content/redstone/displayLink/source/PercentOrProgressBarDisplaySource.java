@@ -12,7 +12,7 @@ import com.simibubi.create.content.trains.display.FlapDisplaySection;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
+import com.akashic.modern.world.level.block.entity.SignBlockEntity;
 
 public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLineDisplaySource {
 

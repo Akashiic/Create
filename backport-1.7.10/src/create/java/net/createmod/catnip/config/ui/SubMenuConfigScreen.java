@@ -41,13 +41,13 @@ import net.createmod.catnip.theme.Color;
 import net.createmod.ponder.enums.PonderGuiTextures;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.events.GuiEventListener;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.akashic.modern.network.chat.FormattedText;
+import com.akashic.modern.neoforged.fml.config.ModConfig;
+import com.akashic.modern.neoforge.common.ModConfigSpec;
 
 public class SubMenuConfigScreen extends ConfigScreen {
 

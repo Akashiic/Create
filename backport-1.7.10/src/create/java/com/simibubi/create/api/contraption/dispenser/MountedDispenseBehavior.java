@@ -4,17 +4,17 @@ import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.impl.contraption.dispenser.DispenserBehaviorConverter;
 
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import com.akashic.modern.core.dispenser.DispenseItemBehavior;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.DispenserBlock;
+import com.akashic.modern.world.level.block.DispenserBlock;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
 
 /**
  * A parallel to {@link DispenseItemBehavior}, for use by mounted dispensers.

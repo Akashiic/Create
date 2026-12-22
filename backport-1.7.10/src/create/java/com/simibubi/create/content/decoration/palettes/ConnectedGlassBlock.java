@@ -3,7 +3,7 @@ package com.simibubi.create.content.decoration.palettes;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.level.block.TransparentBlock;
+import com.akashic.modern.world.level.block.TransparentBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import cpw.mods.fml.relauncher.Side;

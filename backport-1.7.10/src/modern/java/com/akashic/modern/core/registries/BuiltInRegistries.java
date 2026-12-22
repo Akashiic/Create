@@ -16,6 +16,9 @@ import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
+import com.akashic.modern.core.component.DataComponentType;
+import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Os registros do jogo. */
 public final class BuiltInRegistries {
@@ -26,7 +29,38 @@ public final class BuiltInRegistries {
     public static final Registry<BlockEntityType<?>> BLOCK_ENTITY_TYPE = new MappedRegistry<>(
         Registries.BLOCK_ENTITY_TYPE);
 
+    public static final Registry<DataComponentType<?>> DATA_COMPONENT_TYPE = new MappedRegistry<>(
+        Registries.DATA_COMPONENT_TYPE) {
+
+        @Override
+        public synchronized void add(ResourceLocation name, DataComponentType<?> value) {
+            super.add(name, value);
+            value.setName(name);
+        }
+    };
+
+    private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
+
+    static {
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE)) register(r);
+    }
+
     private BuiltInRegistries() {}
+
+    /** Torna um registro encontrável pela chave dele. */
+    public static <R extends Registry<?>> R register(R registry) {
+        ALL.put(
+            registry.key()
+                .location(),
+            registry);
+        return registry;
+    }
+
+    /** Registro de uma chave; cria um vazio na primeira vez em que alguém pede. */
+    @SuppressWarnings("unchecked")
+    public static <T> Registry<T> get(ResourceKey<? extends Registry<T>> key) {
+        return (Registry<T>) ALL.computeIfAbsent(key.location(), k -> new MappedRegistry<>(key));
+    }
 
     /** Vista de um registro do 1.7.10. */
     private static final class Legacy<T> implements Registry<T> {

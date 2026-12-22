@@ -12,7 +12,7 @@ import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.lua.LuaValues;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 

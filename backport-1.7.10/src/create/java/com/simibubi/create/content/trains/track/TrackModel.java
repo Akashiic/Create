@@ -19,7 +19,7 @@ import java.util.Random;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import com.akashic.modern.neoforge.client.model.BakedModelWrapper;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 public class TrackModel extends BakedModelWrapper<BakedModel> {

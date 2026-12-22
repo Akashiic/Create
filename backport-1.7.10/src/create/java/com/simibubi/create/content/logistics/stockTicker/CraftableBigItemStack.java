@@ -5,8 +5,8 @@ import java.util.List;
 import com.simibubi.create.content.logistics.BigItemStack;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.crafting.Recipe;
 import net.minecraft.world.World;
 
 public class CraftableBigItemStack extends BigItemStack {

@@ -1,14 +1,14 @@
 package com.simibubi.create.content.equipment.bell;
 
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 import com.simibubi.create.AllParticleTypes;
-import net.minecraft.client.Camera;
+import com.akashic.modern.client.Camera;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.SpriteSet;
+import com.akashic.modern.client.particle.SpriteSet;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleType;
 import com.akashic.modern.util.Mth;
 import org.joml.Quaternionf;
 

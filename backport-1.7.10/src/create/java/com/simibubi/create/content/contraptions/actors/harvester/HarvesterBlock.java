@@ -1,10 +1,11 @@
 package com.simibubi.create.content.contraptions.actors.harvester;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.content.contraptions.actors.AttachedActorBlock;
 import com.simibubi.create.foundation.block.IBE;
 
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import com.akashic.modern.world.level.block.HorizontalDirectionalBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
 

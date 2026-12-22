@@ -14,7 +14,7 @@ import com.simibubi.create.foundation.mixin.accessor.StateHolderAccessor;
 import com.simibubi.create.impl.registry.SimpleRegistryImpl.MultiImpl;
 import com.simibubi.create.impl.registry.SimpleRegistryImpl.SingleImpl;
 
-import net.minecraft.world.level.block.state.StateHolder;
+import com.akashic.modern.world.level.block.state.StateHolder;
 
 // methods are synchronized since registrations can happen during parallel mod loading
 public abstract sealed class SimpleRegistryImpl<K, V> implements SimpleRegistry<K, V> permits SingleImpl, MultiImpl {

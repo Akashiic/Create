@@ -16,12 +16,12 @@ import net.createmod.ponder.foundation.PonderIndex;
 import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.PonderScene.SceneTransform;
 import net.createmod.ponder.foundation.ui.PonderUI;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.FormattedText;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.network.chat.Style;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.phys.Vec2;
+import com.akashic.modern.world.phys.Vec2;
 import com.akashic.modern.world.phys.Vec3;
 
 public class TextWindowElement extends AnimatedOverlayElementBase {

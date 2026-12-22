@@ -10,16 +10,15 @@ import com.simibubi.create.Create;
 
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.crafting.Ingredient;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.registries.DeferredRegister;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 
 public class AllArmorMaterials {
 	private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, Create.ID);
@@ -77,8 +76,6 @@ public class AllArmorMaterials {
 				() -> new ArmorMaterial(enummap, enchantmentValue, equipSound, repairIngridient, layers, toughness, knockbackResistance)
 		);
 	}
-
-	@Internal
 	public static void register(IEventBus eventBus) {
 		ARMOR_MATERIALS.register(eventBus);
 	}

@@ -7,16 +7,16 @@ import com.simibubi.create.api.behaviour.display.DisplayTarget;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import net.minecraft.server.network.Filterable;
+import com.akashic.modern.server.network.Filterable;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.WritableBookContent;
-import net.minecraft.world.item.component.WrittenBookContent;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.component.WritableBookContent;
+import com.akashic.modern.world.item.component.WrittenBookContent;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import com.akashic.modern.world.level.block.entity.LecternBlockEntity;
 
 public class LecternDisplayTarget extends DisplayTarget {
 

@@ -6,7 +6,7 @@ import com.simibubi.create.content.equipment.symmetryWand.mirror.SymmetryMirror;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.item.ItemStack;

@@ -1,18 +1,18 @@
 package com.simibubi.create;
 
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderSet;
+import com.akashic.modern.advancements.critereon.ItemPredicate;
+import com.akashic.modern.core.HolderGetter;
+import com.akashic.modern.core.HolderSet;
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import com.akashic.modern.world.entity.EquipmentSlotGroup;
 import net.minecraft.item.Item;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
-import net.minecraft.world.item.enchantment.LevelBasedValue;
-import net.minecraft.world.item.enchantment.effects.SetValue;
-import net.minecraft.world.level.storage.loot.predicates.MatchTool;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentEffectComponents;
+import com.akashic.modern.world.item.enchantment.LevelBasedValue;
+import com.akashic.modern.world.item.enchantment.effects.SetValue;
+import com.akashic.modern.world.level.storage.loot.predicates.MatchTool;
 
 public class AllEnchantments {
 	public static final ResourceKey<Enchantment>

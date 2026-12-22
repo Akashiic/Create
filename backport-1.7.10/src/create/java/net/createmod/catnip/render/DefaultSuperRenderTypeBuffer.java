@@ -2,16 +2,16 @@ package net.createmod.catnip.render;
 
 import java.util.SortedMap;
 
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.akashic.modern.blaze3d.vertex.ByteBufferBuilder;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.SectionBufferBuilderPack;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.resources.model.ModelBakery;
+import com.akashic.modern.client.renderer.SectionBufferBuilderPack;
+import com.akashic.modern.client.renderer.Sheets;
+import com.akashic.modern.client.resources.model.ModelBakery;
 
 public class DefaultSuperRenderTypeBuffer implements SuperRenderTypeBuffer {
 

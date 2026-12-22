@@ -9,7 +9,7 @@ import net.createmod.catnip.theme.Color;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.core.RegistryAccess;
+import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.util.Mth;

@@ -9,8 +9,8 @@ import com.simibubi.create.api.registry.SimpleRegistry;
 
 import net.minecraft.block.Block;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import com.akashic.modern.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
 
 public enum MountedItemStorageFallbackProvider implements SimpleRegistry.Provider<Block, MountedItemStorageType<?>> {
 	INSTANCE;

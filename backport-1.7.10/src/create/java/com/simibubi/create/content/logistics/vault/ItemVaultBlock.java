@@ -13,7 +13,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
-import net.minecraft.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
@@ -31,7 +31,7 @@ import com.akashic.modern.world.level.block.state.properties.BlockStatePropertie
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.block.state.properties.Property;
 
-import net.neoforged.neoforge.common.util.DeferredSoundType;
+import com.akashic.modern.neoforge.common.util.DeferredSoundType;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class ItemVaultBlock extends ModernBlock implements IWrenchable, IBE<ItemVaultBlockEntity> {

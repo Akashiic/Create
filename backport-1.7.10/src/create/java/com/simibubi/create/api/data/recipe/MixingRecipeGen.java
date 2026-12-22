@@ -5,7 +5,8 @@ import java.util.concurrent.CompletableFuture;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
 
-import net.minecraft.data.PackOutput;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
 import com.akashic.modern.world.level.material.Fluids;
 
 /**

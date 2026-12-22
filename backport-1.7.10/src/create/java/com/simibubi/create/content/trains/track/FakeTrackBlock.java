@@ -1,6 +1,6 @@
 package com.simibubi.create.content.trains.track;
 
-import net.minecraft.world.level.pathfinder.PathType;
+import com.akashic.modern.world.level.pathfinder.PathType;
 
 import javax.annotation.Nullable;
 

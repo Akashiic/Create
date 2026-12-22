@@ -15,7 +15,7 @@ import net.createmod.catnip.lang.Lang;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.Entity;
 
 import cpw.mods.fml.relauncher.Side;

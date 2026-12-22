@@ -1,9 +1,10 @@
 package com.simibubi.create.foundation.block;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.StairBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.StairBlock;
 
 public class CreateCopperStairBlock extends StairBlock {
 

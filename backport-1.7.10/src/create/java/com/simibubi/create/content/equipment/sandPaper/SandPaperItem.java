@@ -11,9 +11,9 @@ import com.simibubi.create.foundation.mixin.accessor.LivingEntityAccessor;
 import net.createmod.catnip.data.TriState;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvent;
+import com.akashic.modern.core.particles.ItemParticleOption;
+import com.akashic.modern.core.particles.ParticleTypes;
+import com.akashic.modern.sounds.SoundEvent;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
@@ -26,9 +26,9 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.UseAnim;
 import com.akashic.modern.world.item.context.UseOnContext;
-import net.minecraft.world.level.ClipContext;
+import com.akashic.modern.world.level.ClipContext;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -36,9 +36,9 @@ import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.common.ItemAbilities;
+import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.world.item.ModernItem;
 public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
 

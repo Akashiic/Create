@@ -8,13 +8,13 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.tags.BlockTags;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.AbstractCandleBlock;
-import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.AbstractCandleBlock;
+import com.akashic.modern.world.level.block.CampfireBlock;
+import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class WaterEffectHandler implements OpenPipeEffectHandler {
 	@Override

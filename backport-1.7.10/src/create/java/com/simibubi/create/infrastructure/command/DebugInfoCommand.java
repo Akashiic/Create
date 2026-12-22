@@ -1,6 +1,6 @@
 package com.simibubi.create.infrastructure.command;
 
-import static net.minecraft.commands.Commands.literal;
+import static com.akashic.modern.commands.Commands.literal;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
@@ -8,7 +8,7 @@ import com.simibubi.create.Create;
 import com.simibubi.create.infrastructure.debugInfo.ServerDebugInfoPacket;
 
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.commands.CommandSourceStack;
+import com.akashic.modern.commands.CommandSourceStack;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public class DebugInfoCommand {

@@ -4,23 +4,23 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.Create;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.PlayerModel;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.player.AbstractClientPlayer;
+import com.akashic.modern.client.model.PlayerModel;
+import com.akashic.modern.client.model.geom.ModelPart;
+import com.akashic.modern.client.player.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import com.akashic.modern.client.renderer.entity.player.PlayerRenderer;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.HumanoidArm;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.HumanoidArm;
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderArmEvent;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RenderArmEvent;
 
 @EventBusSubscriber(value = Side.CLIENT)
 public class NetheriteBacktankFirstPersonRenderer {

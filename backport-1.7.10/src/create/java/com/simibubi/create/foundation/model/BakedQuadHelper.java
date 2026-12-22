@@ -2,8 +2,8 @@ package com.simibubi.create.foundation.model;
 
 import java.util.Arrays;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
 
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 import com.akashic.modern.util.Mth;

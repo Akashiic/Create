@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import javax.annotation.Nullable;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.ponder.api.element.ParrotElement;
@@ -13,11 +13,11 @@ import net.createmod.ponder.api.element.ParrotPose;
 import net.createmod.ponder.api.level.PonderLevel;
 import net.createmod.ponder.foundation.PonderScene;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.animal.Parrot;
+import com.akashic.modern.world.entity.animal.Parrot;
 import com.akashic.modern.world.phys.Vec3;
 
 public class ParrotElementImpl extends AnimatedSceneElementBase implements ParrotElement {

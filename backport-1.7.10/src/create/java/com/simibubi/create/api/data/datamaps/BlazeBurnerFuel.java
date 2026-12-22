@@ -3,9 +3,9 @@ package com.simibubi.create.api.data.datamaps;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.util.ExtraCodecs;
+import com.akashic.modern.util.ExtraCodecs;
 
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+import com.akashic.modern.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 /**
  * Data map value for {@linkplain NeoForgeDataMaps#FURNACE_FUELS furnace fuels}.

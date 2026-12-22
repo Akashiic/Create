@@ -1,9 +1,9 @@
 package com.simibubi.create.foundation.sound;
 
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.client.resources.sounds.AbstractTickableSoundInstance;
+import com.akashic.modern.client.resources.sounds.SoundInstance;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundSource;
 
 public class ContinuousSound extends AbstractTickableSoundInstance {
 

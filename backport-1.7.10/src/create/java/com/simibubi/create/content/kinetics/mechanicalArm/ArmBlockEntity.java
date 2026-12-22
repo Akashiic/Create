@@ -3,7 +3,7 @@ package com.simibubi.create.content.kinetics.mechanicalArm;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 
 import javax.annotation.Nullable;
 
@@ -32,22 +32,23 @@ import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.SectionPos;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.SectionPos;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTBase;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.JukeboxBlock;
+import com.akashic.modern.world.level.block.JukeboxBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkSource;
+import com.akashic.modern.world.level.chunk.ChunkSource;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ItemStacks;

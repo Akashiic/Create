@@ -11,20 +11,20 @@ import com.simibubi.create.foundation.utility.TickBasedCache;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.createmod.catnip.animation.AnimationTickHolder;
-import net.minecraft.client.CameraType;
+import com.akashic.modern.client.CameraType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
+import com.akashic.modern.client.player.AbstractClientPlayer;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.EntityPlayer;
 
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderPlayerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.client.event.RenderPlayerEvent;
+import com.akashic.modern.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(value = Side.CLIENT)
 public class CardboardArmorHandlerClient {

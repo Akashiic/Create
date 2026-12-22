@@ -13,7 +13,7 @@ import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 
 public class PackageLuaObject implements LuaComparable {
 	public final PackagerBlockEntity blockEntity;

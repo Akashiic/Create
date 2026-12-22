@@ -3,12 +3,12 @@ package com.simibubi.create.foundation.utility;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllKeys;
 
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Options;
+import com.akashic.modern.client.Options;
 
 public class ControlsUtil {
 

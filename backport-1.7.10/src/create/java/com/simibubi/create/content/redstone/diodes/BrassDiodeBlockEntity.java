@@ -12,10 +12,11 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.block.DiodeBlock;
+import com.akashic.modern.world.level.block.DiodeBlock;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 

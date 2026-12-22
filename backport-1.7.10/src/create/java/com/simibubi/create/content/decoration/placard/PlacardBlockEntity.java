@@ -10,7 +10,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.particles.DustParticleOptions;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;

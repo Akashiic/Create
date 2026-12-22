@@ -5,8 +5,8 @@ import com.simibubi.create.content.logistics.filter.FilterItem;
 import com.simibubi.create.foundation.networking.BlockEntityConfigurationPacket;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 

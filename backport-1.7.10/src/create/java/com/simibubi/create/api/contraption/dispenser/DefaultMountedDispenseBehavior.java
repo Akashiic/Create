@@ -4,13 +4,13 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import com.akashic.modern.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.LevelEvent;
-import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import com.akashic.modern.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.entity.HopperBlockEntity;
 import com.akashic.modern.world.phys.Vec3;
 
 /**

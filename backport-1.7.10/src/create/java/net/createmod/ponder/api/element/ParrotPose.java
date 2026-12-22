@@ -1,6 +1,6 @@
 package net.createmod.ponder.api.element;
 
-import com.mojang.blaze3d.platform.Window;
+import com.akashic.modern.blaze3d.platform.Window;
 
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.ponder.Ponder;
@@ -10,8 +10,8 @@ import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Parrot;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.animal.Parrot;
 import com.akashic.modern.world.phys.Vec3;
 
 public abstract class ParrotPose {

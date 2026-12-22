@@ -33,7 +33,7 @@ import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.ResourceLocation;
 import java.util.Random;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 import com.akashic.modern.neoforge.client.model.data.ModelData;

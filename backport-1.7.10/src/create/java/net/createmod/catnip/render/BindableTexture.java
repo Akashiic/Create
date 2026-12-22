@@ -1,6 +1,6 @@
 package net.createmod.catnip.render;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 
 import net.minecraft.util.ResourceLocation;
 

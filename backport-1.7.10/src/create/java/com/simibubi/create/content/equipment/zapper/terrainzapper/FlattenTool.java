@@ -11,7 +11,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.LiquidBlock;
+import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class FlattenTool {

@@ -4,7 +4,7 @@ import com.simibubi.create.compat.Mods;
 
 import com.simibubi.create.compat.farmersdelight.FarmersDelightCompat;
 
-import net.minecraft.world.level.block.MushroomBlock;
+import com.akashic.modern.world.level.block.MushroomBlock;
 
 import javax.annotation.Nullable;
 
@@ -28,22 +28,22 @@ import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.tags.BlockTags;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock; // TODO: 1.21.5-rc1+ change to VegetationBlock (https://github.com/neoforged/NeoForge/commit/9f6edae1894ad249a8719c4e1f14beda0fdedc72)
-import net.minecraft.world.level.block.CocoaBlock;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.GrowingPlantBlock;
-import net.minecraft.world.level.block.SugarCaneBlock;
-import net.minecraft.world.level.block.SweetBerryBushBlock;
+import com.akashic.modern.world.level.block.CocoaBlock;
+import com.akashic.modern.world.level.block.CropBlock;
+import com.akashic.modern.world.level.block.GrowingPlantBlock;
+import com.akashic.modern.world.level.block.SugarCaneBlock;
+import com.akashic.modern.world.level.block.SweetBerryBushBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.IntegerProperty;
 import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.common.SpecialPlantable;
+import com.akashic.modern.neoforge.common.SpecialPlantable;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class HarvesterMovementBehaviour implements MovementBehaviour {

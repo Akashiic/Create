@@ -7,7 +7,7 @@ import java.util.function.Function;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
 
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.ModernBlock;
 

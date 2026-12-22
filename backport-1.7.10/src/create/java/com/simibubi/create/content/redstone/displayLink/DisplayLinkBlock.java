@@ -3,6 +3,7 @@ package com.simibubi.create.content.redstone.displayLink;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
@@ -27,7 +28,7 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

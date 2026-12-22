@@ -7,8 +7,9 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.fan.processing.HauntingRecipe;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.data.PackOutput;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.data.PackOutput;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.level.ItemLike;
 
 /**

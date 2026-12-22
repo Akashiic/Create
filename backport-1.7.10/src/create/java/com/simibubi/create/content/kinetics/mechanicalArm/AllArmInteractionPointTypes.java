@@ -3,7 +3,6 @@ package com.simibubi.create.content.kinetics.mechanicalArm;
 import java.util.Optional;
 
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.jetbrains.annotations.ApiStatus.Internal;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.AllBlocks;
@@ -38,30 +37,30 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.Containers;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.world.Containers;
 import com.akashic.modern.world.InteractionResultHolder;
-import net.minecraft.world.WorldlyContainer;
+import com.akashic.modern.world.WorldlyContainer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.crafting.CampfireCookingRecipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.ComposterBlock;
-import net.minecraft.world.level.block.JukeboxBlock;
-import net.minecraft.world.level.block.RespawnAnchorBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.CampfireBlock;
+import com.akashic.modern.world.level.block.ComposterBlock;
+import com.akashic.modern.world.level.block.JukeboxBlock;
+import com.akashic.modern.world.level.block.RespawnAnchorBlock;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.level.block.entity.CampfireBlockEntity;
-import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import com.akashic.modern.world.level.block.entity.CampfireBlockEntity;
+import com.akashic.modern.world.level.block.entity.JukeboxBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.neoforge.items.wrapper.SidedInvWrapper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class AllArmInteractionPointTypes {
@@ -88,8 +87,6 @@ public class AllArmInteractionPointTypes {
 	private static <T extends ArmInteractionPointType> void register(String name, T type) {
 		Registry.register(CreateBuiltInRegistries.ARM_INTERACTION_POINT_TYPE, Create.asResource(name), type);
 	}
-
-	@Internal
 	public static void init() {
 	}
 

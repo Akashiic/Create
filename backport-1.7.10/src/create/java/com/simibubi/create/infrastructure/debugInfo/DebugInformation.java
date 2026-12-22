@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableMap;
-import com.mojang.blaze3d.platform.GlUtil;
+import com.akashic.modern.blaze3d.platform.GlUtil;
 import com.simibubi.create.Create;
 import com.simibubi.create.CreateBuildInfo;
 import com.simibubi.create.compat.pojav.PojavChecker;
@@ -23,13 +23,13 @@ import dev.engine_room.flywheel.api.Flywheel;
 import dev.engine_room.flywheel.api.backend.Backend;
 import dev.engine_room.flywheel.api.backend.BackendManager;
 import net.createmod.catnip.platform.CatnipServices;
-import net.minecraft.SharedConstants;
-import net.minecraft.SystemReport;
-import net.minecraft.Util;
+import com.akashic.modern.SharedConstants;
+import com.akashic.modern.SystemReport;
+import com.akashic.modern.Util;
 import net.minecraft.client.Minecraft;
 
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforgespi.language.IModInfo;
+import com.akashic.modern.neoforged.fml.ModList;
+import com.akashic.modern.neoforged.neoforgespi.language.IModInfo;
 
 /**
  * Allows for providing easily accessible debugging information.

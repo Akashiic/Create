@@ -6,17 +6,17 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity.Fuel
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownEgg;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import com.akashic.modern.world.entity.projectile.Projectile;
+import com.akashic.modern.world.entity.projectile.ThrownEgg;
+import com.akashic.modern.world.entity.projectile.ThrownPotion;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
+import com.akashic.modern.world.item.alchemy.Potion;
+import com.akashic.modern.world.item.alchemy.PotionContents;
+import com.akashic.modern.world.item.alchemy.Potions;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -24,9 +24,9 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.ProjectileImpactEvent;
 
 @EventBusSubscriber
 public class BlazeBurnerHandler {

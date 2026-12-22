@@ -7,14 +7,14 @@ import javax.annotation.Nullable;
 
 import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.vertex.BufferBuilder;
+import com.akashic.modern.blaze3d.vertex.BufferUploader;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.math.Axis;
+import com.akashic.modern.blaze3d.vertex.Tesselator;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.math.Axis;
 
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.AngleHelper;
@@ -23,9 +23,9 @@ import net.createmod.ponder.config.CClient;
 import net.createmod.ponder.enums.PonderConfig;
 import net.createmod.ponder.enums.PonderGuiTextures;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.renderer.GameRenderer;
+import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.player.EntityPlayer;

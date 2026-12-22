@@ -2,18 +2,18 @@ package net.createmod.catnip.gui.element;
 
 import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.systems.RenderSystem;
+import com.akashic.modern.blaze3d.vertex.BufferBuilder;
+import com.akashic.modern.blaze3d.vertex.BufferUploader;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.blaze3d.vertex.Tesselator;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.theme.Color;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.GameRenderer;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.renderer.GameRenderer;
 
 public class BoxElement extends AbstractRenderElement {
 

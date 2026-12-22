@@ -30,7 +30,7 @@ import com.akashic.modern.world.level.block.state.properties.IntegerProperty;
 import com.akashic.modern.world.phys.BlockHitResult;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
 
 public class ThresholdSwitchBlock extends DirectedDirectionalBlock implements IBE<ThresholdSwitchBlockEntity> {
 

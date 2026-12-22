@@ -4,7 +4,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class ItemHandlerContainer implements IInventory {

@@ -15,7 +15,7 @@ import net.createmod.ponder.Ponder;
 import net.createmod.ponder.api.registration.TagRegistryAccess;
 import net.createmod.ponder.foundation.PonderTag;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.Items;
 
 public class PonderTagRegistry implements TagRegistryAccess {
 

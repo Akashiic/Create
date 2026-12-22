@@ -2,7 +2,7 @@ package com.simibubi.create.content.materials;
 
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ParticleTypes;
 import java.util.Random;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;

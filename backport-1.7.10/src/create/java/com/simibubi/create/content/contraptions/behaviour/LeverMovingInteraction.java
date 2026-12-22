@@ -3,9 +3,9 @@ package com.simibubi.create.content.contraptions.behaviour;
 import com.simibubi.create.content.contraptions.Contraption;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundEvents;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.level.block.LeverBlock;
+import com.akashic.modern.world.level.block.LeverBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public class LeverMovingInteraction extends SimpleBlockMovingInteraction {

@@ -9,7 +9,7 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.world.World;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public abstract class TranslatingContraption extends Contraption {
 

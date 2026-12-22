@@ -10,8 +10,8 @@ import com.simibubi.create.foundation.gui.widget.TooltipArea;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.client.gui.components.EditBox;
+import com.akashic.modern.network.chat.CommonComponents;
 
 public class ModularGuiLineBuilder {
 

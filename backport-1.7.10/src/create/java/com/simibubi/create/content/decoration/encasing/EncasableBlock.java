@@ -3,7 +3,7 @@ package com.simibubi.create.content.decoration.encasing;
 import java.util.List;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;

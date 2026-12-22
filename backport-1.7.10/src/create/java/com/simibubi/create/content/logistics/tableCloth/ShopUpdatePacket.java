@@ -5,7 +5,7 @@ import com.simibubi.create.foundation.networking.BlockEntityDataPacket;
 
 import io.netty.buffer.ByteBuf;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 
 public class ShopUpdatePacket extends BlockEntityDataPacket<TableClothBlockEntity> {
 	public static final StreamCodec<ByteBuf, ShopUpdatePacket> STREAM_CODEC = BlockPos.STREAM_CODEC

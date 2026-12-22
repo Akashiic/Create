@@ -4,13 +4,13 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
+import com.akashic.modern.math.Axis;
 
 import dev.engine_room.flywheel.lib.util.ShadersModHelper;
-import net.minecraft.client.Camera;
+import com.akashic.modern.client.Camera;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.SimpleAnimatedParticle;
-import net.minecraft.client.particle.SpriteSet;
+import com.akashic.modern.client.particle.SimpleAnimatedParticle;
+import com.akashic.modern.client.particle.SpriteSet;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.phys.Vec3;

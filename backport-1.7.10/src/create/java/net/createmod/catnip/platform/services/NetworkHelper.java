@@ -4,11 +4,11 @@ import net.createmod.catnip.annotations.ClientOnly;
 import net.createmod.catnip.net.base.CatnipPacketRegistry;
 import net.createmod.catnip.net.packets.ClientboundSimpleActionPacket;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.level.ChunkPos;
+import com.akashic.modern.world.level.ChunkPos;
 import com.akashic.modern.world.phys.Vec3;
 
 public interface NetworkHelper {

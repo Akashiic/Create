@@ -28,14 +28,14 @@ import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
+import com.akashic.modern.nbt.NbtAccounter;
+import com.akashic.modern.nbt.NbtIo;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.server.packs.resources.Resource;
-import net.minecraft.server.packs.resources.ResourceManager;
+import com.akashic.modern.server.packs.resources.Resource;
+import com.akashic.modern.server.packs.resources.ResourceManager;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import com.akashic.modern.ext.LevelExt;
 
 public class PonderSceneRegistry implements SceneRegistryAccess {

@@ -10,7 +10,7 @@ import javax.annotation.Nullable;
 
 import net.createmod.catnip.codecs.CatnipCodecUtils;
 import net.createmod.catnip.components.ComponentProcessors;
-import net.minecraft.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;
@@ -18,8 +18,8 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SignText;
-import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import com.akashic.modern.world.level.block.entity.SignText;
+import com.akashic.modern.world.level.block.entity.SpawnerBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public final class NBTProcessors {

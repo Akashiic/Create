@@ -5,13 +5,14 @@ import java.util.Set;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.render.MultiPosDestructionHandler;
 
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.ParticleEngine;
+import com.akashic.modern.client.particle.ParticleEngine;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.world.WorldServer;
@@ -26,8 +27,8 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.DirectionalBlock;
 import com.akashic.modern.world.level.block.RenderShape;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
@@ -35,7 +36,7 @@ import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 
-import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.IClientBlockExtensions;
 
 public class WaterWheelStructuralBlock extends DirectionalBlock implements IWrenchable, IProxyHoveringInformation {
 

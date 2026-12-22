@@ -12,8 +12,8 @@ import net.createmod.ponder.foundation.PonderScene;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.sounds.SoundManager;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.sounds.SoundManager;
 import com.akashic.modern.network.chat.Component;
 
 public class PonderProgressBar extends AbstractSimiWidget {

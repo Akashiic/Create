@@ -23,7 +23,7 @@ import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import com.akashic.modern.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 

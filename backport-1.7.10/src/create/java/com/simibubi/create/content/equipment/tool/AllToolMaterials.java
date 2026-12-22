@@ -7,8 +7,8 @@ import com.simibubi.create.Create;
 
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.TagKey;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.Tier;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import net.minecraft.block.Block;
 
 public enum AllToolMaterials implements Tier {

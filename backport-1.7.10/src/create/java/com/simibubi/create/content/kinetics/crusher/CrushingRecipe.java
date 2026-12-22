@@ -3,7 +3,7 @@ package com.simibubi.create.content.kinetics.crusher;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
 
-import net.minecraft.world.item.crafting.RecipeInput;
+import com.akashic.modern.world.item.crafting.RecipeInput;
 import net.minecraft.world.World;
 public class CrushingRecipe extends AbstractCrushingRecipe {
 

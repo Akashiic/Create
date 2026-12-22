@@ -6,8 +6,8 @@ import com.simibubi.create.content.equipment.goggles.GoggleConfigScreen;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.createmod.catnip.gui.ScreenOpener;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
 import com.akashic.modern.network.chat.Component;
 
 public class OverlayConfigCommand {

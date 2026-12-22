@@ -24,9 +24,9 @@ import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.IFluidTank;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.IFluidTank;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class ConnectivityHandler {

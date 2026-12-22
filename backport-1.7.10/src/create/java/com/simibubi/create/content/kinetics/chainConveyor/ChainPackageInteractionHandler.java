@@ -9,7 +9,7 @@ import com.simibubi.create.foundation.utility.RaycastHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 

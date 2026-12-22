@@ -14,22 +14,22 @@ import com.simibubi.create.foundation.mixin.accessor.ItemStackHandlerAccessor;
 
 import net.createmod.catnip.data.Pair;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.NonNullList;
+import com.akashic.modern.core.NonNullList;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.Containers;
+import com.akashic.modern.world.Containers;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.world.item.crafting.Ingredient;
+import com.akashic.modern.world.item.component.ItemContainerContents;
+import com.akashic.modern.world.item.crafting.Ingredient;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class ItemHelper {

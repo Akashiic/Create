@@ -19,9 +19,10 @@ import com.simibubi.create.content.trains.schedule.destination.ScheduleInstructi
 import com.simibubi.create.content.trains.station.GlobalStation;
 
 import net.createmod.catnip.nbt.NBTHelper;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.util.Mth;

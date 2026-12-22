@@ -11,9 +11,9 @@ import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.level.block.BellBlock;
+import com.akashic.modern.world.level.block.BellBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BellAttachType;
+import com.akashic.modern.world.level.block.state.properties.BellAttachType;
 
 public class BellRenderer<BE extends AbstractBellBlockEntity> extends SafeBlockEntityRenderer<BE> {
 

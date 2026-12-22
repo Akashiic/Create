@@ -52,10 +52,10 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.common.extensions.IBaseRailBlockExtension;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.common.extensions.IBaseRailBlockExtension;
+import com.akashic.modern.neoforge.common.util.BlockSnapshot;
+import com.akashic.modern.neoforge.event.EventHooks;
+import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 

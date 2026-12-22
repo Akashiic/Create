@@ -14,10 +14,10 @@ import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.akashic.modern.core.UUIDUtil;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 import cpw.mods.fml.relauncher.Side;

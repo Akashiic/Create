@@ -3,8 +3,8 @@ package com.simibubi.create.infrastructure.command;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
+import com.akashic.modern.commands.CommandSourceStack;
+import com.akashic.modern.commands.Commands;
 import com.akashic.modern.network.chat.Component;
 
 public class DebugValueCommand {

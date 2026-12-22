@@ -19,10 +19,10 @@ import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.monster.Shulker;
+import com.akashic.modern.world.entity.TamableAnimal;
+import com.akashic.modern.world.entity.monster.Shulker;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.IBlockAccess;
@@ -32,15 +32,15 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.pathfinder.PathType;
+import com.akashic.modern.world.level.pathfinder.PathType;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import com.akashic.modern.world.phys.shapes.EntityCollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
-import net.neoforged.neoforge.common.util.FakePlayer;
+import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.world.level.block.ModernBlock;
 public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 

@@ -8,7 +8,7 @@ import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.phys.shapes.Shapes;
 
 import cpw.mods.fml.relauncher.Side;

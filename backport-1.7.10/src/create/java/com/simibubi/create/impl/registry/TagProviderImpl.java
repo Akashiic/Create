@@ -12,8 +12,8 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import com.akashic.modern.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
 
 public class TagProviderImpl<K, V> implements SimpleRegistry.Provider<K, V> {
 	private final TagKey<K> tag;

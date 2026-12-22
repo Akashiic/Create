@@ -23,23 +23,24 @@ import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
-import net.minecraft.world.entity.vehicle.Minecart;
+import com.akashic.modern.world.entity.vehicle.AbstractMinecart;
+import com.akashic.modern.world.entity.vehicle.Minecart;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.PoweredRailBlock;
+import com.akashic.modern.world.level.block.PoweredRailBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 
-import net.neoforged.neoforge.attachment.IAttachmentHolder;
-import net.neoforged.neoforge.attachment.IAttachmentSerializer;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import com.akashic.modern.neoforge.attachment.IAttachmentHolder;
+import com.akashic.modern.neoforge.attachment.IAttachmentSerializer;
+import com.akashic.modern.neoforge.common.util.INBTSerializable;
 
 /**
  * Extended code for Minecarts, this allows for handling stalled carts and

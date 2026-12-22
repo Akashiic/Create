@@ -6,8 +6,8 @@ import com.simibubi.create.content.schematics.cannon.SchematicannonBlockEntity.S
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public record ConfigureSchematicannonPacket(Option option, boolean set) implements ServerboundPacketPayload {

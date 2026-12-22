@@ -6,11 +6,11 @@ import javax.annotation.Nullable;
 
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.core.RegistryAccess;
+import com.akashic.modern.client.multiplayer.ClientPacketListener;
+import com.akashic.modern.core.RegistryAccess;
 import net.minecraft.server.MinecraftServer;
 
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 
 public final class GlobalRegistryAccess {
 	private static Supplier<@Nullable RegistryAccess> supplier;

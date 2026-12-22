@@ -9,7 +9,7 @@ import com.simibubi.create.content.logistics.filter.FilterItemStack.PackageFilte
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;

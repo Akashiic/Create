@@ -10,15 +10,15 @@ import com.simibubi.create.foundation.item.ItemHelper;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
+import com.akashic.modern.world.item.component.ItemContainerContents;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.akashic.modern.neoforge.items.ItemStackHandler;
 
 public class ListFilterItem extends FilterItem {
 	protected ListFilterItem(Properties properties) {

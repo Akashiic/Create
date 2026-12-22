@@ -3,11 +3,11 @@ package com.simibubi.create;
 import com.simibubi.create.foundation.damageTypes.DamageTypeBuilder;
 
 import com.akashic.modern.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
+import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
-import net.minecraft.world.damagesource.DamageEffects;
-import net.minecraft.world.damagesource.DamageScaling;
-import net.minecraft.world.damagesource.DamageType;
+import com.akashic.modern.world.damagesource.DamageEffects;
+import com.akashic.modern.world.damagesource.DamageScaling;
+import com.akashic.modern.world.damagesource.DamageType;
 
 public class AllDamageTypes {
 	public static final ResourceKey<DamageType>

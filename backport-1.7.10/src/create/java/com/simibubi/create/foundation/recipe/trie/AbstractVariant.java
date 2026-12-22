@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.recipe.trie;
 
 import net.minecraft.item.Item;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 
 public sealed interface AbstractVariant {
 	final class AbstractItem implements AbstractVariant {

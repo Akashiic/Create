@@ -15,12 +15,12 @@ import net.createmod.catnip.data.Couple;
 import com.akashic.modern.tags.BlockTags;
 import java.util.Random;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import com.akashic.modern.world.level.levelgen.feature.configurations.OreConfiguration;
+import com.akashic.modern.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.RuleTest;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 
 public class LayerPattern {

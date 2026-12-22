@@ -27,15 +27,15 @@ import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import com.akashic.modern.client.renderer.entity.EntityRenderer;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityType.EntityFactory;
-import net.minecraft.world.entity.MobCategory;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType.EntityFactory;
+import com.akashic.modern.world.entity.MobCategory;
 
 import com.akashic.modern.neoforge.common.Tags.EntityTypes;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import com.akashic.modern.neoforge.event.entity.EntityAttributeCreationEvent;
 
 public class AllEntityTypes {
 

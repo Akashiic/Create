@@ -2,6 +2,7 @@ package com.simibubi.create.content.fluids.tank.storage;
 
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllMountedStorageTypes;
 import com.simibubi.create.api.contraption.storage.SyncedMountedStorage;
@@ -13,14 +14,15 @@ import com.simibubi.create.content.fluids.tank.storage.FluidTankMountedStorage.H
 
 import net.createmod.catnip.animation.LerpedFloat;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ExtraCodecs;
+import com.akashic.modern.util.ExtraCodecs;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.templates.FluidTank;
 
 public class FluidTankMountedStorage extends WrapperMountedFluidStorage<Handler> implements SyncedMountedStorage {
 

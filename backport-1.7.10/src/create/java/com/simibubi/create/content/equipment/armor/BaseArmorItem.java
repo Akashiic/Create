@@ -3,9 +3,9 @@ package com.simibubi.create.content.equipment.armor;
 import com.akashic.modern.core.Holder;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorMaterial;
 import net.minecraft.item.ItemStack;
 
 import javax.annotation.Nullable;

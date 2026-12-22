@@ -24,7 +24,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 

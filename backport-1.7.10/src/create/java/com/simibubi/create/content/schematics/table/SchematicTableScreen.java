@@ -21,10 +21,10 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.foundation.utility.CreatePaths;
 
 import net.createmod.catnip.gui.element.GuiGameElement;
-import net.minecraft.Util;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.network.chat.CommonComponents;
+import com.akashic.modern.Util;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.renderer.Rect2i;
+import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.InventoryPlayer;

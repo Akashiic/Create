@@ -33,7 +33,7 @@ import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
-import net.minecraft.world.level.LightLayer;
+import com.akashic.modern.world.level.LightLayer;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 

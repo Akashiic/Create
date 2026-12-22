@@ -17,7 +17,7 @@ import java.util.Random;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import com.akashic.modern.neoforge.client.model.BakedModelWrapper;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelProperty;
 

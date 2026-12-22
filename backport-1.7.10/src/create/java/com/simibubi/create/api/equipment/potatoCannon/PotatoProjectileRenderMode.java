@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity;
 

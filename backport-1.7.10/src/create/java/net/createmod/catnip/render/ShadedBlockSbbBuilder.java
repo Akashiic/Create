@@ -1,12 +1,12 @@
 package net.createmod.catnip.render;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshData;
+import com.akashic.modern.blaze3d.vertex.BufferBuilder;
+import com.akashic.modern.blaze3d.vertex.ByteBufferBuilder;
+import com.akashic.modern.blaze3d.vertex.DefaultVertexFormat;
+import com.akashic.modern.blaze3d.vertex.MeshData;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.akashic.modern.blaze3d.vertex.VertexFormat;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;

@@ -9,14 +9,14 @@ import com.mojang.serialization.JsonOps;
 import com.simibubi.create.Create;
 
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.minecraft.resources.FileToIdConverter;
+import com.akashic.modern.resources.FileToIdConverter;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraft.util.GsonHelper;
+import com.akashic.modern.server.packs.resources.ResourceManager;
+import com.akashic.modern.server.packs.resources.ResourceManagerReloadListener;
+import com.akashic.modern.util.GsonHelper;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.SnowGolem;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.animal.SnowGolem;
 import com.akashic.modern.world.phys.Vec3;
 
 public class TrainHatInfoReloadListener {

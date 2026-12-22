@@ -6,7 +6,6 @@ import java.util.function.Supplier;
 
 import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipeParams;
 
-import org.jetbrains.annotations.ApiStatus.Internal;
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
@@ -40,18 +39,18 @@ import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.StringRepresentable;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapedRecipePattern;
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import com.akashic.modern.world.item.crafting.Recipe;
+import com.akashic.modern.world.item.crafting.RecipeHolder;
+import com.akashic.modern.world.item.crafting.RecipeInput;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.crafting.ShapedRecipePattern;
+import com.akashic.modern.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.World;
 
-import net.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.akashic.modern.neoforge.registries.DeferredRegister;
 
 public enum AllRecipeTypes implements IRecipeTypeInfo, StringRepresentable {
 
@@ -126,8 +125,6 @@ public enum AllRecipeTypes implements IRecipeTypeInfo, StringRepresentable {
 		this(() -> new ItemApplicationRecipe.Serializer<>(itemApplicationFactory));
 		isProcessingRecipe = true;
 	}
-
-	@Internal
 	public static void register(IEventBus modEventBus) {
 		ShapedRecipePattern.setCraftingSize(9, 9);
 		Registers.SERIALIZER_REGISTER.register(modEventBus);

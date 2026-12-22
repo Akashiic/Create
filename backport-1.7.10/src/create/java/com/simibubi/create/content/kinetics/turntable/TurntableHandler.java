@@ -3,7 +3,7 @@ package com.simibubi.create.content.kinetics.turntable;
 import com.simibubi.create.AllBlocks;
 
 import net.createmod.catnip.math.VecHelper;
-import net.minecraft.client.DeltaTracker;
+import com.akashic.modern.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;

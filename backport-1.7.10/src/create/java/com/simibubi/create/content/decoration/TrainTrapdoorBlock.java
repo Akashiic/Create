@@ -1,7 +1,5 @@
 package com.simibubi.create.content.decoration;
 
-import org.jetbrains.annotations.ApiStatus.ScheduledForRemoval;
-
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
@@ -11,9 +9,9 @@ import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.TrapDoorBlock;
+import com.akashic.modern.world.level.block.TrapDoorBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
+import com.akashic.modern.world.level.block.state.properties.BlockSetType;
 import com.akashic.modern.world.level.block.state.properties.Half;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -22,7 +20,6 @@ public class TrainTrapdoorBlock extends TrapDoorBlock implements IWrenchable {
 	/**
 	 * @deprecated <p> Use {@link TrainTrapdoorBlock#TrainTrapdoorBlock(BlockSetType, Properties)} instead.
 	 */
-	@ScheduledForRemoval(inVersion = "1.21.1+ Port")
 	@Deprecated(since = "6.0.7", forRemoval = true)
 	public TrainTrapdoorBlock(Properties properties) {
 		super(SlidingDoorBlock.TRAIN_SET_TYPE.get(), properties);

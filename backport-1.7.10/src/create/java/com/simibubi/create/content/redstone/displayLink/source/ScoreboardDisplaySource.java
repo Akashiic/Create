@@ -13,7 +13,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
-import net.minecraft.world.scores.Objective;
+import com.akashic.modern.world.scores.Objective;
 
 public class ScoreboardDisplaySource extends ValueListDisplaySource {
 

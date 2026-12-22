@@ -20,7 +20,7 @@ import net.createmod.catnip.nbt.NBTHelper;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;

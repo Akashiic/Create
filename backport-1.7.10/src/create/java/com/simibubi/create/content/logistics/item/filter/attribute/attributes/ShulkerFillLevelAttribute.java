@@ -8,6 +8,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.logistics.item.filter.attribute.AllItemAttributeTypes;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
@@ -16,16 +17,16 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.core.NonNullList;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.util.StringRepresentable;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
+import com.akashic.modern.world.item.component.ItemContainerContents;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.ShulkerBoxBlock;
+import com.akashic.modern.world.level.block.ShulkerBoxBlock;
 import com.akashic.modern.world.item.ItemStacks;
 
 public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAttribute {

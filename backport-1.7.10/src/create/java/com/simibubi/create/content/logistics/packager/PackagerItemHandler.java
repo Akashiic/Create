@@ -3,7 +3,7 @@ package com.simibubi.create.content.logistics.packager;
 import com.simibubi.create.content.logistics.box.PackageItem;
 
 import net.minecraft.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PackagerItemHandler implements IItemHandlerModifiable {

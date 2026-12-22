@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.gui.AllIcons;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.util.StringRepresentable;
 
 public enum PlacementOptions implements StringRepresentable {

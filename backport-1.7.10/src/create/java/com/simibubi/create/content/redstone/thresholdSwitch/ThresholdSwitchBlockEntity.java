@@ -22,23 +22,24 @@ import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.math.BlockFace;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.MutableComponent;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.Clearable;
+import com.akashic.modern.world.Clearable;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.ticks.TickPriority;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
+import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 

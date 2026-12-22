@@ -3,16 +3,16 @@ package com.simibubi.create.api.behaviour.spouting;
 import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
 
-import net.minecraft.Util;
+import com.akashic.modern.Util;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 /**
  * {@link BlockSpoutingBehaviour} for empty cauldrons. Mods can register their fluids

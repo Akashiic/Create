@@ -21,7 +21,7 @@ import com.akashic.modern.util.Mth;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.common.NeoForge;
 
 public class TrackPropagator {
 

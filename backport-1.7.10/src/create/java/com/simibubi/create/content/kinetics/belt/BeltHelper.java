@@ -8,7 +8,7 @@ import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap;
 import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Vec3i;
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import com.akashic.modern.server.packs.resources.ResourceManagerReloadListener;
 import com.akashic.modern.util.Mth;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
 
 public class BeltHelper {
 

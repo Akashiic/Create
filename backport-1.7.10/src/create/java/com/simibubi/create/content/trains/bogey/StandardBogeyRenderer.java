@@ -16,7 +16,7 @@ import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.core.Direction;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class StandardBogeyRenderer implements BogeyRenderer {
 	@Override

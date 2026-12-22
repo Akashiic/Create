@@ -13,16 +13,16 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.ArmorItem;
+import com.akashic.modern.world.item.ArmorMaterial;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.Enchantments;
 import net.minecraft.block.Block;
 
 public class BacktankItem extends BaseArmorItem {

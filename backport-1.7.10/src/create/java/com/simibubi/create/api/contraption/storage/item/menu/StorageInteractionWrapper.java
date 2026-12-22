@@ -8,7 +8,7 @@ import com.simibubi.create.foundation.blockEntity.ItemHandlerContainer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 public class StorageInteractionWrapper extends ItemHandlerContainer {
 	private final Predicate<EntityPlayer> stillValid;

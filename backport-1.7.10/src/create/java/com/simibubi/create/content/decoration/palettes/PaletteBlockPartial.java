@@ -14,9 +14,9 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonnullType;
 
 import net.createmod.catnip.lang.Lang;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import com.akashic.modern.data.recipes.RecipeCategory;
+import com.akashic.modern.data.recipes.ShapedRecipeBuilder;
+import com.akashic.modern.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.ItemTags;
@@ -24,12 +24,12 @@ import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.WallBlock;
+import com.akashic.modern.world.level.block.SlabBlock;
+import com.akashic.modern.world.level.block.StairBlock;
+import com.akashic.modern.world.level.block.WallBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
 
-import net.neoforged.neoforge.client.model.generators.ModelFile;
+import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public abstract class PaletteBlockPartial<B extends ModernBlock> {

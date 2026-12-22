@@ -25,23 +25,23 @@ import com.tterrag.registrate.util.nullness.NonNullFunction;
 
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import com.akashic.modern.data.recipes.RecipeCategory;
+import com.akashic.modern.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
-import net.minecraft.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;
+import com.akashic.modern.world.level.block.state.properties.WoodType;
 import com.akashic.modern.world.level.material.MapColor;
 
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
+import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
+import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.neoforge.common.Tags;
 
 public class WindowGen {

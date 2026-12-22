@@ -15,18 +15,18 @@ import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.placement.PlacementClient;
-import net.minecraft.client.DeltaTracker;
+import com.akashic.modern.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.LayeredDraw;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.GameType;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 
 public class TrainHUD {
 

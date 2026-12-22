@@ -6,10 +6,10 @@ import static com.simibubi.create.AllSoundEvents.WHISTLE_MEDIUM;
 
 import com.simibubi.create.content.decoration.steamWhistle.WhistleBlock.WhistleSize;
 
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
+import com.akashic.modern.client.resources.sounds.AbstractTickableSoundInstance;
+import com.akashic.modern.client.resources.sounds.SoundInstance;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.phys.Vec3;
 
 public class WhistleSoundInstance extends AbstractTickableSoundInstance {

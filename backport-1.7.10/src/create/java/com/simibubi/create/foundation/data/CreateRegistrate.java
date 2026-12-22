@@ -44,9 +44,9 @@ import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.item.CreativeModeTab;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.MobCategory;
+import com.akashic.modern.world.item.CreativeModeTab;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
@@ -54,10 +54,10 @@ import com.akashic.modern.world.level.block.ModernBlock.Properties;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
+import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import com.akashic.modern.neoforge.fluids.BaseFlowingFluid;
+import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.world.level.block.ModernBlock;
 

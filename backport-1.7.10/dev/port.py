@@ -73,13 +73,17 @@ DROPPED = {
     'net.minecraft.FieldsAreNonnullByDefault',
     'org.jetbrains.annotations.NotNull',
     'org.jetbrains.annotations.ApiStatus',
-    'com.mojang.serialization.MapCodec',
+    'org.jetbrains.annotations.ApiStatus.Internal',
+    'org.jetbrains.annotations.ApiStatus.ScheduledForRemoval',
+    'org.jetbrains.annotations.UnknownNullability',
 }
 # Prefixos espelhados em com.akashic.modern.
 SHIMS = [
     ('net.minecraft.', ''),
     ('com.mojang.blaze3d.', 'blaze3d.'),
+    ('com.mojang.math.', 'math.'),
     ('net.neoforged.neoforge.', 'neoforge.'),
+    ('net.neoforged.', 'neoforged.'),
 ]
 # Classes do jogo moderno que viram duas no port: a do 1.7.10 nas referências e a da camada moderna onde o código herda
 # dela, constrói uma ou usa o construtor como função.
@@ -152,6 +156,8 @@ CODE = [
     (r'\bSide\.DEDICATED_SERVER\b', 'Side.SERVER'),
     (r'^\s*@(?:MethodsReturnNonnullByDefault|ParametersAreNonnullByDefault|FieldsAreNonnullByDefault)\s*\n', ''),
     (r'@NotNull\s+', ''),
+    (r'^\s*@(?:Internal|ScheduledForRemoval)(?:\([^)]*\))?\s*\n', ''),
+    (r'@UnknownNullability\s+', ''),
     (r'^\s*@ApiStatus\.\w+(?:\([^)]*\))?\s*\n', ''),
     # Codec de bloco: existe só para o formato de dados moderno.
     (r'\n[ \t]*public static final MapCodec<[^;]*;\n', '\n'),
@@ -160,15 +166,14 @@ CODE = [
 
 
 def shim(fqn):
-    """Nome da classe na camada moderna, se ela já foi escrita."""
+    """Nome da classe na camada moderna e se ela já foi escrita."""
     for prefix, sub in SHIMS:
         if fqn.startswith(prefix):
             parts = (sub + fqn[len(prefix):]).split('.')
-            for base in MODERN:
-                for n in range(len(parts), 0, -1):
-                    if (base / '/'.join(parts[:n])).with_suffix('.java').exists() and parts[n - 1][0].isupper():
-                        return 'com.akashic.modern.' + '.'.join(parts)
-    return None
+            exists = any((base / '/'.join(parts[:n])).with_suffix('.java').exists()
+                         for base in MODERN for n in range(len(parts), 0, -1) if parts[n - 1][0].isupper())
+            return 'com.akashic.modern.' + '.'.join(parts), exists
+    return None, False
 
 
 def package_path(source):
@@ -253,13 +258,10 @@ def port(source):
             if fqn.startswith(outer + '.') and not static:
                 missing.append(fqn)
                 return m.group(0)
-        if fqn.startswith(tuple(p for p, _ in SHIMS)) or fqn.startswith('net.neoforged.'):
-            new = shim(fqn)
-            if new is None:
-                if fqn != 'net.minecraft.core.HolderLookup':
-                    missing.append(fqn)
-                    return m.group(0)
-                return ''
+        new, exists = shim(fqn)
+        if new:
+            if not exists:
+                missing.append(fqn)
             return f'import {static}{new};\n'
         return m.group(0)
 

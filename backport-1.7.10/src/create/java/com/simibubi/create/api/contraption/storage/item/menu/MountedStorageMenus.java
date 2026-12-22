@@ -8,15 +8,15 @@ import javax.annotation.Nullable;
 
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.inventory.IInventory;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleMenuProvider;
+import com.akashic.modern.world.MenuProvider;
+import com.akashic.modern.world.SimpleMenuProvider;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.DispenserMenu;
-import net.minecraft.world.inventory.MenuConstructor;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.ChestMenu;
+import com.akashic.modern.world.inventory.DispenserMenu;
+import com.akashic.modern.world.inventory.MenuConstructor;
+import com.akashic.modern.world.inventory.MenuType;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 
 /**
  * Methods for creating generic menus usable by mounted storages.

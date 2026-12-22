@@ -20,13 +20,13 @@ import com.akashic.modern.core.Direction.AxisDirection;
 import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.WorldServer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import net.minecraft.world.World;
-import net.minecraft.world.level.block.DoorBlock;
+import com.akashic.modern.world.level.block.DoorBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.akashic.modern.world.phys.Vec3;
 
 public class SlidingDoorMovementBehaviour implements MovementBehaviour {

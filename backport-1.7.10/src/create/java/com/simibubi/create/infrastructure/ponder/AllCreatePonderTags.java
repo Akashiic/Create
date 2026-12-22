@@ -10,11 +10,11 @@ import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Items;
+import com.akashic.modern.world.item.DyeColor;
+import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllCreatePonderTags {
 

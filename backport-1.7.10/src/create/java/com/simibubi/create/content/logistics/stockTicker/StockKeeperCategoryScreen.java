@@ -9,7 +9,7 @@ import javax.annotation.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.blaze3d.platform.InputConstants;
+import com.akashic.modern.blaze3d.platform.InputConstants;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
@@ -27,19 +27,19 @@ import net.createmod.catnip.gui.element.GuiGameElement;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.core.component.DataComponents;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.Renderable;
+import com.akashic.modern.client.renderer.Rect2i;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FormattedCharSequence;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.util.FormattedCharSequence;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.akashic.modern.neoforge.items.SlotItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<StockKeeperCategoryMenu> {

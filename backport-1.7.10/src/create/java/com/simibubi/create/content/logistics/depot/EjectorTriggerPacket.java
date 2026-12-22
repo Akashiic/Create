@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.networking.BlockEntityConfigurationPacket;
 import io.netty.buffer.ByteBuf;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.network.codec.StreamCodec;
+import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public class EjectorTriggerPacket extends BlockEntityConfigurationPacket<EjectorBlockEntity> {

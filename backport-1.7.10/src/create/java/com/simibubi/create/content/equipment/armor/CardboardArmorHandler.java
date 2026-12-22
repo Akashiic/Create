@@ -6,23 +6,23 @@ import com.simibubi.create.foundation.advancement.AllAdvancements;
 
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EquipmentSlot;
+import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.world.entity.NeutralMob;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.ai.goal.WrappedGoal;
-import net.minecraft.world.entity.ai.goal.target.TargetGoal;
+import com.akashic.modern.world.entity.NeutralMob;
+import com.akashic.modern.world.entity.Pose;
+import com.akashic.modern.world.entity.ai.goal.WrappedGoal;
+import com.akashic.modern.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
+import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
+import com.akashic.modern.neoforge.event.entity.EntityEvent;
+import com.akashic.modern.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import com.akashic.modern.neoforge.event.entity.living.LivingEvent;
+import com.akashic.modern.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber
 public class CardboardArmorHandler {

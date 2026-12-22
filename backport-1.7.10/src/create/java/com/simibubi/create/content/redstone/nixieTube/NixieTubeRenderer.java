@@ -16,7 +16,7 @@ import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.gui.font.glyphs.BakedGlyph;
+import com.akashic.modern.client.gui.font.glyphs.BakedGlyph;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.MultiBufferSource.BufferSource;
@@ -25,7 +25,7 @@ import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvide
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.network.chat.Style;
 import java.util.Random;
-import net.minecraft.world.item.DyeColor;
+import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 

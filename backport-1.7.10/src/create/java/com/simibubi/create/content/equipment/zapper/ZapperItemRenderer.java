@@ -11,11 +11,11 @@ import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.NbtUtils;
+import com.akashic.modern.nbt.NbtUtils;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.level.block.CrossCollisionBlock;
+import com.akashic.modern.world.level.block.CrossCollisionBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public abstract class ZapperItemRenderer extends CustomRenderedItemModelRenderer {

@@ -2,7 +2,7 @@ package net.createmod.ponder.api.scene;
 
 import net.createmod.ponder.api.ParticleEmitter;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.world.phys.Vec3;
 
 public interface EffectInstructions {

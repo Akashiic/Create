@@ -2,11 +2,11 @@ package com.simibubi.create.foundation.gui.menu;
 
 import com.simibubi.create.foundation.utility.IInteractionChecker;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
-import net.minecraft.world.inventory.MenuType;
+import com.akashic.modern.world.inventory.MenuType;
 import net.minecraft.inventory.Slot;
 
 import cpw.mods.fml.relauncher.Side;

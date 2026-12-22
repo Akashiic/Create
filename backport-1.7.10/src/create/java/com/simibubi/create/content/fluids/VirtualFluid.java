@@ -1,13 +1,13 @@
 package com.simibubi.create.content.fluids;
 
 import net.minecraft.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
+import com.akashic.modern.world.level.material.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import com.akashic.modern.neoforge.fluids.BaseFlowingFluid;
 
 public class VirtualFluid extends BaseFlowingFluid {
 

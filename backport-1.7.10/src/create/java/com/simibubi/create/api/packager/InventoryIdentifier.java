@@ -13,7 +13,7 @@ import com.akashic.modern.core.Direction;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 
 /**
  * Interface identifying an inventory spanning multiple block faces.

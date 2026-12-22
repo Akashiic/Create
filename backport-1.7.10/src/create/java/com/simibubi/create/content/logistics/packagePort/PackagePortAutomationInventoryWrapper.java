@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.item.ItemHandlerWrapper;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PackagePortAutomationInventoryWrapper extends ItemHandlerWrapper {

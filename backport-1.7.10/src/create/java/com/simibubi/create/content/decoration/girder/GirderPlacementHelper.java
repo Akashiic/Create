@@ -13,8 +13,8 @@ import net.createmod.catnip.placement.PlacementOffset;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.ai.attributes.AttributeInstance;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -22,7 +22,7 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 
-import net.neoforged.neoforge.common.NeoForgeMod;
+import com.akashic.modern.neoforge.common.NeoForgeMod;
 
 public class GirderPlacementHelper implements IPlacementHelper {
 

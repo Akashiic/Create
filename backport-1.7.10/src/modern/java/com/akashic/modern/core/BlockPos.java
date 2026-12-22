@@ -13,11 +13,25 @@ import net.minecraft.util.MovingObjectPosition;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.phys.Vec3;
+import java.util.stream.IntStream;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import io.netty.buffer.ByteBuf;
 
 /** Posição de bloco imutável, com a mesma API da classe moderna de mesmo nome. */
 public class BlockPos extends Vec3i {
 
     public static final BlockPos ZERO = new BlockPos(0, 0, 0);
+
+    public static final Codec<BlockPos> CODEC = Codec.INT_STREAM.comapFlatMap(values -> {
+        int[] v = values.limit(4)
+            .toArray();
+        return v.length == 3 ? DataResult.success(new BlockPos(v[0], v[1], v[2]))
+            : DataResult.error(() -> "Posição com " + v.length + " coordenadas");
+    }, p -> IntStream.of(p.getX(), p.getY(), p.getZ()));
+    public static final StreamCodec<ByteBuf, BlockPos> STREAM_CODEC = StreamCodec
+        .of((buffer, pos) -> buffer.writeLong(pos.asLong()), buffer -> BlockPos.of(buffer.readLong()));
 
     // Mesma compactação do jogo moderno: x em 26 bits, z em 26 bits, y em 12 bits. O Create grava longs destes
     // em redes cinéticas e filas de trem, então o formato não pode mudar.
@@ -162,6 +176,22 @@ public class BlockPos extends Vec3i {
 
     public BlockPos south() {
         return relative(Direction.SOUTH);
+    }
+
+    public BlockPos west(int distance) {
+        return relative(Direction.WEST, distance);
+    }
+
+    public BlockPos east(int distance) {
+        return relative(Direction.EAST, distance);
+    }
+
+    public BlockPos north(int distance) {
+        return relative(Direction.NORTH, distance);
+    }
+
+    public BlockPos south(int distance) {
+        return relative(Direction.SOUTH, distance);
     }
 
     public BlockPos west() {

@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleOptions;
 import net.minecraft.util.ResourceLocation;
 import java.util.Random;
 import net.minecraft.entity.Entity;

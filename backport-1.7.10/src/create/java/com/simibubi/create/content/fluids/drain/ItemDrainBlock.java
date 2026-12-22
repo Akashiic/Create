@@ -13,7 +13,7 @@ import com.simibubi.create.foundation.fluid.FluidHelper;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.world.Containers;
+import com.akashic.modern.world.Containers;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
@@ -34,7 +34,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
-import net.neoforged.neoforge.capabilities.Capabilities;
+import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class ItemDrainBlock extends ModernBlock implements IWrenchable, IBE<ItemDrainBlockEntity> {

@@ -15,7 +15,7 @@ import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvide
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.phys.AABB;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class SpoutRenderer extends SafeBlockEntityRenderer<SpoutBlockEntity> {
 

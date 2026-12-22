@@ -3,10 +3,10 @@ package com.simibubi.create.foundation.utility.worldWrappers;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.level.ColorResolver;
+import com.akashic.modern.world.level.ColorResolver;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.world.level.lighting.LevelLightEngine;
+import com.akashic.modern.world.level.lighting.LevelLightEngine;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 

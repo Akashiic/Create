@@ -1,6 +1,6 @@
 package net.createmod.catnip.gui.element;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.akashic.modern.client.gui.GuiGraphics;
 
 @FunctionalInterface
 public interface FadableScreenElement extends ScreenElement {

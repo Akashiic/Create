@@ -12,7 +12,7 @@ import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class CustomBlockModels {
 

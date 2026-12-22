@@ -7,7 +7,7 @@ import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.client.gui.components.EditBox;
+import com.akashic.modern.client.gui.components.EditBox;
 import com.akashic.modern.network.chat.Component;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

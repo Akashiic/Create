@@ -3,7 +3,7 @@ package com.simibubi.create;
 import com.simibubi.create.api.contraption.ContraptionMovementSetting;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
-import net.minecraft.world.level.block.Blocks;
+import com.akashic.modern.world.level.block.Blocks;
 
 public class AllContraptionMovementSettings {
 	public static void registerDefaults() {
