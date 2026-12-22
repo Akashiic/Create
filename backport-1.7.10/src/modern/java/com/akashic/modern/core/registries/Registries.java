@@ -14,6 +14,7 @@ import com.akashic.modern.core.component.DataComponentType;
 import net.minecraft.world.World;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.neoforge.common.world.BiomeModifier;
+import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
 import com.akashic.modern.world.level.levelgen.feature.Feature;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
@@ -44,6 +45,8 @@ public final class Registries {
         "worldgen/placement_modifier_type");
     /** No jogo moderno esta chave é da NeoForge; {@code NeoForgeRegistries.Keys.BIOME_MODIFIERS} aponta para cá. */
     public static final ResourceKey<Registry<BiomeModifier>> BIOME_MODIFIER = key("neoforge/biome_modifier");
+
+    public static final ResourceKey<Registry<Potion>> POTION = key("potion");
 
     private Registries() {}
 

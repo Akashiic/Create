@@ -8,7 +8,6 @@ import java.util.Set;
 import net.minecraft.block.Block;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.Item;
-import net.minecraft.potion.Potion;
 import net.minecraft.util.RegistryNamespaced;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
@@ -20,6 +19,7 @@ import com.akashic.modern.core.RegistryAliases;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.effect.MobEffectRegistry;
 import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
+import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.material.FlowingTwin;
 import com.akashic.modern.core.component.DataComponentType;
@@ -45,13 +45,15 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<Potion> POTION = new MappedRegistry<>(Registries.POTION);
+
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE)) register(r);
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, POTION)) register(r);
     }
 
-    public static final Registry<Potion> MOB_EFFECT = register(new MobEffectRegistry());
+    public static final Registry<net.minecraft.potion.Potion> MOB_EFFECT = register(new MobEffectRegistry());
     public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
 
     private BuiltInRegistries() {}

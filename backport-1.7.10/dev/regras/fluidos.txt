@@ -1,0 +1,23 @@
+# Fluidos, poções e blocos vanilla ausentes (frente 5).
+
+# Itens que o 1.7.10 já tem, com outro nome de classe.
+net.minecraft.world.item.PotionItem = net.minecraft.item.ItemPotion
+net.minecraft.world.item.BottleItem = net.minecraft.item.ItemGlassBottle
+net.minecraft.world.item.MilkBucketItem = net.minecraft.item.ItemBucketMilk
+
+# Acessores de campos privados que na camada são públicos.
+com.simibubi.create.foundation.mixin.accessor.FlowingFluidAccessor = com.akashic.modern.world.level.material.FlowingFluid
+com.simibubi.create.foundation.mixin.accessor.FluidInteractionRegistryAccessor = com.akashic.modern.neoforge.fluids.FluidInteractionRegistry
+
+# LiquidBlock e BucketItem são interfaces na camada, para valer também nos blocos e baldes do 1.7.10.
+troca \bflowingFluid\.fluid\b(?!\() => flowingFluid.fluid()
+troca \bbucketItem\.content\b(?!\() => bucketItem.content()
+troca \bitem\.getClass\(\) != BucketItem\.class => !BucketItem.isPlain(item)
+
+# A poção de beber e a de arremessar são o mesmo item no 1.7.10, separadas pelo dano.
+troca \bbottleTypeFromItem\(stack\.getItem\(\)\) => bottleTypeFromItem(PotionItems.kind(stack))
+troca \bSUPPORTED_CONTAINERS\.contains\(output\.getItem\(\)\) => SUPPORTED_CONTAINERS.contains(PotionItems.kind(output))
+importa PotionItems = com.akashic.modern.world.item.alchemy.PotionItems
+
+# Nomes escritos por inteiro no meio do código.
+troca (?<!import )\bnet\.neoforged\.neoforge\.fluids\. => com.akashic.modern.neoforge.fluids.
