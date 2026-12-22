@@ -44,11 +44,15 @@ public final class Tags {
         public static final TagKey<Item> DYES_BLACK = tag("dyes/black");
         public static final TagKey<Item> DYES_LIGHT_BLUE = tag("dyes/light_blue");
         public static final TagKey<Item> DYES_LIME = tag("dyes/lime");
+        public static final TagKey<Item> DRINKS = tag("drinks");
         public static final TagKey<Item> EGGS = tag("eggs");
         public static final TagKey<Item> ENCHANTABLES = tag("enchantables");
         public static final TagKey<Item> ENDER_PEARLS = tag("ender_pearls");
         public static final TagKey<Item> FEATHERS = tag("feathers");
+        public static final TagKey<Item> FOODS = tag("foods");
+        public static final TagKey<Item> FOODS_BERRY = tag("foods/berry");
         public static final TagKey<Item> FOODS_DOUGH = tag("foods/dough");
+        public static final TagKey<Item> FOODS_FRUIT = tag("foods/fruit");
         public static final TagKey<Item> GEMS_LAPIS = tag("gems/lapis");
         public static final TagKey<Item> GEMS_QUARTZ = tag("gems/quartz");
         public static final TagKey<Item> GLASS_BLOCKS = tag("glass_blocks");
@@ -69,6 +73,7 @@ public final class Tags {
         public static final TagKey<Item> ORES_IN_GROUND_DEEPSLATE = tag("ores_in_ground/deepslate");
         public static final TagKey<Item> ORES_IN_GROUND_STONE = tag("ores_in_ground/stone");
         public static final TagKey<Item> PLAYER_WORKSTATIONS_CRAFTING_TABLES = tag("player_workstations/crafting_tables");
+        public static final TagKey<Item> RAW_MATERIALS = tag("raw_materials");
         public static final TagKey<Item> RAW_MATERIALS_COPPER = tag("raw_materials/copper");
         public static final TagKey<Item> RAW_MATERIALS_GOLD = tag("raw_materials/gold");
         public static final TagKey<Item> RAW_MATERIALS_IRON = tag("raw_materials/iron");

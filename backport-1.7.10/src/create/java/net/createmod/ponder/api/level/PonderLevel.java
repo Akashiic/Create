@@ -47,6 +47,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class PonderLevel extends SchematicLevel {
 
@@ -97,7 +98,7 @@ public class PonderLevel extends SchematicLevel {
 		renderedBlockEntities.clear();
 		blocks.putAll(originalBlocks);
 		originalBlockEntities.forEach((k, v) -> {
-			TileEntity blockEntity = TileEntity.loadStatic(k, originalBlocks.get(k), v);
+			TileEntity blockEntity = ModernBlockEntity.loadStatic(k, originalBlocks.get(k), v);
 			onBEAdded(blockEntity, blockEntity.getBlockPos());
 			blockEntities.put(k, blockEntity);
 			renderedBlockEntities.add(blockEntity);
@@ -117,7 +118,7 @@ public class PonderLevel extends SchematicLevel {
 			if (originalBlocks.containsKey(p))
 				blocks.put(p, originalBlocks.get(p));
 			if (originalBlockEntities.containsKey(p)) {
-				TileEntity blockEntity = TileEntity.loadStatic(p, originalBlocks.get(p), originalBlockEntities.get(p));
+				TileEntity blockEntity = ModernBlockEntity.loadStatic(p, originalBlocks.get(p), originalBlockEntities.get(p));
 				if (blockEntity != null) {
 					onBEAdded(blockEntity, blockEntity.getBlockPos());
 					blockEntities.put(p, blockEntity);

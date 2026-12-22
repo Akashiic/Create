@@ -33,6 +33,7 @@ import com.akashic.modern.sounds.SoundPacket;
 import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.TickRateManager;
+import com.akashic.modern.world.item.alchemy.PotionBrewing;
 import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
@@ -62,6 +63,11 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.world.level.block.LevelEvent;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.Explosion;
+import com.akashic.modern.world.level.ExplosionInteraction;
+import com.akashic.modern.world.level.ModernExplosion;
+import com.akashic.modern.world.level.gameevent.GameEvent;
 
 /** Métodos do jogo moderno acrescentados a {@link World}. */
 public interface LevelExt {
@@ -286,7 +292,8 @@ public interface LevelExt {
     /** Solta um item no centro do bloco, com o mesmo espalhamento do jogo moderno. */
     default void popResource(BlockPos pos, ItemStack stack) {
         World world = self();
-        if (world.isRemote || stack == null || stack.stackSize <= 0) return;
+        // Ao desfazer uma colocação cancelada, o bloco volta a ser item na mão do jogador; soltar outro duplicaria.
+        if (world.isRemote || world.restoringBlockSnapshots || stack == null || stack.stackSize <= 0) return;
         if (!world.getGameRules().getGameRuleBooleanValue("doTileDrops")) return;
         double x = pos.getX() + 0.5 + (world.rand.nextDouble() - 0.5) * 0.5;
         double y = pos.getY() + 0.5 + (world.rand.nextDouble() - 0.5) * 0.5 - 0.125;
@@ -579,6 +586,10 @@ public interface LevelExt {
         return RecipeManager.get();
     }
 
+    default PotionBrewing potionBrewing() {
+        return PotionBrewing.get();
+    }
+
     /** Recalcula a luz do bloco e do céu em volta de {@code pos}. */
     default void checkLight(BlockPos pos) {
         self().func_147451_t(pos.getX(), pos.getY(), pos.getZ());
@@ -714,4 +725,27 @@ public interface LevelExt {
     default void addFreshEntityWithPassengers(Entity entity) {
         tryAddFreshEntityWithPassengers(entity);
     }
+
+    default Explosion explode(Entity source, double x, double y, double z, float radius,
+        ExplosionInteraction interaction) {
+        return explode(source, null, null, x, y, z, radius, false, interaction);
+    }
+
+    default Explosion explode(Entity source, double x, double y, double z, float radius, boolean fire,
+        ExplosionInteraction interaction) {
+        return explode(source, null, null, x, y, z, radius, fire, interaction);
+    }
+
+    /** @param calculator sempre {@code null}: o Create não muda a resistência dos blocos */
+    default Explosion explode(Entity source, DamageSource damage, Object calculator, double x, double y, double z,
+        float radius, boolean fire, ExplosionInteraction interaction) {
+        return ModernExplosion.explode(self(), source, damage, x, y, z, radius, fire, interaction);
+    }
+
+    /** Vibrações para sculk, que o 1.7.10 não tem. */
+    default void gameEvent(Entity source, GameEvent event, BlockPos pos) {}
+
+    default void gameEvent(Entity source, GameEvent event, Vec3 pos) {}
+
+    default void gameEvent(GameEvent event, BlockPos pos, GameEvent.Context context) {}
 }

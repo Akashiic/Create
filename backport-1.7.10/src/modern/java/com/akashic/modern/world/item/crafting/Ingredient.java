@@ -26,6 +26,7 @@ import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.ItemLike;
+
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -54,7 +55,7 @@ public final class Ingredient implements Predicate<ItemStack> {
 
     private record Found(int version, ItemStack[] items) {}
 
-    private final Value[] values;
+    public final Value[] values;
     private final ICustomIngredient custom;
     private volatile Found found;
 

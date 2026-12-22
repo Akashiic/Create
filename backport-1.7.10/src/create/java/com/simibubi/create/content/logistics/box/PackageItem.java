@@ -302,7 +302,7 @@ public class PackageItem extends ModernItem {
 					continue;
 
 				if (itemstack.getItem() instanceof ItemMonsterPlacer sei && worldIn instanceof WorldServer sl) {
-					EntityType<?> entitytype = sei.getType(itemstack);
+					EntityType<?> entitytype = EntityType.ofEgg(itemstack);
 					Entity entity = entitytype.spawn(sl, itemstack, null, BlockPos.containing(playerIn.position()
 							.add(playerIn.getLookAngle()
 								.multiply(1, 0, 1)

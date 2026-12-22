@@ -126,7 +126,7 @@ public abstract class AbstractSimiScreen extends ModernScreen {
 		if (keyPressed || getFocused() != null)
 			return keyPressed;
 
-		if (this.minecraft.gameSettings.keyInventory.matches(keyCode, scanCode)) {
+		if (this.minecraft.gameSettings.keyBindInventory.matches(keyCode, scanCode)) {
 			this.onClose();
 			return true;
 		}

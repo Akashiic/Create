@@ -19,7 +19,7 @@ import com.akashic.modern.tags.BlockTags;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.entity.SignText;
-import com.akashic.modern.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.tileentity.TileEntityMobSpawner;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public final class NBTProcessors {
@@ -91,7 +91,7 @@ public final class NBTProcessors {
 			compound = survivalProcessors.get(type).apply(compound);
 		if (compound != null && processors.containsKey(type))
 			return processors.get(type).apply(compound);
-		if (blockEntity instanceof SpawnerBlockEntity)
+		if (blockEntity instanceof TileEntityMobSpawner)
 			return compound;
 		if (state.is(BlockTags.ALL_SIGNS))
 			return signProcessor.apply(compound);

@@ -35,12 +35,13 @@ public final class GuiFrame {
     public static GuiGraphics begin() {
         if (graphics == null) graphics = new GuiGraphics(Minecraft.getMinecraft());
 
-        MATRIX.clear();
-        GL11.glGetFloat(GL11.GL_PROJECTION_MATRIX, MATRIX);
-        PROJECTIONS.push(new Matrix4f().set(MATRIX));
         GL11.glPushAttrib(
             GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_LIGHTING_BIT
                 | GL11.GL_CURRENT_BIT | GL11.GL_SCISSOR_BIT);
+        clearDepth();
+        MATRIX.clear();
+        GL11.glGetFloat(GL11.GL_PROJECTION_MATRIX, MATRIX);
+        PROJECTIONS.push(new Matrix4f().set(MATRIX));
 
         GL11.glMatrixMode(GL11.GL_PROJECTION);
         GL11.glLoadIdentity();
@@ -80,6 +81,13 @@ public final class GuiFrame {
         RenderSystem.setShaderColor(1, 1, 1, 1);
     }
 
+    /** A profundidade do 1.7.10 está em outra escala, e as duas não se misturam. */
+    private static void clearDepth() {
+        if (!PROJECTIONS.isEmpty()) return;
+        GL11.glDepthMask(true);
+        GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
+    }
+
     public static void end() {
         graphics.flush();
         RenderSystem.setShaderColor(1, 1, 1, 1);
@@ -90,6 +98,7 @@ public final class GuiFrame {
             .get(MATRIX);
         GL11.glLoadMatrix(MATRIX);
         GL11.glMatrixMode(GL11.GL_MODELVIEW);
+        clearDepth();
         GL11.glPopAttrib();
     }
 }

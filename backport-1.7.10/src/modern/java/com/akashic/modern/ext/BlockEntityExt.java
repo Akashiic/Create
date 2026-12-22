@@ -1,15 +1,18 @@
 package com.akashic.modern.ext;
 
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityCommandBlock;
+import net.minecraft.tileentity.TileEntityMobSpawner;
+import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.component.DataComponentMap;
+import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
-import net.minecraft.tileentity.TileEntityCommandBlock;
-import net.minecraft.tileentity.TileEntityMobSpawner;
-import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 /** Métodos do jogo moderno acrescentados a {@link TileEntity}. */
 public interface BlockEntityExt {
@@ -88,6 +91,17 @@ public interface BlockEntityExt {
         if (hasLevel()) getLevel().invalidateCapabilities(getBlockPos());
     }
 
+    /** Dados guardados pela entidade. As que não são do port não guardam nenhum. */
+    default DataComponentMap components() {
+        return DataComponentMap.EMPTY;
+    }
+
+    default DataComponentMap collectComponents() {
+        return components();
+    }
+
+    default void applyComponentsFromItemStack(ItemStack stack) {}
+
     /** Dados livres que mods penduram na entidade. */
     default NBTTagCompound getPersistentData() {
         return new NBTTagCompound();
@@ -102,9 +116,10 @@ public interface BlockEntityExt {
         loadWithComponents(tag);
     }
 
-    /** Verdadeiro se os dados podem rodar comandos, e por isso só um operador pode copiá-los. */
+    /** Se só operadores podem mudar o NBT, como nos blocos que executam comandos. */
     default boolean onlyOpCanSetNbt() {
-        return be() instanceof TileEntityCommandBlock || be() instanceof TileEntityMobSpawner;
+        return be() instanceof TileEntityCommandBlock || be() instanceof TileEntitySign
+            || be() instanceof TileEntityMobSpawner;
     }
 
     /** Dados que o modelo do bloco usa além do estado. */

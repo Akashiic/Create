@@ -11,6 +11,7 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityBlaze;
@@ -511,5 +512,12 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         } catch (ReflectiveOperationException e) {
             throw new IllegalArgumentException("Não deu para descobrir a classe da entidade", e);
         }
+    }
+
+    /** O que um ovo de criatura cria, ou {@code null}. */
+    public static EntityType<?> ofEgg(ItemStack egg) {
+        String name = EntityList.getStringFromID(egg.getItemDamage());
+        return name == null ? null
+            : byString(name).orElse(null);
     }
 }

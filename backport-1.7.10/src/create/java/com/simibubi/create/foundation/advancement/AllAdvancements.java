@@ -32,6 +32,7 @@ import com.akashic.modern.world.item.armortrim.TrimMaterials;
 import com.akashic.modern.world.item.armortrim.TrimPattern;
 import com.akashic.modern.world.item.armortrim.TrimPatterns;
 import com.akashic.modern.world.level.block.Blocks;
+import com.akashic.modern.core.RegistryAccess;
 
 public class AllAdvancements {
 
@@ -660,8 +661,8 @@ public class AllAdvancements {
 	END = null;
 
 	private static ItemStack createArmorTrimmedCardboardChestplate() {
-		HolderLookup.RegistryLookup<TrimMaterial> materialLookup = registries.lookupOrThrow(Registries.TRIM_MATERIAL);
-		HolderLookup.RegistryLookup<TrimPattern> patternLookup = registries.lookupOrThrow(Registries.TRIM_PATTERN);
+		HolderLookup.RegistryLookup<TrimMaterial> materialLookup = RegistryAccess.GLOBAL.lookupOrThrow(Registries.TRIM_MATERIAL);
+		HolderLookup.RegistryLookup<TrimPattern> patternLookup = RegistryAccess.GLOBAL.lookupOrThrow(Registries.TRIM_PATTERN);
 
 		ArmorTrim trim = new ArmorTrim(
 			materialLookup.getOrThrow(TrimMaterials.DIAMOND),

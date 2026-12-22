@@ -40,7 +40,7 @@ import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.world.Containers;
 import com.akashic.modern.world.InteractionResultHolder;
-import com.akashic.modern.world.WorldlyContainer;
+import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.crafting.CampfireCookingRecipe;
@@ -563,7 +563,7 @@ public class AllArmInteractionPointTypes {
 			return null;
 		}
 
-		protected WorldlyContainer getContainer() {
+		protected ISidedInventory getContainer() {
 			ComposterBlock composterBlock = (ComposterBlock) Blocks.COMPOSTER;
 			return composterBlock.getContainer(cachedState, level, pos);
 		}

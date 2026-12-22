@@ -7,9 +7,14 @@ import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
 import com.akashic.modern.client.assets.ModernSounds;
+import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforge.internal.CommonModLoader;
+import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
+import com.akashic.modern.neoforged.fml.ModScanner;
 import com.akashic.modern.network.LayerNetwork;
 import com.akashic.modern.server.ServerData;
+import com.akashic.modern.world.inventory.MenuNetwork;
 import com.akashic.modern.world.item.LegacyBuckets;
 import com.akashic.modern.world.level.block.ModernBlock;
 
@@ -18,8 +23,14 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLConstructionEvent;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
+import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.event.FMLServerStoppedEvent;
+import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 import cpw.mods.fml.relauncher.Side;
 
 /**
@@ -57,12 +68,18 @@ public class ModernMod {
     private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException {
         boolean client = event.getSide() == Side.CLIENT;
         if (client) ModernClient.preInit();
+        MenuNetwork.init();
         LegacyBuckets.install();
         LayerNetwork.init();
 
         ((Runnable) Class.forName(CONTENT)
             .getDeclaredConstructor()
             .newInstance()).run();
+        String version = event.getModMetadata().version;
+        CommonModLoader.begin(
+            new ModScanner().declare("ponder", "Ponder", version)
+                .declare("create", "Create", version),
+            event.getAsmData());
         int blocks = 0;
         for (AbstractRegistrate<?> registrate : AbstractRegistrate.instances()) {
             registrate.registerAll();
@@ -75,11 +92,45 @@ public class ModernMod {
         LOGGER.info("{} blocos registrados", blocks);
 
         ServerData.begin();
-        if (client) ModernClient.registerItemRenderers();
+        if (client) {
+            ModernClient.registerItemRenderers();
+            GuiHooks.init();
+        }
+    }
+
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        CommonModLoader.load();
     }
 
     @Mod.EventHandler
     public void complete(FMLLoadCompleteEvent event) {
         ServerData.load();
+        CommonModLoader.complete();
+    }
+
+    @Mod.EventHandler
+    public void aboutToStart(FMLServerAboutToStartEvent event) {
+        ServerLifecycleHooks.handleServerAboutToStart(event.getServer());
+    }
+
+    @Mod.EventHandler
+    public void starting(FMLServerStartingEvent event) {
+        ServerLifecycleHooks.handleServerStarting(event.getServer());
+    }
+
+    @Mod.EventHandler
+    public void started(FMLServerStartedEvent event) {
+        ServerLifecycleHooks.handleServerStarted(ServerLifecycleHooks.getCurrentServer());
+    }
+
+    @Mod.EventHandler
+    public void stopping(FMLServerStoppingEvent event) {
+        ServerLifecycleHooks.handleServerStopping(ServerLifecycleHooks.getCurrentServer());
+    }
+
+    @Mod.EventHandler
+    public void stopped(FMLServerStoppedEvent event) {
+        ServerLifecycleHooks.handleServerStopped(ServerLifecycleHooks.getCurrentServer());
     }
 }

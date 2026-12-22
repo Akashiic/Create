@@ -207,6 +207,11 @@ public abstract class AbstractContainerScreen<T extends Container> extends GuiCo
         widgets.remove(widget);
     }
 
+    /** Para quem põe componentes de fora da tela. */
+    public final ScreenWidgets widgets() {
+        return widgets;
+    }
+
     protected void clearWidgets() {
         widgets.clear();
     }

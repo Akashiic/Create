@@ -161,8 +161,8 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
 
 		hoveredItem = null;
 		Window w = minecraft.getWindow();
-		double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+		double mouseX = minecraft.mouseHandler().xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
+		double mouseY = minecraft.mouseHandler().ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
 		for (GuiEventListener child : children()) {
 			if (child == backTrack)
 				continue;

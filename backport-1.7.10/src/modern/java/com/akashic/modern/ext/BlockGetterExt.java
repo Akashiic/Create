@@ -3,16 +3,16 @@ package com.akashic.modern.ext;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.neoforge.client.model.data.ModelData;
+import com.akashic.modern.neoforge.common.world.AuxiliaryLightManager;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.WaterBridge;
-import net.minecraft.world.World;
-import com.akashic.modern.neoforge.client.model.data.ModelData;
-import com.akashic.modern.neoforge.common.world.AuxiliaryLightManager;
 
 /** Métodos do jogo moderno acrescentados a {@link IBlockAccess}. */
 public interface BlockGetterExt {
@@ -57,9 +57,9 @@ public interface BlockGetterExt {
         return this instanceof World world ? world.getHeight() : 256;
     }
 
-    /** Luz de blocos cuja intensidade depende da entidade deles, ou {@code null} se este mundo não a guarda. */
+    /** Luz que as entidades de bloco anotam; {@code null} fora do que está carregado. */
     default AuxiliaryLightManager getAuxLightManager(BlockPos pos) {
-        return this instanceof World world ? AuxiliaryLightManager.of(world, pos) : null;
+        return AuxiliaryLightManager.of((IBlockAccess) this, pos);
     }
 
     default ModelData getModelData(BlockPos pos) {

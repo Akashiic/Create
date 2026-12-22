@@ -11,7 +11,6 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.Container;
 import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.world.inventory.Slot;
 import net.minecraft.item.ItemStack;
@@ -29,7 +28,7 @@ public class StockKeeperCategoryMenu extends MenuBase<StockTickerBlockEntity> {
 		super(type, id, inv, extraData);
 	}
 
-	public static IInventory create(int pContainerId, InventoryPlayer pPlayerInventory,
+	public static net.minecraft.inventory.Container create(int pContainerId, InventoryPlayer pPlayerInventory,
 		StockTickerBlockEntity stockTickerBlockEntity) {
 		return new StockKeeperCategoryMenu(AllMenuTypes.STOCK_KEEPER_CATEGORY.get(), pContainerId, pPlayerInventory,
 			stockTickerBlockEntity);

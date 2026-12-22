@@ -219,7 +219,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 				craftingActive = !craftingActive;
 				init();
 				if (craftingActive) {
-					outputConfig.count = availableCraftingRecipe.getResultItem(minecraft.theWorld.registryAccess())
+					outputConfig.count = availableCraftingRecipe.getResultItem()
 						.getCount();
 				}
 			});

@@ -153,11 +153,10 @@ public class AllFanProcessingTypes {
 			}
 
 			if (smeltingRecipe.isPresent()) {
-				RegistryAccess registryAccess = level.registryAccess();
 				if (smokingRecipe.isEmpty() || !ItemStacks.isSameItem(smokingRecipe.get().value()
-						.getResultItem(registryAccess),
+						.getResultItem(),
 					smeltingRecipe.get().value()
-						.getResultItem(registryAccess))) {
+						.getResultItem())) {
 					return RecipeApplier.applyRecipeOn(level, stack, smeltingRecipe.get().value(), false);
 				}
 			}

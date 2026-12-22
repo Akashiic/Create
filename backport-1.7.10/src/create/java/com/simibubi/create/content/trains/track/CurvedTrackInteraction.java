@@ -42,7 +42,7 @@ public class CurvedTrackInteraction {
 		if (!player.getAbilities().allowEdit)
 			return;
 
-		if (mc.gameSettings.keyAttack.isDown() && result != null) {
+		if (mc.gameSettings.keyBindAttack.isDown() && result != null) {
 			breakPos = result.blockEntity()
 				.getBlockPos();
 			BlockState blockState = level.getBlockState(breakPos);

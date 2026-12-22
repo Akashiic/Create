@@ -26,6 +26,10 @@ troca \baccessor\.create\$getDispenseConfig\(\) => accessor
 troca \bvanilla\.getClass\(\) == DefaultDispenseItemBehavior\.class => DefaultDispenseItemBehavior.isPlain(vanilla)
 troca \bMountedDispenseBehavior\.REGISTRY\.get\(stack\.getItem\(\)\) => MountedDispenseBehavior.REGISTRY.get(PotionItems.kind(stack))
 
+com.simibubi.create.foundation.mixin.accessor.PotionBrewingAccessor = com.akashic.modern.world.item.alchemy.PotionBrewing
+troca \(\(PotionBrewing\) potionBrewing\)\.create\$isContainer\( => potionBrewing.isContainer(
+troca \(\(PotionBrewing\) potionBrewing\)\.create\$get(Potion|Container)Mixes\(\) => potionBrewing.get\1Mixes()
+
 # A poção de beber e a de arremessar são o mesmo item no 1.7.10, separadas pelo dano.
 troca \bbottleTypeFromItem\(stack\.getItem\(\)\) => bottleTypeFromItem(PotionItems.kind(stack))
 troca \bSUPPORTED_CONTAINERS\.contains\(output\.getItem\(\)\) => SUPPORTED_CONTAINERS.contains(PotionItems.kind(output))

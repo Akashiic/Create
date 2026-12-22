@@ -255,7 +255,7 @@ public class ToolboxInventory extends ItemStackHandler {
 	public final boolean equals(Object o) {
 		if (!(o instanceof ToolboxInventory that)) return false;
 
-		return settling == that.settling && limitedMode == that.limitedMode && ItemStack.listMatches(filters, that.filters)
+		return settling == that.settling && limitedMode == that.limitedMode && ItemStacks.listMatches(filters, that.filters)
 			&& Objects.equals(blockEntity, that.blockEntity);
 	}
 

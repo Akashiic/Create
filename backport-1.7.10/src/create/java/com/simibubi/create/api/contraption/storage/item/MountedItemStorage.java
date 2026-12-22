@@ -1,7 +1,6 @@
 package com.simibubi.create.api.contraption.storage.item;
 
 import java.util.Objects;
-import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -77,8 +76,8 @@ public abstract class MountedItemStorage implements IItemHandlerModifiable {
 			this.playClosingSound(level, newPos);
 		};
 
-		OptionalInt id = player.openMenu(this.createMenuProvider(menuName, handler, stillValid, onClose));
-		if (id.isPresent()) {
+		boolean opened = player.openMenu(this.createMenuProvider(menuName, handler, stillValid, onClose));
+		if (opened) {
 			Vec3 globalPos = contraption.entity.toGlobalVector(localPosVec, 0);
 			this.playOpeningSound(level, globalPos);
 			return true;

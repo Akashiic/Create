@@ -18,12 +18,12 @@ public class ControlsUtil {
 		if (standardControls == null) {
 			GameSettings gameSettings = Minecraft.getMinecraft().gameSettings;
 			standardControls = new ArrayList<>(6);
-			standardControls.add(gameSettings.keyUp);
-			standardControls.add(gameSettings.keyDown);
-			standardControls.add(gameSettings.keyLeft);
-			standardControls.add(gameSettings.keyRight);
-			standardControls.add(gameSettings.keyJump);
-			standardControls.add(gameSettings.keyShift);
+			standardControls.add(gameSettings.keyBindForward);
+			standardControls.add(gameSettings.keyBindBack);
+			standardControls.add(gameSettings.keyBindLeft);
+			standardControls.add(gameSettings.keyBindRight);
+			standardControls.add(gameSettings.keyBindJump);
+			standardControls.add(gameSettings.keyBindSneak);
 		}
 		return standardControls;
 	}

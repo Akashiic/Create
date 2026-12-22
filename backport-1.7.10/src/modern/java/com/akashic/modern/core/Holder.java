@@ -112,4 +112,9 @@ public interface Holder<T> {
             return "Holder[" + getRegisteredName() + "]";
         }
     }
+
+    /** @return a chave, ou {@code null} se o objeto não foi registrado */
+    default ResourceKey<T> getKey() {
+        return unwrapKey().orElse(null);
+    }
 }

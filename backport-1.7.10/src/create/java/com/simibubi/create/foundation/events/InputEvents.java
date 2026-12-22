@@ -84,18 +84,18 @@ public class InputEvents {
 
 		KeyBinding key = event.getKeyMapping();
 
-		if (key == mc.gameSettings.keyUse || key == mc.gameSettings.keyAttack) {
-			if (CreateClient.GLUE_HANDLER.onMouseInput(key == mc.gameSettings.keyAttack))
+		if (key == mc.gameSettings.keyBindUseItem || key == mc.gameSettings.keyBindAttack) {
+			if (CreateClient.GLUE_HANDLER.onMouseInput(key == mc.gameSettings.keyBindAttack))
 				event.setCanceled(true);
 		}
 
-		if (key == mc.gameSettings.keyUse
+		if (key == mc.gameSettings.keyBindUseItem
 			&& (FactoryPanelConnectionHandler.onRightClick() || ChainConveyorConnectionHandler.onRightClick())) {
 			event.setCanceled(true);
 			return;
 		}
 
-		if (key == mc.gameSettings.keyPickItem) {
+		if (key == mc.gameSettings.keyBindPickBlock) {
 			if (ToolboxHandlerClient.onPickItem())
 				event.setCanceled(true);
 			return;

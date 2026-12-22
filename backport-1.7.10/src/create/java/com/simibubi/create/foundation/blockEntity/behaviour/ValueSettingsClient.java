@@ -85,7 +85,7 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 			cancelInteraction();
 			return;
 		}
-		if (!mc.gameSettings.keyUse.isDown()) {
+		if (!mc.gameSettings.keyBindUseItem.isDown()) {
 			CatnipServices.NETWORK.sendToServer(new ValueSettingsPacket(interactHeldPos, 0, 0, interactHeldHand, blockHitResult,
 					interactHeldFace, false, valueSettingBehaviour.netId()));
 			valueSettingBehaviour.onShortInteract(player, interactHeldHand, interactHeldFace, blockHitResult);
@@ -118,7 +118,7 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || !ValueSettingsInputHandler.canInteract(mc.thePlayer))
+		if (mc.gameSettings.hideGUI || !ValueSettingsInputHandler.canInteract(mc.thePlayer))
 			return;
 		if (hoverTicks == 0 || lastHoverTip == null)
 			return;

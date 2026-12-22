@@ -23,6 +23,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.core.RegistryAccess;
 
 public class ClipboardBlockEntity extends SmartBlockEntity {
 	private UUID lastEdit;
@@ -71,7 +72,7 @@ public class ClipboardBlockEntity extends SmartBlockEntity {
 		super.write(tag, clientPacket);
 
 		if (clientPacket) {
-			DataComponentMap.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), components())
+			DataComponentMap.CODEC.encodeStart(RegistryAccess.GLOBAL.createSerializationContext(NbtOps.INSTANCE), components())
 				.result()
 				.ifPresent(encoded -> tag.put("components", encoded));
 
@@ -86,7 +87,7 @@ public class ClipboardBlockEntity extends SmartBlockEntity {
 
 		if (clientPacket) {
 			if (tag.contains("components"))
-				DataComponentMap.CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), tag.getCompound("components"))
+				DataComponentMap.CODEC.decode(RegistryAccess.GLOBAL.createSerializationContext(NbtOps.INSTANCE), tag.getCompound("components"))
 					.result()
 					.map(Pair::getFirst)
 					.ifPresent(this::setComponents);

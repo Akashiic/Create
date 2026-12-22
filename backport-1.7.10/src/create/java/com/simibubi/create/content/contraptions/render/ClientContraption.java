@@ -26,6 +26,7 @@ import com.akashic.modern.world.level.block.EntityBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class ClientContraption {
 
@@ -137,7 +138,7 @@ public class ClientContraption {
 			nbt.putInt("y", pos.getY());
 			nbt.putInt("z", pos.getZ());
 
-			TileEntity be = TileEntity.loadStatic(pos, state, nbt);
+			TileEntity be = ModernBlockEntity.loadStatic(pos, state, nbt);
 			postprocessReadBlockEntity(level, be, state);
 			return be;
 		}

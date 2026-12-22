@@ -6,7 +6,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 import org.joml.Matrix4f;
 import com.akashic.modern.blaze3d.platform.GLFW;
 
@@ -235,8 +235,8 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 
 	public void centerScalingOnMouse() {
 		Window w = minecraft.getWindow();
-		double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+		double mouseX = minecraft.mouseHandler().xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
+		double mouseY = minecraft.mouseHandler().ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
 		centerScalingOn((int) mouseX, (int) mouseY);
 	}
 

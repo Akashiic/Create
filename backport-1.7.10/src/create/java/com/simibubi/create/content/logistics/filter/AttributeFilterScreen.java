@@ -127,7 +127,6 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 	}
 
 	private void referenceItemChanged(ItemStack stack) {
-		HolderLookup.Provider registries = Minecraft.getMinecraft().theWorld.registryAccess();
 		lastItemScanned = stack;
 
 		if (stack.isEmpty()) {
@@ -227,7 +226,7 @@ public class AttributeFilterScreen extends AbstractFilterScreen<AttributeFilterM
 		add.active = false;
 		addInverted.active = false;
 		ItemAttribute itemAttribute = attributesOfItem.get(index);
-		NBTTagCompound tag = ItemAttribute.saveStatic(itemAttribute, Minecraft.getMinecraft().theWorld.registryAccess());
+		NBTTagCompound tag = ItemAttribute.saveStatic(itemAttribute);
 		CatnipServices.NETWORK.sendToServer(new FilterScreenPacket(inverted ? Option.ADD_INVERTED_TAG : Option.ADD_TAG, tag));
 		menu.appendSelectedAttribute(itemAttribute, inverted);
 		if (menu.selectedAttributes.size() == 1)

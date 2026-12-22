@@ -3,11 +3,10 @@ package com.simibubi.create.api.contraption.dispenser;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
-import com.simibubi.create.foundation.mixin.accessor.ProjectileDispenseBehaviorAccessor;
+import net.minecraft.dispenser.BehaviorProjectileDispense;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import com.akashic.modern.core.dispenser.ProjectileDispenseBehavior;
 import com.akashic.modern.world.entity.projectile.Projectile;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -15,7 +14,7 @@ import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.phys.Vec3;
 
 /**
- * A parallel to {@link ProjectileDispenseBehavior}, providing a base implementation for projectile-shooting behaviors.
+ * A parallel to {@link BehaviorProjectileDispense}, providing a base implementation for projectile-shooting behaviors.
  */
 public abstract class MountedProjectileDispenseBehavior extends DefaultMountedDispenseBehavior {
 	@Override
@@ -53,22 +52,22 @@ public abstract class MountedProjectileDispenseBehavior extends DefaultMountedDi
 	/**
 	 * Create a mounted behavior wrapper from a vanilla projectile dispense behavior.
 	 */
-	public static MountedDispenseBehavior of(ProjectileDispenseBehavior vanillaBehaviour) {
-		ProjectileDispenseBehaviorAccessor accessor = (ProjectileDispenseBehaviorAccessor) vanillaBehaviour;
+	public static MountedDispenseBehavior of(BehaviorProjectileDispense vanillaBehaviour) {
+		BehaviorProjectileDispense accessor = (BehaviorProjectileDispense) vanillaBehaviour;
 		return new MountedProjectileDispenseBehavior() {
 			@Override
 			protected Projectile getProjectile(World level, double x, double y, double z, ItemStack stack, Direction facing) {
-				return accessor.create$getProjectileItem().asProjectile(level, new Vec3(x, y, z), stack, facing);
+				return (Projectile) accessor.asProjectile(level, new Vec3(x, y, z));
 			}
 
 			@Override
 			protected float getUncertainty() {
-				return accessor.create$getDispenseConfig().uncertainty();
+				return accessor.uncertainty();
 			}
 
 			@Override
 			protected float getPower() {
-				return accessor.create$getDispenseConfig().power();
+				return accessor.power();
 			}
 		};
 	}

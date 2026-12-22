@@ -12,6 +12,7 @@ import com.akashic.modern.util.ExtraCodecs;
 import com.akashic.modern.util.Unit;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.JukeboxPlayable;
+import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.armortrim.ArmorTrim;
 import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.component.DyedItemColor;
@@ -75,12 +76,16 @@ public final class DataComponents {
     public static final DataComponentType<FoodProperties> FOOD = register("food", null, null);
     public static final DataComponentType<Unit> FIRE_RESISTANT = register(
         "fire_resistant",
-        MapCodec.unit(Unit.INSTANCE).codec(),
+        Unit.CODEC,
         StreamCodec.unit(Unit.INSTANCE));
     public static final DataComponentType<DyedItemColor> DYED_COLOR = register(
         "dyed_color",
         DyedItemColor.CODEC,
         DyedItemColor.STREAM_CODEC);
+    public static final DataComponentType<PotionContents> POTION_CONTENTS = register(
+        "potion_contents",
+        PotionContents.CODEC,
+        PotionContents.STREAM_CODEC);
     public static final DataComponentType<SuspiciousStewEffects> SUSPICIOUS_STEW_EFFECTS = register(
         "suspicious_stew_effects",
         SuspiciousStewEffects.CODEC,

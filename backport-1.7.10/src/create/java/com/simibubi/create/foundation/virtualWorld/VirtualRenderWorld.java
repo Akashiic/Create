@@ -47,7 +47,7 @@ import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.saveddata.maps.MapId;
-import com.akashic.modern.world.level.saveddata.maps.MapItemSavedData;
+import net.minecraft.world.storage.MapData;
 import com.akashic.modern.world.level.storage.WritableLevelData;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.scores.Scoreboard;
@@ -435,12 +435,12 @@ public class VirtualRenderWorld extends World implements VisualizationLevel {
 
 	@Override
 	@Nullable
-	public MapItemSavedData getMapData(MapId mapId) {
+	public MapData getMapData(MapId mapId) {
 		return null;
 	}
 
 	@Override
-	public void setMapData(MapId mapId, MapItemSavedData mapItemSavedData) {
+	public void setMapData(MapId mapId, MapData mapItemSavedData) {
 	}
 
 	@Override
