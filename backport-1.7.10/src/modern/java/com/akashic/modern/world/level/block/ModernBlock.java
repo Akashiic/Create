@@ -58,6 +58,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition;
 import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.material.FluidState;
+import com.akashic.modern.world.level.material.WaterBridge;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
@@ -139,6 +140,8 @@ public class ModernBlock extends Block {
         // O jogo conta por bloco quantos sorteiam tique; os estados que não sorteiam são pulados em updateTick.
         updateRandomTicks();
         lightOpacity = defaultState.getLightBlock() >= 15 ? 255 : defaultState.getLightBlock();
+        WaterBridge.get()
+            .declare(this, stateDefinition.isWaterloggable());
     }
 
     /** Chave moderna do nome, sem o "tile." que o 1.7.10 poria na frente. */
@@ -279,7 +282,7 @@ public class ModernBlock extends Block {
     /** Remove o bloco que um jogador quebrou. {@code false} cancela a quebra. */
     public boolean onDestroyedByPlayer(BlockState state, World level, BlockPos pos, EntityPlayer player,
         boolean willHarvest, FluidState fluid) {
-        return level.setBlock(pos, BlockState.of(Blocks.air), LevelExt.UPDATE_ALL);
+        return level.setBlock(pos, fluid.createLegacyBlock(), LevelExt.UPDATE_ALL);
     }
 
     /** Dá ao mundo o que um jogador colheu. O bloco já saiu; {@code be} é a entidade que ele tinha. */
@@ -927,6 +930,13 @@ public class ModernBlock extends Block {
     @Override
     public int getRenderType() {
         return modelRenderId;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public final int getRenderBlockPass() {
+        // Sem isto o jogo pula a passada translúcida de um pedaço do mundo em que só os blocos do port têm o que desenhar nela.
+        return opaque ? 0 : 1;
     }
 
     @Override

@@ -41,3 +41,5 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Receitas da fogueira | Lista própria | As do Create, mais tudo o que o defumador assa, em 30 segundos | O 1.7.10 não tem fogueira; no jogo moderno as duas listas são iguais |
 | Origem do sino | Vilas e troca por 36 esmeraldas | Só a troca, com quatro em cada dez ferreiros | As vilas do 1.7.10 não têm sino |
 | Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |
+| Água dentro de blocos | É do jogo | Quem guarda é a NeoStates. Sem ela o port abre, mas nenhum bloco fica alagado | O 1.7.10 não tem isso |
+| Água que sai de um bloco alagado | A forma dos dois blocos vizinhos é somada para saber se tapa a passagem | Tapa só se um dos dois fecha a face sozinho | É como a NeoStates pergunta; só muda quando dois blocos parciais se completam |

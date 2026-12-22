@@ -30,6 +30,7 @@ import com.akashic.modern.world.item.ModernBucketItem;
 import com.akashic.modern.world.level.block.DispenserBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
+import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.tterrag.registrate.AbstractRegistrate;
@@ -74,6 +75,7 @@ public final class ProvaFluidos {
     private final WorldServer world = MinecraftServer.getServer().worldServers[0];
     // Longe do começo do mundo, onde a EventCheck põe e tira blocos.
     private final BlockPos center = new BlockPos(world.getSpawnPoint().posX + 64, Y, world.getSpawnPoint().posZ);
+    private final ProvaAgua agua = new ProvaAgua();
     private int ticks;
 
     static void registrar() {
@@ -89,6 +91,7 @@ public final class ProvaFluidos {
         if (ticks == 1) {
             ProvaVizinhos.rodar();
             ProvaAusentes.rodar();
+            agua.comecar();
             recarregado();
             baldeNoItem();
             montar();
@@ -101,10 +104,16 @@ public final class ProvaFluidos {
             escoamento();
             parado();
             Prova.resumo("fluidos");
+            agua.terminar();
         }
     }
 
-    private static ModernBucketItem balde() {
+    static BlockState fonte() {
+        return FluidState.source(MEL.get())
+            .createLegacyBlock();
+    }
+
+    static ModernBucketItem balde() {
         return (ModernBucketItem) MEL.get()
             .getBucket();
     }
