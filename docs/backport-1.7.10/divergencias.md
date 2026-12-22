@@ -31,3 +31,12 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Sons do jogo moderno | Vêm com o jogo | O Et Futurum os baixa da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, toca o som mais parecido do 1.7.10 | O 1.7.10 não os tem e não podem ir no nosso jar |
 | Variação de um som sorteado | Todos os jogadores por perto ouvem a mesma | Cada cliente sorteia a sua | O motor de som do 1.7.10 sorteia sozinho |
 | Amontoado de entidades vivas do port | Limite pela regra `maxEntityCramming` | Sempre 24, o valor normal da regra | O 1.7.10 não tem a regra |
+| Fundo das telas | O mundo aparece borrado atrás | Só escurecido | O 1.7.10 não tem o desfoque |
+| Botões e barras das telas do jogo | Aparência do jogo moderno | Aparência do 1.7.10, inclusive nas telas do Create que usam os botões do jogo | Mesma aparência do resto do jogo; as texturas modernas são da Mojang |
+| Botão do Create no menu e na pausa | Ao lado de uma linha de botões que o jogador escolhe na configuração | Igual, com as linhas que existem nos menus do 1.7.10 | Os menus têm botões diferentes |
+| Cores de texto no chat | Qualquer cor | As 16 cores do 1.7.10, a mais próxima. Nas telas, dicas e no HUD vale qualquer cor | O chat do 1.7.10 guarda a cor como um código |
+| Clicar em um texto para copiar | Copia | No chat, põe o texto na linha de digitar. Nas telas copia | O chat do 1.7.10 não tem essa ação |
+| Teclas combinadas com Shift, Ctrl ou Alt | Podem ser escolhidas nos controles | Uma tecla só | Os controles do 1.7.10 não têm combinações |
+| Textos em árabe e hebraico nas telas | Reordenados da direita para a esquerda | Na ordem em que foram escritos | O 1.7.10 só reordena no desenho próprio dele |
+| Narrador e mão principal esquerda | Existem | Não existem; a mão é sempre a direita | O 1.7.10 não tem |
+| Dicas de tecla do NEI | Não existem | Não aparecem nos espaços das telas do Create; o resto do NEI funciona | A dica é desenhada por nós, com o texto que o NEI entrega |
