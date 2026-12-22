@@ -479,6 +479,8 @@ def port(source, path=''):
         cut = [m for m in re.finditer(r'^import .*\n', source, re.M)][-1].end()
         source = drop_unused(source[:cut], source[cut:]) + source[cut:]
 
+    own_names = {m[2]: CLASSES.get(m[1]) or shim(m[1])[0] or m[1] for m in re.finditer(r'^import ([\w.]+\.(\w+));', source, re.M)}
+
     def on_import(m):
         static, fqn = m.group(1) or '', m.group(2)
         if fqn in DROPPED or fqn.startswith(('com.tterrag.registrate.providers', 'com.simibubi.create.foundation.data.ModelGen',
@@ -490,6 +492,10 @@ def port(source, path=''):
         if base in CLASSES:
             new = CLASSES[base]
             old_name, new_name = base.rsplit('.', 1)[1], new.rsplit('.', 1)[1]
+            if old_name != new_name and own_names.get(new_name, new) != new and not static:
+                # MobEffect é Potion no 1.7.10, e o jogo moderno tem outra Potion. O nome inteiro separa as duas.
+                renames[old_name] = new
+                return ''
             if old_name != new_name:
                 renames[old_name] = new_name
             return f'import {static}{new}{"." + member if member else ""};\n'

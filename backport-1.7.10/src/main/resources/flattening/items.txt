@@ -47,6 +47,7 @@ charcoal minecraft:coal@1
 coal minecraft:coal@0
 potion minecraft:potion
 splash_potion minecraft:potion@16384/16384/32767
+lingering_potion etfuturum:lingering_potion@16384/0/2147483647
 milk_bucket minecraft:milk_bucket
 firework_rocket minecraft:fireworks
 firework_star minecraft:firework_charge
