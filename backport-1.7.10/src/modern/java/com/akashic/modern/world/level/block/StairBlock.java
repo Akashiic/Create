@@ -21,7 +21,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Escada, com os cantos formados pelas vizinhas. */
-public class StairBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public class StairBlock extends ModernBlock implements com.akashic.modern.world.level.block.kind.StairBlock, SimpleWaterloggedBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;

@@ -17,7 +17,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 import net.minecraft.world.IBlockAccess;
 
 /** Laje: metade de baixo, de cima ou bloco inteiro. */
-public class SlabBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public class SlabBlock extends ModernBlock implements com.akashic.modern.world.level.block.kind.SlabBlock, SimpleWaterloggedBlock {
 
     public static final EnumProperty<SlabType> TYPE = BlockStateProperties.SLAB_TYPE;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;

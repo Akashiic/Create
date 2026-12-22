@@ -58,7 +58,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public String[] getASMTransformerClass() {
-        return null;
+        return new String[] { "com.akashic.modern.core.BlockKinds" };
     }
 
     @Override

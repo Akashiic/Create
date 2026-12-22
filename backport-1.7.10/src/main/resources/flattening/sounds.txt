@@ -48,6 +48,8 @@ item.chorus_fruit.teleport mob.endermen.portal
 entity.fox.teleport mob.endermen.portal
 block.anvil.land random.anvil_land
 block.note_block.hat note.hat
+block.note_block.harp note.harp
+block.note_block.snare note.snare
 block.note_block.bass note.bassattack
 block.note_block.basedrum note.bd
 block.note_block.bell note.harp
