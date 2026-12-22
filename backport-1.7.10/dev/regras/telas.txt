@@ -69,7 +69,7 @@ troca "gui\.advancements" => "gui.achievements"
 troca \.thePlayer\.connection\.sendCommand\(command\.substring\(1\)\) => .thePlayer.sendChatMessage(command)
 troca \bResourceLocation\.isAllowedInResourceLocation\( => StringUtil.isAllowedInResourceLocation(
 importa StringUtil = com.akashic.modern.util.StringUtil
-troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) => Locale.forLanguageTag(Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode().replace('_', '-'))
+troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) => Locale.forLanguageTag(Minecraft.getMinecraft().gameSettings.language.replace('_', '-'))
 
 # A DataFixerUpper que o GTNHLib carrega é mais nova e não tem mais este método.
 troca (?<![A-Za-z])Codec\.unit\(([^()]*)\) => MapCodec.unit(\1).codec()
@@ -102,6 +102,8 @@ remove com.google.common.graph.GraphBuilder
 remove com.google.common.graph.MutableGraph
 importa Graph = com.akashic.modern.util.Graph
 dev.engine_room.flywheel.lib.math.MatrixMath = com.akashic.modern.math.MatrixMath
+com.google.common.base.Predicates = com.akashic.modern.util.Predicates
+com.google.common.base.Predicate = java.util.function.Predicate
 net.createmod.ponder.mixin.accessor.TimerAccessor = com.akashic.modern.client.DeltaTracker
 troca \bcatnip\$getDeltaTickResidual\b => getDeltaTickResidual
 troca \bplayerEntity\.walkDist\b => playerEntity.distanceWalkedModified

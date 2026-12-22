@@ -61,7 +61,8 @@ public abstract class AbstractButton extends AbstractWidget {
         boolean select = keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER
             || keyCode == InputConstants.KEY_SPACE;
         if (!active || !visible || !select) return false;
-        playDownSound(Minecraft.getMinecraft());
+        playDownSound(Minecraft.getMinecraft()
+            .getSoundManager());
         onPress();
         return true;
     }
