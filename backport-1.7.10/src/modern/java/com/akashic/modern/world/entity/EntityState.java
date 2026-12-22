@@ -1,6 +1,9 @@
 package com.akashic.modern.world.entity;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -24,6 +27,8 @@ public final class EntityState {
     }
 
     public static RenderCheck renderCheck = Entity::shouldRender;
+    /** O que o cliente faz quando o servidor diz que alguém montou. */
+    public static Consumer<Entity> mounted = rider -> {};
 
     private final Entity entity;
     private final EntityType<?> type;
@@ -35,7 +40,8 @@ public final class EntityState {
     private Pose pose = Pose.STANDING;
     /** Verdadeiro enquanto o jogo confere se a entidade caiu do mundo; veja {@code ModernEntity.kill}. */
     boolean belowWorld;
-    /** Passageiros que ainda não chegaram ao cliente quando a mensagem de criação chegou. */
+    private boolean inLevel;
+    /** No cliente, quem o servidor diz que está montado, na ordem dele. Alguns podem ainda não ter chegado. */
     private int[] expectedPassengers = {};
 
     EntityState(Entity entity, EntityType<?> type) {
@@ -85,8 +91,25 @@ public final class EntityState {
         for (Entity rider : passengers) rider.stopRiding();
     }
 
+    void unloaded() {
+        if (removalReason == null) removalReason = Entity.RemovalReason.UNLOADED_TO_CHUNK;
+    }
+
     void revive() {
         removalReason = null;
+    }
+
+    /** Chamado quando o mundo passa a ter a entidade. No cliente isso se repete quando o chunk dela volta. */
+    public void joinedLevel() {
+        if (inLevel) return;
+        inLevel = true;
+        ((PortEntity) entity).onAddedToLevel();
+    }
+
+    public void leftLevel() {
+        if (!inLevel) return;
+        inLevel = false;
+        ((PortEntity) entity).onRemovedFromLevel();
     }
 
     public List<Entity> passengers() {
@@ -96,19 +119,26 @@ public final class EntityState {
     void addPassenger(Entity rider) {
         if (rider.ridingEntity != entity)
             throw new IllegalStateException("Use x.startRiding(y), não y.addPassenger(x)");
-        List<Entity> all = new java.util.ArrayList<>(passengers);
+        List<Entity> all = new ArrayList<>(passengers);
         // Um jogador vai para a frente, porque é o primeiro quem controla o veículo.
         boolean first = !entity.worldObj.isRemote && rider instanceof EntityPlayer
             && !all.isEmpty()
             && !(all.get(0) instanceof EntityPlayer);
         all.add(first ? 0 : all.size(), rider);
+        if (entity.worldObj.isRemote) all.sort(Comparator.comparingInt(this::expectedIndex));
         setPassengers(all);
+    }
+
+    /** Quem o servidor ainda não citou fica por último. */
+    private int expectedIndex(Entity rider) {
+        for (int i = 0; i < expectedPassengers.length; i++) if (expectedPassengers[i] == rider.getEntityId()) return i;
+        return Integer.MAX_VALUE;
     }
 
     void removePassenger(Entity rider) {
         if (rider.ridingEntity == entity)
             throw new IllegalStateException("Use x.stopRiding(y), não y.removePassenger(x)");
-        List<Entity> all = new java.util.ArrayList<>(passengers);
+        List<Entity> all = new ArrayList<>(passengers);
         all.remove(rider);
         setPassengers(all);
         Riding.setCooldown(rider, 60);
@@ -121,9 +151,7 @@ public final class EntityState {
     }
 
     boolean hasExactlyOnePlayerPassenger() {
-        int players = 0;
-        for (Entity e : entity.getIndirectPassengers()) if (e instanceof EntityPlayer) players++;
-        return players == 1;
+        return Riding.hasExactlyOnePlayer(entity);
     }
 
     boolean shouldBeSaved() {
@@ -183,11 +211,23 @@ public final class EntityState {
         mountExpected();
     }
 
+    /** Deixa montado no cliente exatamente quem o servidor diz, na mesma ordem. */
+    void setExpectedPassengers(int[] ids) {
+        expectedPassengers = ids;
+        for (Entity rider : passengers) if (expectedIndex(rider) == Integer.MAX_VALUE) rider.stopRiding();
+        mountExpected();
+        List<Entity> all = new ArrayList<>(passengers);
+        all.sort(Comparator.comparingInt(this::expectedIndex));
+        setPassengers(all);
+    }
+
     /** Monta quem já chegou ao cliente. Quem chegar depois traz o número do veículo consigo. */
     private void mountExpected() {
         for (int id : expectedPassengers) {
             Entity rider = entity.worldObj.getEntityByID(id);
-            if (rider != null && rider.ridingEntity != entity) rider.startRiding(entity, true);
+            if (rider == null || rider.ridingEntity == entity) continue;
+            rider.startRiding(entity, true);
+            if (rider.ridingEntity == entity) mounted.accept(rider);
         }
     }
 }

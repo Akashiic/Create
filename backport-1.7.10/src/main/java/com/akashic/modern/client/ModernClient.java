@@ -3,7 +3,10 @@ package com.akashic.modern.client;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.client.resources.IResourcePack;
+import net.minecraft.client.settings.GameSettings;
+import net.minecraft.entity.Entity;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
@@ -20,6 +23,7 @@ import com.akashic.modern.client.particle.ParticleEngine;
 import com.akashic.modern.client.sounds.ClientSoundPlayer;
 import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.sounds.SoundPlayer;
+import com.akashic.modern.world.entity.EntityState;
 import com.akashic.modern.world.entity.ModernEntity;
 import com.akashic.modern.world.entity.ModernLivingEntity;
 import com.akashic.modern.world.level.block.ModernBlock;
@@ -49,8 +53,17 @@ public final class ModernClient {
         SoundPlayer.install(new ClientSoundPlayer());
         ParticleSpawner.install(new ClientParticleSpawner());
         MinecraftForge.EVENT_BUS.register(ParticleEngine.INSTANCE);
+        EntityState.mounted = ModernClient::showDismountHint;
         AngelicaBounds.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
+    }
+
+    /** O 1.7.10 mostra a dica quando o veículo já é conhecido; esta vale para quem entra no mundo montado. */
+    private static void showDismountHint(Entity rider) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (rider == mc.thePlayer) mc.ingameGUI.func_110326_a(
+            I18n.format("mount.onboard", GameSettings.getKeyDisplayString(mc.gameSettings.keyBindSneak.getKeyCode())),
+            false);
     }
 
     /** Chame depois de registrar todos os itens. */

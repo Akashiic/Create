@@ -301,6 +301,7 @@ public abstract class ModernEntity extends Entity implements PortEntity {
     }
 
     /** Se é este lado do jogo que decide a posição. */
+    @Override
     public boolean isControlledByLocalInstance() {
         return getControllingPassenger() instanceof EntityPlayer player ? player.isLocalPlayer() : !worldObj.isRemote;
     }
@@ -355,9 +356,15 @@ public abstract class ModernEntity extends Entity implements PortEntity {
         setRemoved(reason);
     }
 
+    @Override
     public final void setRemoved(RemovalReason reason) {
         state.removed(reason);
         super.setDead();
+    }
+
+    @Override
+    public final boolean isRemoved() {
+        return isDead || state.removalReason() != null;
     }
 
     public final RemovalReason getRemovalReason() {
@@ -673,7 +680,9 @@ public abstract class ModernEntity extends Entity implements PortEntity {
     protected abstract void readAdditionalSaveData(NBTTagCompound tag);
 
     /** Manda um pacote só para um jogador que acabou de começar a ver a entidade. */
+    @Override
     public void startSeenByPlayer(EntityPlayerMP player) {}
 
+    @Override
     public void stopSeenByPlayer(EntityPlayerMP player) {}
 }

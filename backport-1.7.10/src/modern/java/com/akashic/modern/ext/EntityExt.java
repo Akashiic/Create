@@ -19,6 +19,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
@@ -55,6 +56,7 @@ import com.akashic.modern.world.entity.Riding;
 import com.akashic.modern.world.level.ChunkPos;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.ClipContext;
+import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
@@ -621,6 +623,20 @@ public interface EntityExt extends IAttachmentHolder {
     default Iterable<Entity> getSelfAndPassengers() {
         return () -> Stream.concat(Stream.of(entity()), stream(getIndirectPassengers()))
             .iterator();
+    }
+
+    /** O que um pistão faz com a entidade. */
+    default PushReaction getPistonPushReaction() {
+        return PushReaction.NORMAL;
+    }
+
+    /** Passageiros lidos do disco que ainda não voltaram ao mundo, ou {@code null}. Guardado no mixin. */
+    default NBTTagList port$savedPassengers() {
+        throw new AssertionError();
+    }
+
+    default void port$setSavedPassengers(NBTTagList saved) {
+        throw new AssertionError();
     }
 
     /** Ticks até poder montar de novo depois de descer. Guardado no mixin. */
