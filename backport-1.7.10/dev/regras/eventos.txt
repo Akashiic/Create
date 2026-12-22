@@ -23,3 +23,6 @@ remove java.util.OptionalInt
 net.minecraft.network.protocol.game.ClientboundGameEventPacket = net.minecraft.network.play.server.S2BPacketChangeGameState
 troca \bS2BPacketChangeGameState\.ARROW_HIT_PLAYER\b => 6
 troca \.connection(\s*)\.send\((?=new S2BPacketChangeGameState\() => .playerNetServerHandler\1.sendPacket(
+
+# As entidades do Create também são inventários aqui, para os canos dos outros mods, mas no original não são.
+troca \bif \(be instanceof ISidedInventory container\) => if (be instanceof ISidedInventory container && !(be instanceof com.akashic.modern.world.level.block.entity.ModernBlockEntity))
