@@ -53,7 +53,7 @@ public class DeployerFakePlayer extends FakePlayer {
 	public boolean onMinecartContraption;
 	private UUID owner;
 
-	public DeployerFakePlayer(WorldServer world, @Nullable UUID owner) {
+	public DeployerFakePlayer(WorldServer world, UUID owner) {
 		super(world, new DeployerGameProfile(fallbackID, "Deployer", owner));
 		this.owner = owner;
 	}

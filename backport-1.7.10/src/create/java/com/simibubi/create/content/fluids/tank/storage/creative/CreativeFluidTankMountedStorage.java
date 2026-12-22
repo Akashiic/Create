@@ -33,7 +33,7 @@ public class CreativeFluidTankMountedStorage extends WrapperMountedFluidStorage<
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		// no need to do anything, supplied stack can't change while mounted
 	}
 

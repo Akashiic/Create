@@ -77,9 +77,9 @@ public class BoxWidget extends ElementWidget {
 
 	public <T extends BoxWidget> T withCustomTheme(
 		@Nullable Couple<Color> colorIdle,
-		@Nullable Couple<Color> colorHover,
-		@Nullable Couple<Color> colorClick,
-		@Nullable Couple<Color> colorDisabled
+		Couple<Color> colorHover,
+		Couple<Color> colorClick,
+		Couple<Color> colorDisabled
 	) {
 		if (colorIdle != null)
 			this.colorIdle = colorIdle;

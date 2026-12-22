@@ -55,12 +55,12 @@ public class CreateDamageSources {
 		return new ModernDamageSource(registry.getHolderOrThrow(key));
 	}
 
-	private static DamageSource source(ResourceKey<DamageType> key, World level, @Nullable Entity entity) {
+	private static DamageSource source(ResourceKey<DamageType> key, World level, Entity entity) {
 		Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
 		return new ModernDamageSource(registry.getHolderOrThrow(key), entity);
 	}
 
-	private static DamageSource source(ResourceKey<DamageType> key, World level, @Nullable Entity causingEntity, @Nullable Entity directEntity) {
+	private static DamageSource source(ResourceKey<DamageType> key, World level, Entity causingEntity, Entity directEntity) {
 		Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
 		return new ModernDamageSource(registry.getHolderOrThrow(key), causingEntity, directEntity);
 	}

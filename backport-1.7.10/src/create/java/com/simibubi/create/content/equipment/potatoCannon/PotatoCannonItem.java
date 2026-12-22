@@ -77,11 +77,11 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 	}
 
 	@Override
-	protected void shootProjectile(EntityLivingBase shooter, Projectile projectile, int index, float velocity, float inaccuracy, float angle, @Nullable EntityLivingBase target) {
+	protected void shootProjectile(EntityLivingBase shooter, Projectile projectile, int index, float velocity, float inaccuracy, float angle, EntityLivingBase target) {
 	}
 
 	@Override
-	protected void shoot(WorldServer level, EntityLivingBase shooter, InteractionHand hand, ItemStack weapon, List<ItemStack> projectileItems, float velocity, float inaccuracy, boolean isCrit, @Nullable EntityLivingBase target) {
+	protected void shoot(WorldServer level, EntityLivingBase shooter, InteractionHand hand, ItemStack weapon, List<ItemStack> projectileItems, float velocity, float inaccuracy, boolean isCrit, EntityLivingBase target) {
 	}
 
 	@Override

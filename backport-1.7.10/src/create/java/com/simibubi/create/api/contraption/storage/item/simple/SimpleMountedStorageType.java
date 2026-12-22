@@ -24,7 +24,7 @@ public abstract class SimpleMountedStorageType<T extends SimpleMountedStorage> e
 
 	@Override
 	@Nullable
-	public SimpleMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public SimpleMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		return Optional.ofNullable(be)
 			.map(b -> getHandler(level, b))
 			.map(this::createStorage)

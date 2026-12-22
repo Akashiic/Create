@@ -45,7 +45,7 @@ public class ChestMountedStorage extends SimpleMountedStorage {
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		// the capability will include both sides of chests, but mounted storage is 1:1
 		if (be instanceof IInventory container && this.getSlots() == container.getContainerSize()) {
 			ItemHelper.copyContents(this, new InvWrapper(container));

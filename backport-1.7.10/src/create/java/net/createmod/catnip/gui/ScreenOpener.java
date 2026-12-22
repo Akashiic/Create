@@ -21,7 +21,7 @@ public class ScreenOpener {
 		open(Minecraft.getMinecraft().currentScreen, screen);
 	}
 
-	public static void open(@Nullable GuiScreen current, @Nullable GuiScreen toOpen) {
+	public static void open(@Nullable GuiScreen current, GuiScreen toOpen) {
 		backSteppedFrom = null;
 		if (current != null) {
 			if (backStack.size() >= 15) // don't go deeper than 15 steps
@@ -34,7 +34,7 @@ public class ScreenOpener {
 		openScreen(toOpen);
 	}
 
-	public static void openPreviousScreen(GuiScreen current, @Nullable NavigatableSimiScreen screenWithContext) {
+	public static void openPreviousScreen(GuiScreen current, NavigatableSimiScreen screenWithContext) {
 		if (backStack.isEmpty())
 			return;
 		backSteppedFrom = current;

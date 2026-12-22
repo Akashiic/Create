@@ -15,7 +15,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 public class TrapdoorCTBehaviour extends ConnectedTextureBehaviour.Base {
 
 	@Override
-	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, @Nullable TextureAtlasSprite sprite) {
+	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
 		return AllSpriteShifts.FRAMED_GLASS;
 	}
 

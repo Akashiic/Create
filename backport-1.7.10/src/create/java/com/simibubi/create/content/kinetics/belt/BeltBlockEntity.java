@@ -150,7 +150,7 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 			info.tick();
 			BeltMovementHandler.transportEntity(this, entity, info);
 		});
-		toRemove.forEach(passengers::remove);
+		toRemove.forEach(passengers::tileEntityInvalid);
 	}
 
 	@Override

@@ -89,7 +89,7 @@ public class ConfigHelper {
 
 	// Add a value to the current UI's changes list
 	public static <T> void setValue(String path, ModConfigSpec.ConfigValue<T> configValue, T value,
-									@Nullable Map<String, String> annotations) {
+									Map<String, String> annotations) {
 		if (value.equals(configValue.get())) {
 			changes.remove(path);
 		} else {

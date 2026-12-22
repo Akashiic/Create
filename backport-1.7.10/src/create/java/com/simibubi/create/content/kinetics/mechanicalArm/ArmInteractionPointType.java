@@ -4,7 +4,6 @@ import java.util.Collections;
 import java.util.List;
 
 import javax.annotation.Nullable;
-import org.jetbrains.annotations.UnmodifiableView;
 
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 
@@ -15,7 +14,6 @@ import com.akashic.modern.world.level.block.state.BlockState;
 
 public abstract class ArmInteractionPointType {
 	private static final List<ArmInteractionPointType> SORTED_TYPES = new ReferenceArrayList<>();
-	@UnmodifiableView
 	public static final List<ArmInteractionPointType> SORTED_TYPES_VIEW = Collections.unmodifiableList(SORTED_TYPES);
 	public static void init() {
 		SORTED_TYPES.clear();

@@ -176,8 +176,8 @@ public class LogisticallyLinkedBehaviour extends BlockEntityBehaviour {
 	}
 
 	public Pair<PackagerBlockEntity, PackagingRequest> processRequest(ItemStack stack, int amount, String address,
-		int linkIndex, MutableBoolean finalLink, int orderId, @Nullable PackageOrderWithCrafts context,
-		@Nullable IdentifiedInventory ignoredHandler) {
+		int linkIndex, MutableBoolean finalLink, int orderId, PackageOrderWithCrafts context,
+		IdentifiedInventory ignoredHandler) {
 
 		if (blockEntity instanceof PackagerLinkBlockEntity plbe)
 			return plbe.processRequest(stack, amount, address, linkIndex, finalLink, orderId, context, ignoredHandler);

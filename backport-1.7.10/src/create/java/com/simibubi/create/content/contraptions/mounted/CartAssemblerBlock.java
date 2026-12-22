@@ -266,7 +266,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 
 	@SuppressWarnings("deprecation")
 	public List<ItemStack> getDropsNoRail(BlockState state, WorldServer world, BlockPos pos,
-		@Nullable TileEntity p_220077_3_, @Nullable Entity p_220077_4_, ItemStack p_220077_5_) {
+		TileEntity p_220077_3_, Entity p_220077_4_, ItemStack p_220077_5_) {
 		return super.getDrops(state,
 			(new LootParams.Builder(world)).withParameter(LootContextParams.ORIGIN, Vec3.atLowerCornerOf(pos))
 				.withParameter(LootContextParams.TOOL, p_220077_5_)

@@ -50,7 +50,7 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 	protected TrackMaterial trackMaterial;
 
 	// runtime
-	private final AtomicReference<@Nullable Runtime> lazyRuntime = new AtomicReference<>(null);
+	private final AtomicReference<Runtime> lazyRuntime = new AtomicReference<>(null);
 
 	public BezierConnection(Couple<BlockPos> positions, Couple<Vec3> starts, Couple<Vec3> axes, Couple<Vec3> normals,
 		boolean primary, boolean girder, TrackMaterial material) {
@@ -688,8 +688,8 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 
 	}
 
-	private final AtomicReference<@Nullable SegmentAngles> bakedSegments = new AtomicReference<>(null);
-	private final AtomicReference<@Nullable GirderAngles> bakedGirders = new AtomicReference<>(null);
+	private final AtomicReference<SegmentAngles> bakedSegments = new AtomicReference<>(null);
+	private final AtomicReference<GirderAngles> bakedGirders = new AtomicReference<>(null);
 
 	public SegmentAngles getBakedSegments() {
 		var out = bakedSegments.get();

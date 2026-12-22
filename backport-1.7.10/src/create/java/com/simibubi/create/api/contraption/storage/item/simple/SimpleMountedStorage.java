@@ -45,7 +45,7 @@ public class SimpleMountedStorage extends WrapperMountedItemStorage<ItemStackHan
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be == null)
 			return;
 

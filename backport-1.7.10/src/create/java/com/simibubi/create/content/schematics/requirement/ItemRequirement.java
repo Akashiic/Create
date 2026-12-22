@@ -69,7 +69,7 @@ public class ItemRequirement {
 			.collect(Collectors.toList()));
 	}
 
-	public static ItemRequirement of(BlockState state, @Nullable TileEntity be) {
+	public static ItemRequirement of(BlockState state, TileEntity be) {
 		Block block = state.getBlock();
 
 		ItemRequirement requirement;

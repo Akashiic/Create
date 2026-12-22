@@ -53,7 +53,7 @@ public interface CatnipStreamCodecBuilders {
 		return ByteBufCodecs::optional;
 	}
 
-	static <B extends ByteBuf, V> StreamCodec<B, @Nullable V> nullable(StreamCodec<B, V> base) {
+	static <B extends ByteBuf, V> StreamCodec<B, V> nullable(StreamCodec<B, V> base) {
 		return new StreamCodec<>() {
 			@Override
 			@SuppressWarnings("NullableProblems")
@@ -62,13 +62,13 @@ public interface CatnipStreamCodecBuilders {
 			}
 
 			@Override
-			public void encode(B buffer, @Nullable V value) {
+			public void encode(B buffer, V value) {
 				FriendlyByteBuf.writeNullable(buffer, value, base);
 			}
 		};
 	}
 
-	static <B extends ByteBuf, V> StreamCodec.CodecOperation<B, V, @Nullable V> nullable() {
+	static <B extends ByteBuf, V> StreamCodec.CodecOperation<B, V, V> nullable() {
 		return CatnipStreamCodecBuilders::nullable;
 	}
 

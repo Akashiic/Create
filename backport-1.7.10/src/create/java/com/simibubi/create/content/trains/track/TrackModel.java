@@ -29,8 +29,8 @@ public class TrackModel extends BakedModelWrapper<BakedModel> {
 	}
 
 	@Override
-	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side,
-											 Random rand, ModelData extraData, @Nullable RenderType renderType) {
+	public List<BakedQuad> getQuads(@Nullable BlockState state, Direction side,
+											 Random rand, ModelData extraData, RenderType renderType) {
 		List<BakedQuad> templateQuads = super.getQuads(state, side, rand, extraData, renderType);
 		if (templateQuads.isEmpty())
 			return templateQuads;
