@@ -22,6 +22,9 @@ public class CreateDev {
                 .bus()
                 .register(new LegacyBlockScene());
         if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
+        if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
+        if (Boolean.getBoolean("createdev.particles") && event.getSide()
+            .isClient()) ParticleScene.registerCreateSprites();
     }
 
     @Mod.EventHandler
@@ -55,6 +58,18 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new CreateScreens());
+        if (Boolean.getBoolean("createdev.particles") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ParticleScene());
+        if (Boolean.getBoolean("createdev.riding") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new RidingScene());
+        if (Boolean.getBoolean("createdev.parrot") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ParrotScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
@@ -63,6 +78,8 @@ public class CreateDev {
 
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
+        if (Boolean.getBoolean("createdev.entities") && event.getSide()
+            .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
