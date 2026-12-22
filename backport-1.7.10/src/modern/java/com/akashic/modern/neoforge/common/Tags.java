@@ -7,6 +7,7 @@ import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.world.entity.EntityType;
 
 /** Tags comuns entre mods, do domínio {@code c}. */
 public final class Tags {
@@ -91,6 +92,19 @@ public final class Tags {
 
         private static TagKey<Item> tag(String name) {
             return TagKey.create(Registries.ITEM, new ResourceLocation("c", name));
+        }
+    }
+
+    public static final class EntityTypes {
+
+        public static final TagKey<EntityType<?>> BOSSES = tag("bosses");
+        public static final TagKey<EntityType<?>> CAPTURING_NOT_SUPPORTED = tag("capturing_not_supported");
+        public static final TagKey<EntityType<?>> TELEPORTING_NOT_SUPPORTED = tag("teleporting_not_supported");
+
+        private EntityTypes() {}
+
+        private static TagKey<EntityType<?>> tag(String name) {
+            return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("c", name));
         }
     }
 

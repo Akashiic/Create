@@ -55,6 +55,11 @@ public interface LivingEntityExt extends EntityExt {
 
     // Efeitos
 
+    /** Se poções arremessadas fazem algo nela. */
+    default boolean isAffectedByPotions() {
+        return true;
+    }
+
     default boolean hasEffect(Holder<Potion> effect) {
         return living().isPotionActive(effect.value().id);
     }
