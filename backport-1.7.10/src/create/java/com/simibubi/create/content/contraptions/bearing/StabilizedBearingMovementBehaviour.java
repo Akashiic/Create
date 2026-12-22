@@ -78,12 +78,7 @@ public class StabilizedBearingMovementBehaviour implements MovementBehaviour {
 			.renderInto(matrices.getViewProjection(), buffer.getBuffer(RenderType.solid()));
 	}
 
-	@Nullable
-	@Override
-	public ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
-									MovementContext movementContext) {
-		return new StabilizedBearingVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 
 	static float getCounterRotationAngle(MovementContext context, Direction facing, float renderPartialTicks) {
 		if (!context.contraption.canBeStabilized(facing, context.localPos))

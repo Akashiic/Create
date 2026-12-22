@@ -76,12 +76,7 @@ public class RollerMovementBehaviour extends BlockBreakingMovementBehaviour {
 		return true;
 	}
 
-	@Nullable
-	@Override
-	public ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
-		MovementContext movementContext) {
-		return new RollerActorVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 
 	@Override
 	public void renderInContraption(MovementContext context, VirtualRenderWorld renderWorld,

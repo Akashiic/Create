@@ -16,6 +16,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'src/create/java'
+# Arquivos escritos à mão no lugar dos originais; o conversor não gera os que existem aqui.
+MANUAL = ROOT / 'src/create/manual'
 MODERN = [ROOT / 'src/modern/java/com/akashic/modern', ROOT / 'src/main/java/com/akashic/modern']
 
 # Classes modernas que existem no 1.7.10 com outro nome ou pacote.
@@ -123,6 +125,10 @@ SKIPPED = re.compile(r"""
       | infrastructure/(?:data|gametest)/
       | content/.*Generator\.java$
       | content/.*Visual\.java$
+      # Desenho instanciado do Flywheel; ver src/create/manual/dev/engine_room.
+      | content/(?:contraptions/actors/(?:ActorInstance|psi/PIInstance)|fluids/Fluid(?:Mesh|Instance)
+            |kinetics/base/RotatingInstance|processing/burner/Scroll(?:Transformed)?Instance|trains/bogey/BogeyVisualizer)
+      | foundation/(?:render/(?:AllInstanceTypes|SpecialModels)|utility/flywheel/)
       | content/decoration/copycat/SpecialCopycatPanelBlockState
     )
   | net/createmod/catnip/(?:levelWrappers|impl)/
@@ -225,7 +231,9 @@ def package_path(source):
 
 
 def closing(text, start):
-    """Posição do parêntese que fecha o que abre em start, sem se enganar com textos e comentários."""
+    """Posição do parêntese ou chave que fecha o que abre em start, sem se enganar com textos e comentários."""
+    opening = text[start]
+    closer = ')' if opening == '(' else '}'
     depth, i = 0, start
     while i < len(text):
         c = text[i]
@@ -237,9 +245,9 @@ def closing(text, start):
             i = text.index('\n', i)
         elif text.startswith('/*', i):
             i = text.index('*/', i) + 1
-        elif c == '(':
+        elif c == opening:
             depth += 1
-        elif c == ')':
+        elif c == closer:
             depth -= 1
             if depth == 0:
                 return i
@@ -267,6 +275,16 @@ def strip_datagen(source):
     return source
 
 
+def strip_visuals(source):
+    """Tira os métodos e classes internas que só servem ao desenho instanciado do Flywheel."""
+    pattern = (r'\n(?:[ \t]*(?:/\*\*(?:(?!\*/)[\s\S])*\*/|@\w+(?:\([^)]*\))?)[ \t]*\n)*[ \t]*(?:public |default |@Nullable )*'
+               r'(?:static class Visual|(?:Actor|Bogey)Visual createVisual\([^)]*\))\s*\{')
+    while m := re.search(pattern, source):
+        source = source[:m.start()] + '\n' + source[closing(source, m.end() - 1) + 1:]
+    source = re.sub(r', \w+BogeyVisual\.\w+::new', '', source)
+    return source.replace('SizeRenderer(BogeyRenderer renderer, BogeyVisualizer visualizer)', 'SizeRenderer(BogeyRenderer renderer)')
+
+
 def split_extended(body, imports):
     """Troca pela classe da camada moderna os usos que não podem ser a do 1.7.10."""
     for name, (new, fqn) in EXTENDED.items():
@@ -281,7 +299,7 @@ def split_extended(body, imports):
 
 def port(source):
     missing, renames, extra = [], {}, set()
-    source = strip_datagen(source)
+    source = strip_visuals(strip_datagen(source))
 
     def on_import(m):
         static, fqn = m.group(1) or '', m.group(2)
@@ -366,12 +384,15 @@ def main():
         folder = package_path(source)
         if folder is None or f.name == 'package-info.java' or SKIPPED.match(f'{folder}/{f.name}'):
             continue
+        target = OUT / folder / f.name
+        if (MANUAL / folder / f.name).exists():
+            target.unlink(missing_ok=True)
+            continue
         text, absent = port(source)
         for a in absent:
             missing[a].append(f.stem)
         if args.check:
             continue
-        target = OUT / folder / f.name
         if target.exists() and not args.force:
             print(f'já existe, mantido: {target.relative_to(ROOT)}')
             continue

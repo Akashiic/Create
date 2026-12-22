@@ -43,7 +43,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "WorldMixin",
                 "WorldServerMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin"));
+            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin", "ext.MinecraftMixin"));
         return mixins;
     }
 

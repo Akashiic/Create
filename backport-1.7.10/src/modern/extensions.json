@@ -12,5 +12,6 @@
   "net.minecraftforge.fluids.Fluid": "com.akashic.modern.ext.FluidExt",
   "net.minecraft.item.Item": "com.akashic.modern.ext.ItemExt",
   "net.minecraft.nbt.NBTBase": "com.akashic.modern.ext.TagExt",
-  "net.minecraft.nbt.NBTTagList": "com.akashic.modern.ext.ListTagExt"
+  "net.minecraft.nbt.NBTTagList": "com.akashic.modern.ext.ListTagExt",
+  "net.minecraft.client.Minecraft": "com.akashic.modern.ext.MinecraftExt"
 }

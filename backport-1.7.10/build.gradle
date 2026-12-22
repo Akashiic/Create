@@ -130,7 +130,7 @@ test { useJUnitPlatform() }
 // O código do Create, do Ponder e do Catnip, que usa a camada de compatibilidade mas não é usado por ela.
 sourceSets {
     create {
-        java.srcDir 'src/create/java'
+        java.srcDirs 'src/create/java', 'src/create/manual'
         compileClasspath += main.compileClasspath + main.output
     }
     dev { compileClasspath += create.output }

@@ -115,10 +115,5 @@ public interface MovementBehaviour {
 	default void renderInContraption(MovementContext context, VirtualRenderWorld renderWorld,
 		ContraptionMatrices matrices, MultiBufferSource buffer) {}
 
-	@SideOnly(Side.CLIENT)
-	@Nullable
-	default ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
-		MovementContext movementContext) {
-		return null;
-	}
+
 }

@@ -94,18 +94,10 @@ public class BogeyStyle {
 		}
 	}
 
-	@SideOnly(Side.CLIENT)
-	@Nullable
-	public BogeyVisual createVisual(BogeySize size, VisualizationContext ctx, float partialTick, boolean inContraption) {
-		SizeRenderer renderer = sizeRenderers.get(size);
-		if (renderer != null) {
-			return renderer.visualizer.createVisual(ctx, partialTick, inContraption);
-		}
-		return null;
-	}
+
 
 	@SideOnly(Side.CLIENT)
-	public record SizeRenderer(BogeyRenderer renderer, BogeyVisualizer visualizer) {
+	public record SizeRenderer(BogeyRenderer renderer) {
 	}
 
 	public static class Builder {

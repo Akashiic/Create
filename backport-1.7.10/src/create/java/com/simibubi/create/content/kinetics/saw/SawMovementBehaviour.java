@@ -99,10 +99,7 @@ public class SawMovementBehaviour extends BlockBreakingMovementBehaviour {
 		return true;
 	}
 
-	@Override
-	public @Nullable ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld, MovementContext movementContext) {
-		return new SawActorVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 
 	@Override
 	@SideOnly(Side.CLIENT)

@@ -5,6 +5,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.Direction;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
@@ -28,6 +29,17 @@ public interface BlockGetterExt {
 
     default TileEntity getBlockEntity(BlockPos pos) {
         return ((IBlockAccess) this).getTileEntity(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** Quanto a face é escurecida pela direção para onde aponta. */
+    default float getShade(Direction face, boolean shade) {
+        if (!shade) return 1;
+        return switch (face) {
+            case DOWN -> 0.5F;
+            case UP -> 1;
+            case NORTH, SOUTH -> 0.8F;
+            case WEST, EAST -> 0.6F;
+        };
     }
 
     default boolean isEmptyBlock(BlockPos pos) {

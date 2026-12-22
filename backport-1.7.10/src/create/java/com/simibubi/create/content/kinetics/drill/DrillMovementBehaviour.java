@@ -50,11 +50,7 @@ public class DrillMovementBehaviour extends BlockBreakingMovementBehaviour {
 			DrillRenderer.renderInContraption(context, renderWorld, matrices, buffer);
 	}
 
-	@Nullable
-	@Override
-	public ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld, MovementContext movementContext) {
-		return new DrillActorVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 
 	@Override
 	protected DamageSource getDamageSource(World level) {

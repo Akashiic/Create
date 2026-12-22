@@ -76,52 +76,5 @@ public class FlapStuffs {
 			.translate(X_OFFSET, 0, baseZOffset);
 	}
 
-	public static class Visual {
-		private final TransformedInstance[] flaps;
 
-		private final Matrix4f commonTransform = new Matrix4f();
-		private final Vec3 pivot;
-
-		public Visual(InstancerProvider instancerProvider, Matrix4fc commonTransform, Vec3 pivot, Model flapModel) {
-			this.pivot = pivot;
-			this.commonTransform.set(commonTransform)
-				.translate((float) pivot.x, (float) pivot.y, (float) pivot.z);
-
-			flaps = new TransformedInstance[FLAP_COUNT];
-
-			instancerProvider.instancer(InstanceTypes.TRANSFORMED, flapModel)
-				.createInstances(flaps);
-		}
-
-		public void update(float f) {
-			for (int segment = 0; segment < FLAP_COUNT; segment++) {
-				var flap = flaps[segment];
-
-				flap.setTransform(commonTransform)
-					.rotateXDegrees(flapAngle(f, segment))
-					.translateBack(pivot)
-					.translate(segment * SEGMENT_STEP, 0, 0)
-					.setChanged();
-			}
-		}
-
-		public void delete() {
-			for (TransformedInstance flap : flaps) {
-				flap.delete();
-			}
-		}
-
-		public void updateLight(int light) {
-			for (TransformedInstance flap : flaps) {
-				flap.light(light)
-					.setChanged();
-			}
-		}
-
-		public void collectCrumblingInstances(Consumer<Instance> consumer) {
-			for (TransformedInstance flap : flaps) {
-				consumer.accept(flap);
-			}
-		}
-	}
 }

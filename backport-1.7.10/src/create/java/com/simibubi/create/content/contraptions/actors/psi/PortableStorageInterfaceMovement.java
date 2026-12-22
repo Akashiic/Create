@@ -46,12 +46,7 @@ public class PortableStorageInterfaceMovement implements MovementBehaviour {
 		return true;
 	}
 
-	@Nullable
-	@Override
-	public ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
-		MovementContext movementContext) {
-		return new PSIActorVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 
 	@Override
 	@SideOnly(Side.CLIENT)

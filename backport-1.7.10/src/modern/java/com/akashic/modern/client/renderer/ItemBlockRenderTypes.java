@@ -1,0 +1,32 @@
+package com.akashic.modern.client.renderer;
+
+import net.minecraft.block.Block;
+
+import com.akashic.modern.client.model.BlockLayers;
+import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
+import com.akashic.modern.world.level.block.state.BlockState;
+
+/** Camada de desenho dos blocos cujo modelo não declara uma. */
+public final class ItemBlockRenderTypes {
+
+    private ItemBlockRenderTypes() {}
+
+    public static void setRenderLayer(Block block, RenderType type) {
+        BlockLayers.set(block, ChunkLayer.of(type));
+    }
+
+    public static RenderType getChunkRenderType(BlockState state) {
+        return BlockLayers.get(state.getBlock())
+            .renderType();
+    }
+
+    public static ChunkRenderTypeSet getRenderLayers(BlockState state) {
+        return ChunkRenderTypeSet.of(getChunkRenderType(state));
+    }
+
+    /** O tipo para desenhar o bloco como item ou solto em uma tela. */
+    public static RenderType getRenderType(BlockState state, boolean cull) {
+        return getChunkRenderType(state) == RenderType.translucent() ? Sheets.translucentCullBlockSheet()
+            : Sheets.cutoutBlockSheet();
+    }
+}

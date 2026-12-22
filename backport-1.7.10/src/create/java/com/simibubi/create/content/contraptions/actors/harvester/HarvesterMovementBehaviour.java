@@ -232,11 +232,6 @@ public class HarvesterMovementBehaviour implements MovementBehaviour {
 			HarvesterRenderer.renderInContraption(context, renderWorld, matrices, buffers);
 	}
 
-	@Nullable
-	@Override
-	public ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
-									MovementContext movementContext) {
-		return new HarvesterActorVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 
 }

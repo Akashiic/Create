@@ -1,0 +1,162 @@
+package com.akashic.modern.client.model;
+
+import java.nio.FloatBuffer;
+import java.util.Random;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.client.IItemRenderer;
+
+import org.joml.Matrix4f;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+
+import com.akashic.modern.client.renderer.block.model.BakedQuad;
+import com.akashic.modern.client.resources.model.BakedModel;
+import com.akashic.modern.core.Direction;
+import com.akashic.modern.neoforge.client.model.data.ModelData;
+import com.akashic.modern.world.item.ItemDisplayContext;
+
+/**
+ * Desenha os itens que têm modelo 3D na mesma pose do jogo moderno. Antes de cada desenho desfaz a pose que o 1.7.10
+ * já aplicou e põe a moderna no lugar.
+ */
+public class ItemModelRenderer implements IItemRenderer {
+
+    public static final ItemModelRenderer INSTANCE = new ItemModelRenderer();
+
+    private static final float DEG = (float) Math.PI / 180;
+
+    private static final Matrix4f FIRST_PERSON = new Matrix4f().translate(0.5F, 0.5F, 0.5F)
+        .scale(1 / 0.4F)
+        .rotateY(-45 * DEG);
+
+    private static final Matrix4f THIRD_PERSON = new Matrix4f().translate(-0.0625F, 0.4375F, 0.0625F)
+        .translate(0, 0.1875F, -0.3125F)
+        .rotateX(20 * DEG)
+        .rotateY(45 * DEG)
+        .scale(-0.375F, -0.375F, 0.375F)
+        .translate(-0.5F, -0.5F, -0.5F)
+        .invert()
+        .rotateX(-90 * DEG)
+        .rotateY(180 * DEG)
+        .translate(0.0625F, 0.125F, -0.625F);
+
+    private final FloatBuffer buffer = BufferUtils.createFloatBuffer(16);
+    private final Random random = new Random();
+
+    @Override
+    public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
+        return type != ItemRenderType.FIRST_PERSON_MAP && ModelManager.INSTANCE.getItemModel(stack) != null;
+    }
+
+    @Override
+    public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack stack, ItemRendererHelper helper) {
+        return type != ItemRenderType.INVENTORY && !(type == ItemRenderType.ENTITY && helper == ItemRendererHelper.BLOCK_3D);
+    }
+
+    @Override
+    public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
+        BakedModel model = ModelManager.INSTANCE.getItemModel(stack);
+        if (model == null) return;
+        Matrix4f pose;
+        ItemDisplayContext context;
+        switch (type) {
+            case INVENTORY -> {
+                context = ItemDisplayContext.GUI;
+                pose = new Matrix4f().translate(8, 8, 8)
+                    .scale(16, -16, 16);
+            }
+            case EQUIPPED -> {
+                context = ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+                pose = new Matrix4f(THIRD_PERSON);
+            }
+            case EQUIPPED_FIRST_PERSON -> {
+                context = ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
+                pose = new Matrix4f(FIRST_PERSON);
+            }
+            default -> {
+                boolean frame = RenderItem.renderInFrame;
+                context = frame ? ItemDisplayContext.FIXED : ItemDisplayContext.GROUND;
+                pose = new Matrix4f().scale(2);
+                if (!frame) pose.translate(
+                    0,
+                    0.25F * model.getTransforms()
+                        .getTransform(context)
+                        .scale().y,
+                    0);
+            }
+        }
+        render(stack, model, context, pose);
+    }
+
+    /** Desenha a pilha em {@code context} sobre a matriz atual multiplicada por {@code pose}. */
+    public void render(ItemStack stack, BakedModel model, ItemDisplayContext context, Matrix4f pose) {
+        model.getTransforms()
+            .getTransform(context)
+            .apply(context.leftHand(), pose);
+        pose.translate(-0.5F, -0.5F, -0.5F);
+
+        Minecraft.getMinecraft()
+            .getTextureManager()
+            .bindTexture(TextureMap.locationBlocksTexture);
+        boolean gui = context == ItemDisplayContext.GUI;
+        GL11.glPushMatrix();
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT);
+        // As luzes ficam fixas na tela, então precisam ser postas antes da pose do modelo.
+        if (gui && model.usesBlockLight()) {
+            GL11.glPushMatrix();
+            GL11.glLoadIdentity();
+            RenderHelper.enableGUIStandardItemLighting();
+            GL11.glPopMatrix();
+        }
+        if (gui && !model.usesBlockLight()) GL11.glDisable(GL11.GL_LIGHTING);
+        else GL11.glEnable(GL11.GL_LIGHTING);
+        buffer.clear();
+        pose.get(buffer);
+        GL11.glMultMatrix(buffer);
+        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        GL11.glEnable(GL11.GL_ALPHA_TEST);
+        GL11.glAlphaFunc(GL11.GL_GREATER, 0.1F);
+        GL11.glEnable(GL11.GL_BLEND);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        GL11.glEnable(GL11.GL_CULL_FACE);
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
+        drawQuads(stack, model);
+        GL11.glPopAttrib();
+        GL11.glPopMatrix();
+    }
+
+    private void drawQuads(ItemStack stack, BakedModel model) {
+        Tessellator t = Tessellator.instance;
+        t.startDrawingQuads();
+        for (int i = 0; i <= 6; i++) {
+            random.setSeed(42);
+            Direction side = i == 6 ? null : Direction.from3DDataValue(i);
+            for (BakedQuad quad : model.getQuads(null, side, random, ModelData.EMPTY, null)) {
+                int color = quad.isTinted() ? stack.getItem()
+                    .getColorFromItemStack(stack, quad.getTintIndex()) : 0xFFFFFF;
+                t.setColorOpaque_I(color);
+                for (int v = 0; v < 4; v++) {
+                    int n = quad.normal(v);
+                    if (n == 0) t.setNormal(
+                        quad.getDirection()
+                            .getStepX(),
+                        quad.getDirection()
+                            .getStepY(),
+                        quad.getDirection()
+                            .getStepZ());
+                    else t.setNormal((byte) n / 127F, (byte) (n >> 8) / 127F, (byte) (n >> 16) / 127F);
+                    t.addVertexWithUV(quad.x(v), quad.y(v), quad.z(v), quad.u(v), quad.v(v));
+                }
+            }
+        }
+        t.draw();
+    }
+}

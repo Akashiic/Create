@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ECJ = ROOT / 'build/ecj/ecj-3.40.0.jar'
 URL = 'https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.40.0/ecj-3.40.0.jar'
 SRC = ROOT / 'src/create/java'
+MANUAL = ROOT / 'src/create/manual'
 OUT = ROOT / 'build/create-classes'
 
 
@@ -34,7 +35,7 @@ def compile_all():
     cp = (ROOT / 'build/create-classpath.txt').read_text()
     run = subprocess.run(
         ['java', '-Xmx3g', '-jar', str(ECJ), '--release', '21', '-encoding', 'UTF-8', '-proc:none', '-proceedOnError',
-         '-nowarn', '-maxProblems', '100000', '-g', '-cp', cp, '-d', str(OUT), str(SRC)],
+         '-nowarn', '-maxProblems', '100000', '-g', '-cp', cp, '-d', str(OUT), str(SRC), str(MANUAL)],
         capture_output=True, text=True)
     # Quando o compilador quebra ele para no meio, e contar os erros até ali daria um número baixo e falso.
     if crash := re.search(r'^Internal (?:compiler )?[Ee]rror.*', run.stderr, re.M):
@@ -42,17 +43,25 @@ def compile_all():
     return run.stderr
 
 
+def sources():
+    return [f for base in (SRC, MANUAL) for f in base.rglob('*.java')]
+
+
+def relative(path):
+    path = pathlib.Path(path)
+    return str(path.relative_to(MANUAL if path.is_relative_to(MANUAL) else SRC))
+
+
 def parse(log):
     for block in re.split(r'^-{10}$', log, flags=re.M):
         m = re.search(r'^\d+\. ERROR in (\S+) \(at line (\d+)\)\n(.*)', block, re.S | re.M)
         if m:
-            path = pathlib.Path(m.group(1)).relative_to(SRC)
-            yield str(path), int(m.group(2)), m.group(3).strip().splitlines()[-1]
+            yield relative(m.group(1)), int(m.group(2)), m.group(3).strip().splitlines()[-1]
 
 
 def missing_classes():
     wanted, have = collections.Counter(), set()
-    for f in SRC.rglob('*.java'):
+    for f in sources():
         for m in re.finditer(r'^import (?:static )?(com\.akashic\.modern(?:\.[a-z_0-9]+)*\.[A-Z]\w*)', f.read_text('utf-8'), re.M):
             wanted[m.group(1)] += 1
     for base in ('src/modern/java', 'src/main/java'):
@@ -107,7 +116,7 @@ def main():
             print(f'{n:5} {name}')
         return
     total, broken = collections.Counter(), collections.defaultdict(set)
-    files = collections.Counter(part(str(f.relative_to(SRC))) for f in SRC.rglob('*.java'))
+    files = collections.Counter(part(relative(f)) for f in sources())
     for path, _, _ in errors:
         total[part(path)] += 1
         broken[part(path)].add(path)

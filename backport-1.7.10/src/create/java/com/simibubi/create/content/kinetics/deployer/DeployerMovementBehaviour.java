@@ -307,10 +307,5 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 			DeployerRenderer.renderInContraption(context, renderWorld, matrices, buffers);
 	}
 
-	@Nullable
-	@Override
-	public ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
-		MovementContext movementContext) {
-		return new DeployerActorVisual(visualizationContext, simulationWorld, movementContext);
-	}
+
 }

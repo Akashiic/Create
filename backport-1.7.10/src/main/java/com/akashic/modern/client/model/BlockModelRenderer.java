@@ -2,7 +2,6 @@ package com.akashic.modern.client.model;
 
 import java.util.List;
 import java.util.Random;
-import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
@@ -13,11 +12,12 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.client.ForgeHooksClient;
 
 import com.akashic.modern.client.color.BlockColors;
-import com.akashic.modern.client.renderer.ChunkLayer;
+import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.ModernBlock;
@@ -51,21 +51,20 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
 
         BakedModel model = ModelManager.INSTANCE.getModel(state);
         ModelData data = model.getModelData(level, pos, state, ModelData.EMPTY);
-        Set<ChunkLayer> layers = model.getLayers(state, data);
-        long seed = Mth.getSeed(x, y, z);
+                long seed = Mth.getSeed(x, y, z);
         Random random = new Random(seed);
+        ChunkRenderTypeSet types = model.getRenderTypes(state, random, data);
         int pass = ForgeHooksClient.getWorldRenderPass();
-        ChunkLayer blockLayer = BlockLayers.get(block);
         boolean ao = Minecraft.isAmbientOcclusionEnabled() && model.useAmbientOcclusion()
             && modern.getLightEmission(state, level, pos) == 0;
         Tessellator tessellator = SmoothLight.tessellator();
         boolean drawn = false;
         for (int i = 0; i <= SIDES.length; i++) {
             Direction side = i == SIDES.length ? null : SIDES[i];
-            for (ChunkLayer layer : layers) {
-                if (pass >= 0 && (layer == ChunkLayer.DEFAULT ? blockLayer : layer).pass() != pass) continue;
+            for (RenderType type : types) {
+                if (pass >= 0 && (type.isTranslucent() ? 1 : 0) != pass) continue;
                 random.setSeed(seed);
-                List<BakedQuad> quads = model.getQuads(state, side, random, data, layer);
+                List<BakedQuad> quads = model.getQuads(state, side, random, data, type);
                 if (quads.isEmpty()) continue;
                 if (side != null && !renderer.renderAllFaces
                     && !block.shouldSideBeRendered(

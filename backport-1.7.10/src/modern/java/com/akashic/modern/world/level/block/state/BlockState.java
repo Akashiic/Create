@@ -37,6 +37,7 @@ import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
+import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.ModernBlock;
@@ -521,5 +522,10 @@ public final class BlockState {
         Map<Property<?>, Comparable<?>> values = new java.util.LinkedHashMap<>();
         for (Property<?> p : getProperties()) values.put(p, getValue(p));
         return values;
+    }
+
+    /** Semente dos sorteios de modelo nesta posição. */
+    public long getSeed(BlockPos pos) {
+        return Mth.getSeed(pos);
     }
 }
