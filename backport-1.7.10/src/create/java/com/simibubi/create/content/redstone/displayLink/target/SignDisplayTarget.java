@@ -9,7 +9,7 @@ import net.createmod.catnip.data.Couple;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.tileentity.TileEntity;
-import com.akashic.modern.world.level.block.entity.SignBlockEntity;
+import net.minecraft.tileentity.TileEntitySign;
 import com.akashic.modern.world.level.block.entity.SignText;
 
 public class SignDisplayTarget extends DisplayTarget {
@@ -17,7 +17,7 @@ public class SignDisplayTarget extends DisplayTarget {
 	@Override
 	public void acceptText(int line, List<MutableComponent> text, DisplayLinkContext context) {
 		TileEntity be = context.getTargetBlockEntity();
-		if (!(be instanceof SignBlockEntity sign))
+		if (!(be instanceof TileEntitySign sign))
 			return;
 
 		boolean changed = false;

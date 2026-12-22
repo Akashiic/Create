@@ -2,7 +2,7 @@ package com.simibubi.create.content.redstone.analogLever;
 
 import com.mojang.serialization.MapCodec;
 
-import com.simibubi.create.foundation.mixin.accessor.BlockBehaviourAccessor;
+import com.akashic.modern.world.level.block.LeverBlock;
 
 import org.joml.Vector3f;
 
@@ -112,7 +112,7 @@ public class AnalogLeverBlock extends FaceAttachedHorizontalDirectionalBlock imp
 
 	@Override
 	public VoxelShape getShape(BlockState state, IBlockAccess worldIn, BlockPos pos, CollisionContext context) {
-		return ((BlockBehaviourAccessor) Blocks.LEVER).create$getShape(state, worldIn, pos, context);
+		return LeverBlock.shape(state.getValue(FACE), state.getValue(FACING));
 	}
 
 	@Override

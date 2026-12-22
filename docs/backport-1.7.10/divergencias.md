@@ -40,3 +40,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Textos em árabe e hebraico nas telas | Reordenados da direita para a esquerda | Na ordem em que foram escritos | O 1.7.10 só reordena no desenho próprio dele |
 | Narrador e mão principal esquerda | Existem | Não existem; a mão é sempre a direita | O 1.7.10 não tem |
 | Dicas de tecla do NEI | Não existem | Não aparecem nos espaços das telas do Create; o resto do NEI funciona | A dica é desenhada por nós, com o texto que o NEI entrega |
+| Receitas dos outros mods | Cada uma tem nome próprio | As da bancada e da fornalha do 1.7.10 ganham um nome `legacy:` tirado do item que fazem ou gastam | O 1.7.10 não dá nome às receitas. O nome só muda se a lista de mods mudar |
+| Experiência na fornalha | É da receita | É do item que sai; se outra receita já dava experiência por ele, esse valor fica | O 1.7.10 guarda a experiência pelo resultado. Os ventiladores e outras máquinas não são afetados |
+| Alto-forno e defumador | Têm lista própria de receitas | As do Create entram nos blocos do Et Futurum; as dos outros mods são as que esse mod aproveita da fornalha | O 1.7.10 não tem os dois blocos |
+| Peças de mergulho de netherita na ferraria | Pedem o molde de netherita | Pedem só a peça de cobre e a barra de netherita, como tudo na bancada de ferraria do Et Futurum | O molde não existe no 1.7.10 |

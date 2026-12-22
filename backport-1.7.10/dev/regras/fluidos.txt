@@ -54,3 +54,36 @@ troca \.create\$callGetAgeProperty\(\) => .getAgeProperty()
 # A nota fica na entidade de bloco, e o instrumento é o do bloco de baixo.
 troca \bstate\.getValue\(NoteBlock\.NOTE\) => NoteBlock.note(info.nbt())
 troca \bstate\.getValue\(NoteBlock\.INSTRUMENT\)\s*\.getSoundEvent\(\)\.value\(\) => NoteBlock.instrument(entity.getContraption().getBlocks().containsKey(info.pos().below()) ? entity.getContraption().getBlocks().get(info.pos().below()).state() : null)
+
+# Blocos de entidade. Os que não estão aqui são papéis da camada, acrescentados por ModernKinds às classes do jogo.
+net.minecraft.world.level.block.entity.SignBlockEntity = net.minecraft.tileentity.TileEntitySign
+net.minecraft.world.level.block.entity.EnchantingTableBlockEntity = net.minecraft.tileentity.TileEntityEnchantmentTable
+net.minecraft.world.level.block.entity.HopperBlockEntity = net.minecraft.tileentity.TileEntityHopper
+troca \bTileEntityHopper\.(getContainerAt|addItem)\( => Hoppers.\1(
+importa Hoppers = com.akashic.modern.world.level.block.entity.Hoppers
+troca !bte\.beamSections\.isEmpty\(\) => !bte.isBeamBlocked()
+net.minecraft.world.level.block.BonemealableBlock = net.minecraft.block.IGrowable
+
+# Métodos que no jogo moderno os blocos herdam.
+troca (?<![\w.])(return |\|\| |\t)(popResource|canSupportRigidBlock)\( => \1BlockLogic.\2(
+troca (?<![\w.])UPDATE_ALL_IMMEDIATE\b => LevelExt.UPDATE_ALL_IMMEDIATE
+troca (?<![\w.])soundType\.getPlaceSound\(\), SoundSource\.BLOCKS\); => getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS);
+troca public static MapCodec<PostboxBlock> CODEC = [^;]*; => 
+troca @Override\s+protected @NotNull MapCodec<\? extends HorizontalDirectionalBlock> codec\(\) \{[^}]*\} => 
+com.simibubi.create.foundation.mixin.accessor.BlockBehaviourAccessor = com.akashic.modern.world.level.block.LeverBlock
+troca \(\(LeverBlock\) Blocks\.LEVER\)\.create\$getShape\(state, worldIn, pos, context\) => LeverBlock.shape(state.getValue(FACE), state.getValue(FACING))
+
+# Chunks e luz.
+troca \bworld\.getChunk\(relative\.getX\(\) >> 4, relative\.getZ\(\) >> 4, ChunkStatus\.FULL, false\) == null => !world.isLoaded(relative)
+troca \bworld instanceof WorldServer && \(\(WorldServer\) world\)\.getChunkSource\(\)\s*\.getGenerator\(\) instanceof DebugLevelSource => false
+troca \t*ChunkSource chunkSource = level\.getChunkSource\(\);\n => 
+troca !chunkSource\.hasChunk\(chunkX, chunkZ\) => !level.blockExists(chunkX << 4, 0, chunkZ << 4)
+
+# Só serve para as telas de depuração do jogo moderno.
+troca [ \t]*DebugPackets\.\w+\([^;]*\);\n => 
+remove net.minecraft.world.level.levelgen.DebugLevelSource
+
+com.google.common.base.Predicates = com.akashic.modern.util.Predicates
+net.minecraft.world.level.block.BushBlock = net.minecraft.block.BlockBush
+troca new EntityPotion\(level, x, y, z\) => new EntityPotion(level, x, y, z, stack)
+troca \bcanBeAffected\( => isPotionApplicable(

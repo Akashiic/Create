@@ -61,6 +61,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.level.BlockEvent;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 	implements ProperWaterloggedBlock, IBE<FactoryPanelBlockEntity>, IWrenchable, SpecialBlockItemRequirement {
@@ -234,7 +235,7 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (!fpbe.addPanel(newSlot, LogisticallyLinkedBlockItem.networkFromStack(FactoryPanelBlockItem.fixCtrlCopiedStack(stack))))
 				return;
 			player.displayClientMessage(CreateLang.translateDirect("logistically_linked.connected"), true);
-			level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS);
+			level.playSound(null, pos, getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS);
 			if (player.isCreative())
 				return;
 			stack.shrink(1);
@@ -264,7 +265,7 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (!fpbe.removePanel(destroyedSlot))
 				return InteractionResult.FAIL;
 			if (!player.isCreative())
-				popResource(level, pos, AllBlocks.FACTORY_GAUGE.asStack());
+				BlockLogic.popResource(level, pos, AllBlocks.FACTORY_GAUGE.asStack());
 			return InteractionResult.SUCCESS;
 		});
 	}

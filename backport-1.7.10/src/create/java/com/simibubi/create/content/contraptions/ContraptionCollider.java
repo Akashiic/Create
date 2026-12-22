@@ -345,7 +345,7 @@ public class ContraptionCollider {
 		double trend = Math.signum(currentDiff - prevDiff);
 
 		NetHandlerPlayClient handler = entity.connection;
-		if (handler.getOnlinePlayers()
+		if (handler.playerInfoList
 			.size() > 1) {
 			if (packetCooldown > 0)
 				packetCooldown--;

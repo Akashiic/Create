@@ -312,6 +312,10 @@ public class BlockPos extends Vec3i {
                 vec.getZ() + direction.getStepZ());
         }
 
+        public MutableBlockPos set(long packed) {
+            return set(getX(packed), getY(packed), getZ(packed));
+        }
+
         public MutableBlockPos setWithOffset(Vec3i vec, Vec3i offset) {
             return setWithOffset(vec, offset.getX(), offset.getY(), offset.getZ());
         }
