@@ -10,6 +10,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.potion.PotionEffect;
 
+import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
@@ -53,6 +54,7 @@ final class ProvaPocoes {
         mistura(Potions.HEALING, Items.fermented_spider_eye, 0, Potions.HARMING);
         mistura(Potions.NIGHT_VISION, Items.fermented_spider_eye, 0, Potions.INVISIBILITY);
 
+        Prova.igual("nome do pó de redstone", Flattening.modernName(Items.redstone).toString(), "minecraft:redstone");
         Prova.igual("tipos de garrafa", BREWING.getContainerMixes().size(), 2);
         garrafa(0, com.akashic.modern.world.item.Items.POTION, com.akashic.modern.world.item.Items.SPLASH_POTION);
         garrafa(1, com.akashic.modern.world.item.Items.SPLASH_POTION, com.akashic.modern.world.item.Items.LINGERING_POTION);

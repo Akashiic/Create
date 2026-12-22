@@ -80,5 +80,6 @@ zombie_head minecraft:skull@2
 player_head minecraft:skull@3
 creeper_head minecraft:skull@4
 cauldron minecraft:cauldron
+redstone minecraft:redstone
 redstone_wire minecraft:redstone
 flower_pot minecraft:flower_pot
