@@ -1,0 +1,50 @@
+package com.simibubi.create.foundation.recipe.trie;
+
+import net.minecraft.item.Item;
+import net.minecraft.world.level.material.Fluid;
+
+public sealed interface AbstractVariant {
+	final class AbstractItem implements AbstractVariant {
+		private final Item item;
+		private final int hashCode;
+
+		public AbstractItem(Item item) {
+			this.item = item;
+			this.hashCode = item.hashCode();
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (!(o instanceof AbstractItem that)) return false;
+
+			return item == that.item;
+		}
+
+		@Override
+		public int hashCode() {
+			return hashCode;
+		}
+	}
+
+	final class AbstractFluid implements AbstractVariant {
+		private final Fluid fluid;
+		private final int hashCode;
+
+		public AbstractFluid(Fluid fluid) {
+			this.fluid = fluid;
+			this.hashCode = fluid.hashCode();
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			if (!(o instanceof AbstractFluid that)) return false;
+
+			return fluid == that.fluid;
+		}
+
+		@Override
+		public int hashCode() {
+			return hashCode;
+		}
+	}
+}

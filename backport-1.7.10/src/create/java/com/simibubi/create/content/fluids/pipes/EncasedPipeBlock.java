@@ -1,0 +1,198 @@
+package com.simibubi.create.content.fluids.pipes;
+
+import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.DOWN;
+import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.EAST;
+import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.NORTH;
+import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.SOUTH;
+import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.UP;
+import static com.akashic.modern.world.level.block.state.properties.BlockStateProperties.WEST;
+
+import java.util.Map;
+import java.util.function.Supplier;
+
+import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.api.contraption.transformable.TransformableBlock;
+import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement;
+import com.simibubi.create.content.contraptions.StructureTransform;
+import com.simibubi.create.content.decoration.encasing.EncasedBlock;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.fluids.FluidPropagator;
+import com.simibubi.create.content.fluids.FluidTransportBehaviour;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
+import com.simibubi.create.foundation.advancement.AdvancementBehaviour;
+import com.simibubi.create.foundation.block.IBE;
+
+import net.createmod.catnip.data.Iterate;
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.Direction;
+import net.minecraft.network.protocol.game.DebugPackets;
+import net.minecraft.world.WorldServer;
+import java.util.Random;
+import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.context.UseOnContext;
+import net.minecraft.world.World;
+import net.minecraft.block.Block;
+import net.minecraft.world.level.block.LevelEvent;
+import com.akashic.modern.world.level.block.Mirror;
+import net.minecraft.world.level.block.PipeBlock;
+import com.akashic.modern.world.level.block.Rotation;
+import net.minecraft.tileentity.TileEntity;
+import com.akashic.modern.world.level.block.entity.BlockEntityType;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
+import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
+import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.HitResult;
+import net.minecraft.world.ticks.TickPriority;
+import com.akashic.modern.world.level.block.ModernBlock;
+
+public class EncasedPipeBlock extends ModernBlock
+	implements IWrenchable, SpecialBlockItemRequirement, IBE<FluidPipeBlockEntity>, EncasedBlock, TransformableBlock {
+	public static final Map<Direction, BooleanProperty> FACING_TO_PROPERTY_MAP = PipeBlock.PROPERTY_BY_DIRECTION;
+
+	private final Supplier<Block> casing;
+
+	public EncasedPipeBlock(Properties properties, Supplier<Block> casing) {
+		super(properties);
+		this.casing = casing;
+		registerDefaultState(defaultBlockState().setValue(NORTH, false)
+			.setValue(SOUTH, false)
+			.setValue(DOWN, false)
+			.setValue(UP, false)
+			.setValue(WEST, false)
+			.setValue(EAST, false));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+		builder.add(NORTH, EAST, SOUTH, WEST, UP, DOWN);
+		super.createBlockStateDefinition(builder);
+	}
+
+	@Override
+	public void setPlacedBy(World pLevel, BlockPos pPos, BlockState pState, EntityLivingBase pPlacer, ItemStack pStack) {
+		super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
+		AdvancementBehaviour.setPlacedBy(pLevel, pPos, pPlacer);
+	}
+
+	@Override
+	public void onRemove(BlockState state, World world, BlockPos pos, BlockState newState, boolean isMoving) {
+		boolean blockTypeChanged = state.getBlock() != newState.getBlock();
+		if (blockTypeChanged && !world.isRemote)
+			FluidPropagator.propagateChangedPipe(world, pos, state);
+		if (state.hasBlockEntity() && (blockTypeChanged || !newState.hasBlockEntity()))
+			world.removeBlockEntity(pos);
+	}
+
+	@Override
+	public void onPlace(BlockState state, World world, BlockPos pos, BlockState oldState, boolean isMoving) {
+		if (!world.isRemote && state != oldState)
+			world.scheduleTick(pos, this, 1, TickPriority.HIGH);
+	}
+
+	@Override
+	public ItemStack getCloneItemStack(BlockState state, HitResult target, World level, BlockPos pos, EntityPlayer player) {
+		return AllBlocks.FLUID_PIPE.asStack();
+	}
+
+	@Override
+	public void neighborChanged(BlockState state, World world, BlockPos pos, Block otherBlock, BlockPos neighborPos,
+		boolean isMoving) {
+		DebugPackets.sendNeighborsUpdatePacket(world, pos);
+		Direction d = FluidPropagator.validateNeighbourChange(state, world, pos, otherBlock, neighborPos, isMoving);
+		if (d == null)
+			return;
+		if (!state.getValue(FACING_TO_PROPERTY_MAP.get(d)))
+			return;
+		world.scheduleTick(pos, this, 1, TickPriority.HIGH);
+	}
+
+	@Override
+	public void tick(BlockState state, WorldServer world, BlockPos pos, Random r) {
+		FluidPropagator.propagateChangedPipe(world, pos, state);
+	}
+
+	@Override
+	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+		World world = context.getLevel();
+		BlockPos pos = context.getClickedPos();
+
+		if (world.isRemote)
+			return InteractionResult.SUCCESS;
+
+		context.getLevel()
+			.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), Block.getId(state));
+		BlockState equivalentPipe = transferSixWayProperties(state, AllBlocks.FLUID_PIPE.getDefaultState());
+
+		Direction firstFound = Direction.UP;
+		for (Direction d : Iterate.directions)
+			if (state.getValue(FACING_TO_PROPERTY_MAP.get(d))) {
+				firstFound = d;
+				break;
+			}
+
+		FluidTransportBehaviour.cacheFlows(world, pos);
+		world.setBlockAndUpdate(pos, AllBlocks.FLUID_PIPE.get()
+			.updateBlockState(equivalentPipe, firstFound, null, world, pos));
+		FluidTransportBehaviour.loadFlows(world, pos);
+		return InteractionResult.SUCCESS;
+	}
+
+	public static BlockState transferSixWayProperties(BlockState from, BlockState to) {
+		for (Direction d : Iterate.directions) {
+			BooleanProperty property = FACING_TO_PROPERTY_MAP.get(d);
+			to = to.setValue(property, from.getValue(property));
+		}
+		return to;
+	}
+
+	@Override
+	public ItemRequirement getRequiredItems(BlockState state, TileEntity be) {
+		return ItemRequirement.of(AllBlocks.FLUID_PIPE.getDefaultState(), be);
+	}
+
+	@Override
+	public Class<FluidPipeBlockEntity> getBlockEntityClass() {
+		return FluidPipeBlockEntity.class;
+	}
+
+	@Override
+	public BlockEntityType<? extends FluidPipeBlockEntity> getBlockEntityType() {
+		return AllBlockEntityTypes.ENCASED_FLUID_PIPE.get();
+	}
+
+	@Override
+	public Block getCasing() {
+		return casing.get();
+	}
+
+	@Override
+	public void handleEncasing(BlockState state, World level, BlockPos pos, ItemStack heldItem, EntityPlayer player, InteractionHand hand,
+	    BlockHitResult ray) {
+		FluidTransportBehaviour.cacheFlows(level, pos);
+		level.setBlockAndUpdate(pos,
+				EncasedPipeBlock.transferSixWayProperties(state, defaultBlockState()));
+		FluidTransportBehaviour.loadFlows(level, pos);
+	}
+
+	@Override
+	public BlockState rotate(BlockState pState, Rotation pRotation) {
+		return FluidPipeBlockRotation.rotate(pState, pRotation);
+	}
+
+	@Override
+	public BlockState mirror(BlockState pState, Mirror pMirror) {
+		return FluidPipeBlockRotation.mirror(pState, pMirror);
+	}
+
+	@Override
+	public BlockState transform(BlockState state, StructureTransform transform) {
+		return FluidPipeBlockRotation.transform(state, transform);
+	}
+
+}

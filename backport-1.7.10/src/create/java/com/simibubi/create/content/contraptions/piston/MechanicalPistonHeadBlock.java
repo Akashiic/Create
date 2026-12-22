@@ -1,0 +1,118 @@
+package com.simibubi.create.content.contraptions.piston;
+
+import static com.simibubi.create.content.contraptions.piston.MechanicalPistonBlock.isExtensionPole;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllShapes;
+import com.simibubi.create.content.contraptions.piston.MechanicalPistonBlock.PistonState;
+import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
+
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.Direction;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.context.BlockPlaceContext;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraft.block.Block;
+import com.akashic.modern.world.level.block.SimpleWaterloggedBlock;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
+import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
+import com.akashic.modern.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.PistonType;
+import com.akashic.modern.world.level.material.FluidState;
+import com.akashic.modern.world.level.material.Fluids;
+import com.akashic.modern.world.level.material.PushReaction;
+import com.akashic.modern.world.level.pathfinder.PathComputationType;
+import com.akashic.modern.world.phys.HitResult;
+import com.akashic.modern.world.phys.shapes.CollisionContext;
+import com.akashic.modern.world.phys.shapes.VoxelShape;
+
+public class MechanicalPistonHeadBlock extends WrenchableDirectionalBlock implements SimpleWaterloggedBlock {
+
+    public static final EnumProperty<PistonType> TYPE = BlockStateProperties.PISTON_TYPE;
+
+    public MechanicalPistonHeadBlock(Properties p_i48415_1_) {
+        super(p_i48415_1_);
+        registerDefaultState(super.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+        builder.add(TYPE, BlockStateProperties.WATERLOGGED);
+        super.createBlockStateDefinition(builder);
+    }
+
+    @Override
+    public PushReaction getPistonPushReaction(BlockState state) {
+        return PushReaction.NORMAL;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, World level, BlockPos pos,
+									   EntityPlayer player) {
+        return AllBlocks.PISTON_EXTENSION_POLE.asStack();
+    }
+
+    @Override
+    public BlockState playerWillDestroy(World worldIn, BlockPos pos, BlockState state, EntityPlayer player) {
+        Direction direction = state.getValue(FACING);
+        BlockPos pistonHead = pos;
+        BlockPos pistonBase = null;
+
+        for (int offset = 1; offset < MechanicalPistonBlock.maxAllowedPistonPoles(); offset++) {
+            BlockPos currentPos = pos.relative(direction.getOpposite(), offset);
+            BlockState block = worldIn.getBlockState(currentPos);
+
+            if (isExtensionPole(block) && direction.getAxis() == block.getValue(BlockStateProperties.FACING)
+                    .getAxis())
+                continue;
+
+            if (MechanicalPistonBlock.isPiston(block) && block.getValue(BlockStateProperties.FACING) == direction)
+                pistonBase = currentPos;
+
+            break;
+        }
+
+        if (pistonHead != null && pistonBase != null) {
+            final BlockPos basePos = pistonBase;
+            BlockPos.betweenClosedStream(pistonBase, pistonHead)
+                    .filter(p -> !p.equals(pos) && !p.equals(basePos))
+                    .forEach(p -> worldIn.destroyBlock(p, !player.isCreative()));
+            worldIn.setBlockAndUpdate(basePos, worldIn.getBlockState(basePos)
+                    .setValue(MechanicalPistonBlock.STATE, PistonState.RETRACTED));
+        }
+
+        return super.playerWillDestroy(worldIn, pos, state, player);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, IBlockAccess worldIn, BlockPos pos, CollisionContext context) {
+        return AllShapes.MECHANICAL_PISTON_HEAD.get(state.getValue(FACING));
+    }
+
+    @Override
+    public FluidState getFluidState(BlockState state) {
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : Fluids.EMPTY.defaultFluidState();
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
+                                          World world, BlockPos pos, BlockPos neighbourPos) {
+        if (state.getValue(BlockStateProperties.WATERLOGGED))
+            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+        return state;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        FluidState FluidState = context.getLevel().getFluidState(context.getClickedPos());
+        return super.getStateForPlacement(context).setValue(BlockStateProperties.WATERLOGGED, Boolean.valueOf(FluidState.getType() == Fluids.WATER));
+    }
+
+    @Override
+	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+		return false;
+	}
+}

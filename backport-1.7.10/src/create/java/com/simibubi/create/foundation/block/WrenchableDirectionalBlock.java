@@ -1,0 +1,57 @@
+package com.simibubi.create.foundation.block;
+
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
+
+import com.akashic.modern.core.Direction;
+import com.akashic.modern.world.item.context.BlockPlaceContext;
+import net.minecraft.block.Block;
+import net.minecraft.world.level.block.DirectionalBlock;
+import com.akashic.modern.world.level.block.Mirror;
+import com.akashic.modern.world.level.block.Rotation;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
+
+
+public class WrenchableDirectionalBlock extends DirectionalBlock implements IWrenchable {
+
+
+	public WrenchableDirectionalBlock(Properties properties) {
+		super(properties);
+	}
+
+	@Override
+	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
+		builder.add(FACING);
+		super.createBlockStateDefinition(builder);
+	}
+
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		Direction facing = originalState.getValue(FACING);
+
+		if (facing.getAxis() == targetedFace.getAxis())
+			return originalState;
+
+		Direction newFacing = facing.getClockWise(targetedFace.getAxis());
+
+		return originalState.setValue(FACING, newFacing);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
+	}
+
+	@Override
+	public BlockState rotate(BlockState state, Rotation rot) {
+		return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
+	}
+
+	@Override
+	@SuppressWarnings("deprecation")
+	public BlockState mirror(BlockState state, Mirror mirrorIn) {
+		return state.rotate(mirrorIn.getRotation(state.getValue(FACING)));
+	}
+
+
+}

@@ -5,7 +5,7 @@ Uso:
   dev/port.py <arquivo ou pasta>...        # caminhos dentro de um dos repositórios originais
   dev/port.py --check <arquivo ou pasta>...  # só mostra os imports que ainda não têm equivalente
 
-O resultado vai para src/main/java, no mesmo pacote. Arquivos que já existem no port não são sobrescritos sem --force.
+O resultado vai para src/create/java, no mesmo pacote. Arquivos que já existem no port não são sobrescritos sem --force.
 O que o script não resolve aparece no fim como "sem equivalente" e precisa de decisão à mão.
 """
 import argparse
@@ -15,8 +15,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'src/main/java'
-MODERN = [ROOT / 'src/modern/java/com/akashic/modern', OUT / 'com/akashic/modern']
+OUT = ROOT / 'src/create/java'
+MODERN = [ROOT / 'src/modern/java/com/akashic/modern', ROOT / 'src/main/java/com/akashic/modern']
 
 # Classes modernas que existem no 1.7.10 com outro nome ou pacote.
 CLASSES = {
@@ -38,8 +38,6 @@ CLASSES = {
     'net.minecraft.world.item.ItemStack': 'net.minecraft.item.ItemStack',
     'net.minecraft.world.item.Item': 'net.minecraft.item.Item',
     'net.minecraft.world.level.block.Block': 'net.minecraft.block.Block',
-    'net.minecraft.world.level.block.Blocks': 'net.minecraft.init.Blocks',
-    'net.minecraft.world.item.Items': 'net.minecraft.init.Items',
     'net.minecraft.world.level.block.entity.BlockEntity': 'net.minecraft.tileentity.TileEntity',
     'net.minecraft.nbt.CompoundTag': 'net.minecraft.nbt.NBTTagCompound',
     'net.minecraft.nbt.ListTag': 'net.minecraft.nbt.NBTTagList',
@@ -83,6 +81,49 @@ SHIMS = [
     ('com.mojang.blaze3d.', 'blaze3d.'),
     ('net.neoforged.neoforge.', 'neoforge.'),
 ]
+# Classes do jogo moderno que viram duas no port: a do 1.7.10 nas referências e a da camada moderna onde o código herda
+# dela, constrói uma ou usa o construtor como função.
+EXTENDED = {
+    'Block': ('ModernBlock', 'com.akashic.modern.world.level.block.ModernBlock'),
+    'Item': ('ModernItem', 'com.akashic.modern.world.item.ModernItem'),
+    'BlockEntity': ('ModernBlockEntity', 'com.akashic.modern.world.level.block.entity.ModernBlockEntity'),
+}
+# Classes internas com outro nome no port.
+NESTED = [
+    (r'\bItem\.Properties\b', 'ItemProperties', 'com.akashic.modern.world.item.ItemProperties'),
+    (r'\b(?:Block|BlockBehaviour)\.Properties\b', 'ModernBlock.Properties', EXTENDED['Block'][1]),
+    (r'\bBlockBehaviour\b(?!\.)', 'ModernBlock', EXTENDED['Block'][1]),
+    (r'\bItem\.TooltipContext\b', 'ItemLogic.TooltipContext', 'com.akashic.modern.world.item.ItemLogic'),
+]
+# Classe -> pasta em que o nome solto "Properties" aparece importado.
+IMPORTS = {
+    'net.minecraft.world.level.block.state.BlockBehaviour.Properties':
+        'com.akashic.modern.world.level.block.ModernBlock.Properties',
+    'net.minecraft.world.level.block.Block.Properties':
+        'com.akashic.modern.world.level.block.ModernBlock.Properties',
+    'net.minecraft.world.item.Item.Properties': 'com.akashic.modern.world.item.ItemProperties',
+    'net.minecraft.world.item.Item.TooltipContext': 'com.akashic.modern.world.item.ItemLogic.TooltipContext',
+    'net.minecraft.world.level.SignalGetter': 'net.minecraft.world.IBlockAccess',
+}
+# Chamadas que só servem para gerar os arquivos de dados, que o jar oficial já traz prontos.
+DATAGEN_CALLS = ['blockstate', 'loot', 'recipe', 'model', 'setData', 'addMiscData', 'visual', 'defaultModel',
+                 'defaultBlockstate', 'defaultLoot', 'defaultLang']
+# Arquivos que o port não usa.
+SKIPPED = re.compile(r"""
+    com/simibubi/create/(?:
+        compat/(?:curios|dynamictrees|farmersdelight|framedblocks|ftb|inventorySorter|jei|pojav|sodium|tconstruct)/
+      | compat/trainmap/(?:FTB|Xaero)
+      | foundation/(?:mixin|pack)/
+      | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen
+            |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen|VirtualFluid)
+      | infrastructure/(?:data|gametest)/
+      | content/.*Generator\.java$
+      | content/.*Visual\.java$
+      | content/decoration/copycat/SpecialCopycatPanelBlockState
+    )
+  | net/createmod/catnip/(?:levelWrappers|impl)/
+  | net/createmod/ponder/mixin/
+""", re.X)
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
@@ -135,13 +176,72 @@ def package_path(source):
     return m.group(1).replace('.', '/') if m else None
 
 
+def closing(text, start):
+    """Posição do parêntese que fecha o que abre em start, sem se enganar com textos e comentários."""
+    depth, i = 0, start
+    while i < len(text):
+        c = text[i]
+        if c in '"\'':
+            i += 1
+            while text[i] != c:
+                i += 2 if text[i] == '\\' else 1
+        elif text.startswith('//', i):
+            i = text.index('\n', i)
+        elif text.startswith('/*', i):
+            i = text.index('*/', i) + 1
+        elif c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    raise ValueError('parêntese sem par')
+
+
+def strip_datagen(source):
+    """Tira das declarações as chamadas de geração de dados."""
+    if 'tterrag' not in source and 'registrate' not in source.lower():
+        return source
+    call = re.compile(r'\s*\.(?:' + '|'.join(DATAGEN_CALLS) + r')\(')
+    pos = 0
+    while m := call.search(source, pos):
+        end = closing(source, m.end() - 1)
+        source = source[:m.start()] + source[end + 1:]
+        pos = m.start()
+    # customItemModel só gera o modelo do item e termina a declaração dele.
+    item = re.compile(r'\.transform\((?:ModelGen\.)?customItemModel\(')
+    pos = 0
+    while m := item.search(source, pos):
+        end = closing(source, m.start() + len('.transform'))
+        source = source[:m.start()] + '.build()' + source[end + 1:]
+        pos = m.start()
+    return source
+
+
+def split_extended(body, imports):
+    """Troca pela classe da camada moderna os usos que não podem ser a do 1.7.10."""
+    for name, (new, fqn) in EXTENDED.items():
+        if not re.search(rf'^import net\.minecraft\..*\.{name};', imports, re.M):
+            continue
+        body = re.sub(rf'(\b(?:class|record)\b[^{{;]*?\bextends\s+){name}\b(?!\.)', rf'\1{new}', body)
+        if name != 'BlockEntity':
+            body = re.sub(rf'(?<![\w.]){name}::new\b', f'{new}::new', body)
+            body = re.sub(rf'\bnew {name}\(', f'new {new}(', body)
+    return body
+
+
 def port(source):
     missing, renames, extra = [], {}, set()
+    source = strip_datagen(source)
 
     def on_import(m):
         static, fqn = m.group(1) or '', m.group(2)
-        if fqn in DROPPED:
+        if fqn in DROPPED or fqn.startswith(('com.tterrag.registrate.providers', 'com.simibubi.create.foundation.data.ModelGen',
+                'com.simibubi.create.foundation.data.AssetLookup', 'com.simibubi.create.foundation.data.BlockStateGen')):
             return ''
+        if fqn in IMPORTS:
+            return f'import {static}{IMPORTS[fqn]};\n'
         base, member = (fqn.rsplit('.', 1) if static else (fqn, None))
         if base in CLASSES:
             new = CLASSES[base]
@@ -163,6 +263,18 @@ def port(source):
             return f'import {static}{new};\n'
         return m.group(0)
 
+    first = re.search(r'^import ', source, re.M)
+    if first:
+        cut = [m for m in re.finditer(r'^import .*\n', source, re.M)][-1].end()
+        head, body = source[:cut], split_extended(source[cut:], source[:cut])
+        for pattern, new, fqn in NESTED:
+            body, n = re.subn(pattern, new, body)
+            if n:
+                extra.add(f'import {fqn};\n')
+        for name, (new, fqn) in EXTENDED.items():
+            if re.search(rf'\b{new}\b', body):
+                extra.add(f'import {fqn};\n')
+        source = head + body
     out = re.sub(r'^import\s+(static\s+)?([\w.*]+);[ \t]*\n', on_import, source, flags=re.M)
     head = list(re.finditer(r'^import .*\n', out, re.M))
     cut = head[-1].end() if head else re.search(r'^package .*\n', out, re.M).end()
@@ -187,7 +299,7 @@ def port(source):
                 continue
             seen.add(l)
         kept.append(l)
-    imports = re.sub(r'\n{3,}', '\n\n', ''.join(kept) + ''.join(sorted(extra)))
+    imports = re.sub(r'\n{3,}', '\n\n', ''.join(kept) + ''.join(sorted(e for e in extra if e not in seen)))
     return imports + body, missing
 
 
@@ -206,7 +318,7 @@ def main():
     for f in files(args.paths):
         source = f.read_text('utf-8').replace('\r\n', '\n')
         folder = package_path(source)
-        if folder is None or f.name == 'package-info.java':
+        if folder is None or f.name == 'package-info.java' or SKIPPED.match(f'{folder}/{f.name}'):
             continue
         text, absent = port(source)
         for a in absent:

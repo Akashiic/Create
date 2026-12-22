@@ -106,6 +106,21 @@ jar {
 
 test { useJUnitPlatform() }
 
+// O código do Create, do Ponder e do Catnip, que usa a camada de compatibilidade mas não é usado por ela.
+sourceSets {
+    create {
+        java.srcDir 'src/create/java'
+        compileClasspath += main.compileClasspath + main.output
+    }
+    dev { compileClasspath += create.output }
+}
+
+// Mostra o caminho das bibliotecas, para o dev/erros.py.
+tasks.register('createClasspath') {
+    dependsOn 'classes'
+    doLast { file('build/create-classpath.txt').text = sourceSets.create.compileClasspath.files.findAll { it.exists() }.join(':') }
+}
+
 // Mod separado que monta cenas e tira fotos, para conferir o jogo sem ninguém na frente. Não é publicado.
 sourceSets {
     dev {

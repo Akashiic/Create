@@ -1,0 +1,29 @@
+package com.simibubi.create.foundation.block;
+
+import java.util.Collections;
+import java.util.Map;
+
+import com.google.common.collect.HashBiMap;
+
+import com.akashic.modern.core.Holder;
+import net.minecraft.block.Block;
+public class CopperRegistries {
+	private static final Map<Holder<Block>, Holder<Block>> WEATHERING = HashBiMap.create();
+	private static final Map<Holder<Block>, Holder<Block>> WAXABLE = HashBiMap.create();
+
+	public static Map<Holder<Block>, Holder<Block>> getWeatheringView() {
+		return Collections.unmodifiableMap(WEATHERING);
+	}
+
+	public static Map<Holder<Block>, Holder<Block>> getWaxableView() {
+		return Collections.unmodifiableMap(WAXABLE);
+	}
+
+	public static synchronized void addWeathering(Holder<Block> original, Holder<Block> weathered) {
+		WEATHERING.put(original, weathered);
+	}
+
+	public static synchronized void addWaxable(Holder<Block> original, Holder<Block> waxed) {
+		WAXABLE.put(original, waxed);
+	}
+}

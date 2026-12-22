@@ -1,0 +1,60 @@
+package com.simibubi.create.foundation.particle;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.simibubi.create.AllParticleTypes;
+
+import net.minecraft.client.particle.ParticleEngine.SpriteParticleRegistration;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+
+public class AirParticleData implements ParticleOptions, ICustomParticleDataWithSprite<AirParticleData> {
+
+
+	public static final StreamCodec<RegistryFriendlyByteBuf, AirParticleData> STREAM_CODEC = StreamCodec.composite(
+			ByteBufCodecs.FLOAT, p -> p.drag,
+			ByteBufCodecs.FLOAT, p -> p.speed,
+			AirParticleData::new
+	);
+
+	float drag;
+	float speed;
+
+	public AirParticleData(float drag, float speed) {
+		this.drag = drag;
+		this.speed = speed;
+	}
+
+	public AirParticleData() {
+		this(0, 0);
+	}
+
+	@Override
+	public ParticleType<?> getType() {
+		return AllParticleTypes.AIR.get();
+	}
+
+	@Override
+	public StreamCodec<? super RegistryFriendlyByteBuf, AirParticleData> getStreamCodec() {
+		return STREAM_CODEC;
+	}
+
+	@Override
+	public MapCodec<AirParticleData> getCodec(ParticleType<AirParticleData> type) {
+		return CODEC;
+	}
+
+	@Override
+	@OnlyIn(Side.CLIENT)
+	public SpriteParticleRegistration<AirParticleData> getMetaFactory() {
+		return AirParticle.Factory::new;
+	}
+
+}

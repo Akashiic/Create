@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Compila o código convertido inteiro, mesmo com erros, e resume o que falta.
+
+Uso:
+  dev/erros.py                      # total por parte do mod
+  dev/erros.py content/kinetics     # erros de uma parte, um por linha
+  dev/erros.py --tipos | --metodos  # o que mais falta na camada de compatibilidade
+
+Usa o compilador do Eclipse, que gera as classes mesmo com erros: um método com problema só falha quando é chamado.
+Rode antes `./gradlew createClasspath`, e de novo quando mexer na camada.
+"""
+import argparse
+import collections
+import pathlib
+import re
+import subprocess
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ECJ = ROOT / 'build/ecj/ecj-3.40.0.jar'
+URL = 'https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.40.0/ecj-3.40.0.jar'
+SRC = ROOT / 'src/create/java'
+OUT = ROOT / 'build/create-classes'
+
+
+def compile_all():
+    if not ECJ.exists():
+        ECJ.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(URL, ECJ)
+    OUT.mkdir(parents=True, exist_ok=True)
+    cp = (ROOT / 'build/create-classpath.txt').read_text()
+    run = subprocess.run(
+        ['java', '-Xmx3g', '-jar', str(ECJ), '--release', '21', '-encoding', 'UTF-8', '-proc:none', '-proceedOnError',
+         '-nowarn', '-maxProblems', '100000', '-g', '-cp', cp, '-d', str(OUT), str(SRC)],
+        capture_output=True, text=True)
+    return run.stderr
+
+
+def parse(log):
+    for block in re.split(r'^-{10}$', log, flags=re.M):
+        m = re.search(r'^\d+\. ERROR in (\S+) \(at line (\d+)\)\n(.*)', block, re.S | re.M)
+        if m:
+            path = pathlib.Path(m.group(1)).relative_to(SRC)
+            yield str(path), int(m.group(2)), m.group(3).strip().splitlines()[-1]
+
+
+def part(path):
+    p = path.replace('com/simibubi/create/', '').replace('net/createmod/', '').split('/')
+    return '/'.join(p[:-1][:2]) or '(raiz)'
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('filtro', nargs='?')
+    ap.add_argument('--tipos', action='store_true')
+    ap.add_argument('--metodos', action='store_true')
+    ap.add_argument('-n', type=int, default=80)
+    args = ap.parse_args()
+    errors = list(parse(compile_all()))
+    if args.filtro:
+        for path, line, text in errors:
+            if args.filtro in path:
+                print(f'{path}:{line}: {text}')
+        return
+    if args.tipos or args.metodos:
+        count = collections.Counter()
+        for _, _, text in errors:
+            if args.tipos and (m := re.match(r'(?:The import (\S+) cannot|(\S+) cannot be resolved to a type)', text)):
+                count[m.group(1) or m.group(2)] += 1
+            if args.metodos and (m := re.match(r'The method (\w+)\(.*\) (?:is undefined|in the type|from the type)(.*)', text)):
+                count[m.group(1) + ' ' + text[text.index(')') + 1:].split('is not applicable')[0]] += 1
+        for name, n in count.most_common(args.n):
+            print(f'{n:5} {name}')
+        return
+    total, broken = collections.Counter(), collections.defaultdict(set)
+    files = collections.Counter(part(str(f.relative_to(SRC))) for f in SRC.rglob('*.java'))
+    for path, _, _ in errors:
+        total[part(path)] += 1
+        broken[part(path)].add(path)
+    for name in sorted(files):
+        print(f'{total[name]:6} erros  {files[name] - len(broken[name]):4}/{files[name]:<4} arquivos limpos  {name}')
+    print(f'{sum(total.values()):6} erros  {sum(files.values()) - sum(map(len, broken.values())):4}/{sum(files.values())}'
+          ' arquivos limpos  no total')
+
+
+if __name__ == '__main__':
+    main()

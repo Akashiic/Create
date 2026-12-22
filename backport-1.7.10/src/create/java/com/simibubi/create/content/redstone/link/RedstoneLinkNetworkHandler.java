@@ -1,0 +1,162 @@
+package com.simibubi.create.content.redstone.link;
+
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import com.simibubi.create.Create;
+import com.simibubi.create.infrastructure.config.AllConfigs;
+
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.levelWrappers.WorldHelper;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+import com.akashic.modern.world.item.ItemStacks;
+
+public class RedstoneLinkNetworkHandler {
+
+	static final Map<World, Map<Couple<Frequency>, Set<IRedstoneLinkable>>> connections =
+		new IdentityHashMap<>();
+
+	public final AtomicInteger globalPowerVersion = new AtomicInteger();
+
+	public static class Frequency {
+		public static final Frequency EMPTY = new Frequency(ItemStacks.EMPTY);
+		private static final Map<Item, Frequency> simpleFrequencies = new IdentityHashMap<>();
+		private ItemStack stack;
+		private Item item;
+		private int color;
+
+		public static Frequency of(ItemStack stack) {
+			if (stack.isEmpty())
+				return EMPTY;
+			if (stack.getComponents().isEmpty())
+				return simpleFrequencies.computeIfAbsent(stack.getItem(), $ -> new Frequency(stack));
+			return new Frequency(stack);
+		}
+
+		private Frequency(ItemStack stack) {
+			this.stack = stack;
+			item = stack.getItem();
+			color = stack.has(DataComponents.DYED_COLOR) ? stack.get(DataComponents.DYED_COLOR).rgb() : -1;
+		}
+
+		public ItemStack getStack() {
+			return stack;
+		}
+
+		@Override
+		public int hashCode() {
+			return (item.hashCode() * 31) ^ color;
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			if (this == obj)
+				return true;
+			return obj instanceof Frequency ? ((Frequency) obj).item == item && ((Frequency) obj).color == color
+				: false;
+		}
+
+	}
+
+	public void onLoadWorld(World world) {
+		connections.put(world, new HashMap<>());
+		Create.LOGGER.debug("Prepared Redstone Network Space for " + WorldHelper.getDimensionID(world));
+	}
+
+	public void onUnloadWorld(World world) {
+		connections.remove(world);
+		Create.LOGGER.debug("Removed Redstone Network Space for " + WorldHelper.getDimensionID(world));
+	}
+
+	public Set<IRedstoneLinkable> getNetworkOf(World world, IRedstoneLinkable actor) {
+		Map<Couple<Frequency>, Set<IRedstoneLinkable>> networksInWorld = networksIn(world);
+		Couple<Frequency> key = actor.getNetworkKey();
+		if (!networksInWorld.containsKey(key))
+			networksInWorld.put(key, new LinkedHashSet<>());
+		return networksInWorld.get(key);
+	}
+
+	public void addToNetwork(World world, IRedstoneLinkable actor) {
+		getNetworkOf(world, actor).add(actor);
+		updateNetworkOf(world, actor);
+	}
+
+	public void removeFromNetwork(World world, IRedstoneLinkable actor) {
+		Set<IRedstoneLinkable> network = getNetworkOf(world, actor);
+		network.remove(actor);
+		if (network.isEmpty()) {
+			networksIn(world).remove(actor.getNetworkKey());
+			return;
+		}
+		updateNetworkOf(world, actor);
+	}
+
+	public void updateNetworkOf(World world, IRedstoneLinkable actor) {
+		Set<IRedstoneLinkable> network = getNetworkOf(world, actor);
+		globalPowerVersion.incrementAndGet();
+		int power = 0;
+
+		for (Iterator<IRedstoneLinkable> iterator = network.iterator(); iterator.hasNext(); ) {
+			IRedstoneLinkable other = iterator.next();
+			if (!other.isAlive()) {
+				iterator.remove();
+				continue;
+			}
+
+			if (!withinRange(actor, other))
+				continue;
+
+			if (power < 15)
+				power = Math.max(other.getTransmittedStrength(), power);
+		}
+
+		if (actor instanceof LinkBehaviour linkBehaviour) {
+			// fix one-to-one loading order problem
+			if (linkBehaviour.isListening()) {
+				linkBehaviour.newPosition = true;
+				linkBehaviour.setReceivedStrength(power);
+			}
+		}
+
+		for (IRedstoneLinkable other : network) {
+			if (other != actor && other.isListening() && withinRange(actor, other))
+				other.setReceivedStrength(power);
+		}
+	}
+
+	public static boolean withinRange(IRedstoneLinkable from, IRedstoneLinkable to) {
+		if (from == to)
+			return true;
+		return from.getLocation()
+			.closerThan(to.getLocation(), AllConfigs.server().logistics.linkRange.get());
+	}
+
+	public Map<Couple<Frequency>, Set<IRedstoneLinkable>> networksIn(World world) {
+		if (!connections.containsKey(world)) {
+			Create.LOGGER.warn("Tried to Access unprepared network space of " + WorldHelper.getDimensionID(world));
+			return new HashMap<>();
+		}
+		return connections.get(world);
+	}
+
+	public boolean hasAnyLoadedPower(Couple<Frequency> frequency) {
+		for (Map<Couple<Frequency>, Set<IRedstoneLinkable>> map : connections.values()) {
+			Set<IRedstoneLinkable> set = map.get(frequency);
+			if (set == null || set.isEmpty())
+				continue;
+			for (IRedstoneLinkable link : set)
+				if (link.getTransmittedStrength() > 0)
+					return true;
+		}
+		return false;
+	}
+
+}
