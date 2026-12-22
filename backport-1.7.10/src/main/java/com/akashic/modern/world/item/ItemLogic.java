@@ -43,6 +43,11 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
         return properties().defaults();
     }
 
+    /** Quantos cabem numa pilha como esta. */
+    default int getMaxStackSize(ItemStack stack) {
+        return getDefaultMaxStackSize();
+    }
+
     default InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         return InteractionResult.PASS;
     }

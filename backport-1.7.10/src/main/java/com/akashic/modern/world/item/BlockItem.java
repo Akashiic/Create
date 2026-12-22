@@ -201,6 +201,11 @@ public class BlockItem extends ItemBlock implements ItemLogic, BlockItems.Placer
     // Encaminhamento do 1.7.10. Precisa ser igual em ArmorItem, BlockItem, ModernItem e SwordItem; há um teste disso.
 
     @Override
+    public final int getItemStackLimit(ItemStack stack) {
+        return getMaxStackSize(stack);
+    }
+
+    @Override
     public final boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World level, int x, int y, int z,
         int side, float hitX, float hitY, float hitZ) {
         UseOnContext context = context(stack, player, level, x, y, z, side, hitX, hitY, hitZ);

@@ -8,14 +8,36 @@ import java.util.function.Supplier;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
 
+import com.akashic.modern.ext.ItemStackExt;
+import com.akashic.modern.ext.MobEffectInstanceExt;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.ItemLike;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /** O que um item faz quando é comido. {@code saturation} é o valor final, já multiplicado pela nutrição. */
 public record FoodProperties(int nutrition, float saturation, boolean canAlwaysEat, float eatSeconds,
     Optional<ItemStack> usingConvertsTo, List<PossibleEffect> effects) {
 
     private static final float DEFAULT_EAT_SECONDS = 1.6F;
+
+    public static final Codec<FoodProperties> DIRECT_CODEC = RecordCodecBuilder.create(
+        i -> i.group(
+            Codec.intRange(0, Integer.MAX_VALUE)
+                .fieldOf("nutrition")
+                .forGetter(FoodProperties::nutrition),
+            Codec.FLOAT.fieldOf("saturation")
+                .forGetter(FoodProperties::saturation),
+            Codec.BOOL.optionalFieldOf("can_always_eat", false)
+                .forGetter(FoodProperties::canAlwaysEat),
+            Codec.FLOAT.optionalFieldOf("eat_seconds", DEFAULT_EAT_SECONDS)
+                .forGetter(FoodProperties::eatSeconds),
+            ItemStackExt.SINGLE_ITEM_CODEC.optionalFieldOf("using_converts_to")
+                .forGetter(FoodProperties::usingConvertsTo),
+            PossibleEffect.CODEC.listOf()
+                .optionalFieldOf("effects", List.of())
+                .forGetter(FoodProperties::effects))
+            .apply(i, FoodProperties::new));
 
     public int eatDurationTicks() {
         return (int) (eatSeconds * 20);
@@ -28,6 +50,15 @@ public record FoodProperties(int nutrition, float saturation, boolean canAlwaysE
 
     /** Efeito que a comida pode dar. {@link #effect()} cria um novo a cada chamada. */
     public record PossibleEffect(Supplier<PotionEffect> effectSupplier, float probability) {
+
+        public static final Codec<PossibleEffect> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                MobEffectInstanceExt.CODEC.fieldOf("effect")
+                    .forGetter(PossibleEffect::effect),
+                Codec.floatRange(0, 1)
+                    .optionalFieldOf("probability", 1F)
+                    .forGetter(PossibleEffect::probability))
+                .apply(i, (effect, probability) -> new PossibleEffect(() -> effect, probability)));
 
         public PotionEffect effect() {
             return new PotionEffect(effectSupplier.get());
