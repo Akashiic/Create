@@ -18,6 +18,7 @@ public class CreateDev {
     public void preInit(FMLPreInitializationEvent event) {
         ProvaFluidos.registrar();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
+        if (Boolean.getBoolean("createdev.rails")) RailCheck.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
     }
@@ -66,6 +67,7 @@ public class CreateDev {
     public void started(FMLServerStartedEvent event) {
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
+        if (Boolean.getBoolean("createdev.rails")) RailCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
     }

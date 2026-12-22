@@ -39,3 +39,4 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Partículas criadas pelo jogo 1.7.10 ou por outros mods | Seguem o motor do 1.21.1 | Continuam no motor antigo, ao lado do novo | Trocar o motor quebraria os outros mods; só as que o Create cria usam o comportamento novo |
 | Quem vai montado em veículos do jogo base | O veículo grava todos os passageiros | Só os veículos e passageiros do port seguem essa regra; um porco em um carrinho comum continua gravado como o 1.7.10 faz | Mudar os do jogo base mexeria com os outros mods |
 | Bichos montados depois de abrir o mundo | Já aparecem montados | Montam no primeiro tick do veículo, antes de alguém ver | O 1.7.10 lê as entidades antes de os blocos em volta existirem |
+| Altura dos carrinhos | Em cima de um trilho, os pés do carrinho ficam em 0,0625 bloco | Ficam em 0,15, que é a altura do carrinho do 1.7.10; o que o Create monta em cima sobe junto |

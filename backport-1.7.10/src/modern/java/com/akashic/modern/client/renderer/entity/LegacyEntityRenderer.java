@@ -31,7 +31,8 @@ public class LegacyEntityRenderer<T extends Entity> extends EntityRenderer<T> {
                 poseStack.last()
                     .pose()),
             light,
-            () -> legacy.doRender(entity, 0, 0, 0, yaw, partialTicks));
+            // O 1.7.10 desenha a partir do posY, que nos carrinhos, nos blocos caindo e no jogador não fica nos pés.
+            () -> legacy.doRender(entity, 0, entity.posY - entity.getY(), 0, yaw, partialTicks));
     }
 
     @Override
