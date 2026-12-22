@@ -1,0 +1,84 @@
+package com.akashic.modern.world.level.virtual;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.util.IProgressUpdate;
+import net.minecraft.world.ChunkPosition;
+import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.chunk.IChunkProvider;
+
+import com.akashic.modern.world.level.ChunkPos;
+
+/** Todos os chunks existem, e cada um só repassa o que o mundo virtual responde. */
+public class VirtualChunkProvider implements IChunkProvider {
+
+    private final VirtualLevel level;
+    private final Map<Long, VirtualChunk> chunks = new HashMap<>();
+
+    public VirtualChunkProvider(VirtualLevel level) {
+        this.level = level;
+    }
+
+    @Override
+    public boolean chunkExists(int x, int z) {
+        return true;
+    }
+
+    @Override
+    public Chunk provideChunk(int x, int z) {
+        return chunks.computeIfAbsent(ChunkPos.asLong(x, z), key -> new VirtualChunk(level, x, z));
+    }
+
+    @Override
+    public Chunk loadChunk(int x, int z) {
+        return provideChunk(x, z);
+    }
+
+    @Override
+    public void populate(IChunkProvider provider, int x, int z) {}
+
+    @Override
+    public boolean saveChunks(boolean all, IProgressUpdate progress) {
+        return true;
+    }
+
+    @Override
+    public boolean unloadQueuedChunks() {
+        return false;
+    }
+
+    @Override
+    public boolean canSave() {
+        return false;
+    }
+
+    @Override
+    public String makeString() {
+        return "VirtualChunkProvider";
+    }
+
+    @Override
+    public List<?> getPossibleCreatures(EnumCreatureType type, int x, int y, int z) {
+        return List.of();
+    }
+
+    @Override
+    public ChunkPosition func_147416_a(World world, String structure, int x, int y, int z) {
+        return null;
+    }
+
+    @Override
+    public int getLoadedChunkCount() {
+        return 0;
+    }
+
+    @Override
+    public void recreateStructures(int x, int z) {}
+
+    @Override
+    public void saveExtraData() {}
+}

@@ -136,6 +136,11 @@ public final class BlockState implements StateHolder<Block, BlockState> {
         return meta;
     }
 
+    /** O mesmo bloco com outro metadata, sem mexer na água dentro dele. */
+    public BlockState withMeta(int meta) {
+        return definition == null ? of(block, meta) : definition.get(meta, waterlogged);
+    }
+
     public boolean isWaterlogged() {
         return waterlogged;
     }
