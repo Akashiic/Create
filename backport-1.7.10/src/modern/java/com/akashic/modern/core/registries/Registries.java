@@ -1,7 +1,9 @@
 package com.akashic.modern.core.registries;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.Item;
+import net.minecraft.potion.Potion;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 
@@ -38,6 +40,8 @@ public final class Registries {
     public static final ResourceKey<Registry<RecipeType<?>>> RECIPE_TYPE = key("recipe_type");
     public static final ResourceKey<Registry<RecipeSerializer<?>>> RECIPE_SERIALIZER = key("recipe_serializer");
 
+    public static final ResourceKey<Registry<Potion>> MOB_EFFECT = key("mob_effect");
+    public static final ResourceKey<Registry<IAttribute>> ATTRIBUTE = key("attribute");
     public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");
     public static final ResourceKey<Registry<Feature<?>>> FEATURE = key("worldgen/feature");
     public static final ResourceKey<Registry<ConfiguredFeature<?, ?>>> CONFIGURED_FEATURE = key(

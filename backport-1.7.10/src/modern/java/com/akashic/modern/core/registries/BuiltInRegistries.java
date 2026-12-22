@@ -6,7 +6,9 @@ import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.Item;
+import net.minecraft.potion.Potion;
 import net.minecraft.util.RegistryNamespaced;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
@@ -20,6 +22,8 @@ import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
+import com.akashic.modern.world.effect.MobEffectRegistry;
+import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
 import java.util.List;
@@ -55,6 +59,9 @@ public final class BuiltInRegistries {
         for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE,
             ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
+
+    public static final Registry<Potion> MOB_EFFECT = register(new MobEffectRegistry());
+    public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
 
     private BuiltInRegistries() {}
 

@@ -1,0 +1,17 @@
+# Frente 4: entidades, efeitos, partículas e sons.
+
+# Efeitos
+net.minecraft.world.effect.MobEffect = net.minecraft.potion.Potion
+net.minecraft.world.effect.MobEffectInstance = net.minecraft.potion.PotionEffect
+# O canhão de batatas tem uma ação chamada PotionEffect; nela o nome do 1.7.10 vai por extenso.
+troca (?<!onEntityHit\()\bnew PotionEffect\( => MobEffectInstances.of(
+troca (void applyEffect\(EntityLivingBase entity, )PotionEffect\b => \1net.minecraft.potion.PotionEffect
+importa MobEffectInstances = com.akashic.modern.world.effect.MobEffectInstances
+
+# Atributos
+net.minecraft.world.entity.ai.attributes.Attribute = net.minecraft.entity.ai.attributes.IAttribute
+net.minecraft.world.entity.ai.attributes.AttributeInstance = net.minecraft.entity.ai.attributes.IAttributeInstance
+
+# Métodos estáticos de criaturas
+troca \bEntityLivingBase\.(createLivingAttributes|getSlotForHand)\( => LivingEntityExt.\1(
+importa LivingEntityExt = com.akashic.modern.ext.LivingEntityExt
