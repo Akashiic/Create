@@ -7,6 +7,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import com.akashic.modern.core.Flattening.FlatItem;
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.ext.ItemStackExt;
 import com.akashic.modern.world.level.ItemLike;
 
@@ -88,5 +89,16 @@ public final class ItemStacks {
         int hash = 31 * System.identityHashCode(stack.getItem()) + stack.getItemDamage();
         return 31 * hash + (stack.getTagCompound() == null ? 0 : stack.getTagCompound()
             .hashCode());
+    }
+
+    /** Pilha com estes dados. */
+    public static ItemStack of(ItemLike item, int count, DataComponentPatch components) {
+        ItemStack stack = of(item, count);
+        stack.applyComponents(components);
+        return stack;
+    }
+
+    public static ItemStack of(Holder<Item> item, int count, DataComponentPatch components) {
+        return of(item.value(), count, components);
     }
 }

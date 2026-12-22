@@ -25,7 +25,7 @@ public class DivingBootsItem extends BaseArmorItem {
 	public static final EquipmentSlot SLOT = EquipmentSlot.FEET;
 	public static final ArmorItem.Type TYPE = ArmorItem.Type.BOOTS;
 
-	public DivingBootsItem(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc) {
+	public DivingBootsItem(Holder<com.akashic.modern.world.item.ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc) {
 		super(material, TYPE, properties, textureLoc);
 	}
 

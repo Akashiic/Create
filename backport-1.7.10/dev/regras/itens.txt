@@ -1,0 +1,18 @@
+# Itens e receitas (frente 3)
+
+# Quem herda de ArmorItem herda também ItemArmor.ArmorMaterial, que esconderia a do port.
+troca (?<![\w.])ArmorMaterial\b => com.akashic.modern.world.item.ArmorMaterial
+
+net.minecraft.world.item.ShearsItem = net.minecraft.item.ItemShears
+net.minecraft.world.item.FlintAndSteelItem = net.minecraft.item.ItemFlintAndSteel
+net.minecraft.world.item.ShovelItem = net.minecraft.item.ItemSpade
+net.minecraft.world.item.FireworkRocketItem = net.minecraft.item.ItemFirework
+net.minecraft.world.item.FireworkStarItem = net.minecraft.item.ItemFireworkCharge
+net.minecraft.world.item.SpawnEggItem = net.minecraft.item.ItemMonsterPlacer
+
+# O élitro vem do Et Futurum, que pode não estar instalado.
+troca \(playerEntity\.getItemBySlot\(EquipmentSlot\.CHEST\)\s*\.getItem\(\) instanceof ElytraItem\) => ElytraItem.is(playerEntity.getItemBySlot(EquipmentSlot.CHEST))
+
+# O campo já é público na ShapedRecipe do port.
+remove com.simibubi.create.foundation.mixin.accessor.ShapedRecipeAccessor
+troca \(\(ShapedRecipeAccessor\) (\w+)\)\.create\$getPattern\(\) => \1.pattern
