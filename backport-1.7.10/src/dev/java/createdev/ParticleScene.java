@@ -6,7 +6,7 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -81,7 +81,7 @@ public class ParticleScene {
 
         private final SpriteSet sprites;
 
-        Still(WorldClient level, double x, double y, double z, SpriteSet sprites) {
+        Still(World level, double x, double y, double z, SpriteSet sprites) {
             super(level, x, y, z);
             this.sprites = sprites;
             quadSize = 0.5F;

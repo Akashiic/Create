@@ -87,7 +87,15 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "item.EnchantmentHelperMixin",
                 "item.PreviousEquipmentAccessor",
                 "item.UseEffectsMixin",
-                "item.WornAttributesMixin"));
+                "item.WornAttributesMixin",
+                "entity.EntityMixin",
+                "entity.PlayerMixin",
+                "entity.ServerPlayerMixin",
+                "entity.PlayerListMixin",
+                "entity.LevelMixin",
+                "entity.EntityTrackerEntryMixin",
+                "entity.EntityListMixin",
+                "entity.PistonMixin"));
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(
                 List.of(
@@ -101,6 +109,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                     "client.SoundHandlerMixin",
                     "client.SoundManagerMixin",
                     "client.TextureAtlasSpriteMixin",
+                    "entity.ClientLevelMixin",
                     "event.client.ClientConnectionMixin",
                     "event.client.GameRendererMixin",
                     "event.client.HandRendererMixin",

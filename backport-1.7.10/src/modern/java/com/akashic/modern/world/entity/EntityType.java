@@ -42,6 +42,9 @@ import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.entity.ai.attributes.AttributeSupplier;
 import com.akashic.modern.world.level.entity.EntityTypeTest;
+import com.akashic.modern.ext.LivingEntityExt;
+import com.akashic.modern.world.entity.ai.attributes.Attributes;
+import com.akashic.modern.world.entity.animal.Parrot;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
@@ -63,6 +66,21 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
     public static final EntityType<EntityArrow> ARROW = LegacyEntityTypes.get("arrow");
     /** Só cria algo com o Et Futurum. */
     public static final EntityType<EntityLivingBase> ARMOR_STAND = LegacyEntityTypes.get("armor_stand");
+    /** Só existe nas cenas do Ponder, e por isso não é registrado. */
+    public static final EntityType<Parrot> PARROT = Builder.<Parrot>of(Parrot::new, MobCategory.CREATURE)
+        .sized(0.5F, 0.9F)
+        .eyeHeight(0.54F)
+        .noSummon()
+        .noSave()
+        .build("parrot");
+
+    static {
+        PARROT.setDefaultAttributes(
+            LivingEntityExt.createLivingAttributes()
+                .add(Attributes.MAX_HEALTH, 6)
+                .add(Attributes.MOVEMENT_SPEED, 0.2)
+                .build());
+    }
 
     /** Constrói uma entidade. É serializável para dar para descobrir a classe sem construir nenhuma. */
     @FunctionalInterface

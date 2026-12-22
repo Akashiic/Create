@@ -1,6 +1,6 @@
 package com.akashic.modern.client.particle;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
 /** Quadrado com um desenho da imagem de partículas ou de blocos. */
@@ -8,11 +8,11 @@ public abstract class TextureSheetParticle extends SingleQuadParticle {
 
     protected TextureAtlasSprite sprite;
 
-    protected TextureSheetParticle(WorldClient level, double x, double y, double z) {
+    protected TextureSheetParticle(World level, double x, double y, double z) {
         super(level, x, y, z);
     }
 
-    protected TextureSheetParticle(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed,
+    protected TextureSheetParticle(World level, double x, double y, double z, double xSpeed, double ySpeed,
         double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
     }

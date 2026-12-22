@@ -1,6 +1,6 @@
 package com.akashic.modern.client.particle;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -16,11 +16,11 @@ public abstract class SingleQuadParticle extends Particle {
     /** Metade do lado. */
     protected float quadSize = 0.1F * (rand.nextFloat() * 0.5F + 0.5F) * 2;
 
-    protected SingleQuadParticle(WorldClient level, double x, double y, double z) {
+    protected SingleQuadParticle(World level, double x, double y, double z) {
         super(level, x, y, z);
     }
 
-    protected SingleQuadParticle(WorldClient level, double x, double y, double z, double xSpeed, double ySpeed,
+    protected SingleQuadParticle(World level, double x, double y, double z, double xSpeed, double ySpeed,
         double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
     }

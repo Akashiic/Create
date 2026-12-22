@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -44,6 +45,9 @@ public abstract class EntityMixin implements EntityExt {
     private int create$boardingCooldown;
 
     @Unique
+    private NBTTagList create$savedPassengers;
+
+    @Unique
     private boolean create$silent;
 
     @Unique
@@ -66,6 +70,16 @@ public abstract class EntityMixin implements EntityExt {
     @Override
     public void setUUID(UUID id) {
         entityUniqueID = id;
+    }
+
+    @Override
+    public NBTTagList port$savedPassengers() {
+        return create$savedPassengers;
+    }
+
+    @Override
+    public void port$setSavedPassengers(NBTTagList saved) {
+        create$savedPassengers = saved;
     }
 
     @Override

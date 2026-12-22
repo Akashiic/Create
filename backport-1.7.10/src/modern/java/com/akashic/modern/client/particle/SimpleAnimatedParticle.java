@@ -1,6 +1,6 @@
 package com.akashic.modern.client.particle;
 
-import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.world.World;
 
 import com.akashic.modern.client.renderer.LightTexture;
 
@@ -13,7 +13,7 @@ public class SimpleAnimatedParticle extends TextureSheetParticle {
     private float fadeB;
     private boolean hasFade;
 
-    protected SimpleAnimatedParticle(WorldClient level, double x, double y, double z, SpriteSet sprites,
+    protected SimpleAnimatedParticle(World level, double x, double y, double z, SpriteSet sprites,
         float gravity) {
         super(level, x, y, z);
         this.sprites = sprites;

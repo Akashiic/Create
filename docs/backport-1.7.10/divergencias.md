@@ -66,3 +66,5 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Encantamentos que só o jogo moderno tem | Maldições, Passos Profundos e outros | Não existem; Remendo e Passos Gélidos funcionam se o Et Futurum estiver instalado | O 1.7.10 não tem esses encantamentos |
 | Espinhos e outros na mesa de encantar | A mesa só os oferece a parte dos itens que os aceitam | Igual nos itens do Create; os outros itens seguem o 1.7.10 | A regra do 1.7.10 é por classe de item |
 | Brilho de encantado | Desenho e velocidade do jogo moderno | Igual ao de qualquer item encantado do 1.7.10, nos itens e nas armaduras do Create | Um brilho diferente destoaria dos outros itens do modpack |
+| Quem vai montado em veículos do jogo base | O veículo grava todos os passageiros | Só os veículos e passageiros do port seguem essa regra; um porco em um carrinho comum continua gravado como o 1.7.10 faz | Mudar os do jogo base mexeria com os outros mods |
+| Bichos montados depois de abrir o mundo | Já aparecem montados | Montam no primeiro tick do veículo, antes de alguém ver | O 1.7.10 lê as entidades antes de os blocos em volta existirem |
