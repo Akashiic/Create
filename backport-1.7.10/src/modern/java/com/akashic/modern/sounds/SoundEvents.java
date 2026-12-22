@@ -11,8 +11,10 @@ public final class SoundEvents {
     public static final SoundEvent AMETHYST_BLOCK_PLACE = of("block.amethyst_block.place");
     public static final SoundEvent AMETHYST_BLOCK_STEP = of("block.amethyst_block.step");
     public static final SoundEvent ANVIL_LAND = of("block.anvil.land");
+    public static final SoundEvent ARMOR_EQUIP_GENERIC = of("item.armor.equip_generic");
     public static final SoundEvent ARMOR_EQUIP_GOLD = of("item.armor.equip_gold");
     public static final SoundEvent ARMOR_EQUIP_LEATHER = of("item.armor.equip_leather");
+    public static final SoundEvent ARMOR_EQUIP_NETHERITE = of("item.armor.equip_netherite");
     public static final SoundEvent BAMBOO_WOOD_STEP = of("block.bamboo_wood.step");
     public static final SoundEvent BARREL_CLOSE = of("block.barrel.close");
     public static final SoundEvent BARREL_OPEN = of("block.barrel.open");

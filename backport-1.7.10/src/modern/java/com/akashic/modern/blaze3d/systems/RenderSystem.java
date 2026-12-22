@@ -1,17 +1,22 @@
 package com.akashic.modern.blaze3d.systems;
 
+import java.nio.FloatBuffer;
 import java.util.function.Supplier;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.util.ResourceLocation;
 
+import org.joml.Matrix4f;
+import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
+import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 
 import com.akashic.modern.blaze3d.platform.GlStateManager;
 import com.akashic.modern.blaze3d.vertex.Tesselator;
+import com.akashic.modern.blaze3d.vertex.VertexSorting;
 
 /** Estado do OpenGL com os nomes do jogo moderno. Os "shaders" são ignorados: no 1.7.10 o formato dos vértices basta. */
 public final class RenderSystem {
@@ -22,6 +27,9 @@ public final class RenderSystem {
         new Vector3f(-0.2F, 1, 0.7F).normalize() };
     private static final Vector3f[] LIGHTS = { new Vector3f(LEVEL_LIGHTS[0]), new Vector3f(LEVEL_LIGHTS[1]) };
 
+    private static final FloatBuffer MATRIX = BufferUtils.createFloatBuffer(16);
+    private static final ModelViewStack MODEL_VIEW = new ModelViewStack();
+    private static final Matrix4f SAVED_PROJECTION = new Matrix4f();
     private static ResourceLocation texture;
     private static int textureId = -1;
 
@@ -213,5 +221,71 @@ public final class RenderSystem {
 
     public static void lineWidth(float width) {
         GL11.glLineWidth(width);
+    }
+
+    // Matrizes
+
+    /** A projeção em uso. Mudar a matriz devolvida não muda a do OpenGL. */
+    public static Matrix4f getProjectionMatrix() {
+        return read(GL11.GL_PROJECTION_MATRIX, new Matrix4f());
+    }
+
+    public static void setProjectionMatrix(Matrix4f matrix, VertexSorting sorting) {
+        load(GL11.GL_PROJECTION, matrix);
+    }
+
+    public static void backupProjectionMatrix() {
+        SAVED_PROJECTION.set(getProjectionMatrix());
+    }
+
+    public static void restoreProjectionMatrix() {
+        load(GL11.GL_PROJECTION, SAVED_PROJECTION);
+    }
+
+    /** Pilha da matriz de posição do OpenGL. Só vale depois de {@link #applyModelViewMatrix}. */
+    public static Matrix4fStack getModelViewStack() {
+        if (MODEL_VIEW.depth == 0) read(GL11.GL_MODELVIEW_MATRIX, MODEL_VIEW);
+        return MODEL_VIEW;
+    }
+
+    public static void applyModelViewMatrix() {
+        load(GL11.GL_MODELVIEW, MODEL_VIEW);
+    }
+
+    private static <M extends Matrix4f> M read(int name, M into) {
+        MATRIX.clear();
+        GL11.glGetFloat(name, MATRIX);
+        into.set(MATRIX);
+        return into;
+    }
+
+    private static void load(int mode, Matrix4f matrix) {
+        MATRIX.clear();
+        matrix.get(MATRIX);
+        GL11.glMatrixMode(mode);
+        GL11.glLoadMatrix(MATRIX);
+        GL11.glMatrixMode(GL11.GL_MODELVIEW);
+    }
+
+    /** Sabe se alguém está no meio de uma mudança, para não perder o que foi empilhado. */
+    private static final class ModelViewStack extends Matrix4fStack {
+
+        private int depth;
+
+        ModelViewStack() {
+            super(16);
+        }
+
+        @Override
+        public Matrix4fStack pushMatrix() {
+            depth++;
+            return super.pushMatrix();
+        }
+
+        @Override
+        public Matrix4fStack popMatrix() {
+            depth--;
+            return super.popMatrix();
+        }
     }
 }

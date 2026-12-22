@@ -1,5 +1,7 @@
 package com.akashic.modern.client.renderer;
 
+import net.minecraft.client.Minecraft;
+
 /** Luz empacotada: bloco nos 16 bits baixos e céu nos altos, cada um multiplicado por 16. Igual ao 1.7.10. */
 public final class LightTexture {
 
@@ -7,7 +9,18 @@ public final class LightTexture {
     public static final int FULL_SKY = 0xF00000;
     public static final int FULL_BLOCK = 0xF0;
 
+    public static final LightTexture INSTANCE = new LightTexture();
+
     private LightTexture() {}
+
+    /** Passa a clarear e escurecer o que for desenhado conforme a luz de cada vértice. */
+    public void turnOnLightLayer() {
+        Minecraft.getMinecraft().entityRenderer.enableLightmap(0);
+    }
+
+    public void turnOffLightLayer() {
+        Minecraft.getMinecraft().entityRenderer.disableLightmap(0);
+    }
 
     public static int pack(int block, int sky) {
         return block << 4 | sky << 20;

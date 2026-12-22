@@ -18,7 +18,7 @@ import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import com.akashic.modern.world.item.ShovelItem;
+import net.minecraft.item.ItemSpade;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
@@ -54,7 +54,7 @@ public class LitBlazeBurnerBlock extends ModernBlock implements IWrenchable {
 
 	@Override
 	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
-		if (stack.getItem() instanceof ShovelItem || stack.getItem().canPerformAction(stack, EXTINGUISH_FLAME_ACTION)) {
+		if (stack.getItem() instanceof ItemSpade || stack.getItem().canPerformAction(stack, EXTINGUISH_FLAME_ACTION)) {
 			level.playSound(player, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 0.5f, 2);
 			if (level.isRemote)
 				return ItemInteractionResult.SUCCESS;

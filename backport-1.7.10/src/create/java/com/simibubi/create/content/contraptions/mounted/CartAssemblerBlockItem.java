@@ -46,7 +46,7 @@ public class CartAssemblerBlockItem extends BlockItem {
 
 		if (player == null)
 			return false;
-		if (!(block instanceof BaseRailBlock)) {
+		if (!(block instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock)) {
 			CreateLang.translate("block.cart_assembler.invalid")
 				.sendStatus(player);
 			return false;

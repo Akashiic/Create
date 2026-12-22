@@ -26,6 +26,9 @@ import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import com.akashic.modern.world.entity.ai.attributes.StepHeightInstance;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.phys.Vec3;
+import net.minecraft.world.World;
+import com.akashic.modern.world.food.Eating;
+import com.akashic.modern.world.food.FoodProperties;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityLivingBase}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
 public interface LivingEntityExt extends EntityExt {
@@ -304,5 +307,10 @@ public interface LivingEntityExt extends EntityExt {
 
     default boolean isCurrentlyGlowing() {
         return hasEffect(MobEffects.GLOWING);
+    }
+
+    /** @return o que fica na mão depois de comer */
+    default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
+        return Eating.eat(living(), level, stack, food);
     }
 }

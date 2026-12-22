@@ -25,6 +25,7 @@ import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.item.ItemCooldowns;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.ProjectileWeapon;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityPlayer}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
 public interface PlayerExt extends LivingEntityExt {
@@ -200,5 +201,18 @@ public interface PlayerExt extends LivingEntityExt {
         tag.getCompoundTag("abilities")
             .setFloat("flySpeed", speed);
         player().capabilities.readCapabilitiesFromNBT(tag);
+    }
+
+    /** Munição que a arma usaria agora. No criativo, sem munição nenhuma, é uma flecha. */
+    default ItemStack getProjectile(ItemStack weapon) {
+        if (!(weapon.getItem() instanceof ProjectileWeapon w)) return ItemStacks.EMPTY;
+        for (InteractionHand hand : new InteractionHand[] { InteractionHand.OFF_HAND, InteractionHand.MAIN_HAND }) {
+            ItemStack held = getItemInHand(hand);
+            if (w.getSupportedHeldProjectiles()
+                .test(held)) return held;
+        }
+        for (ItemStack stack : player().inventory.mainInventory) if (stack != null && w.getAllSupportedProjectiles()
+            .test(stack)) return stack;
+        return isCreative() ? new ItemStack(net.minecraft.init.Items.arrow) : ItemStacks.EMPTY;
     }
 }

@@ -43,10 +43,14 @@ public final class Lighting {
 
     private static void set(Vector3f first, Vector3f second) {
         RenderSystem.setShaderLights(first, second);
-        if (!GL11.glIsEnabled(GL11.GL_LIGHTING)) return;
-        // Mesmas forças do jogo: 0,4 em toda parte e 0,6 de cada luz.
-        light(GL11.GL_LIGHT0, first);
-        light(GL11.GL_LIGHT1, second);
+        if (GL11.glIsEnabled(GL11.GL_LIGHTING)) apply();
+    }
+
+    /** Põe no OpenGL as luzes escolhidas por último. As forças são as do jogo: 0,4 em toda parte e 0,6 de cada luz. */
+    public static void apply() {
+        Vector3f[] lights = RenderSystem.getShaderLights();
+        light(GL11.GL_LIGHT0, lights[0]);
+        light(GL11.GL_LIGHT1, lights[1]);
     }
 
     private static void light(int id, Vector3f direction) {

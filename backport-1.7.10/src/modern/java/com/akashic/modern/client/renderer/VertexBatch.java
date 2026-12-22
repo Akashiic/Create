@@ -70,6 +70,16 @@ final class VertexBatch implements VertexConsumer {
     void draw(RenderType type, boolean translucentPass) {
         if (count == 0 || type.isTranslucent() != translucentPass) return;
         type.setup();
+        upload(type);
+        type.clear();
+    }
+
+    boolean isEmpty() {
+        return count == 0;
+    }
+
+    /** Manda os vértices, com o estado que já estiver posto. */
+    void upload(RenderType type) {
         Tessellator t = Tessellator.instance;
         t.startDrawing(type.mode());
         for (int i = 0; i < count; i++) {
@@ -87,7 +97,6 @@ final class VertexBatch implements VertexConsumer {
                 Float.intBitsToFloat(data[o + 4]));
         }
         t.draw();
-        type.clear();
         count = 0;
     }
 }

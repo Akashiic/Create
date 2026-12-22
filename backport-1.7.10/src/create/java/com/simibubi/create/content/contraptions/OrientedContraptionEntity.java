@@ -369,7 +369,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 			if (riding instanceof EntityMinecart minecartEntity) {
 				BlockPos railPosition = minecartEntity.getCurrentRailPosition();
 				BlockState blockState = level().getBlockState(railPosition);
-				if (blockState.getBlock() instanceof BaseRailBlock abstractRailBlock) {
+				if (blockState.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock abstractRailBlock) {
 					RailShape railDirection =
 						abstractRailBlock.getRailDirection(blockState, level(), railPosition, minecartEntity);
 					motion = VecHelper.project(motion, MinecartSim2020.getRailVec(railDirection));

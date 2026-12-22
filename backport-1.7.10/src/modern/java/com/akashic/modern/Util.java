@@ -74,6 +74,13 @@ public final class Util {
         return ForkJoinPool.commonPool();
     }
 
+    /** Anda {@code count} caracteres a partir de {@code position}, sem parar no meio de um par de substitutos. */
+    public static int offsetByCodepoints(String text, int position, int count) {
+        for (; count > 0 && position < text.length(); count--) position += Character.charCount(text.codePointAt(position));
+        for (; count < 0 && position > 0; count++) position -= Character.charCount(text.codePointBefore(position));
+        return position;
+    }
+
     public static OS getPlatform() {
         String name = System.getProperty("os.name")
             .toLowerCase(java.util.Locale.ROOT);

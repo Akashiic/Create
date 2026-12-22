@@ -186,8 +186,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 				+ launcher.getVerticalDistance() * launcher.getVerticalDistance() >= 25 * 25)
 				CatnipServices.NETWORK.sendToServer(new EjectorAwardPacket(worldPosition));
 
-			if (!(playerEntity.getItemBySlot(EquipmentSlot.CHEST)
-				.getItem() instanceof ElytraItem))
+			if (!ElytraItem.is(playerEntity.getItemBySlot(EquipmentSlot.CHEST)))
 				continue;
 
 			playerEntity.setXRot(-35);

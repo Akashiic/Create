@@ -32,11 +32,18 @@ public final class RenderType {
         .noCull()
         .fullBright()
         .build();
+    private static final RenderType GUI = gui("gui").build();
+    private static final RenderType GUI_OVERLAY = gui("gui_overlay").noDepthTest()
+        .noDepthWrite()
+        .build();
+    private static final RenderType GUI_HIGHLIGHT = gui("gui_text_highlight").noDepthTest()
+        .invert()
+        .build();
     private static final List<RenderType> CHUNK_LAYERS = List.of(SOLID, CUTOUT_MIPPED, CUTOUT, TRANSLUCENT);
     private static final Map<String, RenderType> BY_TEXTURE = new HashMap<>();
 
     private final String name;
-    private final ResourceLocation texture;
+    private final Runnable texture;
     private final int mode;
     private final boolean translucent;
     private final boolean additive;
@@ -46,6 +53,10 @@ public final class RenderType {
     private final boolean depthWrite;
     private final boolean depthTest;
     private final float cutout;
+    private final int depthFunc;
+    private final boolean polygonOffset;
+    private final boolean colorWrite;
+    private final boolean invert;
 
     private RenderType(Builder b) {
         name = b.name;
@@ -59,6 +70,10 @@ public final class RenderType {
         depthWrite = b.depthWrite;
         depthTest = b.depthTest;
         cutout = b.cutout;
+        depthFunc = b.depthFunc;
+        polygonOffset = b.polygonOffset;
+        colorWrite = b.colorWrite;
+        invert = b.invert;
     }
 
     // Os quatro de bloco usam o atlas e esperam que as cores já venham com o sombreamento aplicado.
@@ -86,6 +101,27 @@ public final class RenderType {
 
     public static RenderType lines() {
         return LINES;
+    }
+
+    // Os das telas só têm cor.
+
+    private static Builder gui(String name) {
+        return builder(name).noTexture()
+            .translucent()
+            .fullBright();
+    }
+
+    public static RenderType gui() {
+        return GUI;
+    }
+
+    public static RenderType guiOverlay() {
+        return GUI_OVERLAY;
+    }
+
+    /** Inverte as cores do que está embaixo, como a seleção das caixas de texto. */
+    public static RenderType guiTextHighlight() {
+        return GUI_HIGHLIGHT;
     }
 
     // Os de entidade são sombreados pelas normais.
@@ -148,12 +184,28 @@ public final class RenderType {
                 .build());
     }
 
+    /** Letras que aparecem através das paredes. */
+    public static RenderType textSeeThrough(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "text_see_through:" + texture,
+            n -> builder(n).texture(texture)
+                .cutout(0.1F)
+                .translucent()
+                .noDepthTest()
+                .noDepthWrite()
+                .build());
+    }
+
     public static Builder builder(String name) {
         return new Builder(name);
     }
 
     public boolean isTranslucent() {
         return translucent;
+    }
+
+    boolean usesDiffuse() {
+        return diffuse;
     }
 
     boolean usesLight() {
@@ -166,9 +218,10 @@ public final class RenderType {
 
     void setup() {
         if (texture == null) GL11.glDisable(GL11.GL_TEXTURE_2D);
-        else Minecraft.getMinecraft()
-            .getTextureManager()
-            .bindTexture(texture);
+        else {
+            GL11.glEnable(GL11.GL_TEXTURE_2D);
+            texture.run();
+        }
         if (diffuse) RenderHelper.enableStandardItemLighting();
         else RenderHelper.disableStandardItemLighting();
         GL11.glShadeModel(GL11.GL_SMOOTH);
@@ -184,11 +237,24 @@ public final class RenderType {
             GL11.glAlphaFunc(GL11.GL_GREATER, cutout);
         } else GL11.glDisable(GL11.GL_ALPHA_TEST);
         GL11.glDepthMask(depthWrite);
-        if (!depthTest) GL11.glDisable(GL11.GL_DEPTH_TEST);
+        if (depthTest) {
+            GL11.glEnable(GL11.GL_DEPTH_TEST);
+            GL11.glDepthFunc(depthFunc);
+        } else GL11.glDisable(GL11.GL_DEPTH_TEST);
+        if (polygonOffset) {
+            GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
+            GL11.glPolygonOffset(-1, -10);
+        }
+        if (invert) {
+            GL11.glEnable(GL11.GL_COLOR_LOGIC_OP);
+            GL11.glLogicOp(GL11.GL_OR_REVERSE);
+        }
+        if (!colorWrite) GL11.glColorMask(false, false, false, false);
         if (!light) OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
     }
 
     void clear() {
+        clearExtras();
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         GL11.glEnable(GL11.GL_DEPTH_TEST);
         GL11.glDepthMask(true);
@@ -201,6 +267,34 @@ public final class RenderType {
         RenderHelper.enableStandardItemLighting();
     }
 
+    /** O estado em que o jogo moderno deixa as telas depois de desenhar com este tipo: sem mistura e sem profundidade. */
+    void clearGui() {
+        clearExtras();
+        RenderHelper.disableStandardItemLighting();
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        GL11.glDepthMask(true);
+        if (depthTest) GL11.glDisable(GL11.GL_DEPTH_TEST);
+        if (translucent) {
+            GL11.glDisable(GL11.GL_BLEND);
+            OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        }
+        GL11.glEnable(GL11.GL_ALPHA_TEST);
+        GL11.glAlphaFunc(GL11.GL_GREATER, 0);
+        GL11.glEnable(GL11.GL_CULL_FACE);
+        GL11.glShadeModel(GL11.GL_FLAT);
+        GL11.glColor4f(1, 1, 1, 1);
+    }
+
+    private void clearExtras() {
+        GL11.glDepthFunc(GL11.GL_LEQUAL);
+        if (polygonOffset) {
+            GL11.glPolygonOffset(0, 0);
+            GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);
+        }
+        if (invert) GL11.glDisable(GL11.GL_COLOR_LOGIC_OP);
+        if (!colorWrite) GL11.glColorMask(true, true, true, true);
+    }
+
     @Override
     public String toString() {
         return "RenderType[" + name + "]";
@@ -209,7 +303,7 @@ public final class RenderType {
     public static final class Builder {
 
         private final String name;
-        private ResourceLocation texture = TextureMap.locationBlocksTexture;
+        private Runnable texture = bind(TextureMap.locationBlocksTexture);
         private int mode = GL11.GL_QUADS;
         private boolean translucent;
         private boolean additive;
@@ -219,14 +313,30 @@ public final class RenderType {
         private boolean depthWrite = true;
         private boolean depthTest = true;
         private float cutout;
+        private int depthFunc = GL11.GL_LEQUAL;
+        private boolean polygonOffset;
+        private boolean invert;
+        private boolean colorWrite = true;
 
         private Builder(String name) {
             this.name = name;
         }
 
         public Builder texture(ResourceLocation v) {
-            texture = v;
+            texture = bind(v);
             return this;
+        }
+
+        /** Para texturas que não são arquivos: {@code bind} liga a textura. */
+        public Builder texture(Runnable bind) {
+            texture = bind;
+            return this;
+        }
+
+        private static Runnable bind(ResourceLocation location) {
+            return () -> Minecraft.getMinecraft()
+                .getTextureManager()
+                .bindTexture(location);
         }
 
         public Builder noTexture() {
@@ -273,6 +383,29 @@ public final class RenderType {
 
         public Builder noDepthTest() {
             depthTest = false;
+            return this;
+        }
+
+        /** Comparação de profundidade do OpenGL, como {@code GL_GREATER}. */
+        public Builder depthFunc(int v) {
+            depthFunc = v;
+            return this;
+        }
+
+        /** Só marca a profundidade. */
+        public Builder noColorWrite() {
+            colorWrite = false;
+            return this;
+        }
+
+        /** Fica na frente do que estiver no mesmo plano. */
+        public Builder polygonOffset() {
+            polygonOffset = true;
+            return this;
+        }
+
+        Builder invert() {
+            invert = true;
             return this;
         }
 

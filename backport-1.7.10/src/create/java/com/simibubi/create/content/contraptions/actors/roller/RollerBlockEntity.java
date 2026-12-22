@@ -74,7 +74,7 @@ public class RollerBlockEntity extends SmartBlockEntity {
 			return false;
 		if (appliedState.getBlock() instanceof EntityBlock)
 			return false;
-		if (appliedState.getBlock() instanceof StairBlock)
+		if (appliedState.getBlock() instanceof com.akashic.modern.world.level.block.kind.StairBlock)
 			return false;
 		VoxelShape shape = appliedState.getShape(level, worldPosition);
 		if (shape.isEmpty() || !shape.bounds()

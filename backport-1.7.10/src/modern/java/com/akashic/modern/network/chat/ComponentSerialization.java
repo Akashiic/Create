@@ -11,9 +11,12 @@ import com.akashic.modern.ext.ItemStackExt;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -38,6 +41,18 @@ public final class ComponentSerialization {
     public static final StreamCodec<RegistryFriendlyByteBuf, Optional<Component>> OPTIONAL_STREAM_CODEC = ByteBufCodecs
         .optional(STREAM_CODEC);
     public static final StreamCodec<RegistryFriendlyByteBuf, Component> TRUSTED_STREAM_CODEC = STREAM_CODEC;
+
+    /** O mesmo formato, escrito como JSON dentro de um campo de texto só. */
+    public static final Codec<Component> FLAT_CODEC = Codec.STRING.comapFlatMap(json -> {
+        try {
+            return CODEC.parse(JsonOps.INSTANCE, new JsonParser().parse(json));
+        } catch (JsonParseException e) {
+            return DataResult.error(() -> "Texto inválido: " + json);
+        }
+    },
+        c -> CODEC.encodeStart(JsonOps.INSTANCE, c)
+            .getOrThrow()
+            .toString());
 
     private ComponentSerialization() {}
 

@@ -33,7 +33,7 @@ public class BacktankItem extends BaseArmorItem {
 
 	private final Supplier<BacktankBlockItem> blockItem;
 
-	public BacktankItem(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
+	public BacktankItem(Holder<com.akashic.modern.world.item.ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
 		super(material, TYPE, properties, textureLoc);
 		this.blockItem = placeable;
 	}
@@ -109,7 +109,7 @@ public class BacktankItem extends BaseArmorItem {
 	}
 
 	public static class Layered extends BacktankItem implements LayeredArmorItem {
-		public Layered(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
+		public Layered(Holder<com.akashic.modern.world.item.ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
 			super(material, properties, textureLoc, placeable);
 		}
 
