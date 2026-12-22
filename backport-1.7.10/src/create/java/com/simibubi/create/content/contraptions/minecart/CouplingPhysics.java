@@ -61,7 +61,7 @@ public class CouplingPhysics {
 			BlockPos railPosition = cart.getCurrentRailPosition();
 			BlockState railState = world.getBlockState(railPosition.above());
 
-			if (railState.getBlock() instanceof BaseRailBlock block) {
+			if (railState.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock block) {
 				shape = block.getRailDirection(railState, world, railPosition, cart);
 			}
 
@@ -114,7 +114,7 @@ public class CouplingPhysics {
 			if (minecart.level().getBlockState(pos).is(BlockTags.RAILS)) pos = pos.below();
 			BlockPos railPosition = pos;
 			BlockState railState = world.getBlockState(railPosition.above());
-			if (!(railState.getBlock() instanceof BaseRailBlock block))
+			if (!(railState.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock block))
 				return null;
 			return block.getRailDirection(railState, world, railPosition, minecart);
 		});

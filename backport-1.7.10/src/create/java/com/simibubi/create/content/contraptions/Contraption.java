@@ -1164,7 +1164,7 @@ public abstract class Contraption {
 				verticalRotation = verticalRotation && transform.rotation != Rotation.NONE;
 				if (verticalRotation) {
 					if (state.getBlock() instanceof RopeBlock || state.getBlock() instanceof MagnetBlock
-						|| state.getBlock() instanceof DoorBlock)
+						|| state.getBlock() instanceof com.akashic.modern.world.level.block.kind.DoorBlock)
 						world.destroyBlock(targetPos, shouldDropBlocks);
 				}
 

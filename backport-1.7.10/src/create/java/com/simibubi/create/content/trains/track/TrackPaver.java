@@ -177,7 +177,7 @@ public class TrackPaver {
 	}
 
 	private static boolean isWallLike(BlockState defaultBlockState) {
-		return defaultBlockState.getBlock() instanceof WallBlock || AllBlocks.METAL_GIRDER.has(defaultBlockState);
+		return defaultBlockState.getBlock() instanceof com.akashic.modern.world.level.block.kind.WallBlock || AllBlocks.METAL_GIRDER.has(defaultBlockState);
 	}
 
 	private static boolean placeBlockIfFree(World level, BlockPos pos, BlockState state, boolean simulate) {

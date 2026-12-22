@@ -221,7 +221,7 @@ public class BlockMovementChecksImpl {
 		if (state.hasProperty(BlockStateProperties.HANGING))
 			return true;
 
-		if (block instanceof LadderBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.LadderBlock)
 			return true;
 		if (block instanceof BaseTorchBlock)
 			return true;
@@ -229,14 +229,14 @@ public class BlockMovementChecksImpl {
 			return true;
 		if (block instanceof BasePressurePlateBlock)
 			return true;
-		if (block instanceof FaceAttachedHorizontalDirectionalBlock && !(block instanceof GrindstoneBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.FaceAttachedHorizontalDirectionalBlock && !(block instanceof GrindstoneBlock)
 			&& !(block instanceof PackagerLinkBlock))
 			return true;
 		if (block instanceof CartAssemblerBlock)
 			return false;
-		if (block instanceof BaseRailBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock)
 			return true;
-		if (block instanceof DiodeBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.DiodeBlock)
 			return true;
 		if (block instanceof RedStoneWireBlock)
 			return true;
@@ -253,17 +253,17 @@ public class BlockMovementChecksImpl {
 
 	private static boolean isBlockAttachedTowardsFallback(BlockState state, World world, BlockPos pos, Direction direction) {
 		Block block = state.getBlock();
-		if (block instanceof LadderBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.LadderBlock)
 			return state.getValue(LadderBlock.FACING) == direction.getOpposite();
-		if (block instanceof WallTorchBlock)
+		if (block instanceof WallTorchBlock && state.hasProperty(WallTorchBlock.FACING))
 			return state.getValue(WallTorchBlock.FACING) == direction.getOpposite();
-		if (block instanceof WallSignBlock)
+		if (block instanceof WallSignBlock && state.hasProperty(WallSignBlock.FACING))
 			return state.getValue(WallSignBlock.FACING) == direction.getOpposite();
 		if (block instanceof StandingSignBlock)
 			return direction == Direction.DOWN;
 		if (block instanceof BasePressurePlateBlock)
 			return direction == Direction.DOWN;
-		if (block instanceof DoorBlock) {
+		if (block instanceof com.akashic.modern.world.level.block.kind.DoorBlock) {
 			if (state.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER && direction == Direction.UP)
 				return true;
 			return direction == Direction.DOWN;
@@ -278,17 +278,17 @@ public class BlockMovementChecksImpl {
 			return direction.getOpposite() == state.getValue(RedstoneLinkBlock.FACING);
 		if (block instanceof FlowerPotBlock)
 			return direction == Direction.DOWN;
-		if (block instanceof DiodeBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.DiodeBlock)
 			return direction == Direction.DOWN;
 		if (block instanceof RedStoneWireBlock)
 			return direction == Direction.DOWN;
 		if (block instanceof WoolCarpetBlock)
 			return direction == Direction.DOWN;
-		if (block instanceof RedstoneWallTorchBlock)
+		if (block instanceof RedstoneWallTorchBlock && state.hasProperty(RedstoneWallTorchBlock.FACING))
 			return state.getValue(RedstoneWallTorchBlock.FACING) == direction.getOpposite();
 		if (block instanceof BaseTorchBlock)
 			return direction == Direction.DOWN;
-		if (block instanceof FaceAttachedHorizontalDirectionalBlock) {
+		if (block instanceof com.akashic.modern.world.level.block.kind.FaceAttachedHorizontalDirectionalBlock) {
 			AttachFace attachFace = state.getValue(FaceAttachedHorizontalDirectionalBlock.FACE);
 			if (attachFace == AttachFace.CEILING)
 				return direction == Direction.UP;
@@ -299,7 +299,7 @@ public class BlockMovementChecksImpl {
 		}
 		if (state.hasProperty(BlockStateProperties.HANGING))
 			return direction == (state.getValue(BlockStateProperties.HANGING) ? Direction.UP : Direction.DOWN);
-		if (block instanceof BaseRailBlock)
+		if (block instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock)
 			return direction == Direction.DOWN;
 		if (block instanceof AttachedActorBlock)
 			return direction == state.getValue(HarvesterBlock.FACING)

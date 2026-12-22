@@ -364,7 +364,7 @@ public class BlockHelper {
 		//noinspection StatementWithEmptyBody
 		if (alreadyPlaced) {
 			// pass
-		} else if (state.getBlock() instanceof BaseRailBlock) {
+		} else if (state.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock) {
 			placeRailWithoutUpdate(world, state, target);
 		} else if (AllBlocks.BELT.has(state)) {
 			world.setBlock(target, state, LevelExt.UPDATE_CLIENTS);
