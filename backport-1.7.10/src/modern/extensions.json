@@ -1,0 +1,12 @@
+{
+  "net.minecraft.world.IBlockAccess": "com.akashic.modern.ext.BlockGetterExt",
+  "net.minecraft.world.World": "com.akashic.modern.ext.LevelExt",
+  "net.minecraft.entity.Entity": "com.akashic.modern.ext.EntityExt",
+  "net.minecraft.entity.player.EntityPlayer": "com.akashic.modern.ext.PlayerExt",
+  "net.minecraft.item.ItemStack": "com.akashic.modern.ext.ItemStackExt",
+  "net.minecraft.tileentity.TileEntity": "com.akashic.modern.ext.BlockEntityExt",
+  "net.minecraft.nbt.NBTTagCompound": "com.akashic.modern.ext.CompoundTagExt",
+  "net.minecraft.block.Block": "com.akashic.modern.ext.BlockExt",
+  "net.minecraft.util.ResourceLocation": "com.akashic.modern.ext.ResourceLocationExt",
+  "net.minecraft.client.renderer.texture.TextureAtlasSprite": "com.akashic.modern.ext.TextureAtlasSpriteExt"
+}

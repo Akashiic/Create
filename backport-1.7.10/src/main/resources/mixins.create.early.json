@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.5-GTNH",
+  "package": "com.akashic.modern.mixin",
+  "refmap": "mixins.create.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": []
+}

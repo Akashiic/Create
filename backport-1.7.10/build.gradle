@@ -1,0 +1,87 @@
+plugins {
+    id 'java-library'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.6'
+}
+
+group = 'com.simibubi.create'
+version = modVersion
+base.archivesName = 'create-1.7.10'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+minecraft {
+    mcVersion = '1.7.10'
+    username = 'Dev'
+}
+
+repositories {
+    maven { name = 'GTNH'; url = 'https://nexus.gtnewhorizons.com/repository/public/' }
+    mavenCentral()
+}
+
+// A camada "modern" entra em dois lugares: na compilação do Minecraft (porque as classes do jogo passam a
+// implementar as interfaces de extensão) e no jar do mod (porque é ele que as carrega em tempo de execução).
+def modernDir = file('src/modern/java')
+def extensions = new groovy.json.JsonSlurper().parse(file('src/modern/extensions.json')) as Map<String, String>
+
+def joml = configurations.detachedConfiguration(dependencies.create("org.joml:joml:${jomlVersion}"))
+
+sourceSets {
+    patchedMc.java.srcDir modernDir
+    patchedMc.compileClasspath += joml
+    main.java.srcDir modernDir
+}
+
+tasks.named('decompressDecompiledSources') {
+    inputs.file 'src/modern/extensions.json'
+    doLast {
+        extensions.each { target, iface ->
+            def f = file("build/rfg/minecraft-src/java/${target.replace('.', '/')}.java")
+            def text = f.getText('UTF-8')
+            def simple = target.tokenize('.').last()
+            def header = (text =~ /(?m)^public (?:abstract |final )*(class|interface) ${simple}\b[^{]*/)
+            if (!header.find()) throw new GradleException("Declaração de ${target} não encontrada")
+            def old = header.group(0)
+            def keyword = header.group(1) == 'interface' ? 'extends' : 'implements'
+            def fresh = old =~ /\b${keyword}\b/ ? old.replaceFirst(/\b${keyword}\b/, "${keyword} ${iface},")
+                                                : old.stripTrailing() + " ${keyword} ${iface}\n"
+            f.setText(text.replace(old, fresh), 'UTF-8')
+        }
+        // Pack200 saiu do Java; este código só existe para compilar, o jogo real usa o do lwjgl3ify.
+        def patches = file('build/rfg/minecraft-src/java/cpw/mods/fml/common/patcher/ClassPatchManager.java')
+        patches.setText(patches.getText('UTF-8').readLines().findAll { !it.contains('Pack200') }.join('\n'), 'UTF-8')
+    }
+}
+
+['compileJava', 'compilePatchedMcJava'].each { name ->
+    tasks.named(name, JavaCompile) {
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-Xlint:-options', '-Xmaxerrs', '1000']
+    }
+}
+tasks.named('compileJava', JavaCompile) { options.release = 21 }
+// O RFG usaria o Java 8 aqui, que não entende a camada "modern".
+tasks.named('compilePatchedMcJava', JavaCompile) {
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+}
+
+dependencies {
+    // Mixin 0.8.7 (com MixinExtras) do pacote; o processador gera o refmap para nomes SRG.
+    def mixins = modUtils.enableMixins("io.github.legacymoddingmc:unimixins:${unimixinsVersion}:dev", 'mixins.create.refmap.json')
+    annotationProcessor 'org.ow2.asm:asm-debug-all:5.0.3'
+    annotationProcessor 'com.google.guava:guava:24.1.1-jre'
+    annotationProcessor 'com.google.code.gson:gson:2.8.6'
+    annotationProcessor(mixins) { transitive = false }
+    compileOnly(mixins) { transitive = false }
+
+    // Em tempo de execução a JOML vem do GTNHLib/lwjgl3ify.
+    compileOnly "org.joml:joml:${jomlVersion}"
+    compileOnly("com.github.GTNewHorizons:GTNHLib:${gtnhlibVersion}:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Angelica:${angelicaVersion}:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:ModularUI2:${modularui2Version}:dev") { transitive = false }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

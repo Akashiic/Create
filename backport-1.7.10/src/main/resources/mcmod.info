@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "create",
+    "name": "Create",
+    "description": "Building Tools and Aesthetic Technology. Backport do Create 6 para o Minecraft 1.7.10.",
+    "version": "${version}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/Akashiic/Create",
+    "authorList": ["simibubi", "The Create Team", "Akashiic (port 1.7.10)"],
+    "credits": "Create, Ponder, Catnip e Flywheel são do Create Team e de Jozufozu, sob a licença MIT."
+  }
+]

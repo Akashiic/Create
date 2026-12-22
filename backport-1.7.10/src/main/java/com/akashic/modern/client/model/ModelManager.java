@@ -1,0 +1,289 @@
+package com.akashic.modern.client.model;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.UnaryOperator;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.event.TextureStitchEvent;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.akashic.modern.client.resources.model.BakedModel;
+import com.akashic.modern.client.resources.model.SimpleBakedModel;
+import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import cpw.mods.fml.common.eventhandler.EventPriority;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
+/**
+ * Carrega e monta os modelos do port a cada recarga de recursos: antes de o atlas de blocos ser montado lê os arquivos
+ * e registra as texturas; depois transforma tudo em quads.
+ */
+public final class ModelManager {
+
+    public static final ModelManager INSTANCE = new ModelManager();
+
+    /** Pasta, dentro dos nossos recursos, dos modelos do jogo moderno que o 1.7.10 não tem. */
+    private static final String VANILLA_MODELS = "port/vanilla/";
+    private static final Logger LOG = LogManager.getLogger("Create");
+
+    private record Key(String id, ModelRotation rotation) {}
+
+    private final Set<String> extraModels = new HashSet<>();
+    private final Map<Block, UnaryOperator<BakedModel>> blockWrappers = new HashMap<>();
+
+    private Map<String, UnbakedModel> unbaked = Map.of();
+    private Map<Block, BlockStateModel> blockStates = Map.of();
+    private Map<String, TextureAtlasSprite> sprites = Map.of();
+    private final Map<Key, BakedModel> baked = new ConcurrentHashMap<>();
+    private final Map<BlockState, BakedModel> byState = new ConcurrentHashMap<>();
+    private volatile BakedModel missing;
+    private int generation;
+
+    private ModelManager() {}
+
+    /** Pede um modelo que nenhum bloco ou item cita, como as peças móveis. Precisa vir antes da primeira carga. */
+    public void require(String id) {
+        extraModels.add(ModelIds.normalize(id));
+    }
+
+    /** Envolve o modelo de todos os estados de um bloco, por exemplo para texturas conectadas. */
+    public void wrap(Block block, UnaryOperator<BakedModel> wrapper) {
+        blockWrappers.merge(block, wrapper, (a, b) -> m -> b.apply(a.apply(m)));
+    }
+
+    /** Muda a cada recarga. Quem guarda dados derivados dos modelos compara para saber quando jogá-los fora. */
+    public int generation() {
+        return generation;
+    }
+
+    public BakedModel getModel(String id) {
+        return bake(ModelIds.normalize(id), ModelRotation.NONE);
+    }
+
+    public BakedModel getModel(BlockState state) {
+        BakedModel found = byState.get(state);
+        if (found != null) return found;
+        BlockStateModel states = blockStates.get(state.getBlock());
+        if (states == null) return missing();
+        BakedModel model = states.resolve(state, this::bake, missing());
+        UnaryOperator<BakedModel> wrapper = blockWrappers.get(state.getBlock());
+        if (wrapper != null) model = wrapper.apply(model);
+        byState.put(state, model);
+        return model;
+    }
+
+    /** Modelo do item, já escolhido pela pilha; {@code null} se for um item plano, que o próprio 1.7.10 desenha. */
+    public BakedModel getItemModel(ItemStack stack) {
+        String id = itemModelId(stack.getItem());
+        UnbakedModel model = unbaked.get(id);
+        if (model == null || model.isGenerated()) return null;
+        return bake(id, ModelRotation.NONE).resolve(stack);
+    }
+
+    /** Texturas de um item plano, da camada de baixo para a de cima. */
+    public List<String> getItemLayers(Item item) {
+        UnbakedModel model = load(itemModelId(item));
+        return model != null && model.isGenerated() ? model.layers() : List.of();
+    }
+
+    public static String itemModelId(Item item) {
+        ResourceLocation name = new ResourceLocation(String.valueOf(Item.itemRegistry.getNameForObject(item)));
+        return name.getResourceDomain() + ":item/" + name.getResourcePath();
+    }
+
+    public TextureAtlasSprite getSprite(String texture) {
+        TextureAtlasSprite s = sprites.get(ModelIds.sprite(texture));
+        return s != null ? s : missingSprite();
+    }
+
+    private static TextureAtlasSprite missingSprite() {
+        return Minecraft.getMinecraft()
+            .getTextureMapBlocks()
+            .getAtlasSprite("missingno");
+    }
+
+    private BakedModel missing() {
+        BakedModel m = missing;
+        if (m == null) missing = m = new SimpleBakedModel.Builder().particle(missingSprite())
+            .build();
+        return m;
+    }
+
+    private BakedModel bake(String id, ModelRotation rotation) {
+        Key key = new Key(id, rotation);
+        BakedModel found = baked.get(key);
+        if (found != null) return found;
+        UnbakedModel source = unbaked.get(id);
+        BakedModel model;
+        if (source == null) model = missing();
+        else {
+            SimpleBakedModel.Builder builder = source
+                .bake(rotation, name -> sprites.getOrDefault(name, missingSprite()));
+            List<JsonObject> overrides = source.overrides();
+            if (!overrides.isEmpty()) builder.override(stack -> override(overrides, stack));
+            model = builder.build();
+        }
+        baked.put(key, model);
+        return model;
+    }
+
+    private BakedModel override(List<JsonObject> overrides, ItemStack stack) {
+        // Vale a última regra cujos limites foram todos alcançados.
+        for (int i = overrides.size() - 1; i >= 0; i--) {
+            boolean match = true;
+            for (Map.Entry<String, JsonElement> e : overrides.get(i)
+                .getAsJsonObject("predicate")
+                .entrySet())
+                match &= ItemPredicates.get(e.getKey(), stack) >= e.getValue()
+                    .getAsDouble();
+            if (match) return getModel(
+                overrides.get(i)
+                    .get("model")
+                    .getAsString());
+        }
+        return null;
+    }
+
+    // Carga
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void beforeStitch(TextureStitchEvent.Pre event) {
+        if (event.map.getTextureType() != 0) return;
+        long start = System.nanoTime();
+        unbaked = new HashMap<>();
+        blockStates = new HashMap<>();
+        Set<String> wanted = new HashSet<>(extraModels);
+        for (Object o : Block.blockRegistry) {
+            if (!(o instanceof ModernBlock block)) continue;
+            ResourceLocation name = new ResourceLocation(Block.blockRegistry.getNameForObject(block));
+            JsonObject json = readJson(
+                new ResourceLocation(name.getResourceDomain(), "blockstates/" + name.getResourcePath() + ".json"));
+            if (json == null) continue;
+            BlockStateModel states = new BlockStateModel(json);
+            blockStates.put(block, states);
+            states.collectModels(wanted);
+        }
+        for (Object o : Item.itemRegistry) {
+            String id = itemModelId((Item) o);
+            if (id.startsWith("create:")) wanted.add(id);
+        }
+        Deque<String> queue = new ArrayDeque<>(wanted);
+        while (!queue.isEmpty()) {
+            String id = queue.pop();
+            if (unbaked.containsKey(id)) continue;
+            UnbakedModel model = load(id);
+            if (model == null) continue;
+            unbaked.put(id, model);
+            for (JsonObject o : model.overrides()) queue.add(
+                ModelIds.normalize(
+                    o.get("model")
+                        .getAsString()));
+        }
+        Set<String> textures = new HashSet<>();
+        for (UnbakedModel m : unbaked.values()) m.collectTextures(textures);
+        Map<String, TextureAtlasSprite> found = new HashMap<>();
+        for (String t : textures) found.put(t, (TextureAtlasSprite) event.map.registerIcon(t));
+        sprites = found;
+        LOG.info(
+            "{} modelos, {} blocos e {} texturas lidos em {} ms",
+            unbaked.size(),
+            blockStates.size(),
+            textures.size(),
+            (System.nanoTime() - start) / 1_000_000);
+    }
+
+    @SubscribeEvent
+    public void afterStitch(TextureStitchEvent.Post event) {
+        if (event.map.getTextureType() != 0) return;
+        baked.clear();
+        byState.clear();
+        missing = null;
+        generation++;
+    }
+
+    private UnbakedModel load(String id) {
+        UnbakedModel known = unbaked.get(id);
+        if (known != null) return known;
+        try {
+            JsonObject json = readModel(id);
+            return json == null ? null : new UnbakedModel(id, json, new UnbakedModel.Source() {
+
+                @Override
+                public JsonObject json(String parent) {
+                    JsonObject j = readModel(parent);
+                    if (j == null) throw new IllegalStateException("Falta o modelo pai " + parent);
+                    return j;
+                }
+
+                @Override
+                public List<String> lines(String file) {
+                    return readLines(new ResourceLocation(file));
+                }
+            });
+        } catch (RuntimeException e) {
+            LOG.error("Não deu para carregar o modelo {}", id, e);
+            return null;
+        }
+    }
+
+    private static JsonObject readModel(String id) {
+        ResourceLocation loc = new ResourceLocation(id);
+        if (loc.getResourceDomain()
+            .equals("minecraft"))
+            return readJson(new ResourceLocation("create", VANILLA_MODELS + loc.getResourcePath() + ".json"));
+        return readJson(new ResourceLocation(loc.getResourceDomain(), "models/" + loc.getResourcePath() + ".json"));
+    }
+
+    private static JsonObject readJson(ResourceLocation location) {
+        try (BufferedReader reader = open(location)) {
+            return new JsonParser().parse(reader)
+                .getAsJsonObject();
+        } catch (IOException e) {
+            LOG.warn("Arquivo não encontrado: {}", location);
+            return null;
+        }
+    }
+
+    private static List<String> readLines(ResourceLocation location) {
+        try (BufferedReader reader = open(location)) {
+            return reader.lines()
+                .toList();
+        } catch (IOException e) {
+            LOG.warn("Arquivo não encontrado: {}", location);
+            return Collections.emptyList();
+        }
+    }
+
+    private static BufferedReader open(ResourceLocation location) throws IOException {
+        return new BufferedReader(
+            new InputStreamReader(
+                Minecraft.getMinecraft()
+                    .getResourceManager()
+                    .getResource(location)
+                    .getInputStream(),
+                StandardCharsets.UTF_8));
+    }
+}

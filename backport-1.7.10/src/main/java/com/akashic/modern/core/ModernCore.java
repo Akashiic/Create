@@ -1,0 +1,65 @@
+package com.akashic.modern.core;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
+
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
+import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
+
+/** Entrega ao UniMixins os mixins que precisam existir antes de as classes do jogo carregarem. */
+@IFMLLoadingPlugin.MCVersion("1.7.10")
+@IFMLLoadingPlugin.Name("Create")
+public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
+
+    @Override
+    public String getMixinConfig() {
+        return "mixins.create.early.json";
+    }
+
+    @Override
+    public List<String> getMixins(Set<String> loadedCoreMods) {
+        List<String> mixins = new ArrayList<>(
+            List.of(
+                "ext.BlockGetterMixin",
+                "ext.LevelMixin",
+                "ext.EntityMixin",
+                "ext.PlayerMixin",
+                "ext.ItemStackMixin",
+                "ext.BlockEntityMixin",
+                "ext.CompoundTagMixin",
+                "ext.BlockMixin",
+                "ext.ResourceLocationMixin",
+                "WorldMixin",
+                "WorldServerMixin"));
+        if (FMLLaunchHandler.side()
+            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin"));
+        return mixins;
+    }
+
+    @Override
+    public String[] getASMTransformerClass() {
+        return null;
+    }
+
+    @Override
+    public String getModContainerClass() {
+        return null;
+    }
+
+    @Override
+    public String getSetupClass() {
+        return null;
+    }
+
+    @Override
+    public void injectData(Map<String, Object> data) {}
+
+    @Override
+    public String getAccessTransformerClass() {
+        return null;
+    }
+}

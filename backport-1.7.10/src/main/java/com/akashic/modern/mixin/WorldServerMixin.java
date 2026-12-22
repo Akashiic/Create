@@ -1,0 +1,39 @@
+package com.akashic.modern.mixin;
+
+import java.util.Random;
+
+import net.minecraft.block.Block;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.RandomTicks;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+
+/** Marca os tiques aleatórios, que no 1.7.10 chegam ao bloco pelo mesmo método dos agendados. */
+@Mixin(WorldServer.class)
+public abstract class WorldServerMixin {
+
+    @WrapOperation(
+        method = "func_147456_g",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/block/Block;updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V"))
+    private void create$randomTick(Block block, World level, int x, int y, int z, Random random,
+        Operation<Void> original) {
+        if (!(block instanceof ModernBlock)) {
+            original.call(block, level, x, y, z, random);
+            return;
+        }
+        RandomTicks.set(true);
+        try {
+            original.call(block, level, x, y, z, random);
+        } finally {
+            RandomTicks.set(false);
+        }
+    }
+}

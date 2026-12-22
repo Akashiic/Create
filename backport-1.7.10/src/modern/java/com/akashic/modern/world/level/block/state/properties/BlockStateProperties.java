@@ -1,0 +1,76 @@
+package com.akashic.modern.world.level.block.state.properties;
+
+import com.akashic.modern.core.Direction;
+
+/** Propriedades compartilhadas, com os nomes e as faixas de valores do jogo moderno. */
+public final class BlockStateProperties {
+
+    public static final BooleanProperty ATTACHED = BooleanProperty.create("attached");
+    public static final BooleanProperty ENABLED = BooleanProperty.create("enabled");
+    public static final BooleanProperty EXTENDED = BooleanProperty.create("extended");
+    public static final BooleanProperty HANGING = BooleanProperty.create("hanging");
+    public static final BooleanProperty INVERTED = BooleanProperty.create("inverted");
+    public static final BooleanProperty LIT = BooleanProperty.create("lit");
+    public static final BooleanProperty LOCKED = BooleanProperty.create("locked");
+    public static final BooleanProperty OCCUPIED = BooleanProperty.create("occupied");
+    public static final BooleanProperty OPEN = BooleanProperty.create("open");
+    public static final BooleanProperty PERSISTENT = BooleanProperty.create("persistent");
+    public static final BooleanProperty POWERED = BooleanProperty.create("powered");
+    public static final BooleanProperty SIGNAL_FIRE = BooleanProperty.create("signal_fire");
+    public static final BooleanProperty TRIGGERED = BooleanProperty.create("triggered");
+    public static final BooleanProperty WATERLOGGED = BooleanProperty.create("waterlogged");
+    public static final BooleanProperty BOTTOM = BooleanProperty.create("bottom");
+    public static final BooleanProperty UP = BooleanProperty.create("up");
+    public static final BooleanProperty DOWN = BooleanProperty.create("down");
+    public static final BooleanProperty NORTH = BooleanProperty.create("north");
+    public static final BooleanProperty EAST = BooleanProperty.create("east");
+    public static final BooleanProperty SOUTH = BooleanProperty.create("south");
+    public static final BooleanProperty WEST = BooleanProperty.create("west");
+
+    public static final EnumProperty<Direction.Axis> HORIZONTAL_AXIS = EnumProperty
+        .create("axis", Direction.Axis.class, Direction.Axis.X, Direction.Axis.Z);
+    public static final EnumProperty<Direction.Axis> AXIS = EnumProperty.create("axis", Direction.Axis.class);
+
+    // A ordem abaixo (norte primeiro) é a do jogo moderno e afeta o ciclo com a chave inglesa.
+    public static final DirectionProperty FACING = DirectionProperty.create(
+        "facing",
+        Direction.NORTH,
+        Direction.EAST,
+        Direction.SOUTH,
+        Direction.WEST,
+        Direction.UP,
+        Direction.DOWN);
+    public static final DirectionProperty FACING_HOPPER = DirectionProperty
+        .create("facing", d -> d != Direction.UP);
+    public static final DirectionProperty HORIZONTAL_FACING = DirectionProperty.create(
+        "facing",
+        Direction.NORTH,
+        Direction.SOUTH,
+        Direction.WEST,
+        Direction.EAST);
+
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 15);
+    public static final IntegerProperty LEVEL_CAULDRON = IntegerProperty.create("level", 1, 3);
+    public static final IntegerProperty LEVEL_HONEY = IntegerProperty.create("honey_level", 0, 5);
+    public static final IntegerProperty POWER = IntegerProperty.create("power", 0, 15);
+    public static final IntegerProperty ROTATION_16 = IntegerProperty.create("rotation", 0, 15);
+    public static final IntegerProperty DELAY = IntegerProperty.create("delay", 1, 4);
+    public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 1, 7);
+
+    public static final EnumProperty<AttachFace> ATTACH_FACE = EnumProperty.create("face", AttachFace.class);
+    public static final EnumProperty<Half> HALF = EnumProperty.create("half", Half.class);
+    public static final EnumProperty<DoubleBlockHalf> DOUBLE_BLOCK_HALF = EnumProperty
+        .create("half", DoubleBlockHalf.class);
+    public static final EnumProperty<SlabType> SLAB_TYPE = EnumProperty.create("type", SlabType.class);
+    public static final EnumProperty<StairsShape> STAIRS_SHAPE = EnumProperty.create("shape", StairsShape.class);
+    public static final EnumProperty<DoorHingeSide> DOOR_HINGE = EnumProperty.create("hinge", DoorHingeSide.class);
+    public static final EnumProperty<RailShape> RAIL_SHAPE = EnumProperty.create("shape", RailShape.class);
+    public static final EnumProperty<RailShape> RAIL_SHAPE_STRAIGHT = EnumProperty.create(
+        "shape",
+        RailShape.class,
+        s -> s != RailShape.NORTH_EAST && s != RailShape.NORTH_WEST
+            && s != RailShape.SOUTH_EAST
+            && s != RailShape.SOUTH_WEST);
+
+    private BlockStateProperties() {}
+}
