@@ -19,4 +19,5 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Botões no chão e no teto em arquivos `.nbt` | Existem | Viram botão de parede e caem se não houver parede. Acontece em 9 cenas do Ponder e em nenhuma estrutura de teste | O 1.7.10 só tem botão de parede |
 | Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` só encontra alguém se outro mod criar esse modo | O 1.7.10 não tem esses sistemas |
 | Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
+| `/create fixLighting` | Liga o desenho experimental de luz do NeoForge e redesenha o mundo | Só redesenha o mundo, e a resposta diz isso | Esse desenho não existe no 1.7.10 |
 | Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |
