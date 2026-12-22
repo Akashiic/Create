@@ -232,7 +232,7 @@ SKIPPED = re.compile(r"""
       | foundation/(?:render/(?:AllInstanceTypes|SpecialModels)|utility/flywheel/)
       | content/decoration/copycat/SpecialCopycatPanelBlockState
     )
-  | net/createmod/catnip/(?:levelWrappers|impl)/
+  | net/createmod/catnip/levelWrappers/
   | net/createmod/ponder/mixin/
 """, re.X)
 # Expressões que o código original usa para o Minecraft do cliente.

@@ -6,11 +6,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.internal.CommonModLoader;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 import com.akashic.modern.neoforged.fml.ModScanner;
 import com.akashic.modern.server.ServerData;
+import com.akashic.modern.world.inventory.MenuNetwork;
 import com.akashic.modern.world.item.LegacyBuckets;
 import com.akashic.modern.world.level.block.ModernBlock;
 
@@ -57,6 +59,7 @@ public class ModernMod {
     private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException {
         boolean client = event.getSide() == Side.CLIENT;
         if (client) ModernClient.preInit();
+        MenuNetwork.init();
         LegacyBuckets.install();
 
         ((Runnable) Class.forName(CONTENT)
@@ -79,7 +82,10 @@ public class ModernMod {
         LOGGER.info("{} blocos registrados", blocks);
 
         ServerData.begin();
-        if (client) ModernClient.registerItemRenderers();
+        if (client) {
+            ModernClient.registerItemRenderers();
+            GuiHooks.init();
+        }
     }
 
     @Mod.EventHandler

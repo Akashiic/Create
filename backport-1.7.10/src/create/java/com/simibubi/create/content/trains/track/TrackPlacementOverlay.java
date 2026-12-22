@@ -1,7 +1,6 @@
 package com.simibubi.create.content.trains.track;
 
 import com.akashic.modern.blaze3d.platform.Window;
-import com.simibubi.create.foundation.mixin.accessor.GuiAccessor;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.theme.Color;
@@ -30,7 +29,7 @@ public class TrackPlacementOverlay implements LayeredDraw.Layer {
 		if (TrackPlacement.extraTipWarmup < 4)
 			return;
 
-		if (((GuiAccessor) mc.gui).create$getToolHighlightTimer() > 0)
+		if (mc.gui().getToolHighlightTimer() > 0)
 			return;
 
 		boolean active = mc.gameSettings.keyBindSprint.isDown();

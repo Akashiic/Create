@@ -168,10 +168,10 @@ public class ClipboardScreen extends AbstractSimiScreen {
 			}
 		}
 
-		int mx = (int) (this.minecraft.mouseHandler.xpos() * (double) this.minecraft.getWindow()
+		int mx = (int) (this.minecraft.mouseHandler().xpos() * (double) this.minecraft.getWindow()
 			.getGuiScaledWidth() / (double) this.minecraft.getWindow()
 				.getScreenWidth());
-		int my = (int) (this.minecraft.mouseHandler.ypos() * (double) this.minecraft.getWindow()
+		int my = (int) (this.minecraft.mouseHandler().ypos() * (double) this.minecraft.getWindow()
 			.getGuiScaledHeight() / (double) this.minecraft.getWindow()
 				.getScreenHeight());
 

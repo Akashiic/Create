@@ -263,7 +263,7 @@ public class SchematicHandler implements LayeredDraw.Layer {
 		if (activeSchematicItem != null)
 			this.overlay.renderOn(guiGraphics, activeHotbarSlot);
 		currentTool.getTool()
-			.renderOverlay(mc.gui, guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), guiGraphics.guiWidth(), guiGraphics.guiHeight());
+			.renderOverlay(mc.gui(), guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), guiGraphics.guiWidth(), guiGraphics.guiHeight());
 		selectionScreen.renderPassive(guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false));
 	}
 

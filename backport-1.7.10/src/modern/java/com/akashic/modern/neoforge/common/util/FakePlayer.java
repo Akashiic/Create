@@ -1,5 +1,6 @@
 package com.akashic.modern.neoforge.common.util;
 
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -32,8 +33,8 @@ public class FakePlayer extends net.minecraftforge.common.util.FakePlayer {
 
     /** Não há ninguém para ver a tela. */
     @Override
-    public boolean openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
-        return false;
+    public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
+        return OptionalInt.empty();
     }
 
     /**

@@ -404,9 +404,9 @@ public class BlueprintOverlayRenderer {
 						cycle++;
 						continue;
 					}
-					if ((mc.gui.getGuiTicks() / 40) % cycle != i)
+					if ((mc.gui().getGuiTicks() / 40) % cycle != i)
 						continue;
-					guiGraphics.renderComponentTooltip(mc.gui.getFont(), tooltipLines, mc.getWindow()
+					guiGraphics.renderComponentTooltip(mc.gui().getFont(), tooltipLines, mc.getWindow()
 							.getGuiScaledWidth(),
 						mc.getWindow()
 							.getGuiScaledHeight());

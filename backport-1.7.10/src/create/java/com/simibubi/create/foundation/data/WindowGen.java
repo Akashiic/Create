@@ -179,7 +179,8 @@ public class WindowGen {
 	private static <G extends GlassPaneBlock> BlockBuilder<G, CreateRegistrate> glassPane(String name,
 																						  Supplier<? extends Block> parent, ResourceLocation sideTexture, ResourceLocation topTexture,
 																						  NonNullFunction<Properties, G> factory, Supplier<Supplier<RenderType>> renderType,
-																						  NonNullConsumer<? super G> connectedTextures,
+																						  NonNullConsumer<? super G> connectedTextures, boolean colorless) {
+		name += "_pane";
 
 
 		ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = REGISTRATE.block(name, factory)

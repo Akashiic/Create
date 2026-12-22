@@ -17,7 +17,6 @@ import net.createmod.catnip.gui.UIRenderHelper;
 import net.createmod.catnip.impl.client.render.ColoringVertexConsumer;
 import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.platform.CatnipClientServices;
-import net.createmod.ponder.mixin.client.accessor.ItemRendererAccessor;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.LightTexture;
@@ -295,7 +294,7 @@ public class GuiGameElement {
 			ItemRenderer renderer = Minecraft.getMinecraft().getItemRenderer();
 			BakedModel bakedModel = renderer.getModel(stack, null, null, 0);
 
-			((ItemRendererAccessor) renderer).catnip$getTextureManager().getTexture(InventoryMenu.BLOCK_ATLAS).setFilter(false, false);
+			Minecraft.getMinecraft().getTextureManager().setFilter(InventoryMenu.BLOCK_ATLAS,false, false);
 			RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
 			RenderSystem.enableBlend();
 			RenderSystem.enableCull();

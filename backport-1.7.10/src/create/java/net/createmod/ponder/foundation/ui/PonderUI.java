@@ -528,8 +528,8 @@ public class PonderUI extends AbstractPonderScreen {
 			return;
 
 		Window w = minecraft.getWindow();
-		double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+		double mouseX = minecraft.mouseHandler().xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
+		double mouseY = minecraft.mouseHandler().ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
 		SceneTransform t = activeScene.getTransform();
 		Vec3 vec1 = t.screenToScene(mouseX, mouseY, 1000, 0);
 		Vec3 vec2 = t.screenToScene(mouseX, mouseY, -100, 0);

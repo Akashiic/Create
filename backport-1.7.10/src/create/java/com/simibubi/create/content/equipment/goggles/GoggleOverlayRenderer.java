@@ -235,7 +235,7 @@ public class GoggleOverlayRenderer {
 		 *
 		 * this is a workaround to fix this behavior
 		 */
-		MouseHandler mouseHandler = Minecraft.getMinecraft().mouseHandler;
+		MouseHandler mouseHandler = Minecraft.getMinecraft().mouseHandler();
 		Window window = Minecraft.getMinecraft().getWindow();
 		double guiScale = window.getGuiScale();
 		double cursorX = mouseHandler.xpos();

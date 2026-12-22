@@ -235,8 +235,8 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 
 	public void centerScalingOnMouse() {
 		Window w = minecraft.getWindow();
-		double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+		double mouseX = minecraft.mouseHandler().xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
+		double mouseY = minecraft.mouseHandler().ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
 		centerScalingOn((int) mouseX, (int) mouseY);
 	}
 

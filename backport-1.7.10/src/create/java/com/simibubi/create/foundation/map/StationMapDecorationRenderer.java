@@ -13,12 +13,13 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import com.akashic.modern.client.resources.MapDecorationTextureManager;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.level.saveddata.maps.MapDecoration;
-import com.akashic.modern.world.level.saveddata.maps.MapItemSavedData;
+import net.minecraft.world.storage.MapData;
 import com.akashic.modern.neoforge.client.gui.map.IMapDecorationRenderer;
+import com.akashic.modern.ext.FontExt;
 
 public class StationMapDecorationRenderer implements IMapDecorationRenderer {
 	@Override
-	public boolean render(MapDecoration decoration, PoseStack poseStack, MultiBufferSource bufferSource, MapItemSavedData mapData, MapDecorationTextureManager decorationTextures, boolean inItemFrame, int packedLight, int index) {
+	public boolean render(MapDecoration decoration, PoseStack poseStack, MultiBufferSource bufferSource, MapData mapData, MapDecorationTextureManager decorationTextures, boolean inItemFrame, int packedLight, int index) {
 		poseStack.pushPose();
 
 		poseStack.translate(decoration.x() / 2D + 64.0, decoration.y() / 2D + 64.0, -0.02D);
@@ -56,7 +57,7 @@ public class StationMapDecorationRenderer implements IMapDecorationRenderer {
 			poseStack.translate(-f6 / 2f + .5f, 0, 0);
 //			poseStack.scale(f7, f7, 1.0F);
 			font.drawInBatch(component, 0.0F, 0.0F, -1, false, poseStack.last()
-					.pose(), bufferSource, FontRenderer.DisplayMode.NORMAL, Integer.MIN_VALUE, packedLight);
+					.pose(), bufferSource, FontExt.DisplayMode.NORMAL, Integer.MIN_VALUE, packedLight);
 			poseStack.popPose();
 		}
 

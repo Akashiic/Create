@@ -72,10 +72,9 @@ public class NbtOps implements DynamicOps<NBTBase> {
         };
     }
 
-    /** O 1.7.10 guarda verdadeiro e falso em um byte. */
     @Override
-    public DataResult<Boolean> getBooleanValue(NBTBase input) {
-        return getNumberValue(input).map(number -> number.byteValue() != 0);
+    public DataResult<Boolean> getBooleanValue(NBTBase tag) {
+        return getNumberValue(tag).map(number -> number.byteValue() != 0);
     }
 
     @Override

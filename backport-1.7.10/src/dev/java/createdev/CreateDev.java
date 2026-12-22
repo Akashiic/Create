@@ -29,11 +29,15 @@ public class CreateDev {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         if (PROVAS) ProvaBlocos.rodar();
-        // ClientScene só pode ser carregada no cliente.
+        // As cenas só podem ser carregadas no cliente.
         if (Boolean.getBoolean("createdev.scene") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ClientScene());
+        if (Boolean.getBoolean("createdev.screens") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ScreenScene());
     }
 
     @Mod.EventHandler

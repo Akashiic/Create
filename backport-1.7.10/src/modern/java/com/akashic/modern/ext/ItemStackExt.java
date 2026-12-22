@@ -54,6 +54,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.akashic.modern.world.inventory.tooltip.TooltipComponent;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
 public interface ItemStackExt {
@@ -425,5 +426,10 @@ public interface ItemStackExt {
         return isEmpty() ? SoundEvents.GENERIC_EAT
             : stack().getItem()
                 .getEatingSound();
+    }
+
+    /** O desenho que o item põe na dica dele. Nenhum item do 1.7.10 tem um. */
+    default Optional<TooltipComponent> getTooltipImage() {
+        return Optional.empty();
     }
 }

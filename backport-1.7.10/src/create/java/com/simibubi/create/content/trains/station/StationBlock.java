@@ -34,7 +34,7 @@ import com.akashic.modern.world.level.block.state.StateDefinition.Builder;
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
-import com.akashic.modern.world.level.saveddata.maps.MapItemSavedData;
+import net.minecraft.world.storage.MapData;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -117,7 +117,7 @@ public class StationBlock extends ModernBlock implements IBE<StationBlockEntity>
 				if (station.getStation() == null || station.getStation().getId() == null)
 					return ItemInteractionResult.FAIL;
 
-				MapItemSavedData savedData = MapItem.getSavedData(stack, level);
+				MapData savedData = MapItem.getSavedData(stack, level);
 				if (!(savedData instanceof StationMapData stationMapData))
 					return ItemInteractionResult.FAIL;
 
