@@ -1,0 +1,27 @@
+# Telas, menus e texto (frente 2).
+
+# Telas do port herdam da classe da camada; quem só guarda ou compara uma tela aceita qualquer GuiScreen.
+herda net.minecraft.client.gui.screens.Screen = com.akashic.modern.client.gui.screens.ModernScreen
+herda net.minecraft.world.inventory.AbstractContainerMenu = com.akashic.modern.world.inventory.ModernMenu
+herda net.minecraft.client.KeyMapping = com.akashic.modern.client.ModernKeyMapping
+troca \bGuiScreen\.(has(?:Shift|Control|Alt)Down|is(?:Cut|Copy|Paste|SelectAll)|PANORAMA|CUBE_MAP|MENU_BACKGROUND)\b => ModernScreen.\1
+importa ModernScreen = com.akashic.modern.client.gui.screens.ModernScreen
+
+# O espaço da camada tem os campos e métodos dos dois jogos.
+net.minecraft.world.inventory.Slot = com.akashic.modern.world.inventory.Slot
+
+# Teclado e mouse: as constantes do GLFW, com as poucas funções que o Create chama.
+org.lwjgl.glfw.GLFW = com.akashic.modern.blaze3d.platform.GLFW
+
+net.minecraft.client.Options = net.minecraft.client.settings.GameSettings
+net.minecraft.client.gui.screens.TitleScreen = net.minecraft.client.gui.GuiMainMenu
+net.minecraft.client.gui.screens.PauseScreen = net.minecraft.client.gui.GuiIngameMenu
+net.minecraft.client.renderer.texture.TextureManager = net.minecraft.client.renderer.texture.TextureManager
+
+# Acessores de campos privados que na camada são públicos.
+remove net.createmod.ponder.mixin.client.accessor.ScreenAccessor
+troca \(\(ScreenAccessor\) (\w+)\)\.catnip\$getRenderables\(\) => \1.renderables
+remove com.simibubi.create.foundation.mixin.accessor.FontAccessor
+troca super\(\(\(FontAccessor\) wrapped\)\.create\$getFonts\(\), false\) => super(net.minecraft.client.Minecraft.getMinecraft().gameSettings, new net.minecraft.util.ResourceLocation("textures/font/ascii.png"), net.minecraft.client.Minecraft.getMinecraft().getTextureManager(), false)
+remove com.simibubi.create.foundation.mixin.accessor.MouseHandlerAccessor
+troca \(\(MouseHandlerAccessor\) (\w+)\)\.create\$set([XY])Pos\( => \1.set\2Pos(
