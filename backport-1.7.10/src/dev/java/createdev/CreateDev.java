@@ -50,6 +50,12 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new NeiScene());
+        // O mesmo nome liga os dois lados: um servidor dedicado e um cliente que entra nele.
+        if (Boolean.getBoolean("createdev.join")) FMLCommonHandler.instance()
+            .bus()
+            .register(
+                event.getSide()
+                    .isClient() ? new JoinScene() : new JoinCheck());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()

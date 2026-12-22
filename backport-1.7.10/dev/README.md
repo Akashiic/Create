@@ -16,6 +16,7 @@ Preparar uma máquina nova (Ubuntu, com Java 8, 17 e 21 instalados pelo próprio
 | `dev/cena.sh [-Dcreatedev.blocks=...]` | Monta uma cena no cliente, fotografa e mostra os erros. |
 | `dev/servidor.sh` | Sobe o servidor dedicado com o mod e mostra os erros. |
 | `FICAR=9 dev/servidor.sh -Dcreatedev.provas=true` | Roda também as provas de `src/dev/java/createdev/Prova*.java`; o resultado sai em `run.log` nas linhas `CREATEDEV`. Rode duas vezes: a segunda confere o que voltou do disco. |
+| `dev/entrar.sh` | Sobe o servidor dedicado e um cliente que entra nele, usa a bancada, veste e bebe; os dois lados conferem. Usa a porta 25565 e não pode rodar junto com os outros. |
 
 `FICAR` é quantos segundos o servidor fica no ar depois de carregar.
 

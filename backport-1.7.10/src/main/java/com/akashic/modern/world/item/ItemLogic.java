@@ -14,6 +14,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.core.component.DataComponentMap;
+import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.component.ItemComponents;
 import com.akashic.modern.ext.ItemExt;
 import com.akashic.modern.network.chat.Component;
@@ -45,7 +46,8 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
 
     /** Quantos cabem numa pilha como esta. */
     default int getMaxStackSize(ItemStack stack) {
-        return getDefaultMaxStackSize();
+        Integer written = ItemComponents.written(stack, DataComponents.MAX_STACK_SIZE);
+        return written == null ? getDefaultMaxStackSize() : written;
     }
 
     default InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
