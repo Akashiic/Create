@@ -39,7 +39,7 @@ public class BlockRenderDispatcher {
 
     public TextureAtlasSprite getTexture(BlockState state, IBlockAccess level, BlockPos pos) {
         BakedModel model = getBlockModel(state);
-        return model.getParticleIcon(model.getModelData(level, pos, state, ModelData.EMPTY));
+        return model.getParticleIcon(model.getModelData(level, pos, state, level.getModelData(pos)));
     }
 
     public void renderSingleBlock(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light,

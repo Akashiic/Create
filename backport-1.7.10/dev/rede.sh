@@ -6,7 +6,7 @@ exigir_ambiente
 rm -f "$DEV/servidor/run.log"
 aberto=$(mktemp)
 trap 'rm -f "$aberto"' EXIT
-ENQUANTO=$aberto LIMITE=280 N=5 "$RAIZ/dev/servidor.sh" -Dcreatedev.network=true > "$DEV/servidor/rede.out" 2>&1 &
+ENQUANTO=$aberto LIMITE=280 N=5 "$RAIZ/dev/servidor.sh" -Dfml.queryResult=confirm -Dcreatedev.network=true > "$DEV/servidor/rede.out" 2>&1 &
 servidor=$!
 until grep -qaE 'Done \(|Crash Report|forced into state AVAILABLE' "$DEV/servidor/run.log" 2>/dev/null || ! kill -0 $servidor 2>/dev/null; do
     sleep 1

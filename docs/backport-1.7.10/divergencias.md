@@ -74,3 +74,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Receitas da fogueira | Lista própria | As do Create, mais tudo o que o defumador assa, em 30 segundos | O 1.7.10 não tem fogueira; no jogo moderno as duas listas são iguais |
 | Origem do sino | Vilas e troca por 36 esmeraldas | Só a troca, com quatro em cada dez ferreiros | As vilas do 1.7.10 não têm sino |
 | Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |
+| Versão dos pacotes | Cliente e servidor comparam a versão da rede de cada mod | Comparam a versão do mod | É o que o FML do 1.7.10 confere ao entrar |
+| Pacotes grandes | O jogo aceita até 1 MB do cliente e divide os maiores | Os que passam do limite do 1.7.10 vão em partes e são montados antes de chegar ao Create | O 1.7.10 aceita menos de 32 KB do cliente |
+| Objetos de registro nos pacotes | Vão pelo número | Blocos, itens, fluidos, efeitos e encantamentos vão pelo número; os outros vão pelo nome | O 1.7.10 só combina entre cliente e servidor os números de blocos e itens |
+| Funis e canos de outros mods | Usam as capabilities do NeoForge | As máquinas também aparecem como inventário e tanque do 1.7.10. O que um cano devolve e não cabe mais na máquina fica guardado nela, sai primeiro na próxima retirada e cai no chão ao quebrar | O inventário do 1.7.10 entrega a pilha de verdade, sem simular antes |

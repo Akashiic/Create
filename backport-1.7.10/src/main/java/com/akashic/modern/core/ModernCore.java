@@ -24,6 +24,9 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     public List<String> getMixins(Set<String> loadedCoreMods) {
         List<String> mixins = new ArrayList<>(
             List.of(
+                "compat.HopperMixin",
+                "compat.ItemProviderMixin",
+                "compat.FluidProviderMixin",
                 "ext.BlockGetterMixin",
                 "ext.LevelMixin",
                 "ext.EntityMixin",

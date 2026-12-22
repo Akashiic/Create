@@ -29,7 +29,7 @@ public class ModelBlockRenderer {
 
     public void tesselateBlock(IBlockAccess level, BakedModel model, BlockState state, BlockPos pos,
         PoseStack poseStack, VertexConsumer consumer, boolean checkSides, Random random, long seed, int overlay) {
-        ModelData data = model.getModelData(level, pos, state, ModelData.EMPTY);
+        ModelData data = model.getModelData(level, pos, state, level.getModelData(pos));
         tesselateBlock(level, model, state, pos, poseStack, consumer, checkSides, random, seed, overlay, data, null);
     }
 
