@@ -13,6 +13,7 @@ import com.akashic.modern.client.assets.OfficialJar;
 import com.akashic.modern.client.model.BlockModelRenderer;
 import com.akashic.modern.client.model.ItemModelRenderer;
 import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -35,6 +36,7 @@ public final class ModernClient {
         }
         ModernBlock.modelRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new BlockModelRenderer(ModernBlock.modelRenderId));
+        BlockEntityRenderers.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
     }
 

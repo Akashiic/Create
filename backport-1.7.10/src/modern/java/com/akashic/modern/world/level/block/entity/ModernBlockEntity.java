@@ -1,5 +1,7 @@
 package com.akashic.modern.world.level.block.entity;
 
+import java.util.function.ToIntFunction;
+
 import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -18,11 +20,17 @@ import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Entidade de bloco com a interface do jogo moderno sobre o {@link TileEntity} do 1.7.10: guarda posição e estado do
  * bloco, e é criada e lida pelo {@link BlockEntityType}.
  */
 public abstract class ModernBlockEntity extends TileEntity implements ModernBlock.BlockChangeListener {
+
+    /** Até que distância, em blocos, cada entidade é desenhada. Definido pelo cliente. */
+    public static ToIntFunction<ModernBlockEntity> renderDistance = be -> 64;
 
     private final BlockEntityType<?> type;
     protected World level;
@@ -321,6 +329,14 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
+    public final double getMaxRenderDistanceSquared() {
+        double distance = renderDistance.applyAsInt(this);
+        return distance * distance;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
     public final AxisAlignedBB getRenderBoundingBox() {
         return getRenderBounds().toLegacy();
     }

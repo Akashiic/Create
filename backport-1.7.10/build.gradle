@@ -85,3 +85,47 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+
+processResources {
+    def expanded = [version: project.version.toString()]
+    inputs.properties expanded
+    filesMatching('mcmod.info') { expand expanded }
+}
+
+// A licença MIT do Create, do Ponder e do Flywheel precisa acompanhar o jar.
+jar {
+    from('../LICENSE.md') { rename { 'LICENSE-Create.md' } }
+    from('licencas') { into 'licencas' }
+    manifest.attributes(
+        'FMLCorePlugin': 'com.akashic.modern.core.ModernCore',
+        'FMLCorePluginContainsFMLMod': 'true',
+        'ForceLoadAsMod': 'true',
+        'TweakClass': 'org.spongepowered.asm.launch.MixinTweaker',
+    )
+}
+
+test { useJUnitPlatform() }
+
+// Mod separado que monta cenas e tira fotos, para conferir o jogo sem ninguém na frente. Não é publicado.
+sourceSets {
+    dev {
+        compileClasspath += main.compileClasspath + main.output
+    }
+}
+def devJar = tasks.register('devJar', Jar) {
+    from sourceSets.dev.output
+    archiveBaseName = 'create-dev'
+    archiveClassifier = 'dev'
+}
+tasks.register('reobfDevJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+    def base = tasks.named('reobfJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar).get()
+    inputJar = devJar.flatMap { it.archiveFile }
+    mcVersion = base.mcVersion
+    srg = base.srg
+    fieldCsv = base.fieldCsv
+    methodCsv = base.methodCsv
+    exceptorCfg = base.exceptorCfg
+    recompMcJar = base.recompMcJar
+    referenceClasspath.from base.referenceClasspath
+    archiveBaseName = 'create-dev'
+}

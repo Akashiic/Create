@@ -112,6 +112,17 @@ public class ModernBlock extends Block {
         lightOpacity = defaultState.getLightBlock() >= 15 ? 255 : defaultState.getLightBlock();
     }
 
+    /** Chave moderna do nome, sem o "tile." que o 1.7.10 poria na frente. */
+    @Override
+    public final String getUnlocalizedName() {
+        return super.getUnlocalizedName().substring("tile.".length());
+    }
+
+    @Override
+    public String getDescriptionId() {
+        return getUnlocalizedName();
+    }
+
     public final Properties getProperties() {
         return properties;
     }
@@ -942,6 +953,7 @@ public class ModernBlock extends Block {
 
         /** Copia dureza, resistência, som, material e atrito de um bloco do jogo. */
         public static Properties ofFullCopy(Block block) {
+            if (block instanceof ModernBlock modern) return modern.properties.copy();
             Properties p = new Properties();
             p.sound = block.stepSound;
             p.destroyTime = block.getBlockHardness(null, 0, 0, 0);
@@ -949,6 +961,28 @@ public class ModernBlock extends Block {
             p.friction = block.slipperiness;
             p.requiresCorrectTool = !block.getMaterial().isToolNotRequired();
             p.canOcclude = block.isOpaqueCube();
+            return p;
+        }
+
+        private Properties copy() {
+            Properties p = new Properties();
+            p.material = material;
+            p.mapColor = mapColor;
+            p.sound = sound;
+            p.destroyTime = destroyTime;
+            p.explosionResistance = explosionResistance;
+            p.friction = friction;
+            p.requiresCorrectTool = requiresCorrectTool;
+            p.hasCollision = hasCollision;
+            p.canOcclude = canOcclude;
+            p.replaceable = replaceable;
+            p.forceSolidOff = forceSolidOff;
+            p.dynamicShape = dynamicShape;
+            p.randomTicks = randomTicks;
+            p.noDrops = noDrops;
+            p.pushReaction = pushReaction;
+            p.lightEmission = lightEmission;
+            p.redstoneConductor = redstoneConductor;
             return p;
         }
 

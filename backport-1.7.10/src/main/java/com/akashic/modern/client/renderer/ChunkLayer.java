@@ -22,4 +22,13 @@ public enum ChunkLayer {
             default -> CUTOUT_MIPPED;
         };
     }
+
+    /** A camada que corresponde a um dos tipos de desenho de blocos. */
+    public static ChunkLayer of(RenderType type) {
+        if (type == RenderType.solid()) return SOLID;
+        if (type == RenderType.cutoutMipped()) return CUTOUT_MIPPED;
+        if (type == RenderType.cutout()) return CUTOUT;
+        if (type == RenderType.translucent()) return TRANSLUCENT;
+        throw new IllegalArgumentException("Não é uma camada de blocos: " + type);
+    }
 }
