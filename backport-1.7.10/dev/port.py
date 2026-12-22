@@ -160,6 +160,7 @@ IMPORTS = {
         'com.akashic.modern.world.level.block.ModernBlock.Properties',
     'net.minecraft.world.item.Item.Properties': 'com.akashic.modern.world.item.ItemProperties',
     'net.minecraft.world.level.Level.ExplosionInteraction': 'com.akashic.modern.world.level.ExplosionInteraction',
+    'net.minecraft.world.item.ArmorItem.Type': 'com.akashic.modern.world.item.ArmorSlots.Type',
     'net.minecraft.world.item.Item.TooltipContext': 'com.akashic.modern.world.item.ItemLogic.TooltipContext',
 }
 # Chamadas que só servem para gerar os arquivos de dados, que o jar oficial já traz prontos.
@@ -210,6 +211,35 @@ FILE_RULES = {
     'com/simibubi/create/content/trains/entity/Carriage.java': [
         (r'serialisedEntity = (tag\.getCompound\("Entity"\)\s*\.copy\(\))', r'serialisedEntity = (CompoundTag) \1'),
     ],
+    'com/simibubi/create/Create.java': [
+        # Integrações com mods que não existem no 1.7.10 e geração de dados.
+        (r'\n[ \t]*Mods\.(?:CURIOS|INVENTORYSORTER)\.executeIfInstalled\([^;]*;', ''),
+        (r'\n[ \t]*modEventBus\.addListener\([^;]*CreateDatagen::\w+\);', ''),
+        (r'\n[ \t]*AllTriggers\.register\(\);', ''),
+    ],
+    'com/simibubi/create/CreateClient.java': [
+        (r'\n[ \t]*Mods\.(?:FTBLIBRARY|SODIUM)\.executeIfInstalled\([^;]*;', ''),
+        (r'\n[ \t]*(?:PojavChecker|AllInstanceTypes)\.init\(\);', ''),
+    ],
+    'com/simibubi/create/AllBlockSpoutingBehaviours.java': [
+        (r'\n[ \t]*if \(!Mods\.TCONSTRUCT\.isLoaded\(\)\)[\s\S]*?\n\t\t\}(?=\n\t\})', ''),
+    ],
+    'com/simibubi/create/AllRecipeTypes.java': [
+        # Com o construtor aberto por tipo, o Java não escolhe sozinho entre as duas formas da enumeração.
+        (r'\((DeployerApplicationRecipe|ManualApplicationRecipe)::new\)', r'((ProcessingRecipe.Factory<ItemApplicationRecipeParams, \1>) \1::new)'),
+    ],
+    'com/simibubi/create/AllSoundEvents.java': [
+        (r'\n[ \t]*public static SoundEntryProvider provider\([^}]*\}\n', ''),
+        (r'\n\t(?:public |private )?static class SoundEntryProvider[\s\S]*?\n\t\}\n', '\n'),
+    ],
+    'com/simibubi/create/foundation/advancement/AllAdvancements.java': [
+        (r'import net\.minecraft\.advancements\.Advancement;\n', ''),
+        # O 1.7.10 não tem enfeites de armadura.
+        (r'AllAdvancements::createArmorTrimmedCardboardChestplate', 'AllItems.CARDBOARD_CHESTPLATE'),
+        (r'\n\tprivate static ItemStack createArmorTrimmed[\s\S]*?\n\t\}\n', ''),
+        (r'\n\t// Datagen\n[\s\S]*?public static void register\(\) \{\n',
+         '\n\tpublic static void register() {\n\t\tCreateAdvancement.registerAll(ENTRIES);\n'),
+    ],
     'com/simibubi/create/AllBlocks.java': [
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
     ],
@@ -217,9 +247,10 @@ FILE_RULES = {
 # Arquivos que o port não usa.
 SKIPPED = re.compile(r"""
     com/simibubi/create/(?:
-        compat/(?:curios|dynamictrees|farmersdelight|framedblocks|ftb|inventorySorter|jei|pojav|sodium|tconstruct)/
+        compat/(?:curios|dynamictrees|farmersdelight|framedblocks|ftb|inventorySorter|jei/(?!ConversionRecipe)|pojav|sodium|tconstruct)/?
       | compat/trainmap/(?:FTB|Xaero)
       | foundation/(?:mixin|pack)/
+      | foundation/advancement/(?:AllTriggers|CriterionTriggerBase|SimpleCreateTrigger)
       | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen
             |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen)
       | infrastructure/(?:data|gametest)/

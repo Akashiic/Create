@@ -2,6 +2,8 @@ package com.tterrag.registrate.builders;
 
 import net.minecraft.entity.Entity;
 
+import com.akashic.modern.client.renderer.entity.EntityRenderer;
+import com.akashic.modern.client.renderer.entity.EntityRendererProvider;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.world.entity.EntityType;
@@ -10,6 +12,10 @@ import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.EntityEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
+import com.tterrag.registrate.util.nullness.NonNullFunction;
+import com.tterrag.registrate.util.nullness.NonNullSupplier;
+
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
 
 public class EntityBuilder<T extends Entity, P>
     extends AbstractBuilder<EntityType<?>, EntityType<T>, P, EntityBuilder<T, P>> {
@@ -36,6 +42,13 @@ public class EntityBuilder<T extends Entity, P>
             before.accept(b);
             func.accept(b);
         };
+        return this;
+    }
+
+    public EntityBuilder<T, P> renderer(
+        NonNullSupplier<NonNullFunction<EntityRendererProvider.Context, EntityRenderer<? super T>>> renderer) {
+        if (FMLLaunchHandler.side()
+            .isClient()) onRegister(type -> ClientEntityProperties.setRenderer(type, renderer));
         return this;
     }
 

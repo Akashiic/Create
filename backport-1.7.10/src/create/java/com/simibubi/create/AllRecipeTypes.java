@@ -65,10 +65,10 @@ public enum AllRecipeTypes implements IRecipeTypeInfo, StringRepresentable {
 	SANDPAPER_POLISHING(SandPaperPolishingRecipe::new),
 	SPLASHING(SplashingRecipe::new),
 	HAUNTING(HauntingRecipe::new),
-	DEPLOYING(DeployerApplicationRecipe::new),
+	DEPLOYING((ItemApplicationRecipeParams p) -> new DeployerApplicationRecipe(p)),
 	FILLING(FillingRecipe::new),
 	EMPTYING(EmptyingRecipe::new),
-	ITEM_APPLICATION(ManualApplicationRecipe::new),
+	ITEM_APPLICATION((ItemApplicationRecipeParams p) -> new ManualApplicationRecipe(p)),
 
 	MECHANICAL_CRAFTING(MechanicalCraftingRecipe.Serializer::new),
 	SEQUENCED_ASSEMBLY(SequencedAssemblyRecipeSerializer::new),

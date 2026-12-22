@@ -42,6 +42,8 @@ import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
 import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.levelgen.feature.Feature;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.akashic.modern.world.level.saveddata.maps.MapDecorationType;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.material.FlowingTwin;
 
@@ -76,6 +78,9 @@ public final class BuiltInRegistries {
     public static final Registry<Registry<?>> REGISTRY = new Root();
 
     static {
+        BlockEntityType.vanilla()
+            .forEach((name, type) -> ((WritableRegistry<BlockEntityType<?>>) BLOCK_ENTITY_TYPE)
+                .add(new ResourceLocation(name), type));
         for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, MENU, POTION,
             ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
@@ -92,6 +97,13 @@ public final class BuiltInRegistries {
         new MappedRegistry<>(Registries.PARTICLE_TYPE));
     public static final Registry<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPE = register(
         new MappedRegistry<>(Registries.COMMAND_ARGUMENT_TYPE));
+
+    /** No 1.7.10 não há gatilhos de conquista; o registro existe porque o Create espera a vez dele para criar as suas. */
+    public static final Registry<Object> TRIGGER_TYPES = register(new MappedRegistry<>(Registries.TRIGGER_TYPE));
+    public static final Registry<StructureProcessorType<?>> STRUCTURE_PROCESSOR = register(
+        new MappedRegistry<>(Registries.STRUCTURE_PROCESSOR));
+    public static final Registry<MapDecorationType> MAP_DECORATION_TYPE = register(
+        new MappedRegistry<>(Registries.MAP_DECORATION_TYPE));
 
     private BuiltInRegistries() {}
 

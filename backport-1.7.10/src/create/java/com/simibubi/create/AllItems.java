@@ -75,7 +75,7 @@ import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ArmorItem;
-import com.akashic.modern.world.item.ArmorItem.Type;
+import com.akashic.modern.world.item.ArmorSlots.Type;
 import com.akashic.modern.world.item.ArmorMaterials;
 import net.minecraft.item.Item;
 import com.akashic.modern.world.item.Rarity;

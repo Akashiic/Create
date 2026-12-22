@@ -62,6 +62,16 @@ public final class RenderSystem {
     /** A névoa do 1.7.10 só tem um formato. */
     public static void setShaderFogShape(FogShape shape) {}
 
+    public static void setShaderFogStart(float start) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_START, start);
+    }
+
+    public static void setShaderFogEnd(float end) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_END, end);
+    }
+
     public static void setShaderTexture(int unit, ResourceLocation location) {
         if (unit != 0) return;
         texture = location;

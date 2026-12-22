@@ -7,8 +7,6 @@ import static com.simibubi.create.foundation.advancement.CreateAdvancement.TaskT
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
 import java.util.function.UnaryOperator;
 
 import com.simibubi.create.AllBlocks;
@@ -19,20 +17,9 @@ import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.foundation.advancement.CreateAdvancement.Builder;
 
 import com.akashic.modern.advancements.Advancement;
-import com.akashic.modern.core.HolderLookup;
-import com.akashic.modern.core.component.DataComponents;
-import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.data.PackOutput;
 import com.akashic.modern.world.item.DyeColor;
-import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
-import com.akashic.modern.world.item.armortrim.ArmorTrim;
-import com.akashic.modern.world.item.armortrim.TrimMaterial;
-import com.akashic.modern.world.item.armortrim.TrimMaterials;
-import com.akashic.modern.world.item.armortrim.TrimPattern;
-import com.akashic.modern.world.item.armortrim.TrimPatterns;
 import com.akashic.modern.world.level.block.Blocks;
-import com.akashic.modern.core.RegistryAccess;
 
 public class AllAdvancements {
 
@@ -281,7 +268,7 @@ public class AllAdvancements {
 		.special(SECRET)),
 
 	CARDBOARD_ARMOR_TRIM = create("cardboard_armor_trim",
-		b -> b.icon(AllAdvancements::createArmorTrimmedCardboardChestplate)
+		b -> b.icon(AllItems.CARDBOARD_CHESTPLATE)
 			.title("Arts and Crafts")
 			.description("Decorate your cardboard equipment with armor trims")
 			.after(CARDBOARD_ARMOR)
@@ -660,42 +647,12 @@ public class AllAdvancements {
 	//
 	END = null;
 
-	private static ItemStack createArmorTrimmedCardboardChestplate() {
-		HolderLookup.RegistryLookup<TrimMaterial> materialLookup = RegistryAccess.GLOBAL.lookupOrThrow(Registries.TRIM_MATERIAL);
-		HolderLookup.RegistryLookup<TrimPattern> patternLookup = RegistryAccess.GLOBAL.lookupOrThrow(Registries.TRIM_PATTERN);
-
-		ArmorTrim trim = new ArmorTrim(
-			materialLookup.getOrThrow(TrimMaterials.DIAMOND),
-			patternLookup.getOrThrow(TrimPatterns.SENTRY)
-		);
-
-		ItemStack asStack = AllItems.CARDBOARD_CHESTPLATE.asStack();
-		asStack.set(DataComponents.TRIM, trim);
-		return asStack;
-	}
-
 	private static CreateAdvancement create(String id, UnaryOperator<Builder> b) {
 		return new CreateAdvancement(id, b);
 	}
 
-	// Datagen
-
-	private final PackOutput output;
-	private final CompletableFuture<HolderLookup.Provider> registries;
-
-
-
-	@Override
-	public String getName() {
-		return "Create's Advancements";
-	}
-
-	public static void provideLang(BiConsumer<String, String> consumer) {
-		for (CreateAdvancement advancement : ENTRIES)
-			advancement.provideLang(consumer);
-	}
-
 	public static void register() {
+		CreateAdvancement.registerAll(ENTRIES);
 	}
 
 }
