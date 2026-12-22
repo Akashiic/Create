@@ -112,3 +112,31 @@ troca buffer\.writeCollection\(value, COMPOUND_AS_TAG\); => java.util.List<NBTBa
 # Só serve para gerar os arquivos de receita do original.
 remove com.simibubi.create.foundation.data.SimpleDatagenIngredient
 troca \n\tpublic S require\(DatagenMod mod, String id\) \{\n[^\n]*\n[^\n]*\n\t\}\n => \n
+
+# O conversor tira os registros das chamadas, mas não destas declarações.
+troca \bHolderLookup\.Provider registries, => 
+troca , HolderLookup\.Provider registries\) => )
+
+# Constantes, campos e métodos com outro nome
+troca (?<![\w.])(UPDATE_CLIENTS|UPDATE_IMMEDIATE)\b => com.akashic.modern.ext.LevelExt.\1
+troca (?<![\w.])stateDefinition\.any\(\) => getStateDefinition().any()
+troca \bthis\.stateDefinition\.any\(\) => getStateDefinition().any()
+troca \breturn explosionResistance; => return super.getExplosionResistance();
+troca \bInventoryPlayer\.INVENTORY_SIZE\b => 36
+troca \(\((?:NBTTagInt|IntTag)\) inbt\)\.getAsInt\(\) => ((NBTTagInt) inbt).func_150287_d()
+troca \bpassengers::tileEntityInvalid\b => passengers::remove
+troca (\.getInventory\(\)\s*)\.load\( => \1.readFromNBT(
+troca (\.getInventory\(\)\s*)\.save\( => \1.writeToNBT(
+troca (\.getInventory\(\)\s*)\.dropAll\(\) => \1.dropAllItems()
+troca \bfilter = Predicates\.alwaysTrue\(\); => filter = any -> true;
+troca \bfilter\.test\(invBE\) => filter.apply(invBE)
+net.minecraft.world.level.GrassColor = net.minecraft.world.ColorizerGrass
+troca \bColorizerGrass\.get\( => ColorizerGrass.getGrassColor(
+troca \bsetSourceConfig\(configData\.copy\(\)\) => setSourceConfig((NBTTagCompound) configData.copy())
+troca \.getDebugOverlay\(\)\s*\.showDebugScreen\(\) => .gameSettings.showDebugInfo
+troca \bsp\.sendSystemMessage\( => sp.displayClientMessage(
+
+# O bloco duplo do jogo não herda da classe da camada.
+troca \bblockstate\.getBlock\(\) instanceof DoublePlantBlock\b => blockstate.getBlock() instanceof net.minecraft.block.BlockDoublePlant
+troca \bDoublePlantBlock\.HALF\b => com.akashic.modern.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF
+troca \bnbt\.getList\("entities", 10\)\s*\.copy\(\); => (NBTTagList) nbt.getList("entities", 10).copy();
