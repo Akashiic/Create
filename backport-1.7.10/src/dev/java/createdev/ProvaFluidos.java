@@ -71,7 +71,8 @@ public final class ProvaFluidos {
     private static final int WAIT = 100;
 
     private final WorldServer world = MinecraftServer.getServer().worldServers[0];
-    private final BlockPos center = new BlockPos(world.getSpawnPoint().posX, Y, world.getSpawnPoint().posZ);
+    // Longe do começo do mundo, onde a EventCheck põe e tira blocos.
+    private final BlockPos center = new BlockPos(world.getSpawnPoint().posX + 64, Y, world.getSpawnPoint().posZ);
     private int ticks;
 
     static void registrar() {

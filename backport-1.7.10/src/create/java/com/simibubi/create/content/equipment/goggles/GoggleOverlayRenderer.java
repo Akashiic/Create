@@ -61,7 +61,7 @@ public class GoggleOverlayRenderer {
 
 	public static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
+		if (mc.gameSettings.hideGUI || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		HitResult objectMouseOver = mc.getHitResult();
@@ -235,7 +235,7 @@ public class GoggleOverlayRenderer {
 		 *
 		 * this is a workaround to fix this behavior
 		 */
-		MouseHandler mouseHandler = Minecraft.getMinecraft().mouseHandler;
+		MouseHandler mouseHandler = Minecraft.getMinecraft().mouseHandler();
 		Window window = Minecraft.getMinecraft().getWindow();
 		double guiScale = window.getGuiScale();
 		double cursorX = mouseHandler.xpos();

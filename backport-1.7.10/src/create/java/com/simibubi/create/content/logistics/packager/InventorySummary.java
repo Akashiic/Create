@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;

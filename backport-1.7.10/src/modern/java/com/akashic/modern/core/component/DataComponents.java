@@ -12,6 +12,7 @@ import com.akashic.modern.util.ExtraCodecs;
 import com.akashic.modern.util.Unit;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.JukeboxPlayable;
+import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.armortrim.ArmorTrim;
 import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.component.DyedItemColor;
@@ -28,6 +29,7 @@ import com.akashic.modern.world.item.component.WrittenBookContent;
 import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 
 /**
  * Os dados de item do próprio jogo. Os que o 1.7.10 já guardava de outro jeito são lidos e gravados no lugar antigo, por
@@ -80,6 +82,10 @@ public final class DataComponents {
         "dyed_color",
         DyedItemColor.CODEC,
         DyedItemColor.STREAM_CODEC);
+    public static final DataComponentType<PotionContents> POTION_CONTENTS = register(
+        "potion_contents",
+        PotionContents.CODEC,
+        PotionContents.STREAM_CODEC);
     public static final DataComponentType<SuspiciousStewEffects> SUSPICIOUS_STEW_EFFECTS = register(
         "suspicious_stew_effects",
         SuspiciousStewEffects.CODEC,

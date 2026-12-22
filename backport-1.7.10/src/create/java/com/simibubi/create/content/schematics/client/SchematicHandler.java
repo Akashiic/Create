@@ -258,12 +258,12 @@ public class SchematicHandler implements LayeredDraw.Layer {
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || !active)
+		if (mc.gameSettings.hideGUI || !active)
 			return;
 		if (activeSchematicItem != null)
 			this.overlay.renderOn(guiGraphics, activeHotbarSlot);
 		currentTool.getTool()
-			.renderOverlay(mc.gui, guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), guiGraphics.guiWidth(), guiGraphics.guiHeight());
+			.renderOverlay(mc.gui(), guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), guiGraphics.guiWidth(), guiGraphics.guiHeight());
 		selectionScreen.renderPassive(guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false));
 	}
 

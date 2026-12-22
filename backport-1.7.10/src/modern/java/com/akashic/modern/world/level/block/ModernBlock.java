@@ -89,7 +89,8 @@ public class ModernBlock extends Block {
     /** Id do renderizador de modelos, definido pelo cliente. */
     public static int modelRenderId;
 
-    private static final ThreadLocal<Integer> FLAGS = ThreadLocal.withInitial(() -> 0);
+    private static final int NOT_PLACING = 1 << 31;
+    private static final ThreadLocal<Integer> FLAGS = ThreadLocal.withInitial(() -> NOT_PLACING);
     private static final ThreadLocal<BlockState> REPLACED = new ThreadLocal<>();
     /** Entidade do bloco que um jogador acabou de quebrar, que já saiu do mundo quando os itens são pedidos. */
     private static final ThreadLocal<TileEntity> BROKEN = new ThreadLocal<>();
@@ -135,10 +136,7 @@ public class ModernBlock extends Block {
                 .allMatch(BlockState::isSolidRender);
         opaque = solid;
         // O jogo conta por bloco quantos sorteiam tique; os estados que não sorteiam são pulados em updateTick.
-        setTickRandomly(
-            stateDefinition.getPossibleStates()
-                .stream()
-                .anyMatch(this::isRandomlyTicking));
+        updateRandomTicks();
         lightOpacity = defaultState.getLightBlock() >= 15 ? 255 : defaultState.getLightBlock();
     }
 
@@ -248,6 +246,14 @@ public class ModernBlock extends Block {
 
     public void randomTick(BlockState state, WorldServer level, BlockPos pos, Random random) {
         tick(state, level, pos, random);
+    }
+
+    /** O 1.7.10 pergunta uma vez por bloco, e não por estado, se ele recebe tiques aleatórios. */
+    public final void updateRandomTicks() {
+        setTickRandomly(
+            stateDefinition.getPossibleStates()
+                .stream()
+                .anyMatch(this::isRandomlyTicking));
     }
 
     public boolean isRandomlyTicking(BlockState state) {
@@ -548,6 +554,11 @@ public class ModernBlock extends Block {
         } finally {
             FLAGS.set(before);
         }
+    }
+
+    /** Verdadeiro enquanto o setBlock moderno põe um estado que já diz tudo sobre o bloco. */
+    public static boolean isPlacingState() {
+        return FLAGS.get() != NOT_PLACING;
     }
 
     private static boolean isMoving() {

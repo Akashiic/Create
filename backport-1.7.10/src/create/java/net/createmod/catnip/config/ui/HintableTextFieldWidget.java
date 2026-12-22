@@ -60,7 +60,7 @@ public class HintableTextFieldWidget extends EditBox {
 
 	@Override
 	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-		if (Minecraft.getMinecraft().gameSettings.keyInventory.matches(keyCode, scanCode)) {
+		if (Minecraft.getMinecraft().gameSettings.keyBindInventory.matches(keyCode, scanCode)) {
 			return true;
 		}
 

@@ -2,12 +2,12 @@ package com.akashic.modern.resources;
 
 import com.mojang.serialization.DynamicOps;
 
-/** No jogo moderno leva os registros até os codecs. Aqui eles são globais, então serve o próprio formato. */
+/** No jogo moderno, um formato de dados que sabe dos registros. Aqui os registros são globais e ele só repassa. */
 public final class RegistryOps {
 
     private RegistryOps() {}
 
-    public static <T> DynamicOps<T> create(DynamicOps<T> format) {
-        return format;
+    public static <T> DynamicOps<T> create(DynamicOps<T> ops) {
+        return ops;
     }
 }

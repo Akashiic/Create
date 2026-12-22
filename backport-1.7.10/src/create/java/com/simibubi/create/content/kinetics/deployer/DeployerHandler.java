@@ -30,7 +30,7 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.akashic.modern.server.level.ServerPlayerGameMode;
+import net.minecraft.server.management.ItemInWorldManager;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
@@ -71,7 +71,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 
 import com.akashic.modern.neoforge.common.CommonHooks;
-import com.akashic.modern.neoforge.common.extensions.IBaseRailBlockExtension;
+import com.akashic.modern.world.level.block.kind.BaseRailBlock;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
@@ -336,7 +336,7 @@ public class DeployerHandler {
 		InteractionResult onItemUse = stack.useOn(itemusecontext);
 		if (onItemUse.consumesAction()) {
 			if (item instanceof BlockItem bi
-				&& (bi.getBlock() instanceof IBaseRailBlockExtension || bi.getBlock() instanceof ITrackBlock))
+				&& (bi.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock || bi.getBlock() instanceof ITrackBlock))
 				player.placedTracks = true;
 			return;
 		}
@@ -374,7 +374,7 @@ public class DeployerHandler {
 		player.stopUsingItem();
 	}
 
-	public static boolean tryHarvestBlock(EntityPlayerMP player, ServerPlayerGameMode interactionManager, BlockPos pos) {
+	public static boolean tryHarvestBlock(EntityPlayerMP player, ItemInWorldManager interactionManager, BlockPos pos) {
 		// <> PlayerInteractionManager#tryHarvestBlock
 
 		WorldServer world = player.serverLevel();

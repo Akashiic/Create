@@ -299,10 +299,10 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 
 	@Override
 	public boolean keyReleased(int pKeyCode, int pScanCode, int pModifiers) {
-		if (minecraft.gameSettings.keyUse.matches(pKeyCode, pScanCode)) {
+		if (minecraft.gameSettings.keyBindUseItem.matches(pKeyCode, pScanCode)) {
 			Window window = minecraft.getWindow();
-			double x = minecraft.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
-			double y = minecraft.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
+			double x = minecraft.mouseHandler().xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
+			double y = minecraft.mouseHandler().ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
 			saveAndClose(x, y);
 			return true;
 		}
@@ -311,7 +311,7 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 
 	@Override
 	public boolean mouseReleased(double pMouseX, double pMouseY, int pButton) {
-		if (minecraft.gameSettings.keyUse.matchesMouse(pButton)) {
+		if (minecraft.gameSettings.keyBindUseItem.matchesMouse(pButton)) {
 			saveAndClose(pMouseX, pMouseY);
 			return true;
 		}

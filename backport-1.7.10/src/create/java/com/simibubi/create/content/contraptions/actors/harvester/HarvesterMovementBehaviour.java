@@ -28,7 +28,7 @@ import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
-import net.minecraft.world.level.block.BushBlock; // TODO: 1.21.5-rc1+ change to VegetationBlock (https://github.com/neoforged/NeoForge/commit/9f6edae1894ad249a8719c4e1f14beda0fdedc72)
+import com.akashic.modern.world.level.block.BushBlock;
 import com.akashic.modern.world.level.block.CocoaBlock;
 import com.akashic.modern.world.level.block.GrowingPlantBlock;
 import com.akashic.modern.world.level.block.SugarCaneBlock;

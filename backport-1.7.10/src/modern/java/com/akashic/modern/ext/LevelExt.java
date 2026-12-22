@@ -29,8 +29,11 @@ import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundPacket;
+import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.TickRateManager;
+import com.akashic.modern.world.item.alchemy.PotionBrewing;
 import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
@@ -60,6 +63,11 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.world.level.block.LevelEvent;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.Explosion;
+import com.akashic.modern.world.level.ExplosionInteraction;
+import com.akashic.modern.world.level.ModernExplosion;
+import com.akashic.modern.world.level.gameevent.GameEvent;
 
 /** Métodos do jogo moderno acrescentados a {@link World}. */
 public interface LevelExt {
@@ -429,22 +437,64 @@ public interface LevelExt {
 
     default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
         float pitch) {
-        playSound(except, pos, sound.id(), volume, pitch);
+        playSound(except, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound, source, volume, pitch);
+    }
+
+    default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source) {
+        playSound(except, pos, sound, source, 1, 1);
+    }
+
+    /** Só um jogador pode ter ouvido o som antes dos outros; vindo de qualquer outra entidade, todos ouvem. */
+    default void playSound(Entity except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
+        float pitch) {
+        playSound(except instanceof EntityPlayer player ? player : null, pos, sound, source, volume, pitch);
     }
 
     default void playSound(EntityPlayer except, double x, double y, double z, SoundEvent sound, SoundSource source,
         float volume, float pitch) {
-        playSound(except, x, y, z, sound.id(), volume, pitch);
+        playSeededSound(except, x, y, z, sound, source, volume, pitch, 0);
     }
 
+    default void playSound(EntityPlayer except, double x, double y, double z, Holder<SoundEvent> sound,
+        SoundSource source, float volume, float pitch) {
+        playSeededSound(except, x, y, z, sound, source, volume, pitch, 0);
+    }
+
+    /** O som acompanha a entidade. */
     default void playSound(EntityPlayer except, Entity entity, SoundEvent sound, SoundSource source, float volume,
         float pitch) {
-        playSound(except, entity.getX(), entity.getY(), entity.getZ(), sound.id(), volume, pitch);
+        playSeededSound(except, entity, sound, source, volume, pitch, 0);
     }
 
+    /**
+     * No servidor todos por perto ouvem, menos {@code except}. No cliente só soa se {@code except} é quem está jogando.
+     *
+     * @param seed no jogo moderno faz todos ouvirem a mesma variação do som; no 1.7.10 cada cliente sorteia a sua
+     */
+    default void playSeededSound(EntityPlayer except, double x, double y, double z, Holder<SoundEvent> sound,
+        SoundSource source, float volume, float pitch, long seed) {
+        World world = self();
+        if (!world.isRemote) SoundPacket.send(world, except, x, y, z, sound.value(), source, volume, pitch);
+        else if (SoundPlayer.get()
+            .isLocalPlayer(except))
+            SoundPlayer.get()
+                .play(world, x, y, z, sound.value(), source, volume, pitch, false);
+    }
+
+    default void playSeededSound(EntityPlayer except, Entity entity, Holder<SoundEvent> sound, SoundSource source,
+        float volume, float pitch, long seed) {
+        if (!self().isRemote) SoundPacket.send(except, entity, sound.value(), source, volume, pitch);
+        else if (SoundPlayer.get()
+            .isLocalPlayer(except))
+            SoundPlayer.get()
+                .play(entity, sound.value(), source, volume, pitch);
+    }
+
+    /** Só soa no cliente. */
     default void playLocalSound(double x, double y, double z, SoundEvent sound, SoundSource source, float volume,
         float pitch, boolean distanceDelay) {
-        playLocalSound(x, y, z, sound.id(), volume, pitch, distanceDelay);
+        SoundPlayer.get()
+            .play(self(), x, y, z, sound, source, volume, pitch, distanceDelay);
     }
 
     default void playLocalSound(BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch,
@@ -453,7 +503,8 @@ public interface LevelExt {
             pos.getX() + 0.5,
             pos.getY() + 0.5,
             pos.getZ() + 0.5,
-            sound.id(),
+            sound,
+            source,
             volume,
             pitch,
             distanceDelay);
@@ -533,6 +584,10 @@ public interface LevelExt {
 
     default RecipeManager getRecipeManager() {
         return RecipeManager.get();
+    }
+
+    default PotionBrewing potionBrewing() {
+        return PotionBrewing.get();
     }
 
     /** Recalcula a luz do bloco e do céu em volta de {@code pos}. */
@@ -670,4 +725,27 @@ public interface LevelExt {
     default void addFreshEntityWithPassengers(Entity entity) {
         tryAddFreshEntityWithPassengers(entity);
     }
+
+    default Explosion explode(Entity source, double x, double y, double z, float radius,
+        ExplosionInteraction interaction) {
+        return explode(source, null, null, x, y, z, radius, false, interaction);
+    }
+
+    default Explosion explode(Entity source, double x, double y, double z, float radius, boolean fire,
+        ExplosionInteraction interaction) {
+        return explode(source, null, null, x, y, z, radius, fire, interaction);
+    }
+
+    /** @param calculator sempre {@code null}: o Create não muda a resistência dos blocos */
+    default Explosion explode(Entity source, DamageSource damage, Object calculator, double x, double y, double z,
+        float radius, boolean fire, ExplosionInteraction interaction) {
+        return ModernExplosion.explode(self(), source, damage, x, y, z, radius, fire, interaction);
+    }
+
+    /** Vibrações para sculk, que o 1.7.10 não tem. */
+    default void gameEvent(Entity source, GameEvent event, BlockPos pos) {}
+
+    default void gameEvent(Entity source, GameEvent event, Vec3 pos) {}
+
+    default void gameEvent(GameEvent event, BlockPos pos, GameEvent.Context context) {}
 }

@@ -5,6 +5,7 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.world.entity.EntityType;
 
+/** Tags de entidade do jogo moderno. Quem está em cada uma vem da tabela {@code flattening/entities.txt}. */
 public final class EntityTypeTags {
 
     public static final TagKey<EntityType<?>> ARTHROPOD = tag("arthropod");

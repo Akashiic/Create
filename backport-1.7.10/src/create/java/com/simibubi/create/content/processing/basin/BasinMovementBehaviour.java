@@ -20,7 +20,7 @@ public class BasinMovementBehaviour implements MovementBehaviour {
 		Map<String, ItemStackHandler> map = new HashMap<>();
 		map.put("InputItems", new ItemStackHandler(9));
 		map.put("OutputItems", new ItemStackHandler(8));
-		map.forEach((s, h) -> h.deserializeNBT(context.world.registryAccess(), context.blockEntityData.getCompound(s)));
+		map.forEach((s, h) -> h.deserializeNBT(context.blockEntityData.getCompound(s)));
 		return map;
 	}
 
@@ -47,13 +47,13 @@ public class BasinMovementBehaviour implements MovementBehaviour {
 				context.world.addFreshEntity(itemEntity);
 				itemStackHandler.setStackInSlot(i, ItemStacks.EMPTY);
 			}
-			context.blockEntityData.put(key, itemStackHandler.serializeNBT(context.world.registryAccess()));
+			context.blockEntityData.put(key, itemStackHandler.serializeNBT());
 		});
 		// FIXME: Why are we setting client-side data here?
 		if (context.contraption.entity.level().isRemote) {
 			TileEntity blockEntity = context.contraption.getBlockEntityClientSide(context.localPos);
 			if (blockEntity instanceof BasinBlockEntity)
-				((BasinBlockEntity) blockEntity).readOnlyItems(context.blockEntityData, context.world.registryAccess());
+				((BasinBlockEntity) blockEntity).readOnlyItems(context.blockEntityData);
 		}
 		context.temporaryData = false; // did already dump, so can't anymore
 	}

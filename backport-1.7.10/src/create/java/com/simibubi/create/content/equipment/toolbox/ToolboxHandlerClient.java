@@ -159,7 +159,7 @@ public class ToolboxHandlerClient {
 		int width = guiGraphics.guiWidth();
 		int height = guiGraphics.guiHeight();
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
+		if (mc.gameSettings.hideGUI || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		int x = width / 2 - 90;

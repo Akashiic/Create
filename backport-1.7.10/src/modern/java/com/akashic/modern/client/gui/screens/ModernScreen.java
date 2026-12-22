@@ -36,7 +36,7 @@ public abstract class ModernScreen extends GuiScreen implements ContainerEventHa
     protected final Component title;
     protected Minecraft minecraft;
     protected FontRenderer font;
-    private final ScreenWidgets widgets = new ScreenWidgets();
+    final ScreenWidgets widgets = new ScreenWidgets();
     public final List<Renderable> renderables = widgets.renderables;
     private final ScreenInput input = new ScreenInput();
     private boolean initialized;

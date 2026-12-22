@@ -1,6 +1,6 @@
 package com.simibubi.create.foundation.block.render;
 
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 
 import net.minecraft.client.multiplayer.WorldClient;
 import com.akashic.modern.client.particle.ParticleEngine;

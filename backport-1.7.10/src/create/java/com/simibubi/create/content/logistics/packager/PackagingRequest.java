@@ -3,7 +3,7 @@ package com.simibubi.create.content.logistics.packager;
 import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 

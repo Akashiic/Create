@@ -33,6 +33,7 @@ import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.client.renderer.ShaderInstance;
 import com.akashic.modern.util.Mth;
+import org.lwjgl.opengl.GL11;
 
 public class UIRenderHelper {
 
@@ -85,7 +86,7 @@ public class UIRenderHelper {
 	public static void swapAndBlitColor(RenderTarget src, RenderTarget dst) {
 		GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, src.frameBufferId);
 		GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, dst.frameBufferId);
-		GlStateManager._glBlitFrameBuffer(0, 0, src.viewWidth, src.viewHeight, 0, 0, dst.viewWidth, dst.viewHeight, GL30.GL_COLOR_BUFFER_BIT, GL20.GL_LINEAR);
+		GlStateManager._glBlitFrameBuffer(0, 0, src.viewWidth, src.viewHeight, 0, 0, dst.viewWidth, dst.viewHeight, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_LINEAR);
 
 		GlStateManager._glBindFramebuffer(GlConst.GL_FRAMEBUFFER, dst.frameBufferId);
 	}

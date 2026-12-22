@@ -14,6 +14,7 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.util.Unit;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.DataResult;
 
 /** Mudanças em relação aos dados que o item já tem de fábrica. Vazio quer dizer dado removido. */

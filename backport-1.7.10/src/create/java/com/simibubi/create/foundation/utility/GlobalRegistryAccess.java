@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
-import com.akashic.modern.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.network.NetHandlerPlayClient;
 import com.akashic.modern.core.RegistryAccess;
 import net.minecraft.server.MinecraftServer;
 
@@ -17,7 +17,7 @@ public final class GlobalRegistryAccess {
 
 	static {
 		CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> supplier = () -> {
-			ClientPacketListener packetListener = Minecraft.getMinecraft().getConnection();
+			NetHandlerPlayClient packetListener = Minecraft.getMinecraft().getConnection();
 			if (packetListener == null) {
 				return null;
 			}
@@ -41,7 +41,6 @@ public final class GlobalRegistryAccess {
 	}
 
 	public static RegistryAccess getOrThrow() {
-		RegistryAccess registryAccess = get();
 		if (registryAccess == null) {
 			throw new IllegalStateException("Could not get RegistryAccess");
 		}

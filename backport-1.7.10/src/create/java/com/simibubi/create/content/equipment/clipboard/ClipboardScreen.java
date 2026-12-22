@@ -6,7 +6,7 @@ import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 import javax.annotation.Nullable;
 
 import com.google.common.collect.Lists;
@@ -39,7 +39,7 @@ import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.client.gui.screens.inventory.PageButton;
-import com.akashic.modern.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.network.NetHandlerPlayClient;
 import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.client.renderer.Rect2i;
 import com.akashic.modern.client.resources.sounds.SimpleSoundInstance;
@@ -168,10 +168,10 @@ public class ClipboardScreen extends AbstractSimiScreen {
 			}
 		}
 
-		int mx = (int) (this.minecraft.mouseHandler.xpos() * (double) this.minecraft.getWindow()
+		int mx = (int) (this.minecraft.mouseHandler().xpos() * (double) this.minecraft.getWindow()
 			.getGuiScaledWidth() / (double) this.minecraft.getWindow()
 				.getScreenWidth());
-		int my = (int) (this.minecraft.mouseHandler.ypos() * (double) this.minecraft.getWindow()
+		int my = (int) (this.minecraft.mouseHandler().ypos() * (double) this.minecraft.getWindow()
 			.getGuiScaledHeight() / (double) this.minecraft.getWindow()
 				.getScreenHeight());
 
@@ -356,7 +356,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	}
 
 	private void sendIfEditingBlock() {
-		ClientPacketListener handler = minecraft.thePlayer.connection;
+		NetHandlerPlayClient handler = minecraft.thePlayer.connection;
 		if (handler.getOnlinePlayers()
 			.size() > 1 && targetedBlock != null)
 			send();

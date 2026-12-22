@@ -69,11 +69,12 @@ import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
+import com.akashic.modern.world.entity.ModernHangingEntity;
 import com.akashic.modern.world.inventory.ModernMenu;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.BlockLogic;
 
-public class BlueprintEntity extends EntityHanging
+public class BlueprintEntity extends ModernHangingEntity
 	implements IEntityWithComplexSpawn, SpecialEntityItemRequirement, ISyncPersistentData, IInteractionChecker {
 
 	protected int size;

@@ -21,7 +21,7 @@ import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.util.Mth;
 import net.minecraft.util.DamageSource;
-import net.minecraft.world.level.Level.ExplosionInteraction;
+import com.akashic.modern.world.level.ExplosionInteraction;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;

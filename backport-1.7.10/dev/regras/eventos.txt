@@ -6,3 +6,15 @@ troca \bnet\.neoforged\.(?=(?:api|bus|fml|neoforgespi)\.) => com.akashic.modern.
 
 # O conversor tira o argumento dos registros da assinatura deste método, mas não desta chamada.
 troca \bsuper\.deserializeNBT\(provider, nbt\) => super.deserializeNBT(nbt)
+
+# O Forge 1.7.10 já tem estas, com os mesmos métodos.
+net.neoforged.neoforge.common.UsernameCache = net.minecraftforge.common.UsernameCache
+# No jogo moderno todo trilho tem esta interface, e nada mais tem.
+net.neoforged.neoforge.common.extensions.IBaseRailBlockExtension = net.minecraft.block.BlockRailBase
+
+# A tela do 1.7.10 não devolve o número dela, só se abriu.
+troca \bOptionalInt id = player\.openMenu\( => boolean opened = player.openMenu(
+troca \bif \(id\.isPresent\(\)\) => if (opened)
+troca \bpublic OptionalInt openMenu\( => public boolean openMenu(
+troca \breturn OptionalInt\.empty\(\) => return false
+remove java.util.OptionalInt

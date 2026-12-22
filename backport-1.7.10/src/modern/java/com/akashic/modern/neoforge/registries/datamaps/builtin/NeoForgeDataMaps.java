@@ -4,46 +4,57 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 
-import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.registries.datamaps.DataMapType;
 import com.akashic.modern.neoforge.registries.datamaps.DataMaps;
 import com.akashic.modern.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
-import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.world.item.BurnTimes;
+
 import com.akashic.modern.world.item.HoneycombItem;
+import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.WeatheringCopper;
 
-import com.mojang.serialization.Codec;
+import cpw.mods.fml.common.registry.GameRegistry;
 
-/** As tabelas de dados do próprio NeoForge que o Create preenche. */
+/** Tabelas de dados que o próprio NeoForge declara e em que o Create escreve. */
 public final class NeoForgeDataMaps {
 
-    public static final DataMapType<Block, Oxidizable> OXIDIZABLES = type(
-        "oxidizables",
-        Registries.BLOCK,
-        Oxidizable.CODEC);
-    public static final DataMapType<Block, Waxable> WAXABLES = type("waxables", Registries.BLOCK, Waxable.CODEC);
-    public static final DataMapType<Item, FurnaceFuel> FURNACE_FUELS = type(
-        "furnace_fuels",
-        Registries.ITEM,
-        FurnaceFuel.CODEC);
+    /** Quanto tempo um item queima na fornalha. */
+    public static final DataMapType<Item, FurnaceFuel> FURNACE_FUELS = DataMapType
+        .builder(new ResourceLocation("neoforge", "furnace_fuels"), Registries.ITEM, FurnaceFuel.CODEC)
+        .synced(FurnaceFuel.BURN_TIME_CODEC, false)
+        .build();
+    /** Em que bloco de cobre este se transforma ao oxidar. */
+    public static final DataMapType<Block, Oxidizable> OXIDIZABLES = DataMapType
+        .builder(new ResourceLocation("neoforge", "oxidizables"), Registries.BLOCK, Oxidizable.CODEC)
+        .synced(BuiltInRegistries.BLOCK.byNameCodec().xmap(Oxidizable::new, Oxidizable::nextOxidationStage), false)
+        .build();
+    /** Em que bloco este se transforma ao receber cera. */
+    public static final DataMapType<Block, Waxable> WAXABLES = DataMapType
+        .builder(new ResourceLocation("neoforge", "waxables"), Registries.BLOCK, Waxable.CODEC)
+        .synced(BuiltInRegistries.BLOCK.byNameCodec().xmap(Waxable::new, Waxable::waxed), false)
+        .build();
 
     private NeoForgeDataMaps() {}
 
-    private static <R, T> DataMapType<R, T> type(String name, ResourceKey<Registry<R>> registry, Codec<T> codec) {
-        return DataMapType.builder(new ResourceLocation("neoforge", name), registry, codec)
-            .build();
-    }
-
     public static void register(RegisterDataMapTypesEvent event) {
+        event.register(FURNACE_FUELS);
         event.register(OXIDIZABLES);
         event.register(WAXABLES);
-        event.register(FURNACE_FUELS);
     }
 
-    /** Entrega ao resto da camada o que foi lido. */
+    /** Faz as fornalhas do 1.7.10 consultarem {@link #FURNACE_FUELS}. */
+    public static void useInFurnaces() {
+        GameRegistry.registerFuelHandler(stack -> {
+            FurnaceFuel fuel = DataMaps.get(
+                FURNACE_FUELS,
+                BuiltInRegistries.ITEM.getResourceKey(stack.getItem())
+                    .orElse(null));
+            return fuel == null ? 0 : fuel.burnTime();
+        });
+    }
+
+    /** Entrega ao cobre do port o que foi lido. */
     public static void apply() {
         WeatheringCopper.NEXT.clear();
         DataMaps.all(OXIDIZABLES)
@@ -54,7 +65,8 @@ public final class NeoForgeDataMaps {
         DataMaps.all(WAXABLES)
             .forEach(
                 (key, value) -> HoneycombItem.WAXED.put(BuiltInRegistries.BLOCK.get(key.location()), value.waxed()));
-        DataMaps.all(FURNACE_FUELS)
-            .forEach((key, value) -> BurnTimes.set(BuiltInRegistries.ITEM.get(key.location()), value.burnTime()));
+        // Quem ainda pode oxidar recebe tiques aleatórios, e o bloco foi registrado antes de a tabela ser lida.
+        for (Block block : WeatheringCopper.NEXT.keySet())
+            if (block instanceof ModernBlock modern) modern.updateRandomTicks();
     }
 }

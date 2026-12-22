@@ -30,7 +30,7 @@ public abstract class ScheduleWaitCondition extends ScheduleDataEntry {
 
 	public final NBTTagCompound write() {
 		NBTTagCompound tag = new NBTTagCompound();
-		NBTTagCompound dataCopy = data.copy();
+		NBTTagCompound dataCopy = (NBTTagCompound) data.copy();
 		writeAdditional(dataCopy);
 		tag.putString("Id", getId().toString());
 		tag.put("Data", dataCopy);

@@ -94,6 +94,8 @@ public class StructureTemplate {
         }
     }
 
+    private static final ThreadLocal<Boolean> PLACING = ThreadLocal.withInitial(() -> false);
+
     private final List<Palette> palettes = new ArrayList<>();
     private final List<StructureEntityInfo> entities = new ArrayList<>();
     private Vec3i size = Vec3i.ZERO;
@@ -254,11 +256,51 @@ public class StructureTemplate {
         boolean hasEntities = !settings.isIgnoreEntities() && !entities.isEmpty();
         if (blocks.isEmpty() && !hasEntities || size.getX() < 1 || size.getY() < 1 || size.getZ() < 1) return false;
 
-        BoundingBox bounds = settings.getBoundingBox();
         List<StructureBlockInfo> placed = new ArrayList<>(blocks.size());
         Map<BlockPos, FluidState> flowing = new LinkedHashMap<>();
         Set<BlockPos> sources = new HashSet<>();
-        for (StructureBlockInfo info : processBlockInfos(level, offset, pivot, settings, blocks, this)) {
+        List<StructureBlockInfo> processed = processBlockInfos(level, offset, pivot, settings, blocks, this);
+        boolean nested = PLACING.get();
+        PLACING.set(true);
+        try {
+            placeBlocks(level, processed, settings, flags, placed, flowing, sources);
+        } finally {
+            PLACING.set(nested);
+        }
+        floodFromNeighbours(level, flowing, sources);
+
+        for (StructureBlockInfo info : placed) {
+            BlockPos pos = info.pos;
+            if (!settings.getKnownShape()) {
+                BlockState state = level.getBlockState(pos);
+                BlockState connected = BlockLogic.updateFromNeighbourShapes(state, level, pos);
+                if (!state.equals(connected))
+                    level.setBlock(pos, connected, flags & ~LevelExt.UPDATE_NEIGHBORS | LevelExt.UPDATE_KNOWN_SHAPE);
+                level.updateNeighborsAt(
+                    pos,
+                    connected.getBlock());
+            }
+            if (info.nbt != null) {
+                TileEntity be = level.getBlockEntity(pos);
+                if (be != null) be.setChanged();
+            }
+        }
+        if (hasEntities) addEntitiesToWorld(level, offset, settings);
+        return true;
+    }
+
+    /**
+     * Verdadeiro enquanto os blocos de uma estrutura entram no mundo. Até o último entrar ninguém é avisado de vizinho
+     * novo: no 1.7.10, uma tocha avisada antes de o apoio dela chegar cai e larga o item.
+     */
+    public static boolean isPlacing() {
+        return PLACING.get();
+    }
+
+    private static void placeBlocks(World level, List<StructureBlockInfo> blocks, StructurePlaceSettings settings,
+        int flags, List<StructureBlockInfo> placed, Map<BlockPos, FluidState> flowing, Set<BlockPos> sources) {
+        BoundingBox bounds = settings.getBoundingBox();
+        for (StructureBlockInfo info : blocks) {
             BlockPos pos = info.pos;
             if (bounds != null && !bounds.isInside(pos)) continue;
             FluidState fluid = settings.shouldApplyWaterlogging() ? level.getFluidState(pos) : FluidState.EMPTY;
@@ -286,26 +328,6 @@ public class StructureTemplate {
                 else flowing.put(pos, fluid);
             }
         }
-        floodFromNeighbours(level, flowing, sources);
-
-        for (StructureBlockInfo info : placed) {
-            BlockPos pos = info.pos;
-            if (!settings.getKnownShape()) {
-                BlockState state = level.getBlockState(pos);
-                BlockState connected = BlockLogic.updateFromNeighbourShapes(state, level, pos);
-                if (!state.equals(connected))
-                    level.setBlock(pos, connected, flags & ~LevelExt.UPDATE_NEIGHBORS | LevelExt.UPDATE_KNOWN_SHAPE);
-                level.updateNeighborsAt(
-                    pos,
-                    connected.getBlock());
-            }
-            if (info.nbt != null) {
-                TileEntity be = level.getBlockEntity(pos);
-                if (be != null) be.setChanged();
-            }
-        }
-        if (hasEntities) addEntitiesToWorld(level, offset, settings);
-        return true;
     }
 
     /** O crânio de chão guarda para onde olha no bloco de entidade, e não no bloco como no jogo moderno. */

@@ -14,7 +14,6 @@ import net.createmod.catnip.math.VoxelShaper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
-import com.akashic.modern.network.protocol.game.DebugPackets;
 import net.minecraft.world.WorldServer;
 import java.util.Random;
 import net.minecraft.entity.EntityLivingBase;
@@ -111,7 +110,6 @@ public class SmartFluidPipeBlock extends FaceAttachedHorizontalDirectionalBlock
 	@Override
 	public void neighborChanged(BlockState state, World world, BlockPos pos, Block otherBlock, BlockPos neighborPos,
 		boolean isMoving) {
-		DebugPackets.sendNeighborsUpdatePacket(world, pos);
 		Direction d = FluidPropagator.validateNeighbourChange(state, world, pos, otherBlock, neighborPos, isMoving);
 		if (d == null)
 			return;

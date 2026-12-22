@@ -7,7 +7,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
@@ -119,8 +124,26 @@ public class ClientScene {
             }
         }
         z0 = (int) player.posZ - 9;
+        creatures(world, x0 - 3, z0 + 3);
         player.capabilities.isFlying = true;
         player.sendPlayerAbilities();
         player.playerNetServerHandler.setPlayerLocation(x0 + names.length - 0.5, 6.5, z0 + 9, 180, 0);
+    }
+
+    /** Criaturas paradas de frente para a câmera: conferem se os desenhos do jogo seguem inteiros. */
+    private static void creatures(WorldServer world, int x, int z) {
+        for (String name : System
+            .getProperty("createdev.creatures", "Zombie,Creeper,Pig,Sheep,Villager,EntityHorse,Blaze,Skeleton")
+            .split(",")) {
+            if (!(EntityList.createEntityByName(name, world) instanceof EntityLiving mob)) continue;
+            mob.setLocationAndAngles(x += 2, 4, z + 0.5, 0, 0);
+            mob.onSpawnWithEgg(null);
+            mob.rotationYawHead = mob.renderYawOffset = 0;
+            // Sem isto as criaturas andariam e o sol queimaria os mortos-vivos antes da foto.
+            mob.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
+                .setBaseValue(0);
+            if (mob instanceof EntityMob) mob.setCurrentItemOrArmor(4, new ItemStack(Items.iron_helmet));
+            world.spawnEntityInWorld(mob);
+        }
     }
 }

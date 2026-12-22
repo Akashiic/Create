@@ -167,7 +167,7 @@ public abstract class ProcessingRecipe<I extends RecipeInput, P extends Processi
 
 	@Override
 	public ItemStack assemble(I t) {
-		return getResultItem(provider);
+		return getResultItem();
 	}
 
 	@Override

@@ -92,7 +92,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 	}
 
 	public static BlockState getRailBlock(BlockState state) {
-		BaseRailBlock railBlock = (BaseRailBlock) state.getValue(RAIL_TYPE)
+		com.akashic.modern.world.level.block.kind.BaseRailBlock railBlock = (com.akashic.modern.world.level.block.kind.BaseRailBlock) state.getValue(RAIL_TYPE)
 			.getBlock();
 
 		@SuppressWarnings("deprecation")

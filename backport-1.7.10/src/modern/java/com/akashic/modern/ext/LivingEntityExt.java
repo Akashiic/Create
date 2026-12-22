@@ -10,6 +10,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -17,6 +18,10 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.neoforge.common.EffectCure;
+import com.akashic.modern.neoforge.common.EffectCures;
+import com.akashic.modern.neoforge.event.entity.living.LivingKnockBackEvent;
+import com.akashic.modern.neoforge.internal.EntityHooks;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.effect.MobEffects;
@@ -55,6 +60,11 @@ public interface LivingEntityExt extends EntityExt {
 
     // Efeitos
 
+    /** Se poções arremessadas fazem algo nela. */
+    default boolean isAffectedByPotions() {
+        return true;
+    }
+
     default boolean hasEffect(Holder<Potion> effect) {
         return living().isPotionActive(effect.value().id);
     }
@@ -86,6 +96,14 @@ public interface LivingEntityExt extends EntityExt {
         boolean had = hasEffect(effect);
         living().removePotionEffect(effect.value().id);
         return had;
+    }
+
+    /** O 1.7.10 cura mostrando a cada efeito o item que o tira. */
+    default boolean removeEffectsCuredBy(EffectCure cure) {
+        int before = getActiveEffects().size();
+        if (cure == EffectCures.MILK) living().curePotionEffects(new ItemStack(Items.milk_bucket));
+        else if (cure == EffectCures.HONEY) living().removePotionEffect(Potion.poison.id);
+        return getActiveEffects().size() < before;
     }
 
     default boolean removeAllEffects() {
@@ -219,7 +237,11 @@ public interface LivingEntityExt extends EntityExt {
      */
     default void knockback(double strength, double x, double z) {
         EntityLivingBase e = living();
-        double force = strength * (1 - getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+        LivingKnockBackEvent event = EntityHooks.knockBack(e, (float) strength, x, z);
+        if (event.isCanceled()) return;
+        x = event.getRatioX();
+        z = event.getRatioZ();
+        double force = event.getStrength() * (1 - getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
         if (force <= 0) return;
         e.isAirBorne = true;
         while (x * x + z * z < 1e-5) {
@@ -313,12 +335,16 @@ public interface LivingEntityExt extends EntityExt {
         return hasEffect(MobEffects.GLOWING);
     }
 
+    default SoundEvent getEatingSound(ItemStack stack) {
+        return stack.getEatingSound();
+    }
+
+    default SoundEvent getDrinkingSound(ItemStack stack) {
+        return stack.getDrinkingSound();
+    }
+
     /** @return o que fica na mão depois de comer */
     default ItemStack eat(World level, ItemStack stack, FoodProperties food) {
         return Eating.eat(living(), level, stack, food);
-    }
-
-    default SoundEvent getEatingSound(ItemStack stack) {
-        return stack.getEatingSound();
     }
 }

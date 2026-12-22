@@ -740,7 +740,7 @@ public class ChainConveyorBlockEntity extends KineticBlockEntity implements Tran
 		int found = 0;
 
 		InventoryPlayer inv = player.getInventory();
-		int size = inv.items.size();
+		int size = inv.items().size();
 		for (int j = 0; j <= size + 1; j++) {
 			int i = j;
 			boolean offhand = j == size + 1;
@@ -751,7 +751,7 @@ public class ChainConveyorBlockEntity extends KineticBlockEntity implements Tran
 			else if (j == inv.currentItem)
 				continue;
 
-			ItemStack stackInSlot = (offhand ? inv.offhand : inv.items).get(i);
+			ItemStack stackInSlot = (offhand ? inv.offhand() : inv.items()).get(i);
 			if (!stackInSlot.is(chain.getItem()))
 				continue;
 			if (found >= cost)

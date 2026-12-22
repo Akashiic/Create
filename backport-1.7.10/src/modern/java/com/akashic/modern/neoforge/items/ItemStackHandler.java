@@ -14,6 +14,11 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
 
     protected NonNullList<ItemStack> stacks;
 
+    /** As próprias pilhas, sem avisar de mudanças nelas. */
+    public NonNullList<ItemStack> getStacks() {
+        return stacks;
+    }
+
     public ItemStackHandler() {
         this(1);
     }

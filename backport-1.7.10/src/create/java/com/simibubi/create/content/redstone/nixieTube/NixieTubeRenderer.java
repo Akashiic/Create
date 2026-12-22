@@ -28,6 +28,7 @@ import java.util.Random;
 import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.ext.FontExt;
 
 public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEntity> {
 	private static final int GLOW_VIEW_DISTANCE = 96;
@@ -113,11 +114,11 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 	public static void drawInWorldString(PoseStack ms, MultiBufferSource buffer, String c, int color) {
 		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
 		fontRenderer.drawInBatch(c, 0, 0, color, false, ms.last()
-			.pose(), buffer, FontRenderer.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+			.pose(), buffer, FontExt.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
 		if (buffer instanceof BufferSource) {
 			BakedGlyph texturedglyph = fontRenderer.getFontSet(Style.DEFAULT_FONT)
 				.whiteGlyph();
-			((BufferSource) buffer).endBatch(texturedglyph.renderType(FontRenderer.DisplayMode.NORMAL));
+			((BufferSource) buffer).endBatch(texturedglyph.renderType(FontExt.DisplayMode.NORMAL));
 		}
 	}
 

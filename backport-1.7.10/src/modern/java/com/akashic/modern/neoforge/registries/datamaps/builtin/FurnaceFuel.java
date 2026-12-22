@@ -1,15 +1,20 @@
 package com.akashic.modern.neoforge.registries.datamaps.builtin;
 
-import com.akashic.modern.util.ExtraCodecs;
-
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-/** Tempo que um item queima na fornalha, em ticks. O arquivo pode trazer só o número. */
+/** @param burnTime em tiques */
 public record FurnaceFuel(int burnTime) {
 
+    static final Codec<FurnaceFuel> BURN_TIME_CODEC = Codec.intRange(1, Integer.MAX_VALUE)
+        .xmap(FurnaceFuel::new, FurnaceFuel::burnTime);
+
     public static final Codec<FurnaceFuel> CODEC = Codec.withAlternative(
-        ExtraCodecs.POSITIVE_INT.fieldOf("burn_time")
-            .xmap(FurnaceFuel::new, FurnaceFuel::burnTime)
-            .codec(),
-        ExtraCodecs.POSITIVE_INT.xmap(FurnaceFuel::new, FurnaceFuel::burnTime));
+        RecordCodecBuilder.create(
+            in -> in.group(
+                Codec.intRange(1, Integer.MAX_VALUE)
+                    .fieldOf("burn_time")
+                    .forGetter(FurnaceFuel::burnTime))
+                .apply(in, FurnaceFuel::new)),
+        BURN_TIME_CODEC);
 }

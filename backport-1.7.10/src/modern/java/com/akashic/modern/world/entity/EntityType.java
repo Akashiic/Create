@@ -64,8 +64,6 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
     /** Só cria algo com o Et Futurum. */
     public static final EntityType<EntityLivingBase> ARMOR_STAND = LegacyEntityTypes.get("armor_stand");
 
-    static void bootstrap() {}
-
     /** Constrói uma entidade. É serializável para dar para descobrir a classe sem construir nenhuma. */
     @FunctionalInterface
     public interface EntityFactory<T extends Entity> extends Serializable {
@@ -99,6 +97,12 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         this.trackDeltas = from.trackDeltas;
         this.dimensions = dimensions;
     }
+
+    /**
+     * Só carrega esta classe. A tabela do 1.7.10 cria tipos e as constantes daqui saem dela, então esta classe tem de
+     * começar a carregar primeiro.
+     */
+    static void bootstrap() {}
 
     /** Tipo de uma entidade qualquer, também as do jogo e as de outros mods. */
     @SuppressWarnings("unchecked")

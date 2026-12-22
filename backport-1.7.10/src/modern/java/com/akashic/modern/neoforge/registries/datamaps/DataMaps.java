@@ -22,6 +22,7 @@ public final class DataMaps {
         RegisterDataMapTypesEvent event = new RegisterDataMapTypesEvent();
         NeoForgeDataMaps.register(event);
         ModLoader.postEvent(event);
+        NeoForgeDataMaps.useInFurnaces();
     }
 
     static void register(DataMapType<?, ?> type) {

@@ -17,7 +17,6 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffectUtil;
 import net.minecraft.entity.ai.attributes.IAttribute;
@@ -118,7 +117,7 @@ public class PotionFluidHandler {
 		for (PotionEffect mobeffectinstance : effects) {
 			flag = false;
 			MutableComponent mutablecomponent = Component.translatable(mobeffectinstance.getDescriptionId());
-			Holder<Potion> holder = mobeffectinstance.getEffect();
+			Holder<net.minecraft.potion.Potion> holder = mobeffectinstance.getEffect();
 			holder.value().createModifiers(mobeffectinstance.getAmplifier(),
 				(h, m) -> list.add(Pair.of(h, m)));
 			if (mobeffectinstance.getAmplifier() > 0) {

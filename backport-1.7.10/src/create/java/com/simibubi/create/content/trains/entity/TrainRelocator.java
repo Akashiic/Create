@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.Create;

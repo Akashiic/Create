@@ -15,8 +15,11 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Propriedades dos blocos do jogo | O bloco guarda todas | São lidas do metadata. O que o 1.7.10 descobre pelos vizinhos ou não tem lê sempre o mesmo valor: forma da escada reta, baú simples, repetidor destravado, alçapão e portão sem energia | O metadata tem 4 bits |
 | Portas em arquivos `.nbt` | Cada metade guarda lado, aberta, dobradiça e energia | Ler funciona. Um arquivo salvo aqui e aberto no jogo moderno traz a metade de cima sem o lado, e a de baixo sem a dobradiça | No 1.7.10 cada metade guarda só uma parte |
 | Crânios em arquivos `.nbt` do jogo moderno | Um bloco para cada tipo | Ainda viram ar; os salvos no 1.7.10 funcionam e giram | O tipo e a direção ficam no bloco de entidade |
+| Alavanca no chão ou no teto | Guarda para qual dos quatro lados aponta | Guarda só o eixo: leste vira oeste e sul vira norte. Só muda o lado da haste | O metadata do 1.7.10 não tem espaço |
+| Botões no chão e no teto em arquivos `.nbt` | Existem | Viram botão de parede e caem se não houver parede. Acontece em 9 cenas do Ponder e em nenhuma estrutura de teste | O 1.7.10 só tem botão de parede |
 | Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` só encontra alguém se outro mod criar esse modo | O 1.7.10 não tem esses sistemas |
 | Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
+| `/create fixLighting` | Liga o desenho experimental de luz do NeoForge e redesenha o mundo | Só redesenha o mundo, e a resposta diz isso | Esse desenho não existe no 1.7.10 |
 | Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |
 | Encantamentos Capacity e Potato Recovery | O jogo guarda o nome | Têm número, escolhido na primeira vez e guardado em `config/create-ids.cfg`; precisa ser o mesmo no servidor e nos clientes | O 1.7.10 só conhece encantamentos por número |
 | Custo dos encantamentos na bigorna | `anvil_cost` do arquivo de dados | A raridade decide, como em todo encantamento do 1.7.10 | A bigorna do 1.7.10 não consulta o encantamento |
@@ -29,3 +32,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Alto-forno e defumador | Têm lista própria de receitas | As do Create entram nos blocos do Et Futurum; as dos outros mods são as que esse mod aproveita da fornalha | O 1.7.10 não tem os dois blocos |
 | Equipamento de netherita na ferraria | Pede também o molde de melhoria | Não pede o molde; os outros dois itens são os mesmos | O molde não existe no 1.7.10 |
 | Serra com madeiras de outros mods | Reconhece tronco, tábua e o resto pelo nome do item | Além do nome, usa o dicionário de minérios e a bancada: tronco vira 6 tábuas, tábua vira escada ou 2 lajes | No 1.7.10 as madeiras de um mod são metadata de um item só, sem nome próprio |
+| Legendas dos sons | Aparecem no canto da tela, se ligadas | Não aparecem | O 1.7.10 não tem legendas |
+| Sons do jogo moderno | Vêm com o jogo | O Et Futurum os baixa da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, toca o som mais parecido do 1.7.10 | O 1.7.10 não os tem e não podem ir no nosso jar |
+| Variação de um som sorteado | Todos os jogadores por perto ouvem a mesma | Cada cliente sorteia a sua | O motor de som do 1.7.10 sorteia sozinho |
+| Amontoado de entidades vivas do port | Limite pela regra `maxEntityCramming` | Sempre 24, o valor normal da regra | O 1.7.10 não tem a regra |

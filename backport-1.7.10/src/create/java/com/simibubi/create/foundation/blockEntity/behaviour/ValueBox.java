@@ -24,6 +24,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.ext.FontExt;
 
 public class ValueBox extends ChasingAABBOutline {
 	protected Component label;
@@ -227,7 +228,7 @@ public class ValueBox extends ChasingAABBOutline {
 	private static void drawString(PoseStack ms, MultiBufferSource buffer, Component text, float x, float y,
 								   int color) {
 		Minecraft.getMinecraft().fontRenderer.drawInBatch(text, x, y, color, false, ms.last()
-			.pose(), buffer, FontRenderer.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+			.pose(), buffer, FontExt.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
 	}
 
 	private static void drawString8x(PoseStack ms, MultiBufferSource buffer, Component text, float x, float y,

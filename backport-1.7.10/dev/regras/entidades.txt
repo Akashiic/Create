@@ -41,3 +41,22 @@ troca accessor\.create\$getOuterModel\(\) => accessor.outerModel()
 troca accessor\.create\$callSetPartVisibility\( => accessor.setPartVisibility(
 troca getItemInHandRenderer\(\)\.mainHandItem => getItemInHandRenderer().getMainHandItem()
 troca getItemInHandRenderer\(\)\.offHandItem => getItemInHandRenderer().getOffHandItem()
+
+# Quem carrega a DataFixerUpper no jogo é o GTNHLib, na versão 10, que não tem mais este atalho.
+troca \bCodec\.unit\(attribute\) => com.mojang.serialization.MapCodec.unit(attribute).codec()
+
+# As duas outras classes mães; quem só menciona a do jogo continua com a do jogo.
+herda net.minecraft.world.entity.LivingEntity = com.akashic.modern.world.entity.ModernLivingEntity
+herda net.minecraft.world.entity.decoration.HangingEntity = com.akashic.modern.world.entity.ModernHangingEntity
+troca \bSoundEvent getDeathSound\(\) => SoundEvent getDeathSoundEvent()
+troca \bLivingEntity\.Fallsounds\b => com.akashic.modern.ext.LivingEntityExt.Fallsounds
+
+net.minecraft.client.player.AbstractClientPlayer = net.minecraft.client.entity.AbstractClientPlayer
+net.minecraft.client.player.RemotePlayer = net.minecraft.client.entity.EntityOtherPlayerMP
+net.minecraft.client.multiplayer.ClientPacketListener = net.minecraft.client.network.NetHandlerPlayClient
+net.minecraft.server.level.ServerPlayerGameMode = net.minecraft.server.management.ItemInWorldManager
+
+# As legendas de som não existem no 1.7.10; quem as recebe é um objeto que não mostra nada.
+troca \(\(GuiAccessor\) Minecraft\.getMinecraft\(\)\.gui\)\.create\$getSubtitleOverlay\(\) => com.akashic.modern.client.gui.Gui.INSTANCE.getSubtitleOverlay()
+
+troca \bEntityHanging hangingentity\b => com.akashic.modern.world.entity.ModernHangingEntity hangingentity

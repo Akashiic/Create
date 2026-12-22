@@ -24,7 +24,7 @@ public class GlassPaneCTBehaviour extends SimpleCTBehaviour {
 	}
 
 	@Override
-	protected boolean reverseUVsHorizontally(BlockState state, net.minecraft.core.Direction face) {
+	protected boolean reverseUVsHorizontally(BlockState state, com.akashic.modern.core.Direction face) {
 		if (face.getAxisDirection() == AxisDirection.NEGATIVE)
 			return true;
 		return super.reverseUVsHorizontally(state, face);

@@ -23,6 +23,7 @@ import com.akashic.modern.world.level.storage.loot.parameters.LootContextParams;
 import com.akashic.modern.world.phys.shapes.BooleanOp;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.ext.LevelExt;
 
 /** Métodos estáticos de {@code Block} no jogo moderno. */
 public final class BlockLogic {
@@ -136,5 +137,12 @@ public final class BlockLogic {
             state = state.updateShape(d, level.getBlockState(other), level, pos, other);
         }
         return state;
+    }
+
+    /** Põe o estado novo no lugar, ou quebra o bloco se ele virou ar. */
+    public static void updateOrDestroy(BlockState before, BlockState after, World level, BlockPos pos, int flags) {
+        if (after == before) return;
+        if (!after.isAir()) level.setBlock(pos, after, flags & ~LevelExt.UPDATE_SUPPRESS_DROPS);
+        else if (!level.isRemote) level.destroyBlock(pos, (flags & LevelExt.UPDATE_SUPPRESS_DROPS) == 0);
     }
 }

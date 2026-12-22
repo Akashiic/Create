@@ -36,6 +36,7 @@ import com.akashic.modern.server.packs.resources.ResourceManager;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import com.akashic.modern.client.resources.ClientResources;
 import com.akashic.modern.ext.LevelExt;
 
 public class PonderSceneRegistry implements SceneRegistryAccess {
@@ -123,7 +124,7 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
 	}
 
 	public static StructureTemplate loadSchematic(ResourceLocation location) {
-		return loadSchematic(Minecraft.getMinecraft().getResourceManager(), location);
+		return loadSchematic(ClientResources.INSTANCE, location);
 	}
 
 	public static StructureTemplate loadSchematic(ResourceManager resourceManager, ResourceLocation location) {
