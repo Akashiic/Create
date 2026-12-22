@@ -290,7 +290,8 @@ public interface LevelExt {
     /** Solta um item no centro do bloco, com o mesmo espalhamento do jogo moderno. */
     default void popResource(BlockPos pos, ItemStack stack) {
         World world = self();
-        if (world.isRemote || stack == null || stack.stackSize <= 0) return;
+        // Ao desfazer uma colocação cancelada, o bloco volta a ser item na mão do jogador; soltar outro duplicaria.
+        if (world.isRemote || world.restoringBlockSnapshots || stack == null || stack.stackSize <= 0) return;
         if (!world.getGameRules().getGameRuleBooleanValue("doTileDrops")) return;
         double x = pos.getX() + 0.5 + (world.rand.nextDouble() - 0.5) * 0.5;
         double y = pos.getY() + 0.5 + (world.rand.nextDouble() - 0.5) * 0.5 - 0.125;

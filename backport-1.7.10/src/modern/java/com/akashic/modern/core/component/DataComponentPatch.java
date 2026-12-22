@@ -26,7 +26,7 @@ public final class DataComponentPatch {
     public static final Codec<DataComponentPatch> CODEC = Codec
         .<Key, Object>dispatchedMap(
             Codec.STRING.comapFlatMap(Key::parse, Key::toString),
-            key -> key.removed ? (Codec<Object>) (Codec<?>) MapCodec.unit(Unit.INSTANCE).codec() : valueCodec(key.type))
+            key -> key.removed ? (Codec<Object>) (Codec<?>) Unit.CODEC : valueCodec(key.type))
         .xmap(values -> {
             Builder builder = builder();
             values.forEach((key, value) -> builder.setRaw(key.type, key.removed ? Optional.empty() : Optional.of(value)));

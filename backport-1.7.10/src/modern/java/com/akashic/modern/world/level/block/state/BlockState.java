@@ -9,15 +9,18 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockBreakable;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.BlockStairs;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -30,8 +33,11 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Flattening.FlatBlock;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.nbt.NbtCodec;
 import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.neoforge.common.ToolStates;
+import com.akashic.modern.network.VarInt;
+import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.util.Mth;
@@ -43,6 +49,7 @@ import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.EmptyBlockGetter;
+import com.akashic.modern.world.level.block.BlockLogic;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.RenderShape;
@@ -50,6 +57,7 @@ import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.Property;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.PaletteFormat;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.material.PushReaction;
@@ -59,16 +67,9 @@ import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
-import net.minecraft.block.BlockBreakable;
-import net.minecraft.world.Explosion;
-import net.minecraft.entity.EntityLivingBase;
-import com.akashic.modern.world.item.context.UseOnContext;
-import com.akashic.modern.neoforge.common.ItemAbility;
+
 import com.mojang.serialization.Codec;
-import com.akashic.modern.nbt.NbtCodec;
-import com.akashic.modern.network.VarInt;
-import com.akashic.modern.network.codec.StreamCodec;
-import com.akashic.modern.world.level.levelgen.structure.templatesystem.PaletteFormat;
+
 import io.netty.buffer.ByteBuf;
 
 /**
@@ -427,7 +428,7 @@ public final class BlockState implements StateHolder<Block, BlockState> {
     }
 
     public List<ItemStack> getDrops(LootParams.Builder params) {
-        return block instanceof ModernBlock m ? m.getDrops(this, params) : List.of();
+        return BlockLogic.getDrops(this, params);
     }
 
     public ItemStack getCloneItemStack(HitResult target, World level, BlockPos pos, EntityPlayer player) {
@@ -586,6 +587,17 @@ public final class BlockState implements StateHolder<Block, BlockState> {
         return block instanceof ModernBlock modern ? modern.getSeed(this, pos) : Mth.getSeed(pos);
     }
 
+    /** No que a ferramenta transforma este bloco, ou {@code null}. Sem {@code simulate}, pode já mudar o mundo em volta. */
+    public BlockState getToolModifiedState(UseOnContext context, ItemAbility ability, boolean simulate) {
+        return ToolStates.modified(this, context, ability, simulate);
+    }
+
+    /** Quanto o bloco ajuda uma mesa de encantamentos por perto. */
+    public float getEnchantPowerBonus(World level, BlockPos pos) {
+        return block instanceof ModernBlock modern ? modern.getEnchantPowerBonus(this, level, pos)
+            : block.getEnchantPowerBonus(level, pos.getX(), pos.getY(), pos.getZ());
+    }
+
     public int getLightBlock(IBlockAccess level, BlockPos pos) {
         return block instanceof ModernBlock m && isDynamic() ? m.getLightBlock(this, level, pos) : getLightBlock();
     }
@@ -614,10 +626,6 @@ public final class BlockState implements StateHolder<Block, BlockState> {
 
     public float getFriction(World level, BlockPos pos, Entity entity) {
         return block instanceof ModernBlock m ? m.getFriction(this, level, pos, entity) : block.slipperiness;
-    }
-
-    public float getEnchantPowerBonus(World level, BlockPos pos) {
-        return block.getEnchantPowerBonus(level, pos.getX(), pos.getY(), pos.getZ());
     }
 
     /** Avisa que a entidade de bloco de {@code neighbor} mudou. */
@@ -706,10 +714,5 @@ public final class BlockState implements StateHolder<Block, BlockState> {
     public boolean onDestroyedByPlayer(World level, BlockPos pos, EntityPlayer player, boolean willHarvest,
         FluidState fluid) {
         return block.removedByPlayer(level, player, pos.getX(), pos.getY(), pos.getZ(), willHarvest);
-    }
-
-    /** O que uma ferramenta faz deste bloco, ou {@code null} se nada. */
-    public BlockState getToolModifiedState(UseOnContext context, ItemAbility ability, boolean simulate) {
-        return ToolStates.modified(this, context, ability, simulate);
     }
 }

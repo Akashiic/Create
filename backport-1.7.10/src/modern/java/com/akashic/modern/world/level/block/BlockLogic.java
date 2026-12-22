@@ -54,6 +54,17 @@ public final class BlockLogic {
         return LegacyDrops.get(state, level, pos, entity, tool);
     }
 
+    public static List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        if (state.getBlock() instanceof ModernBlock modern)
+            return modern.getDrops(state, params.withParameter(LootContextParams.BLOCK_STATE, state));
+        return LegacyDrops.get(
+            state,
+            params.getLevel(),
+            BlockPos.containing(params.getParameter(LootContextParams.ORIGIN)),
+            params.getOptionalParameter(LootContextParams.THIS_ENTITY),
+            params.getParameter(LootContextParams.TOOL));
+    }
+
     public static void dropResources(BlockState state, World level, BlockPos pos) {
         dropResources(state, level, pos, null, null, ItemStacks.EMPTY);
     }

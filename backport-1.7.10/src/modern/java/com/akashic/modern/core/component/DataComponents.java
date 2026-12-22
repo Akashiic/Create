@@ -76,7 +76,7 @@ public final class DataComponents {
     public static final DataComponentType<FoodProperties> FOOD = register("food", null, null);
     public static final DataComponentType<Unit> FIRE_RESISTANT = register(
         "fire_resistant",
-        MapCodec.unit(Unit.INSTANCE).codec(),
+        Unit.CODEC,
         StreamCodec.unit(Unit.INSTANCE));
     public static final DataComponentType<DyedItemColor> DYED_COLOR = register(
         "dyed_color",

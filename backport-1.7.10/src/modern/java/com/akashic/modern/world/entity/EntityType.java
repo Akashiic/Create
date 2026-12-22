@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -100,12 +99,10 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
     }
 
     /**
-     * Os tipos do 1.7.10. Quem precisa deles passa por aqui, porque esta classe tem de começar a carregar antes de
-     * {@link LegacyEntityTypes}, que cria objetos dela.
+     * Só carrega esta classe. A tabela do 1.7.10 cria tipos e as constantes daqui saem dela, então esta classe tem de
+     * começar a carregar primeiro.
      */
-    static Map<String, EntityType<?>> vanilla() {
-        return LegacyEntityTypes.vanilla();
-    }
+    static void bootstrap() {}
 
     /** Tipo de uma entidade qualquer, também as do jogo e as de outros mods. */
     @SuppressWarnings("unchecked")

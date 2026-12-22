@@ -30,6 +30,8 @@ import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.SoundType;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -40,10 +42,6 @@ import com.google.common.collect.Multimap;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.tileentity.TileEntity;
-import com.akashic.modern.world.level.block.SoundType;
-import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
-import com.akashic.modern.world.item.component.CustomData;
 
 /** Item de um {@link ModernBlock}. A colocação segue os passos do jogo moderno. */
 public class BlockItem extends ItemBlock implements ItemLogic, BlockItems.Placer {

@@ -119,18 +119,6 @@ public interface Component extends FormattedText, Message {
             return fromJson(new JsonParser().parse(json), registries);
         }
 
-        public static String toJson(Component text) {
-            return toJson(text, null);
-        }
-
-        public static MutableComponent fromJson(String json) {
-            return fromJson(json, null);
-        }
-
-        public static MutableComponent fromJson(JsonElement json) {
-            return fromJson(json, null);
-        }
-
         public static MutableComponent fromJson(JsonElement json, HolderLookup.Provider registries) {
             return json == null || json.isJsonNull() ? null
                 : (MutableComponent) ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, json)

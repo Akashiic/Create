@@ -7,5 +7,7 @@ import com.mojang.serialization.MapCodec;
 public enum Unit {
     INSTANCE;
 
-    public static final Codec<Unit> CODEC = MapCodec.unit(INSTANCE).codec();
+    /** Sem Codec.unit, que não existe na versão desta biblioteca que o FalsePatternLib carrega. */
+    public static final Codec<Unit> CODEC = MapCodec.unit(INSTANCE)
+        .codec();
 }
