@@ -13,7 +13,7 @@ import com.akashic.modern.world.level.material.FluidState;
 
 public interface ModFluidHelper<R> {
 	@ClientOnly
-	int getColor(R fluid, @Nullable IBlockAccess level, @Nullable BlockPos pos);
+	int getColor(R fluid, IBlockAccess level, BlockPos pos);
 
 	int getLuminosity(R fluid);
 

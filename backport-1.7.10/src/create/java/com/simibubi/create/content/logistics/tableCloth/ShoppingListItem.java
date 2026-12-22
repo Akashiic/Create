@@ -6,8 +6,6 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
-import org.jetbrains.annotations.Unmodifiable;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllDataComponents;
@@ -39,7 +37,7 @@ import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 public class ShoppingListItem extends ModernItem {
-	public record ShoppingList(@Unmodifiable List<IntAttached<BlockPos>> purchases, UUID shopOwner, UUID shopNetwork) {
+	public record ShoppingList(List<IntAttached<BlockPos>> purchases, UUID shopOwner, UUID shopNetwork) {
 		public static final Codec<ShoppingList> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.list(IntAttached.codec(BlockPos.CODEC)).fieldOf("purchases").forGetter(ShoppingList::purchases),
 			UUIDUtil.CODEC.fieldOf("shop_owner").forGetter(ShoppingList::shopOwner),
@@ -66,7 +64,7 @@ public class ShoppingListItem extends ModernItem {
 			return 0;
 		}
 
-		public Couple<InventorySummary> bakeEntries(World level, @Nullable BlockPos clothPosToIgnore) {
+		public Couple<InventorySummary> bakeEntries(World level, BlockPos clothPosToIgnore) {
 			InventorySummary input = new InventorySummary();
 			InventorySummary output = new InventorySummary();
 

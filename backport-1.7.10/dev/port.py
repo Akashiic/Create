@@ -27,6 +27,7 @@ CLASSES = {
     'net.minecraft.world.level.LevelReader': 'net.minecraft.world.World',
     'net.minecraft.world.level.BlockGetter': 'net.minecraft.world.IBlockAccess',
     'net.minecraft.world.level.BlockAndTintGetter': 'net.minecraft.world.IBlockAccess',
+    'net.minecraft.world.level.SignalGetter': 'net.minecraft.world.IBlockAccess',
     'net.minecraft.server.level.ServerLevel': 'net.minecraft.world.WorldServer',
     'net.minecraft.client.multiplayer.ClientLevel': 'net.minecraft.client.multiplayer.WorldClient',
     'net.minecraft.world.entity.Entity': 'net.minecraft.entity.Entity',
@@ -123,6 +124,11 @@ DROPPED = {
     'org.jetbrains.annotations.ApiStatus',
     'org.jetbrains.annotations.ApiStatus.Internal',
     'org.jetbrains.annotations.ApiStatus.ScheduledForRemoval',
+    'org.jetbrains.annotations.ApiStatus.Experimental',
+    'org.jetbrains.annotations.Unmodifiable',
+    'org.jetbrains.annotations.UnmodifiableView',
+    'com.tterrag.registrate.util.nullness.NonnullType',
+    'com.simibubi.create.foundation.mixin.accessor.StateHolderAccessor',
     'org.jetbrains.annotations.UnknownNullability',
 }
 # Prefixos espelhados em com.akashic.modern.
@@ -155,11 +161,10 @@ IMPORTS = {
         'com.akashic.modern.world.level.block.ModernBlock.Properties',
     'net.minecraft.world.item.Item.Properties': 'com.akashic.modern.world.item.ItemProperties',
     'net.minecraft.world.item.Item.TooltipContext': 'com.akashic.modern.world.item.ItemLogic.TooltipContext',
-    'net.minecraft.world.level.SignalGetter': 'net.minecraft.world.IBlockAccess',
 }
 # Chamadas que só servem para gerar os arquivos de dados, que o jar oficial já traz prontos.
 DATAGEN_CALLS = ['blockstate', 'loot', 'recipe', 'model', 'setData', 'addMiscData', 'visual', 'defaultModel',
-                 'defaultBlockstate', 'defaultLoot', 'defaultLang']
+                 'defaultBlockstate', 'defaultLoot', 'defaultLang', 'dataMap']
 # Tipos que só existem durante a geração de dados. Todo método, construtor ou classe interna que os declara é retirado.
 DATAGEN_TYPES = ('CachedOutput|ConfiguredModel|CreateTag(?:Appender|sProvider)|DataGenContext|DataProvider|ModelFile|PackOutput|RecipeOutput|Registrate(?:Block'
                  'LootTables|Blockstate|ItemModel|Recipe|Tags)\\w*|TagAppender')
@@ -178,6 +183,13 @@ FILE_RULES = {
         (r'Blocks\.PISTON_HEAD\.defaultBlockState\(\)[^,]*, UP\)\s*\.setValue\(PistonHeadBlock\.SHORT, true\)\s*\.getShape\(null, null\)',
          'shape(0, 12, 0, 16, 16, 16).add(6, 0, 6, 10, 12, 10).build()'),
     ],
+    'com/simibubi/create/foundation/data/WindowGen.java': [
+        # Os modelos dos vidros vêm do jar oficial.
+        (r'\n[ \t]*(?:NonNullBiConsumer<DataGenContext|Function<RegistrateBlockstateProvider)[^;=]*=[^;]*;', ''),
+        (r',\s*NonNullBiConsumer<DataGenContext<Block, G>, RegistrateBlockstateProvider> stateProvider', ''),
+        (r', stateProvider(?=[,)])', ''),
+        (r'(\w+)::defaultMapColor\b', r'() -> \1.defaultMapColor()'),
+    ],
     'com/simibubi/create/AllBlocks.java': [
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
     ],
@@ -191,7 +203,7 @@ SKIPPED = re.compile(r"""
       | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen
             |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen)
       | infrastructure/(?:data|gametest)/
-      | api/data/(?:TrainHatInfoProvider|recipe/)
+      | api/data/(?:TrainHatInfoProvider|recipe/(?!DatagenMod))
       | content/.*Generator\.java$
       | content/.*Visual\.java$
       # Desenho instanciado do Flywheel; ver src/create/manual/dev/engine_room.
@@ -208,7 +220,9 @@ MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     # Antes de tudo, porque pode estar no meio de um tipo que as regras de baixo procuram.
-    (r'@NotNull\s+', ''),
+    (r'@(?:NotNull|NonnullType|Unmodifiable|UnmodifiableView)\s+', ''),
+    # A anotação do Java 8 da época não vale dentro de um tipo.
+    (r'(?<=[<>,])(\s*)@Nullable ', r'\1'),
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
     # A classe da camada só guarda as cores; o tipo delas é o do 1.7.10.
     (r'(?<![\w.])MapColor\b(?!\.|;)', 'net.minecraft.block.material.MapColor'),
@@ -279,7 +293,7 @@ CODE = [
     (r'\bkill\(\)', 'killEntity()'),
     (r'\bteleportTo\(', 'moveAndSync('),
     (r'\bgetPosition\((?=[^)])', 'getPositionAt('),
-    (r'(?<=\w)\.random\b(?!\()', '.rand'),
+    (r'(?<=[\w)])\.random\b(?!\()', '.rand'),
     (r'\bItem\.(ABSOLUTE_MAX_STACK_SIZE|DEFAULT_MAX_STACK_SIZE)\b', r'ItemStacks.\1'),
     (r'\bItemStack\.(parseOptional|parse|hashItemAndComponents)\(', r'ItemStacks.\1('),
     (r'\bnew ItemStack\(', 'ItemStacks.of('),
@@ -291,7 +305,7 @@ CODE = [
     # Blocos do jogo original usados só como fonte de dureza, som e cor.
     (r'\b(initialProperties\(\(\) -> |ofFullCopy\()Blocks\.', r'\1BlockTemplates.'),
     # Sobra de cadeias de datagen removidas.
-    (r'(?<=[;{}]\n)[ \t]*(?!(?:return|break|continue|yield)\b)[a-z]\w*;\n', ''),
+    (r'(?<=[;{}])(\n+)[ \t]*(?!(?:return|break|continue|yield)\b)[a-z]\w*;\n', r'\1'),
     (r'(\)\n[ \t]*)(?!(?:return|break|continue|yield)\b)[a-z]\w*;\n', r'\1{}\n'),
     # O tipo do bloco registrado é o declarado, e não o da classe da camada.
     (r'\b(REGISTRATE|registrate|r|reg)(\s*\.)(block|item)(?=\((?:[^()]|\([^()]*\))*?, Modern(Block|Item)::new\))',
@@ -469,6 +483,9 @@ def port(source, path=''):
     if path.endswith('BlockEntity.java'):
         # TileEntity já tem um invalidate, que na camada é o fim da remoção.
         source = re.sub(r'\binvalidate\(\)', 'onInvalidated()', source)
+        # O campo que diz se a entidade saiu do mundo é o tileEntityInvalid.
+        if not re.search(r'\b(?:boolean|BlockEntityBehaviour) remove\b', source):
+            source = re.sub(r'(?<![\w.])(?:this\.)?remove\b(?!\s*\()(?=\s*[;)=&|])', 'tileEntityInvalid', source)
     source = strip_visuals(strip_datagen(source))
     for pattern, new in FILE_RULES.get(path, []):
         source = re.sub(pattern, new, source)

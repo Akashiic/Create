@@ -564,7 +564,7 @@ public abstract class Outline {
 			return this.withFaceTextures(null, null);
 		}
 
-		public OutlineParams withFaceTextures(@Nullable BindableTexture texture, @Nullable BindableTexture highlightTexture) {
+		public OutlineParams withFaceTextures(@Nullable BindableTexture texture, BindableTexture highlightTexture) {
 			this.faceTexture = texture;
 			this.highlightedFaceTexture = highlightTexture;
 			return this;

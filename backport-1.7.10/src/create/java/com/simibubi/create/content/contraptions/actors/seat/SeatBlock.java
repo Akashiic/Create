@@ -103,7 +103,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	}
 
 	@Override
-	public PathType getBlockPathType(BlockState state, IBlockAccess world, BlockPos pos, @Nullable EntityLiving entity) {
+	public PathType getBlockPathType(BlockState state, IBlockAccess world, BlockPos pos, EntityLiving entity) {
 		return PathType.RAIL;
 	}
 

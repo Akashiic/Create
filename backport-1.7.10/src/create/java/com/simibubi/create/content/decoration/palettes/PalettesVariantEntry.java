@@ -53,7 +53,6 @@ public class PalettesVariantEntry {
 			pattern.createCTBehaviour(name)
 				.ifPresent(b -> builder.onRegister(connectedTextures(b)));
 
-			builder;
 
 			itemBuilder.register();
 			BlockEntry<? extends Block> block = builder.register();

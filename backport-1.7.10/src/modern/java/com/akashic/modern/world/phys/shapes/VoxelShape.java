@@ -98,6 +98,34 @@ public final class VoxelShape {
         return max;
     }
 
+    /** Onde a forma começa ao longo de {@code axis}, na linha que passa pelos dois eixos seguintes a ele. */
+    public double min(Direction.Axis axis, double next, double afterNext) {
+        double min = Double.POSITIVE_INFINITY;
+        for (AABB box : toAabbs()) if (crosses(box, axis, next, afterNext)) min = Math.min(min, box.min(axis));
+        return min;
+    }
+
+    /** Onde a forma termina ao longo de {@code axis}, na linha que passa pelos dois eixos seguintes a ele. */
+    public double max(Direction.Axis axis, double next, double afterNext) {
+        double max = Double.NEGATIVE_INFINITY;
+        for (AABB box : toAabbs()) if (crosses(box, axis, next, afterNext)) max = Math.max(max, box.max(axis));
+        return max;
+    }
+
+    private static boolean crosses(AABB box, Direction.Axis axis, double next, double afterNext) {
+        Direction.Axis a = switch (axis) {
+            case X -> Direction.Axis.Y;
+            case Y -> Direction.Axis.Z;
+            case Z -> Direction.Axis.X;
+        };
+        Direction.Axis b = switch (axis) {
+            case X -> Direction.Axis.Z;
+            case Y -> Direction.Axis.X;
+            case Z -> Direction.Axis.Y;
+        };
+        return next >= box.min(a) && next < box.max(a) && afterNext >= box.min(b) && afterNext < box.max(b);
+    }
+
     public AABB bounds() {
         if (isEmpty()) throw new UnsupportedOperationException("Forma vazia não tem limites");
         AABB result = null;

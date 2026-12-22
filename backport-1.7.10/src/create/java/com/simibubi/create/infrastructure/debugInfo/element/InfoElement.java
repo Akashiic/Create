@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 
 public sealed interface InfoElement permits DebugInfoSection, InfoEntry {
-	void print(int depth, @Nullable EntityPlayer player, Consumer<String> lineConsumer);
+	void print(int depth, EntityPlayer player, Consumer<String> lineConsumer);
 
 	default void print(@Nullable EntityPlayer player, Consumer<String> lineConsumer) {
 		print(0, player, lineConsumer);

@@ -200,7 +200,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 
 	@Override
-	public ItemRequirement getRequiredItems(BlockState state, @Nullable TileEntity blockEntity) {
+	public ItemRequirement getRequiredItems(BlockState state, TileEntity blockEntity) {
 		ItemStack clipboardStack = ItemStacks.of(AllBlocks.CLIPBOARD.asItem());
 		if (blockEntity instanceof ClipboardBlockEntity clipboard) {
 			clipboardStack.applyComponents(clipboard.components());

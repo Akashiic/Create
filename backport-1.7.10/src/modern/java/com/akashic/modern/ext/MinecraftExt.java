@@ -26,6 +26,7 @@ import com.akashic.modern.client.renderer.MainRenderTarget;
 import com.akashic.modern.client.renderer.RenderBuffers;
 import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
 import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.BlockPos;
@@ -86,6 +87,10 @@ public interface MinecraftExt {
 
     default ItemRenderer getItemRenderer() {
         return ItemRenderer.INSTANCE;
+    }
+
+    default EntityRenderDispatcher getEntityRenderDispatcher() {
+        return EntityRenderDispatcher.INSTANCE;
     }
 
     default BlockEntityRenderDispatcher getBlockEntityRenderDispatcher() {

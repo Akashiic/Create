@@ -112,14 +112,14 @@ public class BaseConfigScreen extends ConfigScreen {
 		return this;
 	}
 
-	public BaseConfigScreen withSpecs(@Nullable ModConfigSpec client, @Nullable ModConfigSpec common, @Nullable ModConfigSpec server) {
+	public BaseConfigScreen withSpecs(@Nullable ModConfigSpec client, ModConfigSpec common, ModConfigSpec server) {
 		clientSpec = client;
 		commonSpec = common;
 		serverSpec = server;
 		return this;
 	}
 
-	public BaseConfigScreen withButtonLabels(@Nullable String client, @Nullable String common, @Nullable String server) {
+	public BaseConfigScreen withButtonLabels(@Nullable String client, String common, String server) {
 		if (client != null)
 			clientButtonLabel = client;
 

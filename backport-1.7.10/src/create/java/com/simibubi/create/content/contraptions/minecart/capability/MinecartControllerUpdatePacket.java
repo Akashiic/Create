@@ -18,7 +18,7 @@ import net.minecraft.entity.Entity;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public record MinecartControllerUpdatePacket(int entityId, @Nullable NBTTagCompound nbt) implements ClientboundPacketPayload {
+public record MinecartControllerUpdatePacket(int entityId, NBTTagCompound nbt) implements ClientboundPacketPayload {
 	public static final StreamCodec<ByteBuf, MinecartControllerUpdatePacket> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.INT, MinecartControllerUpdatePacket::entityId,
 			CatnipStreamCodecBuilders.nullable(ByteBufCodecs.COMPOUND_TAG), MinecartControllerUpdatePacket::nbt,

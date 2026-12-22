@@ -13,8 +13,11 @@ import net.minecraft.world.World;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import com.akashic.modern.neoforge.common.SoundAction;
+import com.akashic.modern.neoforge.common.SoundActions;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.tags.FluidTags;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
@@ -182,6 +185,27 @@ public class FluidType {
     public boolean isVaporizedOnPlacement(World level, BlockPos pos, FluidStack stack) {
         return level.dimensionType()
             .ultraWarm() && getStateForPlacement(level, pos, stack).is(FluidTags.WATER);
+    }
+
+    /** Chamado no lugar de pôr o fluido quando {@link #isVaporizedOnPlacement} diz que ele evapora. */
+    public void onVaporize(EntityPlayer player, World level, BlockPos pos, FluidStack stack) {
+        SoundEvent sound = getSound(player, level, pos, SoundActions.FLUID_VAPORIZE);
+        float pitch = 2.6F + (level.rand.nextFloat() - level.rand.nextFloat()) * 0.8F;
+        level.playSound(
+            player,
+            pos,
+            sound == null ? SoundEvents.FIRE_EXTINGUISH : sound,
+            SoundSource.BLOCKS,
+            0.5F,
+            pitch);
+        for (int i = 0; i < 8; i++) level.spawnParticle(
+            "largesmoke",
+            pos.getX() + level.rand.nextDouble(),
+            pos.getY() + level.rand.nextDouble(),
+            pos.getZ() + level.rand.nextDouble(),
+            0,
+            0,
+            0);
     }
 
     public final boolean isAir() {

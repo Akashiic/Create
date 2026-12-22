@@ -32,7 +32,12 @@ import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.world.damagesource.DamageType;
+import com.akashic.modern.world.damagesource.DamageTypes;
 import com.akashic.modern.world.effect.MobEffectRegistry;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityTypeRegistry;
 import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
 import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
@@ -78,6 +83,10 @@ public final class BuiltInRegistries {
     public static final Registry<CreativeModeTab> CREATIVE_MODE_TAB = register(new CreativeModeTabRegistry());
     public static final Registry<net.minecraft.potion.Potion> MOB_EFFECT = register(new MobEffectRegistry());
     public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
+    public static final Registry<EntityType<?>> ENTITY_TYPE = register(new EntityTypeRegistry());
+    public static final Registry<DamageType> DAMAGE_TYPE = register(DamageTypes.createRegistry());
+    public static final Registry<ParticleType<?>> PARTICLE_TYPE = register(
+        new MappedRegistry<>(Registries.PARTICLE_TYPE));
 
     private BuiltInRegistries() {}
 
@@ -173,7 +182,7 @@ public final class BuiltInRegistries {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
-        private final Aliases aliases = new Aliases();
+        final Aliases aliases = new Aliases();
 
         Legacy(ResourceKey<Registry<T>> key, RegistryNamespaced registry) {
             this.key = key;
@@ -267,7 +276,7 @@ public final class BuiltInRegistries {
 
         @Override
         public Item get(ResourceLocation name) {
-            return Flattening.findItem(name);
+            return Flattening.findItem(aliases.resolve(name, n -> Flattening.findItem(n) != null));
         }
 
         @Override

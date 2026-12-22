@@ -16,19 +16,19 @@ public final class BakedModelBufferer {
 	private BakedModelBufferer() {
 	}
 
-	public static void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
+	public static void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
 		CatnipClientServices.CLIENT_HOOKS.bufferModel(model, pos, level, state, poseStack, bufferSource);
 	}
 
-	public static void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer) {
+	public static void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer) {
 		CatnipClientServices.CLIENT_HOOKS.bufferModel(model, pos, level, state, poseStack, resultConsumer);
 	}
 
-	public static void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource) {
+	public static void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource) {
 		CatnipClientServices.CLIENT_HOOKS.bufferBlocks(posIterator, level, poseStack, renderFluids, bufferSource);
 	}
 
-	public static void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer) {
+	public static void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer) {
 		CatnipClientServices.CLIENT_HOOKS.bufferBlocks(posIterator, level, poseStack, renderFluids, resultConsumer);
 	}
 }

@@ -119,7 +119,7 @@ public class DeployerHandler {
 		}
 	}
 
-	static boolean shouldActivate(ItemStack held, World world, BlockPos targetPos, @Nullable Direction facing) {
+	static boolean shouldActivate(ItemStack held, World world, BlockPos targetPos, Direction facing) {
 		if (held.getItem() instanceof BlockItem)
 			if (world.getBlockState(targetPos)
 				.getBlock() == ((BlockItem) held.getItem()).getBlock())

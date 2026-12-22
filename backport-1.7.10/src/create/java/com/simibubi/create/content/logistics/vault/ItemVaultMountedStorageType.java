@@ -16,7 +16,7 @@ public class ItemVaultMountedStorageType extends MountedItemStorageType<ItemVaul
 
 	@Override
 	@Nullable
-	public ItemVaultMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public ItemVaultMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		return be instanceof ItemVaultBlockEntity vault ? ItemVaultMountedStorage.fromVault(vault) : null;
 	}
 }

@@ -41,7 +41,7 @@ public class DepotMountedStorage extends WrapperMountedItemStorage<Handler> impl
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof DepotBlockEntity depot) {
 			depot.setHeldItem(this.getStackInSlot(0));
 		}

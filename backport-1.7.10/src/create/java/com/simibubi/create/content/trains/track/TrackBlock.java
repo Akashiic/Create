@@ -127,7 +127,7 @@ public class TrackBlock extends ModernBlock
 
 	@Override
 	public @Nullable PathType getBlockPathType(BlockState state, IBlockAccess level, BlockPos pos,
-											   @Nullable EntityLiving mob) {
+											   EntityLiving mob) {
 		return PathType.RAIL;
 	}
 

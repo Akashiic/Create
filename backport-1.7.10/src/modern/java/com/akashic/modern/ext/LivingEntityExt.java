@@ -14,8 +14,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.world.World;
 
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.effect.MobEffects;
 import com.akashic.modern.world.entity.EquipmentSlot;
@@ -24,11 +26,10 @@ import com.akashic.modern.world.entity.ai.attributes.AttributeMap;
 import com.akashic.modern.world.entity.ai.attributes.AttributeSupplier;
 import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import com.akashic.modern.world.entity.ai.attributes.StepHeightInstance;
-import com.akashic.modern.world.item.ItemStacks;
-import com.akashic.modern.world.phys.Vec3;
-import net.minecraft.world.World;
 import com.akashic.modern.world.food.Eating;
 import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.phys.Vec3;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityLivingBase}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
 public interface LivingEntityExt extends EntityExt {
@@ -36,6 +37,9 @@ public interface LivingEntityExt extends EntityExt {
     private EntityLivingBase living() {
         return (EntityLivingBase) this;
     }
+
+    /** Sons de cair de pouca e de muita altura. */
+    record Fallsounds(SoundEvent small, SoundEvent big) {}
 
     static AttributeSupplier.Builder createLivingAttributes() {
         return AttributeSupplier.builder()

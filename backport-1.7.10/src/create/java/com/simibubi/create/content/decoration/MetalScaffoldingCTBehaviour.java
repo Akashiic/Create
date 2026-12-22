@@ -34,7 +34,7 @@ public class MetalScaffoldingCTBehaviour extends HorizontalCTBehaviour {
 	}
 
 	@Override
-	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, @Nullable TextureAtlasSprite sprite) {
+	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
 		if (direction.getAxis() != Axis.Y && sprite == insideShift.getOriginal())
 			return insideShift;
 		return super.getShift(state, direction, sprite);

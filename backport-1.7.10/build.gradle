@@ -151,6 +151,12 @@ tasks.register('createClasspath') {
     doLast { file('build/create-classpath.txt').text = sourceSets.create.compileClasspath.files.findAll { it.exists() }.join(':') }
 }
 
+// O Gradle fica no ar entre uma compilação e outra e guardaria aberto o jar antigo do Minecraft. Lido depois de refeito, ele
+// não mostra mais quem herda de quem, e chamadas como player.posX iriam para o jar final sem o nome que o jogo usa.
+tasks.withType(com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar).configureEach {
+    doFirst { URLConnection.setDefaultUseCaches('jar', false) }
+}
+
 // Mod separado que monta cenas e tira fotos, para conferir o jogo sem ninguém na frente. Não é publicado.
 sourceSets {
     dev {

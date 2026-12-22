@@ -28,7 +28,7 @@ public class PonderTag implements ScreenElement {
 	private final ItemStack mainItem;
 
 
-	public PonderTag(ResourceLocation id, @Nullable ResourceLocation textureIconLocation, ItemStack itemIcon,
+	public PonderTag(ResourceLocation id, ResourceLocation textureIconLocation, ItemStack itemIcon,
 					 ItemStack mainItem) {
 		this.id = id;
 		this.textureIconLocation = textureIconLocation;

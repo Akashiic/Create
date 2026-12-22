@@ -519,7 +519,7 @@ public class Train {
 		});
 	}
 
-	private boolean occupy(UUID groupId, @Nullable UUID boundaryId) {
+	private boolean occupy(UUID groupId, UUID boundaryId) {
 		reservedSignalBlocks.remove(groupId);
 		if (boundaryId != null && occupiedSignalBlocks.containsKey(groupId))
 			if (boundaryId.equals(occupiedSignalBlocks.get(groupId)))

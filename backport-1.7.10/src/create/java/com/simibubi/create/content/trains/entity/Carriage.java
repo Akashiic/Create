@@ -82,7 +82,7 @@ public class Carriage {
 
 	static final int FIRST = 0, MIDDLE = 1, LAST = 2, BOTH = 3;
 
-	public Carriage(CarriageBogey bogey1, @Nullable CarriageBogey bogey2, int bogeySpacing) {
+	public Carriage(CarriageBogey bogey1, CarriageBogey bogey2, int bogeySpacing) {
 		this.bogeySpacing = bogeySpacing;
 		this.bogeys = Couple.create(bogey1, bogey2);
 		this.id = netIdGenerator.incrementAndGet();

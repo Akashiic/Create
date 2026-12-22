@@ -13,5 +13,11 @@ public interface RegistryAccess extends HolderLookup.Provider {
         return BuiltInRegistries.get(key);
     }
 
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    default <T> Holder<T> holderOrThrow(ResourceKey<T> key) {
+        Registry<T> registry = (Registry<T>) BuiltInRegistries.get((ResourceKey) ResourceKey.createRegistryKey(key.registry()));
+        return registry.getHolderOrThrow(key);
+    }
+
     interface Frozen extends RegistryAccess {}
 }

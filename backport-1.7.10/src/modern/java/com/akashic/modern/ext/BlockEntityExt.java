@@ -7,6 +7,9 @@ import net.minecraft.world.World;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
+import net.minecraft.tileentity.TileEntityCommandBlock;
+import net.minecraft.tileentity.TileEntityMobSpawner;
+import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 /** Métodos do jogo moderno acrescentados a {@link TileEntity}. */
 public interface BlockEntityExt {
@@ -83,5 +86,35 @@ public interface BlockEntityExt {
     /** Avisa quem guardou uma capacidade desta entidade de que ela mudou. */
     default void invalidateCapabilities() {
         if (hasLevel()) getLevel().invalidateCapabilities(getBlockPos());
+    }
+
+    /** Dados livres que mods penduram na entidade. */
+    default NBTTagCompound getPersistentData() {
+        return new NBTTagCompound();
+    }
+
+    /** O que o cliente precisa para desenhar a entidade. As do 1.7.10 não separam isso do resto. */
+    default NBTTagCompound getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    default void handleUpdateTag(NBTTagCompound tag) {
+        loadWithComponents(tag);
+    }
+
+    /** Verdadeiro se os dados podem rodar comandos, e por isso só um operador pode copiá-los. */
+    default boolean onlyOpCanSetNbt() {
+        return be() instanceof TileEntityCommandBlock || be() instanceof TileEntityMobSpawner;
+    }
+
+    /** Dados que o modelo do bloco usa além do estado. */
+    default ModelData getModelData() {
+        return ModelData.EMPTY;
+    }
+
+    /** Pede que o bloco seja redesenhado com os dados novos. */
+    default void requestModelDataUpdate() {
+        if (hasLevel() && getLevel().isRemote)
+            getLevel().markBlockForUpdate(be().xCoord, be().yCoord, be().zCoord);
     }
 }

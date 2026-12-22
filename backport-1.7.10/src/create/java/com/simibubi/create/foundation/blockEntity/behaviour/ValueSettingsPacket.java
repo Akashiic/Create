@@ -40,8 +40,8 @@ public class ValueSettingsPacket extends BlockEntityConfigurationPacket<SmartBlo
 	private final int behaviourIndex;
 	private final BlockHitResult hitResult;
 
-	public ValueSettingsPacket(BlockPos pos, int row, int value, @Nullable InteractionHand interactHand,
-		@Nullable BlockHitResult hitResult, Direction side, boolean ctrlDown, int behaviourIndex) {
+	public ValueSettingsPacket(BlockPos pos, int row, int value, InteractionHand interactHand,
+		BlockHitResult hitResult, Direction side, boolean ctrlDown, int behaviourIndex) {
 		super(pos);
 		this.row = row;
 		this.value = value;

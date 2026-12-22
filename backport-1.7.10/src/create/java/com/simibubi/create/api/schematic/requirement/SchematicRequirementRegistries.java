@@ -30,7 +30,7 @@ public class SchematicRequirementRegistries {
 
 	@FunctionalInterface
 	public interface BlockRequirement {
-		ItemRequirement getRequiredItems(BlockState state, @Nullable TileEntity blockEntity);
+		ItemRequirement getRequiredItems(BlockState state, TileEntity blockEntity);
 	}
 
 	@FunctionalInterface

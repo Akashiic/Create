@@ -26,6 +26,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
+import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -129,6 +130,39 @@ public final class Flattening {
             if (item != null) return new ItemStack(item, 1, t.meta);
         }
         return ItemStacks.EMPTY;
+    }
+
+    /**
+     * Entrega o item do 1.7.10 que faz o papel de um nome moderno e os metadatas dele que valem.
+     *
+     * @return {@code false} se não há equivalente instalado
+     */
+    public static boolean items(String name, TagManager.Members<Item> found) {
+        for (Target t : itemTargets(name)) {
+            Item item = findItem(t.id);
+            if (item == null) continue;
+            if (t.whole()) found.add(item);
+            else found.add(item, t.lo, t.hi);
+            return true;
+        }
+        return false;
+    }
+
+    /** Como {@link #items}, para blocos. Os metadatas incluem todos os lados para que o bloco pode estar virado. */
+    public static boolean blocks(String name, TagManager.Members<Block> found) {
+        for (Target t : blockTargets(name)) {
+            Block block = findBlock(t.id);
+            if (block == null) continue;
+            if (t.whole()) found.add(block);
+            else for (int meta = 0; meta < 16; meta++) if (t.accepts(kindOf(block, meta))) found.add(block, meta, meta);
+            return true;
+        }
+        return false;
+    }
+
+    /** Parte do metadata que diz qual é o bloco, sem os bits que dizem como ele está virado. */
+    public static int kindOf(Block block, int meta) {
+        return meta & kindMask(block);
     }
 
     /** Verdadeiro quando o metadata do item separa coisas que têm nomes diferentes no jogo moderno. */
@@ -300,7 +334,7 @@ public final class Flattening {
             for (Target t : blockTargets(name)) {
                 Block block = findBlock(t.id);
                 if (block == null) continue;
-                return state.getBlock() == block && t.accepts(state.getMeta() & kindMask(block));
+                return state.getBlock() == block && t.accepts(kindOf(block, state.getMeta()));
             }
             return false;
         }

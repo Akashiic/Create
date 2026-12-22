@@ -288,7 +288,7 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 	}
 
 	@Override
-	public ItemRequirement getRequiredItems(BlockState state, @Nullable TileEntity blockEntity) {
+	public ItemRequirement getRequiredItems(BlockState state, TileEntity blockEntity) {
 		return new ItemRequirement(ItemUseType.CONSUME, getLitOrUnlitStack(state));
 	}
 
