@@ -14,6 +14,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.VanillaStates;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -113,5 +114,11 @@ public interface BlockExt extends ItemLike {
     /** Depois que o bloco saiu do mundo pelas mãos de um jogador. */
     default void destroy(World level, BlockPos pos, BlockState state) {
         ((Block) this).onBlockDestroyedByPlayer(level, pos.getX(), pos.getY(), pos.getZ(), state.getMeta());
+    }
+
+    /** Solta experiência em {@code pos}, se o mundo deixa blocos soltarem coisas. */
+    default void popExperience(WorldServer level, BlockPos pos, int amount) {
+        if (level.getGameRules().getGameRuleBooleanValue("doTileDrops"))
+            ((Block) this).dropXpOnBlockBreak(level, pos.getX(), pos.getY(), pos.getZ(), amount);
     }
 }

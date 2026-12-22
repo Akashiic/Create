@@ -36,6 +36,7 @@ import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
 import com.akashic.modern.world.level.RayCast;
+import com.akashic.modern.world.level.block.BeehiveBlock;
 import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -89,13 +90,27 @@ public interface LevelExt {
         if (state.getBlock() instanceof ModernBlock modern && modern.getStateDefinition().isWaterloggable()) {
             waterChanged = WaterBridge.get().isWaterlogged(world, pos) != state.isWaterlogged();
         }
+        BeehiveBlock.beforePlacing(world, pos, state);
         boolean changed = ModernBlock.withFlags(
             flags,
-            () -> world
-                .setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
+            () -> keepsBlockEntity(world, pos, state)
+                ? world.setBlockMetadataWithNotify(pos.getX(), pos.getY(), pos.getZ(), state.getMeta(), flags)
+                : world.setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
         // A água só pode ser gravada depois do bloco, porque a NeoStates confere se ele a aceita.
         if (waterChanged && !world.isRemote) WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
         return changed || waterChanged;
+    }
+
+    /**
+     * Se só o metadata de um bloco com bloco de entidade vai mudar. O jogo moderno mantém o bloco de entidade nesse caso,
+     * mas o {@code setBlock} do 1.7.10 trata a troca como quebra: um baú girado derrubaria o que tem dentro. Os blocos
+     * do port já cuidam disso sozinhos.
+     */
+    private static boolean keepsBlockEntity(World world, BlockPos pos, BlockState state) {
+        Block block = state.getBlock();
+        return !(block instanceof ModernBlock) && world.getBlock(pos.getX(), pos.getY(), pos.getZ()) == block
+            && block.hasTileEntity(state.getMeta())
+            && world.getTileEntity(pos.getX(), pos.getY(), pos.getZ()) != null;
     }
 
     /** A água e a lava entram no mundo correndo, e param sozinhas quando não há para onde ir. */
@@ -325,6 +340,11 @@ public interface LevelExt {
 
     default LevelTicks<Block> getBlockTicks() {
         return LevelTicks.blocks(self());
+    }
+
+    /** Os líquidos do 1.7.10 correm pelas atualizações dos blocos deles. */
+    default LevelTicks<Fluid> getFluidTicks() {
+        return LevelTicks.fluids(self());
     }
 
     default void scheduleTick(BlockPos pos, Block block, int delay, TickPriority priority) {

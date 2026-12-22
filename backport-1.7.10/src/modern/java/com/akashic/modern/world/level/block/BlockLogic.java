@@ -16,6 +16,7 @@ import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.storage.loot.LootParams;
@@ -107,6 +108,13 @@ public final class BlockLogic {
                 .getFaceShape(face),
             CENTER_SUPPORT,
             BooleanOp.ONLY_SECOND);
+    }
+
+    /** Troca um bloco pelo que ele virou por causa dos vizinhos; se virou ar, quebra. */
+    public static void updateOrDestroy(BlockState old, BlockState now, World level, BlockPos pos, int flags) {
+        if (now.equals(old)) return;
+        if (!now.isAir()) level.setBlock(pos, now, flags & ~LevelExt.UPDATE_SUPPRESS_DROPS);
+        else if (!level.isRemote) level.destroyBlock(pos, (flags & LevelExt.UPDATE_SUPPRESS_DROPS) == 0);
     }
 
     public static boolean canSupportRigidBlock(IBlockAccess level, BlockPos pos) {

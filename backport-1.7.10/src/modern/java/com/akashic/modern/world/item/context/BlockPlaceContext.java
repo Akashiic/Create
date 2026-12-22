@@ -52,6 +52,20 @@ public class BlockPlaceContext extends UseOnContext {
         };
     }
 
+    /** O mesmo clique, como se tivesse sido em {@code pos}. */
+    public static BlockPlaceContext at(BlockPlaceContext context, BlockPos pos, Direction face) {
+        Vec3 location = new Vec3(
+            pos.getX() + 0.5 + face.getStepX() * 0.5,
+            pos.getY() + 0.5 + face.getStepY() * 0.5,
+            pos.getZ() + 0.5 + face.getStepZ() * 0.5);
+        return new BlockPlaceContext(
+            context.getLevel(),
+            context.getPlayer(),
+            context.getHand(),
+            context.getItemInHand(),
+            new BlockHitResult(location, face, pos, false));
+    }
+
     @Override
     public BlockPos getClickedPos() {
         return replaceClicked ? super.getClickedPos() : relativePos;

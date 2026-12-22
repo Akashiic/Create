@@ -29,6 +29,7 @@ import com.akashic.modern.world.item.DispensibleContainerItem;
 import com.akashic.modern.world.item.ModernBucketItem;
 import com.akashic.modern.world.level.block.DispenserBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.tterrag.registrate.AbstractRegistrate;
@@ -85,15 +86,18 @@ public final class ProvaFluidos {
         if (event.phase != TickEvent.Phase.END) return;
         ticks++;
         if (ticks == 1) {
+            ProvaVizinhos.rodar();
             recarregado();
             baldeNoItem();
             montar();
             baldeNaMao();
             ejetor();
             derramar();
+            parar();
         }
         if (ticks == WAIT) {
             escoamento();
+            parado();
             Prova.resumo("fluidos");
         }
     }
@@ -230,6 +234,28 @@ public final class ProvaFluidos {
 
     private void derramar() {
         balde().emptyContents(null, world, center, null);
+    }
+
+    /** A polia de mangueira enche e cancela o escoamento, para o lago não transbordar enquanto ela trabalha. */
+    private void parar() {
+        for (int i = 0; i < 2; i++) {
+            BlockPos pos = center.offset(16, 0, -6 + 4 * i);
+            world.setBlock(pos, (i == 0 ? Blocks.water : MEL.get().getSource().getBlock()).defaultBlockState(), 2 | 16);
+            Prova.igual("agendado " + i, world.getFluidTicks().hasScheduledTick(pos, world.getFluidState(pos).getType()), true);
+            world.getFluidTicks()
+                .clearArea(new BoundingBox(pos));
+            Prova.igual("cancelado " + i, world.getFluidTicks().hasScheduledTick(pos, world.getFluidState(pos).getType()), false);
+        }
+    }
+
+    private void parado() {
+        for (int i = 0; i < 2; i++) {
+            BlockPos pos = center.offset(16, 0, -6 + 4 * i);
+            Prova.igual("fonte parada " + i, world.getFluidState(pos).isSource(), true);
+            Prova.igual("nada escorreu " + i, world.getFluidState(pos.offset(1, 0, 0)).isEmpty(), true);
+            world.setBlock(pos.offset(-1, 0, 0), Blocks.stone.defaultBlockState(), 3);
+            Prova.igual("acorda com uma mudança ao lado " + i, world.getFluidTicks().hasScheduledTick(pos, world.getFluidState(pos).getType()), true);
+        }
     }
 
     private void escoamento() {
