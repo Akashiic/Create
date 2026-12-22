@@ -79,6 +79,7 @@ public final class ProvaFluidos {
     // Longe do começo do mundo, onde a EventCheck põe e tira blocos.
     private final BlockPos center = new BlockPos(world.getSpawnPoint().posX + 64, Y, world.getSpawnPoint().posZ);
     private final ProvaAgua agua = new ProvaAgua();
+    private final ProvaNado nado = new ProvaNado();
     private int ticks;
 
     static void registrar() {
@@ -95,6 +96,8 @@ public final class ProvaFluidos {
             ProvaVizinhos.rodar();
             ProvaAusentes.rodar();
             agua.comecar();
+            ProvaNado.registrar();
+            nado.comecar();
             recarregado();
             baldeNoItem();
             montar();
@@ -108,6 +111,7 @@ public final class ProvaFluidos {
             parado();
             Prova.resumo("fluidos");
             agua.terminar();
+            nado.terminar();
         }
     }
 
