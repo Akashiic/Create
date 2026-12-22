@@ -10,6 +10,7 @@ import java.util.function.IntFunction;
 import java.util.function.ToIntFunction;
 
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
 
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -18,6 +19,7 @@ import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.IdMap;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.network.FriendlyByteBuf;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.VarInt;
@@ -157,17 +159,33 @@ public interface ByteBufCodecs {
         return idMapper(map::byIdOrThrow, map::getIdOrThrow);
     }
 
+    /**
+     * Um objeto de um registro. O jogo moderno acerta os números dos registros quando alguém entra no servidor; o 1.7.10
+     * só faz isso com os dele. Nos outros o número muda se um dos lados tiver um mod a mais, então vai o nome.
+     */
     static <T> StreamCodec<RegistryFriendlyByteBuf, T> registry(ResourceKey<? extends Registry<T>> key) {
+        boolean numbered = Registries.BLOCK.equals(key) || Registries.ITEM.equals(key)
+            || Registries.FLUID.equals(key)
+            || Registries.MOB_EFFECT.equals(key)
+            || Registries.ENCHANTMENT.equals(key);
+        return numbered ? idMapper(
+            id -> BuiltInRegistries.get(key)
+                .byIdOrThrow(id),
+            value -> BuiltInRegistries.get(key)
+                .getIdOrThrow(value)).cast() : named(key);
+    }
+
+    private static <T> StreamCodec<RegistryFriendlyByteBuf, T> named(ResourceKey<? extends Registry<T>> key) {
         return StreamCodec.of((buffer, value) -> {
-            int id = BuiltInRegistries.get(key)
-                .getId(value);
-            if (id < 0) throw new IllegalArgumentException(value + " não está no registro " + key.location());
-            VarInt.write(buffer, id);
+            ResourceLocation name = BuiltInRegistries.get(key)
+                .getKey(value);
+            if (name == null) throw new IllegalArgumentException(value + " não está no registro " + key.location());
+            buffer.writeResourceLocation(name);
         }, buffer -> {
-            int id = VarInt.read(buffer);
+            ResourceLocation name = buffer.readResourceLocation();
             T value = BuiltInRegistries.get(key)
-                .byId(id);
-            if (value == null) throw new IllegalArgumentException("Número " + id + " não existe em " + key.location());
+                .get(name);
+            if (value == null) throw new IllegalArgumentException(name + " não existe em " + key.location());
             return value;
         });
     }

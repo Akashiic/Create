@@ -50,7 +50,7 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
         if (!modern.hasModel(state)) return false;
 
         BakedModel model = ModelManager.INSTANCE.getModel(state);
-        ModelData data = model.getModelData(level, pos, state, ModelData.EMPTY);
+        ModelData data = model.getModelData(level, pos, state, level.getModelData(pos));
         long seed = modern.getSeed(state, pos);
         Random random = new Random(seed);
         ChunkRenderTypeSet types = model.getRenderTypes(state, random, data);

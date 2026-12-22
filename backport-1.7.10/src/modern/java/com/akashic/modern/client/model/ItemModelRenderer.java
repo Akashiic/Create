@@ -17,8 +17,15 @@ import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.akashic.modern.blaze3d.platform.Lighting;
+import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.client.color.item.ItemColors;
+import com.akashic.modern.client.renderer.LightTexture;
+import com.akashic.modern.client.renderer.MultiBufferSource;
+import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
@@ -99,6 +106,10 @@ public class ItemModelRenderer implements IItemRenderer {
 
     /** Desenha a pilha em {@code context} sobre a matriz atual multiplicada por {@code pose}. */
     public void render(ItemStack stack, BakedModel model, ItemDisplayContext context, Matrix4f pose) {
+        if (model.isCustomRenderer()) {
+            renderByCode(stack, model, context, pose);
+            return;
+        }
         model.getTransforms()
             .getTransform(context)
             .apply(context.leftHand(), pose);
@@ -132,6 +143,38 @@ public class ItemModelRenderer implements IItemRenderer {
         drawQuads(stack, model);
         GL11.glPopAttrib();
         GL11.glPopMatrix();
+    }
+
+    private static void renderByCode(ItemStack stack, BakedModel model, ItemDisplayContext context, Matrix4f pose) {
+        boolean gui = context == ItemDisplayContext.GUI;
+        int light = gui ? LightTexture.FULL_BRIGHT
+            : (int) OpenGlHelper.lastBrightnessY << 16 | (int) OpenGlHelper.lastBrightnessX;
+        PoseStack poseStack = new PoseStack();
+        poseStack.mulPose(pose);
+        MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate();
+        GL11.glPushAttrib(
+            GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LIGHTING_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+        if (gui) {
+            GL11.glPushMatrix();
+            GL11.glLoadIdentity();
+            RenderHelper.enableGUIStandardItemLighting();
+            if (!model.usesBlockLight()) Lighting.setupForFlatItems();
+            GL11.glPopMatrix();
+        }
+        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        RenderType.keepingLights(() -> {
+            ItemRenderer.INSTANCE.render(
+                stack,
+                context,
+                context.leftHand(),
+                poseStack,
+                buffer,
+                light,
+                OverlayTexture.NO_OVERLAY,
+                model);
+            buffer.endBatch();
+        });
+        GL11.glPopAttrib();
     }
 
     private void drawQuads(ItemStack stack, BakedModel model) {

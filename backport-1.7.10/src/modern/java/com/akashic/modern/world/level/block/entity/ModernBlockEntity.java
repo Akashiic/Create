@@ -30,6 +30,7 @@ import com.akashic.modern.core.component.ItemComponents;
 import com.akashic.modern.core.component.PatchedDataComponentMap;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.nbt.NbtOps;
+import com.akashic.modern.neoforge.capabilities.LegacyItemAccess;
 import com.akashic.modern.world.level.block.EntityBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -127,6 +128,8 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     @Override
     public void beforeBlockRemoved(BlockState oldState) {
+        if (this instanceof LegacyItemAccess inventory) inventory.port$items()
+            .drop();
         setBlockState(oldState);
     }
 
@@ -280,6 +283,8 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     @Override
     public final void markDirty() {
+        if (this instanceof LegacyItemAccess inventory) inventory.port$items()
+            .settle();
         setChanged();
     }
 

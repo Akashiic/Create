@@ -1,5 +1,6 @@
 package com.akashic.modern.client.renderer;
 
+import java.nio.FloatBuffer;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.ResourceLocation;
 
+import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -41,6 +43,8 @@ public final class RenderType {
         .build();
     private static final List<RenderType> CHUNK_LAYERS = List.of(SOLID, CUTOUT_MIPPED, CUTOUT, TRANSLUCENT);
     private static final Map<String, RenderType> BY_TEXTURE = new HashMap<>();
+
+    private static FloatBuffer[] keptLights;
 
     private final String name;
     private final Runnable texture;
@@ -251,7 +255,7 @@ public final class RenderType {
             GL11.glEnable(GL11.GL_TEXTURE_2D);
             texture.run();
         }
-        if (diffuse) RenderHelper.enableStandardItemLighting();
+        if (diffuse) enableLights();
         else RenderHelper.disableStandardItemLighting();
         GL11.glShadeModel(GL11.GL_SMOOTH);
         if (cull) GL11.glEnable(GL11.GL_CULL_FACE);
@@ -293,7 +297,39 @@ public final class RenderType {
         GL11.glEnable(GL11.GL_CULL_FACE);
         GL11.glShadeModel(GL11.GL_FLAT);
         GL11.glColor4f(1, 1, 1, 1);
+        enableLights();
+    }
+
+    /**
+     * Roda {@code draw} com as luzes na direção em que já estão. Sem isto cada tipo as põe de novo com a matriz do momento,
+     * e na mão ou em um inventário elas girariam junto com o item.
+     */
+    public static void keepingLights(Runnable draw) {
+        FloatBuffer[] outer = keptLights;
+        keptLights = new FloatBuffer[] { lightPosition(GL11.GL_LIGHT0), lightPosition(GL11.GL_LIGHT1) };
+        try {
+            draw.run();
+        } finally {
+            keptLights = outer;
+        }
+    }
+
+    private static FloatBuffer lightPosition(int light) {
+        FloatBuffer position = BufferUtils.createFloatBuffer(16);
+        GL11.glGetLight(light, GL11.GL_POSITION, position);
+        position.limit(4);
+        return position;
+    }
+
+    private static void enableLights() {
         RenderHelper.enableStandardItemLighting();
+        if (keptLights == null) return;
+        // As posições lidas já estão no espaço da tela.
+        GL11.glPushMatrix();
+        GL11.glLoadIdentity();
+        GL11.glLight(GL11.GL_LIGHT0, GL11.GL_POSITION, keptLights[0]);
+        GL11.glLight(GL11.GL_LIGHT1, GL11.GL_POSITION, keptLights[1]);
+        GL11.glPopMatrix();
     }
 
     /** O estado em que o jogo moderno deixa as telas depois de desenhar com este tipo: sem mistura e sem profundidade. */
