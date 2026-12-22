@@ -20,6 +20,8 @@ import net.minecraft.world.World;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.neoforge.common.EffectCure;
 import com.akashic.modern.neoforge.common.EffectCures;
+import com.akashic.modern.neoforge.event.entity.living.LivingKnockBackEvent;
+import com.akashic.modern.neoforge.internal.EntityHooks;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.effect.MobEffects;
@@ -230,7 +232,11 @@ public interface LivingEntityExt extends EntityExt {
      */
     default void knockback(double strength, double x, double z) {
         EntityLivingBase e = living();
-        double force = strength * (1 - getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+        LivingKnockBackEvent event = EntityHooks.knockBack(e, (float) strength, x, z);
+        if (event.isCanceled()) return;
+        x = event.getRatioX();
+        z = event.getRatioZ();
+        double force = event.getStrength() * (1 - getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
         if (force <= 0) return;
         e.isAirBorne = true;
         while (x * x + z * z < 1e-5) {

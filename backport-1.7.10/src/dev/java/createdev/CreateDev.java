@@ -1,5 +1,7 @@
 package createdev;
 
+import net.minecraft.server.MinecraftServer;
+
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -21,5 +23,6 @@ public class CreateDev {
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
+        if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
     }
 }

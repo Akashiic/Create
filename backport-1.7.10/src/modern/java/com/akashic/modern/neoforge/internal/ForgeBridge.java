@@ -50,6 +50,7 @@ public final class ForgeBridge {
     /** Tempo de um tique, em nanossegundos. */
     private static final long TICK = 50_000_000;
 
+    private static boolean started;
     private static long tickStart;
     private static boolean loadingFromDisk;
     /** Quem acabou de ganhar um corpo novo sem ter morrido, porque o aviso de renascimento não diz isso. */
@@ -57,8 +58,10 @@ public final class ForgeBridge {
 
     private ForgeBridge() {}
 
-    /** Liga tudo. Deve ser chamado uma vez, no carregamento. */
+    /** Liga tudo. Deve ser chamado no carregamento, antes de qualquer mundo; da segunda vez em diante não faz nada. */
     public static void init() {
+        if (started) return;
+        started = true;
         ticks(
             FMLCommonHandler.instance()
                 .bus());
