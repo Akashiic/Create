@@ -39,6 +39,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.EventBus;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
 import cpw.mods.fml.relauncher.Side;
 
 /**
@@ -71,6 +72,8 @@ public final class ForgeBridge {
         world(MinecraftForge.EVENT_BUS);
         entities(MinecraftForge.EVENT_BUS);
         clicks(MinecraftForge.EVENT_BUS);
+        if (FMLLaunchHandler.side()
+            .isClient()) ClientBridge.init();
     }
 
     // Tiques

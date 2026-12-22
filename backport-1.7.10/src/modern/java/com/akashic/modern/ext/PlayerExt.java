@@ -53,7 +53,7 @@ public interface PlayerExt extends LivingEntityExt {
     }
 
     default ItemStack getMainHandItem() {
-        return ItemStacks.wrap(player().getCurrentEquippedItem());
+        return ItemStacks.wrap(Hands.get().getMainHand(player()));
     }
 
     default ItemStack getOffhandItem() {

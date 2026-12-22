@@ -10,6 +10,7 @@ import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 
@@ -35,6 +36,10 @@ public final class Clicks {
         private Click(InteractionHand hand, @Nullable BlockHitResult hit) {
             this.hand = hand;
             this.hit = hit;
+        }
+
+        public InteractionHand getHand() {
+            return hand;
         }
 
         /** Se foi o port que cancelou. Cancelado por outro mod, o 1.7.10 faz o que sempre fez. */
@@ -76,11 +81,15 @@ public final class Clicks {
         NEXT.remove();
     }
 
-    private static Click take() {
+    private static Click take(EntityPlayer player, @Nullable BlockPos pos) {
         Click click = NEXT.get();
-        if (click == null) return new Click(InteractionHand.MAIN_HAND, null);
-        NEXT.remove();
-        return click;
+        if (click != null) {
+            NEXT.remove();
+            return click;
+        }
+        return new Click(
+            Hands.acting(player),
+            pos != null && player.worldObj.isRemote ? ClientClicks.aimedAt(pos) : null);
     }
 
     /** Lado do bloco em que o clique acertou. O 1.7.10 usa outros números quando não sabe. */
@@ -98,10 +107,17 @@ public final class Clicks {
     }
 
     static LegacyEvents.Pair<?, ?> incoming(net.minecraftforge.event.entity.player.PlayerInteractEvent legacy) {
-        Click click = take();
         EntityPlayer player = legacy.entityPlayer;
         if (player == null) return null;
+        if (player.worldObj.isRemote && ClientClicks.isOver(player)) {
+            legacy.setCanceled(true);
+            return null;
+        }
         BlockPos pos = new BlockPos(legacy.x, legacy.y, legacy.z);
+        Click click = take(
+            player,
+            legacy.action == net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK ? pos
+                : null);
         Direction face = face(legacy.face);
         return switch (legacy.action) {
             case RIGHT_CLICK_BLOCK -> new RightBlockPair(
@@ -120,10 +136,16 @@ public final class Clicks {
                     face,
                     PlayerInteractEvent.LeftClickBlock.Action.START),
                 click);
-            // De mão vazia o jogo moderno não avisa o servidor, e no cliente dispara outro evento.
-            case RIGHT_CLICK_AIR -> player.getItemInHand(click.hand)
-                .isEmpty() ? null
-                    : new Pair<>(legacy, new PlayerInteractEvent.RightClickItem(player, click.hand), click);
+            case RIGHT_CLICK_AIR -> {
+                if (!player.getItemInHand(click.hand)
+                    .isEmpty()) yield new RightItemPair(
+                        legacy,
+                        new PlayerInteractEvent.RightClickItem(player, click.hand),
+                        click);
+                // De mão vazia o jogo moderno não avisa o servidor, e no cliente dispara outro evento.
+                if (player.worldObj.isRemote) ClientClicks.emptyHand(player, click.hand);
+                yield null;
+            }
         };
     }
 
@@ -153,7 +175,7 @@ public final class Clicks {
             0,
             -1,
             modern.getLevel());
-        return new Pair<>(legacy, modern, new Click(modern.getHand(), null));
+        return new RightItemPair(legacy, modern, new Click(modern.getHand(), null));
     }
 
     private static net.minecraftforge.event.entity.player.PlayerInteractEvent legacy(PlayerInteractEvent modern,
@@ -171,10 +193,16 @@ public final class Clicks {
     }
 
     static LegacyEvents.Pair<?, ?> incoming(net.minecraftforge.event.entity.player.EntityInteractEvent legacy) {
-        Click click = take();
+        EntityPlayer player = legacy.entityPlayer;
+        if (player == null) return null;
+        if (player.worldObj.isRemote && ClientClicks.isOver(player)) {
+            legacy.setCanceled(true);
+            return null;
+        }
+        Click click = take(player, null);
         return new Pair<>(
             legacy,
-            new PlayerInteractEvent.EntityInteract(legacy.entityPlayer, click.hand, legacy.target),
+            new PlayerInteractEvent.EntityInteract(player, click.hand, legacy.target),
             click);
     }
 
@@ -301,6 +329,24 @@ public final class Clicks {
         @Override
         void finish() {
             if (click.deniesBlock() && legacy.useItem == Result.DEFAULT) legacy.useItem = Result.ALLOW;
+            if (legacy.world.isRemote) ClientClicks.blockAnswered(legacy, click);
+        }
+    }
+
+    private static final class RightItemPair
+        extends Pair<net.minecraftforge.event.entity.player.PlayerInteractEvent, PlayerInteractEvent.RightClickItem> {
+
+        RightItemPair(net.minecraftforge.event.entity.player.PlayerInteractEvent legacy,
+            PlayerInteractEvent.RightClickItem modern, Click click) {
+            super(legacy, modern, click);
+        }
+
+        @Override
+        void finish() {
+            if (!click.canceled) return;
+            EntityPlayer player = modern.getEntity();
+            if (player.worldObj.isRemote) ClientClicks.itemCanceled(click);
+            else if (click.result.shouldSwing()) player.swing(click.hand, true);
         }
     }
 

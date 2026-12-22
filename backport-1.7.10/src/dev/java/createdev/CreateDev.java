@@ -12,6 +12,8 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
 @Mod(modid = "createdev", name = "Create Dev", version = "1", dependencies = "required-after:create")
 public class CreateDev {
 
+    private static final boolean EVENTS = Boolean.getBoolean("createdev.events");
+    static final boolean NETWORK = Boolean.getBoolean("createdev.network");
     private static final boolean PROVAS = Boolean.getBoolean("createdev.provas");
 
     @Mod.EventHandler
@@ -45,11 +47,15 @@ public class CreateDev {
             ProvaBlocos.rodar();
             ProvaPocoes.rodar();
         }
+        if (NETWORK && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new NetworkCheck());
         // As cenas só podem ser carregadas no cliente.
         if (Boolean.getBoolean("createdev.scene") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
-                .register(new ClientScene());
+                .register(EVENTS ? new ClientEventCheck() : new ClientScene());
         if (Boolean.getBoolean("createdev.screens") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
@@ -80,8 +86,10 @@ public class CreateDev {
     public void started(FMLServerStartedEvent event) {
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
-        if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
-        if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
+        if (NETWORK) NetworkProbe.serverStarted();
+        if (Boolean.getBoolean("createdev.data")) DataCheck.run();
+        if (EVENTS && event.getSide()
+            .isServer()) EventCheck.run(MinecraftServer.getServer());
     }
 }

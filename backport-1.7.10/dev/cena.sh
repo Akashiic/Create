@@ -3,14 +3,15 @@
 # CENA escolhe outra cena: particles (painel com todas as partículas), riding (montar, andar, sair e voltar ao mundo),
 # parrot (o papagaio do Ponder; com -Dcreatedev.modernJar=<jar 1.21.1> não precisa baixar as texturas).
 # Uso: [CENA=particles] dev/cena.sh [-Dcreatedev.blocks=shaft,cogwheel...] [outras opções da JVM]
+# SEGUNDOS=200 muda o limite de tempo. Conferência dos eventos: SEGUNDOS=240 dev/cena.sh -Dcreatedev.events=true
 # Fotos: $CREATE_DEV/cliente/game/screenshots; registro: $CREATE_DEV/cliente/run.log
 . "$(dirname "$0")/comum.sh"
 exigir_ambiente
 C=$DEV/cliente
 copiar_mod "$C/game/mods"
 rm -f "$C"/game/screenshots/*.png "$C/run.log"
-"$RAIZ/dev/cliente.sh" 110 "-Dcreatedev.${CENA:-scene}=true" "$@" > "$C/cena.out" 2>&1 &
-for _ in $(seq 110); do
+"$RAIZ/dev/cliente.sh" "${SEGUNDOS:=110}" "-Dcreatedev.${CENA:-scene}=true" "$@" > "$C/cena.out" 2>&1 &
+for _ in $(seq "$SEGUNDOS"); do
     sleep 1
     grep -q '^rc' "$C/cena.out" && break
     if grep -qaE 'Game crashed|requires mods|ReportedException' "$C/run.log" 2>/dev/null; then

@@ -48,3 +48,15 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Partículas criadas pelo jogo 1.7.10 ou por outros mods | Seguem o motor do 1.21.1 | Continuam no motor antigo, ao lado do novo | Trocar o motor quebraria os outros mods; só as que o Create cria usam o comportamento novo |
 | Quem vai montado em veículos do jogo base | O veículo grava todos os passageiros | Só os veículos e passageiros do port seguem essa regra; um porco em um carrinho comum continua gravado como o 1.7.10 faz | Mudar os do jogo base mexeria com os outros mods |
 | Bichos montados depois de abrir o mundo | Já aparecem montados | Montam no primeiro tick do veículo, antes de alguém ver | O 1.7.10 lê as entidades antes de os blocos em volta existirem |
+| Tique do jogador no servidor | Uma vez por tique do servidor | Acompanha os pacotes de movimento do cliente, que manda um por tique | É onde o 1.7.10 atualiza o jogador |
+| `/create fixLighting` | Recalcula a luz dos chunks | Só redesenha os chunks no cliente | A luz do 1.7.10 é outra |
+| Evento de chunk carregado, `isNewChunk` | O jogo sabe se o chunk acabou de ser gerado | Deduzido pelo terreno ainda não povoado | O 1.7.10 não diz |
+| Clique em bloco vindo de outro mod | Traz o ponto exato | Centro da face, quando o clique não veio da mira do jogador | O evento do Forge do 1.7.10 não tem o ponto |
+| Jogador dentro da caixa de papelão | Levanta quando cabe | Continua baixo sob um teto de um bloco | O 1.7.10 não tem a pose agachada forçada |
+| Ar ao sair da água | Volta aos poucos | Volta de uma vez | Igual a todo o 1.7.10 |
+| Experiência de quem morre | Cai no fim da animação da morte, por outro caminho | Cai no tique 20 da morte | Momento em que o 1.7.10 a solta |
+| Neblina mudada por um mod | Vale sempre que um valor muda | Vale só quando o ouvinte cancela o evento, como pede a documentação do NeoForge | O evento do 1.7.10 não separa os dois casos |
+| Formato da neblina | Esfera ou cilindro | Um formato só | A placa de vídeo decide no 1.7.10 |
+| Etapas do desenho do mundo | Avisa em cada etapa | Só depois das partículas, que é a única usada pelo Create; a chuva já foi desenhada | O 1.7.10 desenha em outra ordem |
+| Roda do mouse na horizontal | Existe | Não existe | O mouse do 1.7.10 não a informa |
+| Braço ao atacar | Balança depois da ação | Balança antes | Ordem do 1.7.10 |

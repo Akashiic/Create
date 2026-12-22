@@ -12,9 +12,6 @@ import com.akashic.modern.client.gui.components.events.ContainerEventHandler;
 /** Lê o evento atual do LWJGL como o jogo moderno o entregaria: posição com fração e códigos GLFW. */
 public final class ScreenInput {
 
-    /** Quanto a roda do mouse anda por clique. */
-    private static final double WHEEL_STEP = 120;
-
     public double mouseX;
     public double mouseY;
     public double dragX;
@@ -29,7 +26,8 @@ public final class ScreenInput {
         dragY = y - mouseY;
         mouseX = x;
         mouseY = y;
-        return Mouse.getEventDWheel() / WHEEL_STEP;
+        // O LWJGL antigo contava 120 por estalo da roda; o lwjgl3ify entrega 1, como o jogo moderno.
+        return Mouse.getEventDWheel();
     }
 
     public static int keyCode(int legacyKey) {
