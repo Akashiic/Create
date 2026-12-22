@@ -87,7 +87,7 @@ public class CopycatPanelBlock extends WaterloggedCopycatBlock {
 
 	@Override
 	public boolean isIgnoredConnectivitySide(IBlockAccess reader, BlockState state, Direction face,
-											 @Nullable BlockPos fromPos, @Nullable BlockPos toPos) {
+											 BlockPos fromPos, BlockPos toPos) {
 		if (fromPos == null || toPos == null)
 			return true;
 

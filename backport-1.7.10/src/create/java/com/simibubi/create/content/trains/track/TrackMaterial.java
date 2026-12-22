@@ -67,7 +67,7 @@ public class TrackMaterial {
 	public TrackMaterial(ResourceLocation id, String langName, NonNullSupplier<NonNullSupplier<? extends TrackBlock>> trackBlock,
 						 ResourceLocation particle, Ingredient sleeperIngredient, Ingredient railsIngredient,
 						 TrackType trackType, Supplier<Supplier<TrackModelHolder>> modelHolder,
-						 @Nullable TrackType.TrackBlockFactory customFactory) {
+						 TrackType.TrackBlockFactory customFactory) {
 		this.id = id;
 		this.langName = langName;
 		this.trackBlock = trackBlock;

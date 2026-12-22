@@ -2,7 +2,6 @@ package com.simibubi.create.api.packager.unpacking;
 
 import java.util.List;
 
-import org.jetbrains.annotations.ApiStatus.Experimental;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.api.registry.SimpleRegistry;
@@ -39,5 +38,5 @@ public interface UnpackingHandler {
 	 * @param simulate true if the unpacking should only be simulated
 	 * @return true if all items have been unpacked successfully
 	 */
-	boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, @Nullable PackageOrderWithCrafts orderContext, boolean simulate);
+	boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, PackageOrderWithCrafts orderContext, boolean simulate);
 }

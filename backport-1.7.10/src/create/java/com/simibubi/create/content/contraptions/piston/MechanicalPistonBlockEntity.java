@@ -95,7 +95,7 @@ public class MechanicalPistonBlockEntity extends LinearActuatorBlockEntity {
 	public void disassemble() {
 		if (!running && movedContraption == null)
 			return;
-		if (!remove)
+		if (!tileEntityInvalid)
 			getLevel().setBlock(worldPosition, getBlockState().setValue(MechanicalPistonBlock.STATE, PistonState.EXTENDED),
 				3 | 16);
 		if (movedContraption != null) {
@@ -107,7 +107,7 @@ public class MechanicalPistonBlockEntity extends LinearActuatorBlockEntity {
 		movedContraption = null;
 		sendData();
 
-		if (remove)
+		if (tileEntityInvalid)
 			AllBlocks.MECHANICAL_PISTON.get()
 				.playerWillDestroy(level, worldPosition, getBlockState(), null);
 	}

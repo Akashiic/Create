@@ -48,10 +48,10 @@ public interface ModClientHooksHelper {
 	void enableStencilBuffer(RenderTarget renderTarget);
 
 	void renderFullFluidState(PoseStack ms, MultiBufferSource.BufferSource buffer, FluidState fluid);
-	void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource);
-	void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer);
-	void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource);
-	void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer);
+	void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, PoseStack poseStack, ShadeSeparatedBufferSource bufferSource);
+	void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer);
+	void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource);
+	void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer);
 
 	@Deprecated(forRemoval = true)
 	default ShadedBlockSbbBuilder createSbbBuilder(BufferBuilder builder) {
@@ -63,14 +63,14 @@ public interface ModClientHooksHelper {
 	 */
 	@Deprecated(forRemoval = true)
 	Iterable<RenderType> getRenderTypesForBlockModel(BlockState state, Random random,
-													 @Nullable TileEntity beWithModelData);
+													 TileEntity beWithModelData);
 
 	/**
 	 * <b>BROKEN - DO NOT USE</b>
 	 */
 	@Deprecated(forRemoval = true)
 	boolean doesBlockModelContainRenderType(RenderType layer, BlockState state, Random random,
-											@Nullable TileEntity beWithModelData);
+											TileEntity beWithModelData);
 
 	/**
 	 * <b>BROKEN - DO NOT USE</b>
@@ -91,7 +91,7 @@ public interface ModClientHooksHelper {
 	 */
 	@Deprecated(forRemoval = true)
 	void renderGuiGameElementModel(BlockRenderDispatcher blockRenderer, MultiBufferSource.BufferSource buffer,
-								   PoseStack ms, BlockState state, BakedModel blockModel, int color, @Nullable TileEntity beWithModelData);
+								   PoseStack ms, BlockState state, BakedModel blockModel, int color, TileEntity beWithModelData);
 
 	/**
 	 * <b>BROKEN - DO NOT USE</b>

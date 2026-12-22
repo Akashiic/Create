@@ -56,12 +56,36 @@ import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import net.minecraft.block.BlockBreakable;
+import net.minecraft.world.Explosion;
+import net.minecraft.entity.EntityLivingBase;
+import com.akashic.modern.world.item.context.UseOnContext;
+import com.akashic.modern.neoforge.common.ItemAbility;
+import com.mojang.serialization.Codec;
+import com.akashic.modern.nbt.NbtCodec;
+import com.akashic.modern.network.VarInt;
+import com.akashic.modern.network.codec.StreamCodec;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.PaletteFormat;
+import io.netty.buffer.ByteBuf;
 
 /**
  * Estado de bloco imutável: um bloco mais o metadata, visto pelas propriedades. Serve também para blocos que não são
  * do port, caso em que não há propriedades (a menos que {@link VanillaStates} conheça o bloco).
  */
-public final class BlockState {
+public final class BlockState implements StateHolder<Block, BlockState> {
+
+    /** No formato do jogo moderno, o mesmo dos arquivos de dados e das estruturas. */
+    public static final Codec<BlockState> CODEC = NbtCodec
+        .of(tag -> PaletteFormat.read((NBTTagCompound) tag), PaletteFormat::write);
+    public static final StreamCodec<ByteBuf, BlockState> STREAM_CODEC = StreamCodec.of((buffer, state) -> {
+        VarInt.write(buffer, Block.getIdFromBlock(state.block));
+        VarInt.write(buffer, state.meta << 1 | (state.waterlogged ? 1 : 0));
+    }, buffer -> {
+        Block block = Block.getBlockById(VarInt.read(buffer));
+        int data = VarInt.read(buffer);
+        BlockState state = of(block, data >> 1);
+        return (data & 1) == 0 ? state : state.trySetValue(BlockStateProperties.WATERLOGGED, true);
+    });
 
     private static final Map<Block, BlockState[]> PLAIN = new ConcurrentHashMap<>();
 
@@ -96,6 +120,11 @@ public final class BlockState {
     }
 
     public Block getBlock() {
+        return block;
+    }
+
+    @Override
+    public Block getOwner() {
         return block;
     }
 
@@ -307,8 +336,8 @@ public final class BlockState {
         return block.isNormalCube(level, pos.getX(), pos.getY(), pos.getZ());
     }
 
-    public float getDestroySpeed(World level, BlockPos pos) {
-        return block.getBlockHardness(level, pos.getX(), pos.getY(), pos.getZ());
+    public float getDestroySpeed(IBlockAccess level, BlockPos pos) {
+        return block.getBlockHardness(level instanceof World w ? w : null, pos.getX(), pos.getY(), pos.getZ());
     }
 
     public boolean canSurvive(World level, BlockPos pos) {
@@ -552,5 +581,132 @@ public final class BlockState {
     /** Semente dos sorteios de modelo nesta posição. */
     public long getSeed(BlockPos pos) {
         return block instanceof ModernBlock modern ? modern.getSeed(this, pos) : Mth.getSeed(pos);
+    }
+
+    public int getLightBlock(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m && isDynamic() ? m.getLightBlock(this, level, pos) : getLightBlock();
+    }
+
+    public BlockState rotate(World level, BlockPos pos, Rotation rotation) {
+        return rotate(rotation);
+    }
+
+    /** Diz se um pistão ou uma máquina que puxa este bloco leva {@code other} junto. */
+    public boolean canStickTo(BlockState other) {
+        if (block instanceof ModernBlock m) return m.canStickTo(this, other);
+        return Stickiness.canStick(this, other);
+    }
+
+    public boolean isStickyBlock() {
+        return block instanceof ModernBlock m ? m.isStickyBlock(this) : Stickiness.isSticky(this);
+    }
+
+    public void updateIndirectNeighbourShapes(World level, BlockPos pos, int flags) {
+        updateIndirectNeighbourShapes(level, pos, flags, 512);
+    }
+
+    public void updateIndirectNeighbourShapes(World level, BlockPos pos, int flags, int limit) {
+        if (block instanceof ModernBlock m) m.updateIndirectNeighbourShapes(this, level, pos, flags, limit);
+    }
+
+    public float getFriction(World level, BlockPos pos, Entity entity) {
+        return block instanceof ModernBlock m ? m.getFriction(this, level, pos, entity) : block.slipperiness;
+    }
+
+    public float getEnchantPowerBonus(World level, BlockPos pos) {
+        return block.getEnchantPowerBonus(level, pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** Avisa que a entidade de bloco de {@code neighbor} mudou. */
+    public void onNeighborChange(World level, BlockPos pos, BlockPos neighbor) {
+        if (block instanceof ModernBlock m) m.onNeighborChange(this, level, pos, neighbor);
+        else block.onNeighborChange(
+            level,
+            pos.getX(),
+            pos.getY(),
+            pos.getZ(),
+            neighbor.getX(),
+            neighbor.getY(),
+            neighbor.getZ());
+    }
+
+    public boolean getWeakChanges(World level, BlockPos pos) {
+        return block.getWeakChanges(level, pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    public void handleNeighborChanged(World level, BlockPos pos, Block source, BlockPos from, boolean isMoving) {
+        level.neighborChanged(this, pos, source, from, isMoving);
+    }
+
+    public boolean skipRendering(BlockState adjacent, Direction direction) {
+        if (block instanceof ModernBlock m) return m.skipRendering(this, adjacent, direction);
+        // Vidro e gelo do 1.7.10 escondem a face encostada em outro igual dentro do próprio desenho.
+        return block instanceof BlockBreakable && block == adjacent.block;
+    }
+
+    public boolean supportsExternalFaceHiding() {
+        return !(block instanceof ModernBlock m) || m.supportsExternalFaceHiding(this);
+    }
+
+    public boolean hidesNeighborFace(IBlockAccess level, BlockPos pos, BlockState neighbor, Direction side) {
+        return block instanceof ModernBlock m && m.hidesNeighborFace(level, pos, this, neighbor, side);
+    }
+
+    public boolean emissiveRendering(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m && m.getProperties()
+            .isEmissive(this, level, pos);
+    }
+
+    public BlockState getAppearance(IBlockAccess level, BlockPos pos, Direction side, BlockState queryState,
+        BlockPos queryPos) {
+        return block instanceof ModernBlock m ? m.getAppearance(this, level, pos, side, queryState, queryPos) : this;
+    }
+
+    public boolean canHarvestBlock(IBlockAccess level, BlockPos pos, EntityPlayer player) {
+        if (block instanceof ModernBlock m) return m.canHarvestBlock(this, level, pos, player);
+        return block.canHarvestBlock(player, meta);
+    }
+
+    public float getExplosionResistance(IBlockAccess level, BlockPos pos, Explosion explosion) {
+        if (block instanceof ModernBlock m) return m.getExplosionResistance(this, level, pos, explosion);
+        if (!(level instanceof World world) || explosion == null) return block.getExplosionResistance(null);
+        return block.getExplosionResistance(
+            explosion.exploder,
+            world,
+            pos.getX(),
+            pos.getY(),
+            pos.getZ(),
+            explosion.explosionX,
+            explosion.explosionY,
+            explosion.explosionZ);
+    }
+
+    /** @return verdadeiro se o bloco fez as próprias partículas de queda */
+    public boolean addLandingEffects(WorldServer level, BlockPos pos, BlockState state, EntityLivingBase entity,
+        int particles) {
+        return block instanceof ModernBlock m && m.addLandingEffects(this, level, pos, state, entity, particles);
+    }
+
+    /** @return verdadeiro se o bloco fez as próprias partículas de corrida */
+    public boolean addRunningEffects(World level, BlockPos pos, Entity entity) {
+        return block instanceof ModernBlock m && m.addRunningEffects(this, level, pos, entity);
+    }
+
+    public boolean canEntityDestroy(IBlockAccess level, BlockPos pos, Entity entity) {
+        return block.canEntityDestroy(level, pos.getX(), pos.getY(), pos.getZ(), entity);
+    }
+
+    public void attack(World level, BlockPos pos, EntityPlayer player) {
+        block.onBlockClicked(level, pos.getX(), pos.getY(), pos.getZ(), player);
+    }
+
+    public boolean onDestroyedByPlayer(World level, BlockPos pos, EntityPlayer player, boolean willHarvest,
+        FluidState fluid) {
+        return block.removedByPlayer(level, player, pos.getX(), pos.getY(), pos.getZ(), willHarvest);
+    }
+
+    /** O que uma ferramenta faz deste bloco, ou {@code null} se nada. */
+    public BlockState getToolModifiedState(UseOnContext context, ItemAbility ability, boolean simulate) {
+        return ToolModifications.apply(this, context, ability, simulate);
     }
 }

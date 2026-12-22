@@ -36,4 +36,9 @@ public class CreateDev {
                 .bus()
                 .register(new ClientScene());
     }
+
+    @Mod.EventHandler
+    public void started(FMLServerStartedEvent event) {
+        if (Boolean.getBoolean("createdev.data")) DataCheck.run();
+    }
 }

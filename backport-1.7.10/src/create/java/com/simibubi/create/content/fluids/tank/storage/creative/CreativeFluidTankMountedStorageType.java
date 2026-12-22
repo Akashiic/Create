@@ -17,7 +17,7 @@ public class CreativeFluidTankMountedStorageType extends MountedFluidStorageType
 
 	@Override
 	@Nullable
-	public CreativeFluidTankMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public CreativeFluidTankMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof CreativeFluidTankBlockEntity tank) {
 			return CreativeFluidTankMountedStorage.fromTank(tank);
 		}

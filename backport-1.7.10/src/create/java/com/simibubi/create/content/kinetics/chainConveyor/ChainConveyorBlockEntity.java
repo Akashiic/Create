@@ -65,7 +65,7 @@ public class ChainConveyorBlockEntity extends KineticBlockEntity implements Tran
 	public record ConnectionStats(float tangentAngle, float chainLength, Vec3 start, Vec3 end) {
 	}
 
-	public record ConnectedPort(float chainPosition, @Nullable BlockPos connection, String filter) {
+	public record ConnectedPort(float chainPosition, BlockPos connection, String filter) {
 	}
 
 	public Set<BlockPos> connections = new HashSet<>();
@@ -439,7 +439,7 @@ public class ChainConveyorBlockEntity extends KineticBlockEntity implements Tran
 		}
 	}
 
-	public Vec3 getPackagePosition(float chainPosition, @Nullable BlockPos travelTarget) {
+	public Vec3 getPackagePosition(float chainPosition, BlockPos travelTarget) {
 		if (travelTarget == null)
 			return Vec3.atBottomCenterOf(worldPosition)
 				.add(VecHelper.rotate(new Vec3(0, 6 / 16f, 0.875), chainPosition, Axis.Y));

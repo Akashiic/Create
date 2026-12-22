@@ -15,7 +15,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.ItemStacks;
 
-public record FilterScreenPacket(Option option, @Nullable NBTTagCompound data) implements ServerboundPacketPayload {
+public record FilterScreenPacket(Option option, NBTTagCompound data) implements ServerboundPacketPayload {
 	public static final StreamCodec<ByteBuf, FilterScreenPacket> STREAM_CODEC = StreamCodec.composite(
 			Option.STREAM_CODEC, FilterScreenPacket::option,
 			CatnipStreamCodecBuilders.nullable(ByteBufCodecs.COMPOUND_TAG), FilterScreenPacket::data,

@@ -10,7 +10,7 @@ AQUI=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$DEV"/{fontes,pacote,cliente/game/mods,servidor/mods}
 
 falta=()
-for p in openjdk-8-jdk-headless openjdk-17-jdk-headless openjdk-21-jdk xvfb libgl1-mesa-dri; do
+for p in openjdk-8-jdk-headless openjdk-17-jdk-headless openjdk-21-jdk xvfb libgl1-mesa-dri libegl1 libegl-mesa0; do
     dpkg -s "$p" >/dev/null 2>&1 || falta+=("$p")
 done
 if [ ${#falta[@]} -gt 0 ]; then apt-get update -qq || true; apt-get install -y -qq "${falta[@]}" >/dev/null; fi

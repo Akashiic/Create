@@ -213,7 +213,7 @@ public class BlockHelper {
 		destroyBlockAs(world, pos, null, ItemStacks.EMPTY, effectChance, droppedItemCallback);
 	}
 
-	public static void destroyBlockAs(World level, BlockPos pos, @Nullable EntityPlayer player, ItemStack usedTool,
+	public static void destroyBlockAs(World level, BlockPos pos, EntityPlayer player, ItemStack usedTool,
 									  float effectChance, Consumer<ItemStack> droppedItemCallback) {
 		FluidState fluidState = level.getFluidState(pos);
 		BlockState state = level.getBlockState(pos);
@@ -317,7 +317,7 @@ public class BlockHelper {
 	}
 
 	public static void placeSchematicBlock(World world, BlockState state, BlockPos target, ItemStack stack,
-										   @Nullable NBTTagCompound data) {
+										   NBTTagCompound data) {
 		Block block = state.getBlock();
 		TileEntity existingBlockEntity = world.getBlockEntity(target);
 		boolean alreadyPlaced = false;
@@ -417,7 +417,7 @@ public class BlockHelper {
 			&& BlockLogic.isFaceFull(state.getCollisionShape(blockGetter, pos), dir);
 	}
 
-	public static boolean extinguishFire(World world, @Nullable EntityPlayer player, BlockPos pos, Direction dir) {
+	public static boolean extinguishFire(World world, EntityPlayer player, BlockPos pos, Direction dir) {
 		pos = pos.relative(dir);
 		if (world.getBlockState(pos)
 			.getBlock() == Blocks.FIRE) {

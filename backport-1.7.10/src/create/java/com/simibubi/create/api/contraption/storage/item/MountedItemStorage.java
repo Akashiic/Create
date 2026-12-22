@@ -54,7 +54,7 @@ public abstract class MountedItemStorage implements IItemHandlerModifiable {
 	 * Un-mount this storage back into the world. The expected storage type of the target
 	 * block has already been checked to make sure it matches this storage's type.
 	 */
-	public abstract void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be);
+	public abstract void unmount(World level, BlockState state, BlockPos pos, TileEntity be);
 
 	/**
 	 * Handle a player clicking on this mounted storage. This is always called on the server.

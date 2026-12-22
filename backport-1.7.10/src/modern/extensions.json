@@ -30,5 +30,14 @@
   "net.minecraft.entity.ai.attributes.IAttribute": "com.akashic.modern.ext.AttributeExt",
   "net.minecraft.entity.ai.attributes.IAttributeInstance": "com.akashic.modern.ext.AttributeInstanceExt",
   "net.minecraft.entity.EntityLivingBase": "com.akashic.modern.ext.LivingEntityExt",
+  "net.minecraft.entity.projectile.EntityThrowable": "com.akashic.modern.world.entity.projectile.Projectile",
+  "net.minecraft.entity.projectile.EntityArrow": "com.akashic.modern.world.entity.projectile.Projectile",
+  "net.minecraft.entity.projectile.EntityFireball": "com.akashic.modern.world.entity.projectile.Projectile",
+  "net.minecraft.entity.projectile.EntityFishHook": "com.akashic.modern.world.entity.projectile.Projectile",
+  "net.minecraft.util.DamageSource": "com.akashic.modern.ext.DamageSourceExt",
+  "net.minecraft.client.model.ModelBox": "com.akashic.modern.ext.ModelBoxExt",
+  "net.minecraft.client.renderer.entity.Render": "com.akashic.modern.ext.RenderExt",
+  "net.minecraft.client.renderer.entity.RendererLivingEntity": "com.akashic.modern.ext.LivingRenderExt",
+  "net.minecraft.client.renderer.ItemRenderer": "com.akashic.modern.ext.HandRendererExt",
   "net.minecraft.dispenser.BehaviorProjectileDispense": "com.akashic.modern.ext.ProjectileDispenseExt"
 }

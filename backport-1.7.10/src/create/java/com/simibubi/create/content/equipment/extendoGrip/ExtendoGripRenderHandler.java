@@ -139,11 +139,11 @@ public class ExtendoGripRenderHandler {
 	}
 
 	private static ItemStack getRenderedMainHandStack() {
-		return Minecraft.getMinecraft().getEntityRenderDispatcher().getItemInHandRenderer().mainHandItem;
+		return Minecraft.getMinecraft().getEntityRenderDispatcher().getItemInHandRenderer().getMainHandItem();
 	}
 
 	private static ItemStack getRenderedOffHandStack() {
-		return Minecraft.getMinecraft().getEntityRenderDispatcher().getItemInHandRenderer().offHandItem;
+		return Minecraft.getMinecraft().getEntityRenderDispatcher().getItemInHandRenderer().getOffHandItem();
 	}
 
 }

@@ -1,19 +1,26 @@
 package com.simibubi.create.port;
 
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import com.akashic.modern.client.renderer.RenderType;
+import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.world.level.block.BlockTemplates;
-import com.akashic.modern.world.level.block.StairBlock;
-import com.akashic.modern.world.level.block.SlabBlock;
-import com.akashic.modern.world.level.block.WallBlock;
 import com.akashic.modern.world.level.block.IronBarsBlock;
 import com.akashic.modern.world.level.block.LadderBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.RotatedPillarBlock;
+import com.akashic.modern.world.level.block.SlabBlock;
 import com.akashic.modern.world.level.block.SoundType;
+import com.akashic.modern.world.level.block.StairBlock;
+import com.akashic.modern.world.level.block.WallBlock;
 import com.akashic.modern.world.level.material.MapColor;
+
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
+
+import createdev.StubItems;
 
 /**
  * Blocos de prova, com os modelos do jar oficial, usados enquanto o código do Create não entra no jar. Cobrem as
@@ -110,5 +117,14 @@ public class CreateEntry implements Runnable {
 
     /** Criar a classe já declara os blocos. */
     @Override
-    public void run() {}
+    public void run() {
+        if (!Boolean.getBoolean("createdev.stubs")) return;
+        Set<String> blocks = REGISTRATE.getAll(Registries.BLOCK)
+            .stream()
+            .map(
+                e -> e.getId()
+                    .getResourcePath())
+            .collect(Collectors.toSet());
+        StubItems.register(REGISTRATE, blocks);
+    }
 }

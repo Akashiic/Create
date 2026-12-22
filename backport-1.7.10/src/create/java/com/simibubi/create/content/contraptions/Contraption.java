@@ -234,7 +234,7 @@ public abstract class Contraption {
 		return contraption;
 	}
 
-	public boolean searchMovedStructure(World world, BlockPos pos, @Nullable Direction forcedDirection)
+	public boolean searchMovedStructure(World world, BlockPos pos, Direction forcedDirection)
 		throws AssemblyException {
 		initialPassengers.clear();
 		Queue<BlockPos> frontier = new UniqueLinkedList<>();
@@ -308,7 +308,7 @@ public abstract class Contraption {
 	/**
 	 * move the first block in frontier queue
 	 */
-	protected boolean moveBlock(World world, @Nullable Direction forcedDirection, Queue<BlockPos> frontier,
+	protected boolean moveBlock(World world, Direction forcedDirection, Queue<BlockPos> frontier,
 								Set<BlockPos> visited) throws AssemblyException {
 		BlockPos pos = frontier.poll();
 		if (pos == null)

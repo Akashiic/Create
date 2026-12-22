@@ -7,12 +7,15 @@ import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.server.ServerData;
 import com.akashic.modern.world.item.LegacyBuckets;
 import com.akashic.modern.world.level.block.ModernBlock;
+
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.relauncher.Side;
 
@@ -61,6 +64,12 @@ public class ModernMod {
         }
         LOGGER.info("{} blocos registrados", blocks);
 
+        ServerData.begin();
         if (client) ModernClient.registerItemRenderers();
+    }
+
+    @Mod.EventHandler
+    public void complete(FMLLoadCompleteEvent event) {
+        ServerData.load();
     }
 }

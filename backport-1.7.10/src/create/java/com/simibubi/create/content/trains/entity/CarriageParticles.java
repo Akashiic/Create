@@ -39,7 +39,7 @@ public class CarriageParticles {
 		if (leadingAnchor == null || !leadingAnchor.closerThan(camEntity.position(), 64))
 			return;
 
-		Random r = entity.level().random;
+		Random r = entity.level().rand;
 		Vec3 contraptionMotion = entity.position()
 			.subtract(entity.getPrevPositionVec());
 		double length = contraptionMotion.length();

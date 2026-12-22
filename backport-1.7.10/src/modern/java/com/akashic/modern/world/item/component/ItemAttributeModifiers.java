@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 
 import net.minecraft.entity.ai.attributes.IAttribute;
+import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.registries.BuiltInRegistries;
@@ -17,13 +18,13 @@ import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.entity.EquipmentSlotGroup;
 import com.akashic.modern.world.entity.ai.attributes.AttributeModifier;
+
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.netty.buffer.ByteBuf;
-import net.minecraft.util.ResourceLocation;
 
 /** Mudanças de atributo que um item causa em quem o segura ou veste. */
 public record ItemAttributeModifiers(List<Entry> modifiers, boolean showInTooltip) {

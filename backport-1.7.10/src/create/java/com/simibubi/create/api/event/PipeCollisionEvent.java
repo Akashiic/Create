@@ -25,7 +25,7 @@ public class PipeCollisionEvent extends Event {
 	private BlockState state;
 
 	protected PipeCollisionEvent(World level, BlockPos pos, Fluid firstFluid, Fluid secondFluid,
-								 @Nullable BlockState defaultState) {
+								 BlockState defaultState) {
 		this.level = level;
 		this.pos = pos;
 		this.firstFluid = firstFluid;
@@ -52,7 +52,7 @@ public class PipeCollisionEvent extends Event {
 
 	public static class Flow extends PipeCollisionEvent {
 
-		public Flow(World level, BlockPos pos, Fluid firstFluid, Fluid secondFluid, @Nullable BlockState defaultState) {
+		public Flow(World level, BlockPos pos, Fluid firstFluid, Fluid secondFluid, BlockState defaultState) {
 			super(level, pos, firstFluid, secondFluid, defaultState);
 		}
 
@@ -67,7 +67,7 @@ public class PipeCollisionEvent extends Event {
 
 	public static class Spill extends PipeCollisionEvent {
 
-		public Spill(World level, BlockPos pos, Fluid worldFluid, Fluid pipeFluid, @Nullable BlockState defaultState) {
+		public Spill(World level, BlockPos pos, Fluid worldFluid, Fluid pipeFluid, BlockState defaultState) {
 			super(level, pos, worldFluid, pipeFluid, defaultState);
 		}
 

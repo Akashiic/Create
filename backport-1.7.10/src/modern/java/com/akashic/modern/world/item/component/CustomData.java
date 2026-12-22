@@ -83,10 +83,7 @@ public final class CustomData {
         NBTTagCompound before = new NBTTagCompound();
         blockEntity.writeToNBT(before);
         NBTTagCompound after = (NBTTagCompound) before.copy();
-        for (String key : tag.getAllKeys()) after.setTag(
-            key,
-            tag.getTag(key)
-                .copy());
+        after.merge(tag);
         // O lugar e o tipo são os do bloco colocado, e não os do bloco que gerou o item.
         after.setString("id", before.getString("id"));
         BlockPos pos = new BlockPos(blockEntity.xCoord, blockEntity.yCoord, blockEntity.zCoord);

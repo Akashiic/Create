@@ -17,7 +17,7 @@ public record InfoEntry(String name, InfoProvider provider) implements InfoEleme
 	}
 
 	@Override
-	public void print(int depth, @Nullable EntityPlayer player, Consumer<String> lineConsumer) {
+	public void print(int depth, EntityPlayer player, Consumer<String> lineConsumer) {
 		String value = provider.getInfoSafe(player);
 		String indent = DebugInformation.getIndent(depth);
 		if (value.contains("\n")) {

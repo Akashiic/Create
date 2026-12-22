@@ -17,7 +17,7 @@ public class CreativeCrateMountedStorageType extends MountedItemStorageType<Crea
 
 	@Override
 	@Nullable
-	public CreativeCrateMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public CreativeCrateMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof CreativeCrateBlockEntity crate) {
 			ItemStack supplied = crate.filtering.getFilter();
 			return new CreativeCrateMountedStorage(supplied);

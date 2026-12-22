@@ -2,7 +2,6 @@ package com.simibubi.create.content.equipment.armor;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.simibubi.create.foundation.mixin.accessor.EntityRenderDispatcherAccessor;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.math.AngleHelper;
@@ -85,7 +84,7 @@ public class BacktankArmorLayer<T extends EntityLivingBase, M extends EntityMode
 	public static void registerOnAll(EntityRenderDispatcher renderManager) {
 		for (EntityRenderer<? extends EntityPlayer> renderer : renderManager.getSkinMap().values())
 			registerOn(renderer);
-		for (EntityRenderer<?> renderer : ((EntityRenderDispatcherAccessor) renderManager).create$getRenderers().values())
+		for (EntityRenderer<?> renderer : renderManager.getRenderers().values())
 			registerOn(renderer);
 	}
 

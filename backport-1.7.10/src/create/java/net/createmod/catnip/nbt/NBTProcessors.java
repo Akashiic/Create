@@ -83,7 +83,7 @@ public final class NBTProcessors {
 	}
 
 	@Nullable
-	public static NBTTagCompound process(BlockState state, TileEntity blockEntity, @Nullable NBTTagCompound compound, boolean survival) {
+	public static NBTTagCompound process(BlockState state, TileEntity blockEntity, NBTTagCompound compound, boolean survival) {
 		if (compound == null)
 			return null;
 		BlockEntityType<?> type = blockEntity.getType();

@@ -7,6 +7,7 @@ import net.minecraft.item.Item;
 
 import com.akashic.modern.client.color.item.ItemColor;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.world.item.BurnTimes;
 import com.akashic.modern.world.item.ItemProperties;
@@ -56,6 +57,14 @@ public class ItemBuilder<T extends Item, P> extends AbstractBuilder<Item, T, P, 
         if (FMLCommonHandler.instance()
             .getSide()
             .isClient()) onRegister(item -> ClientItemProperties.setColor(item, color));
+        return this;
+    }
+
+    /** Desenho, pose e o que mais o cliente faz de diferente com o item. */
+    public ItemBuilder<T, P> clientExtension(NonNullSupplier<Supplier<IClientItemExtensions>> extension) {
+        if (FMLCommonHandler.instance()
+            .getSide()
+            .isClient()) onRegister(item -> ClientItemProperties.setExtension(item, extension));
         return this;
     }
 

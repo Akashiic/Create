@@ -28,15 +28,15 @@ public interface CatnipCodecUtils {
 	}
 
 	// Decode and return @Nullable T
-	static <T> @Nullable T decodeOrNull(Codec<T> codec, NBTBase tag) {
+	static <T> T decodeOrNull(Codec<T> codec, NBTBase tag) {
 		return decodeOrNull(codec, NbtOps.INSTANCE, tag);
 	}
 
-	static <T> @Nullable T decodeOrNull(Codec<T> codec, NBTBase tag) {
+	static <T> T decodeOrNull(Codec<T> codec, NBTBase tag) {
 		return decodeOrNull(codec, RegistryOps.create(NbtOps.INSTANCE), tag);
 	}
 
-	static <T, S> @Nullable T decodeOrNull(Codec<T> codec, DynamicOps<S> ops, S s) {
+	static <T, S> T decodeOrNull(Codec<T> codec, DynamicOps<S> ops, S s) {
 		return codec.decode(ops, s).mapOrElse(Pair::getFirst, e -> null);
 	}
 
