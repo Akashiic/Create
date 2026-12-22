@@ -105,7 +105,7 @@ public class ModernBlock extends Block {
     private static final ThreadLocal<int[]> SHAPE_DEPTH = ThreadLocal.withInitial(() -> new int[1]);
 
     protected final Properties properties;
-    private final StateDefinition stateDefinition;
+    protected final StateDefinition stateDefinition;
     private BlockState defaultState;
     private boolean solid;
 

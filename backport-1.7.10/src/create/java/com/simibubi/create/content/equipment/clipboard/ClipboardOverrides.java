@@ -7,14 +7,13 @@ import com.simibubi.create.Create;
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
-import com.akashic.modern.client.renderer.item.ItemProperties;
+import com.akashic.modern.client.model.ItemPredicates;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.StringRepresentable;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import com.akashic.modern.world.item.ItemProperties;
 
 public class ClipboardOverrides {
 
@@ -39,7 +38,7 @@ public class ClipboardOverrides {
 
 	@SideOnly(Side.CLIENT)
 	public static void registerModelOverridesClient(ClipboardBlockItem item) {
-		ItemProperties.register(item, ClipboardType.ID, (pStack, pLevel, pEntity, pSeed) ->
+		ItemPredicates.register(item, ClipboardType.ID, (pStack, pLevel, pEntity, pSeed) ->
 			pStack.getOrDefault(AllDataComponents.CLIPBOARD_CONTENT, ClipboardContent.EMPTY).type().ordinal()
 		);
 	}

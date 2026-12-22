@@ -46,5 +46,6 @@
   "net.minecraft.client.renderer.texture.TextureManager": "com.akashic.modern.ext.TextureManagerExt",
   "net.minecraft.entity.projectile.EntityPotion": "com.akashic.modern.ext.PotionEntityExt",
   "net.minecraft.client.particle.EffectRenderer": "com.akashic.modern.ext.ParticleEngineExt",
-  "net.minecraft.client.renderer.texture.TextureMap": "com.akashic.modern.ext.TextureMapExt"
+  "net.minecraft.client.renderer.texture.TextureMap": "com.akashic.modern.ext.TextureMapExt",
+  "net.minecraft.entity.item.EntityFireworkRocket": "com.akashic.modern.ext.FireworkRocketExt"
 }

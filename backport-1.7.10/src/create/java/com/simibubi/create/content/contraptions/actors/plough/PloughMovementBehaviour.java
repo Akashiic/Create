@@ -37,6 +37,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult.Type;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.ItemUses;
 
 public class PloughMovementBehaviour extends BlockBreakingMovementBehaviour {
 
@@ -68,7 +69,7 @@ public class PloughMovementBehaviour extends BlockBreakingMovementBehaviour {
 			return;
 
 		UseOnContext ctx = new UseOnContext(player, InteractionHand.MAIN_HAND, ray);
-		player.getMainHandItem().useOn(ctx);
+		ItemUses.useOn(player.getMainHandItem(), ctx);
 	}
 
 	@Override

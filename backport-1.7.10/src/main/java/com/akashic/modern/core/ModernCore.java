@@ -81,6 +81,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "advancement.StatisticsFileMixin",
                 "advancement.StatFileWriterMixin",
                 "advancement.ServerPlayerMixin",
+                "ext.FireworkRocketMixin",
                 "item.EnchantmentMixin",
                 "item.EnchantingTableMixin",
                 "item.EnchantmentHelperMixin",

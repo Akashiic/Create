@@ -4,24 +4,27 @@ import java.util.function.Predicate;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.world.level.ColorResolver;
 import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.level.lighting.LevelLightEngine;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 
-public class FilteredBlockAndTintGetter implements IBlockAccess {
+public class FilteredBlockAndTintGetter implements com.akashic.modern.world.level.BlockView {
 
-	private IBlockAccess wrapped;
+	private com.akashic.modern.world.IBlockAccess wrapped;
 	private Predicate<BlockPos> filter;
 
-	public FilteredBlockAndTintGetter(IBlockAccess wrapped, Predicate<BlockPos> filter) {
+	public FilteredBlockAndTintGetter(com.akashic.modern.world.IBlockAccess wrapped, Predicate<BlockPos> filter) {
 		this.wrapped = wrapped;
 		this.filter = filter;
+	}
+
+	@Override
+	public com.akashic.modern.world.IBlockAccess behind() {
+		return wrapped;
 	}
 
 	@Override
@@ -40,23 +43,8 @@ public class FilteredBlockAndTintGetter implements IBlockAccess {
 	}
 
 	@Override
-	public int getHeight() {
-		return wrapped.getHeight();
-	}
-
-	@Override
-	public int getMinBuildHeight() {
-		return wrapped.getMinBuildHeight();
-	}
-
-	@Override
 	public float getShade(Direction pDirection, boolean pShade) {
 		return wrapped.getShade(pDirection, pShade);
-	}
-
-	@Override
-	public LevelLightEngine getLightEngine() {
-		return wrapped.getLightEngine();
 	}
 
 	@Override

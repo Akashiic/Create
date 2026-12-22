@@ -238,6 +238,33 @@ FILE_RULES = {
     'com/simibubi/create/content/decoration/palettes/PalettesVariantEntry.java': [
         (r'\n\t\tREGISTRATE\.addDataGenerator\([^;]*;', ''),
     ],
+    'com/simibubi/create/content/decoration/copycat/FilteredBlockAndTintGetter.java': (view := [
+        # A luz dos blocos vem pelo mundo de trás.
+        (r'\n\t@Override\n\tpublic (?:LevelLightEngine|int getHeight|int getMinBuildHeight)[\s\S]*?\n\t\}\n', ''),
+        (r'import [\w.]*\.(?:LevelLightEngine|BlockAndTintGetter);\n', ''),
+        (r'implements BlockAndTintGetter \{', 'implements com.akashic.modern.world.level.BlockView {'),
+        (r'\bBlockAndTintGetter\b', 'net.minecraft.world.IBlockAccess'),
+        (r'(\n\t@Override\n\tpublic BlockEntity getBlockEntity)', r'\n\t@Override\n\tpublic net.minecraft.world.IBlockAccess behind() {\n\t\treturn wrapped;\n\t}\n\1'),
+    ]),
+    'com/simibubi/create/foundation/utility/worldWrappers/WrappedBlockAndTintGetter.java': view,
+    'net/createmod/catnip/nbt/NBTProcessors.java': [
+        # As placas do 1.7.10 só guardam letras; não há clique para esconder nelas.
+        (r'(UnaryOperator<CompoundTag> signProcessor = data -> )\{\n[\s\S]*?\n\t\};', r'\1data;'),
+    ],
+    'net/createmod/ponder/api/level/PonderLevel.java': [
+        (r'Supplier<ClientLevel> asClientWorld', 'Supplier<WrappedClientLevel> asClientWorld'),
+    ],
+    'net/createmod/ponder/render/VirtualRenderHelper.java': [
+        # Desenho instanciado do Flywheel.
+        (r'\n\tprivate static final RendererReloadCache[^;]*;', ''),
+        (r'\n\t/\*\*(?:(?!\*/)[\s\S])*\*/\n\tpublic static Model [\s\S]*?\n\t\}\n', ''),
+    ],
+    'com/simibubi/create/AllMountedDispenseItemBehaviors.java': [
+        (r'new FireworkRocketEntity\((context\.world, stack, x, y, z), true\)', r'com.akashic.modern.ext.FireworkRocketExt.angled(\1)'),
+        # A bola de fogo do 1.7.10 já normaliza a direção, e o desenho dela é sempre o da carga de fogo.
+        (r'(new SmallFireball\([^;]*?)new Vec3\(([^;]*)\)\.normalize\(\)', r'\1\2'),
+        (r'\n[ \t]*fireball\.setItem\(stack\);[^\n]*', ''),
+    ],
     'com/simibubi/create/Create.java': [
         # Integrações com mods que não existem no 1.7.10 e geração de dados.
         (r'\n[ \t]*Mods\.(?:CURIOS|INVENTORYSORTER)\.executeIfInstalled\([^;]*;', ''),
@@ -315,11 +342,13 @@ SKIPPED = re.compile(r"""
 MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
 # Expressões que dão os registros do mundo, como em level().registryAccess().
 REGISTRIES = (r'registries|(?:\w+(?:\([^()]*\))?\s*\.\s*)*(?:registryAccess|getHolderLookupProvider)\(\)'
+              r'|GlobalRegistryAccess\.get(?:OrThrow)?\(\)'
               r'|(?:\w+\s*\.\s*)*(?:context|ctx)\s*\.\s*registries\(\)')
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     # Antes de tudo, porque pode estar no meio de um tipo que as regras de baixo procuram.
     (r'@(?:NotNull|NonnullType|Unmodifiable|UnmodifiableView)\s+', ''),
+    (r'^[ \t]*@(?:ApiStatus\.)?Experimental\n', ''),
     # A anotação do Java 8 da época não vale dentro de um tipo.
     (r'(?<=[<>,])(\s*)@Nullable ', r'\1'),
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
@@ -563,6 +592,7 @@ def strip_visuals(source):
 
 def drop_registries(body):
     """Tira os parâmetros com os registros do mundo, que no 1.7.10 são globais, e quem os passa adiante."""
+    body = re.sub(r'\bHolderLookup\.@\w+ Provider\b', 'HolderLookup.Provider', body)
     declared = r'(?:final\s+)?(?:@\w+\s+)?(?:(?:HolderLookup\.)?Provider|RegistryAccess)\s+(\w+)'
     names = {m.group(1) for m in re.finditer(rf'(?<=[(,])\s*{declared}(?=\s*[,)])', body)}
     names |= {m.group(1) for m in re.finditer(rf'^\s*{declared} = [^;]*;', body, re.M)}

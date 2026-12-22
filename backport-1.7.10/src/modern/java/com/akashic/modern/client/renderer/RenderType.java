@@ -174,6 +174,19 @@ public final class RenderType {
                 .build());
     }
 
+    /** Transparente e sem escrever a profundidade, para o que fica colado em outra superfície, como as sombras. */
+    public static RenderType entityNoOutline(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "entity_no_outline:" + texture,
+            n -> builder(n).texture(texture)
+                .diffuse()
+                .cutout(0.1F)
+                .translucent()
+                .noCull()
+                .noDepthWrite()
+                .build());
+    }
+
     /** Letras: sem sombreamento e com a luz do lugar. */
     public static RenderType text(ResourceLocation texture) {
         return BY_TEXTURE.computeIfAbsent(

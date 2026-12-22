@@ -59,7 +59,7 @@ import com.akashic.modern.world.item.ItemProperties;
 
 public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmPoseItem {
 	private static final Predicate<ItemStack> AMMO_PREDICATE = s ->
-		PotatoCannonProjectileType.getTypeForItem(GlobalRegistryAccess.getOrThrow(), s.getItem()).isPresent();
+		PotatoCannonProjectileType.getTypeForItem(s.getItem()).isPresent();
 
 	public PotatoCannonItem(ItemProperties properties) {
 		super(properties);

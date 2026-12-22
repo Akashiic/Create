@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
-import com.google.common.base.Suppliers;
+import com.akashic.modern.util.Suppliers;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -24,7 +24,6 @@ import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.PonderWorldParticles;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
 import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
@@ -58,7 +57,7 @@ public class PonderLevel extends SchematicLevel {
 	protected Map<BlockPos, NBTTagCompound> originalBlockEntities;
 	protected Map<BlockPos, Integer> blockBreakingProgressions;
 	protected List<Entity> originalEntities;
-	private final Supplier<WorldClient> asClientWorld = Suppliers.memoize(() -> WrappedClientLevel.of(this));
+	private final Supplier<WrappedClientLevel> asClientWorld = Suppliers.memoize(() -> WrappedClientLevel.of(this));
 
 	protected PonderWorldParticles particles;
 
@@ -142,7 +141,7 @@ public class PonderLevel extends SchematicLevel {
 	}
 
 	@Override
-	public int getBrightness(LightLayer p_226658_1_, BlockPos p_226658_2_) {
+	public int getBrightness(net.minecraft.world.EnumSkyBlock p_226658_1_, BlockPos p_226658_2_) {
 		return overrideLight == -1 ? 15 : overrideLight;
 	}
 
@@ -161,11 +160,6 @@ public class PonderLevel extends SchematicLevel {
 		if (currentlyTickingEntities && globalPos.getY() < 0)
 			return Blocks.AIR.defaultBlockState();
 		return super.getBlockState(globalPos);
-	}
-
-	@Override // For particle collision
-	public IBlockAccess getChunkForCollisions(int p_225522_1_, int p_225522_2_) {
-		return this;
 	}
 
 	public void renderEntities(PoseStack ms, SuperRenderTypeBuffer buffer, Camera ari, float pt) {

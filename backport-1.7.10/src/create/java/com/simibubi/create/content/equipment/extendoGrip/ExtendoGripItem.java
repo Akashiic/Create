@@ -3,7 +3,7 @@ package com.simibubi.create.content.equipment.extendoGrip;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import com.google.common.base.Suppliers;
+import com.akashic.modern.util.Suppliers;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.simibubi.create.AllItems;

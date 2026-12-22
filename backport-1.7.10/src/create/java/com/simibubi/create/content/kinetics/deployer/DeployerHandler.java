@@ -56,7 +56,6 @@ import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.GameType;
 import net.minecraft.world.World;
-import com.akashic.modern.world.level.ServerLevelAccessor;
 import com.akashic.modern.world.level.block.BaseFireBlock;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
@@ -77,13 +76,15 @@ import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.item.ItemUses;
+import com.akashic.modern.world.item.component.ItemAttributeModifiers;
 import com.akashic.modern.world.level.block.BlockLogic;
 
 public class DeployerHandler {
 	private static final Map<BlockPos, List<EntityItem>> CAPTURED_BLOCK_DROPS = new HashMap<>();
 	public static final Map<BlockPos, List<EntityItem>> CAPTURED_BLOCK_DROPS_VIEW = Collections.unmodifiableMap(CAPTURED_BLOCK_DROPS);
 
-	private static final class ItemUseWorld extends WrappedLevel implements ServerLevelAccessor {
+	private static final class ItemUseWorld extends WrappedLevel {
 		private final Direction face;
 		private final BlockPos pos;
 		boolean rayMode = false;
@@ -142,11 +143,9 @@ public class DeployerHandler {
 	static void activate(DeployerFakePlayer player, Vec3 vec, BlockPos clickedPos, Vec3 extensionVector, Mode mode) {
 		HashMultimap<Holder<IAttribute>, AttributeModifier> attributeModifiers = HashMultimap.create();
 		ItemStack mainHandItem = player.getMainHandItem();
-		mainHandItem
-			.getAttributeModifiers()
+		ItemAttributeModifiers.of(mainHandItem)
 			.modifiers()
 			.forEach(e -> attributeModifiers.put(e.attribute(), e.modifier()));
-		EnchantmentHelper.forEachModifier(mainHandItem, EquipmentSlot.MAINHAND, attributeModifiers::put);
 
 		player.getAttributes()
 			.addTransientAttributeModifiers(attributeModifiers);
@@ -192,7 +191,7 @@ public class DeployerHandler {
 								villager.setTradingPlayer(null);
 						}
 						success = true;
-					} else if (entity instanceof EntityLivingBase livingEntity && stack.interactLivingEntity(player, livingEntity, hand)
+					} else if (entity instanceof EntityLivingBase livingEntity && ItemUses.interactLivingEntity(stack, player, livingEntity, hand)
 						.consumesAction())
 						success = true;
 				}
@@ -298,7 +297,7 @@ public class DeployerHandler {
 
 		// Item has custom active use
 		if (useItem != TriState.FALSE) {
-			InteractionResult actionresult = stack.onItemUseFirst(itemusecontext);
+			InteractionResult actionresult = ItemUses.onItemUseFirst(stack, itemusecontext);
 			if (actionresult != InteractionResult.PASS)
 				return;
 		}
@@ -333,7 +332,7 @@ public class DeployerHandler {
 		}
 
 		// 'Inert' item use behaviour & block placement
-		InteractionResult onItemUse = stack.useOn(itemusecontext);
+		InteractionResult onItemUse = ItemUses.useOn(stack, itemusecontext);
 		if (onItemUse.consumesAction()) {
 			if (item instanceof BlockItem bi
 				&& (bi.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock || bi.getBlock() instanceof ITrackBlock))
@@ -351,7 +350,7 @@ public class DeployerHandler {
 		if (item instanceof BucketItem || item instanceof SandPaperItem)
 			itemUseWorld = new ItemUseWorld(level, face, pos);
 
-		InteractionResultHolder<ItemStack> onItemRightClick = item.use(itemUseWorld, player, hand);
+		InteractionResultHolder<ItemStack> onItemRightClick = ItemUses.use(item, itemUseWorld, player, hand);
 
 		if (onItemRightClick.getResult().consumesAction() && item instanceof MobBucketItem bucketItem)
 			bucketItem.checkExtraContent(player, level, stack, clickedPos);
