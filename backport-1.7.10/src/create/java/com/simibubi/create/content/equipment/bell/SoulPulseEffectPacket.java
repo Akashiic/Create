@@ -21,7 +21,7 @@ public record SoulPulseEffectPacket(BlockPos pos, int distance, boolean canOverl
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		CreateClient.SOUL_PULSE_EFFECT_HANDLER.addPulse(new SoulPulseEffect(pos, distance, canOverlap));
 	}

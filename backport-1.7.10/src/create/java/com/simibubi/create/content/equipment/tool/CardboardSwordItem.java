@@ -121,7 +121,7 @@ public class CardboardSwordItem extends SwordItem {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
 		consumer.accept(SimpleCustomRenderer.create(this, new CardboardSwordItemRenderer()));
 	}

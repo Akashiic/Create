@@ -126,10 +126,10 @@ public class WhistleBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			.orElse(WhistleSize.MEDIUM);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected WhistleSoundInstance soundInstance;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void tickAudio(WhistleSize size, boolean powered) {
 		if (!powered) {
 			if (soundInstance != null) {
@@ -141,11 +141,11 @@ public class WhistleBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
 		float f = (float) Math.pow(2, -pitch / 12.0);
 		boolean particle = level.getGameTime() % 8 == 0;
-		Vec3 eyePosition = Minecraft.getInstance().cameraEntity.getEyePosition();
+		Vec3 eyePosition = Minecraft.getMinecraft().renderViewEntity.getEyePosition();
 		float maxVolume = (float) Mth.clamp((64 - eyePosition.distanceTo(Vec3.atCenterOf(worldPosition))) / 64, 0, 1);
 
 		if (soundInstance == null || soundInstance.isStopped() || soundInstance.getOctave() != size) {
-			Minecraft.getInstance()
+			Minecraft.getMinecraft()
 				.getSoundManager()
 				.play(soundInstance = new WhistleSoundInstance(size, worldPosition));
 			AllSoundEvents.WHISTLE_CHIFF.playAt(level, worldPosition, maxVolume * .175f,

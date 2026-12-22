@@ -20,8 +20,8 @@ public class TrackPlacementOverlay implements LayeredDraw.Layer {
 
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 		if (TrackPlacement.hoveringPos == null)
 			return;
@@ -33,15 +33,15 @@ public class TrackPlacementOverlay implements LayeredDraw.Layer {
 		if (((GuiAccessor) mc.gui).create$getToolHighlightTimer() > 0)
 			return;
 
-		boolean active = mc.options.keySprint.isDown();
+		boolean active = mc.gameSettings.keySprint.isDown();
         MutableComponent text = CreateLang.translateDirect("track.hold_for_smooth_curve", Component.keybind("key.sprint")
 			.withStyle(active ? EnumChatFormatting.WHITE : EnumChatFormatting.GRAY));
 
 		Window window = mc.getWindow();
-		int x = (window.getGuiScaledWidth() - mc.font.width(text)) / 2;
+		int x = (window.getGuiScaledWidth() - mc.fontRenderer.width(text)) / 2;
 		int y = window.getGuiScaledHeight() - 61;
 		Color color = new Color(0x4ADB4A).setAlpha(Mth.clamp((TrackPlacement.extraTipWarmup - 4) / 3f, 0.1f, 1));
-		guiGraphics.drawString(mc.font, text, x, y, color.getRGB(), false);
+		guiGraphics.drawString(mc.fontRenderer, text, x, y, color.getRGB(), false);
 
 	}
 

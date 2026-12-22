@@ -33,7 +33,7 @@ public class PackagePortTargetSelectionHandler {
 	public static void flushSettings(BlockPos pos) {
 		if (activePackageTarget == null) {
 			CreateLang.translate("gui.package_port.not_targeting_anything")
-				.sendStatus(Minecraft.getInstance().player);
+				.sendStatus(Minecraft.getMinecraft().thePlayer);
 			return;
 		}
 
@@ -48,9 +48,9 @@ public class PackagePortTargetSelectionHandler {
 	}
 
 	public static boolean onUse() {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult hitResult = mc.hitResult;
-		ItemStack mainHandItem = mc.player.getMainHandItem();
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult hitResult = mc.getHitResult();
+		ItemStack mainHandItem = mc.thePlayer.getMainHandItem();
 
 		if (hitResult == null || hitResult.getType() == Type.MISS)
 			return false;
@@ -58,7 +58,7 @@ public class PackagePortTargetSelectionHandler {
 			return false;
 
 		BlockPos pos = bhr.getBlockPos();
-		if (!(mc.level.getBlockEntity(pos) instanceof StationBlockEntity sbe))
+		if (!(mc.theWorld.getBlockEntity(pos) instanceof StationBlockEntity sbe))
 			return false;
 		if (sbe.edgePoint == null)
 			return false;
@@ -72,8 +72,8 @@ public class PackagePortTargetSelectionHandler {
 	}
 
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		boolean isPostbox = AllItemTags.POSTBOXES.matches(player.getMainHandItem());
 		boolean isWrench = player.getMainHandItem().is(Items.TOOLS_WRENCH);
 
@@ -84,7 +84,7 @@ public class PackagePortTargetSelectionHandler {
 				return;
 		}
 
-		HitResult objectMouseOver = mc.hitResult;
+		HitResult objectMouseOver = mc.getHitResult();
 		if (!(objectMouseOver instanceof BlockHitResult blockRayTraceResult))
 			return;
 
@@ -92,12 +92,12 @@ public class PackagePortTargetSelectionHandler {
 			if (blockRayTraceResult.getType() == Type.MISS)
 				return;
 			BlockPos pos = blockRayTraceResult.getBlockPos();
-			if (!(mc.level.getBlockEntity(pos) instanceof PackagePortBlockEntity ppbe))
+			if (!(mc.theWorld.getBlockEntity(pos) instanceof PackagePortBlockEntity ppbe))
 				return;
 			if (ppbe.target == null)
 				return;
 			Vec3 source = Vec3.atBottomCenterOf(pos);
-			Vec3 target = ppbe.target.getExactTargetLocation(ppbe, mc.level, pos);
+			Vec3 target = ppbe.target.getExactTargetLocation(ppbe, mc.theWorld, pos);
 			if (target == Vec3.ZERO)
 				return;
 			Color color = new Color(0x9ede73);
@@ -119,7 +119,7 @@ public class PackagePortTargetSelectionHandler {
 		}
 
 		BlockPos pos = blockRayTraceResult.getBlockPos();
-		if (!mc.level.getBlockState(pos)
+		if (!mc.theWorld.getBlockState(pos)
 			.canBeReplaced())
 			pos = pos.relative(blockRayTraceResult.getDirection());
 
@@ -137,7 +137,7 @@ public class PackagePortTargetSelectionHandler {
 			.lineWidth(1 / 5f)
 			.disableLineNormals();
 
-		if (!mc.level.getBlockState(pos)
+		if (!mc.theWorld.getBlockState(pos)
 			.canBeReplaced())
 			return;
 
@@ -153,7 +153,7 @@ public class PackagePortTargetSelectionHandler {
 
 	public static void animateConnection(Minecraft mc, Vec3 source, Vec3 target, Color color) {
 		DustParticleOptions data = new DustParticleOptions(color.asVectorF(), 1);
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		double totalFlyingTicks = 10;
 		int segments = (((int) totalFlyingTicks) / 3) + 1;
 		double tickOffset = totalFlyingTicks / segments;

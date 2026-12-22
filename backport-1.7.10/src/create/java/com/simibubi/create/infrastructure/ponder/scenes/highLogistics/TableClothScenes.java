@@ -26,6 +26,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TableClothScenes {
 
@@ -74,7 +75,7 @@ public class TableClothScenes {
 			.showSection(initialCloth, Direction.DOWN);
 		scene.idle(15);
 
-		ItemStack grass = new ItemStack(Items.OAK_LOG);
+		ItemStack grass = ItemStacks.of(Items.OAK_LOG);
 		scene.overlay()
 			.showControls(util.vector()
 				.centerOf(3, 2, 3), Pointing.DOWN, 50)
@@ -112,7 +113,7 @@ public class TableClothScenes {
 					mutable.encodedRequest = PackageOrderWithCrafts.simple(List.of(new BigItemStack(grass)));
 					mutable.isValid = true;
 					be.requestData = mutable.toImmutable();
-					be.priceTag.setFilter(new ItemStack(Items.DIAMOND));
+					be.priceTag.setFilter(ItemStacks.of(Items.DIAMOND));
 					be.priceTag.count = 1;
 					be.facing = Direction.NORTH;
 				});
@@ -201,8 +202,8 @@ public class TableClothScenes {
 			.placeNearTarget();
 		scene.idle(100);
 
-		ItemStack logItem1 = new ItemStack(Items.OAK_LOG);
-		ItemStack logItem2 = new ItemStack(Items.BIRCH_LOG);
+		ItemStack logItem1 = ItemStacks.of(Items.OAK_LOG);
+		ItemStack logItem2 = ItemStacks.of(Items.BIRCH_LOG);
 		scene.overlay()
 			.showControls(util.vector()
 				.of(5, 3.5, 4), Pointing.RIGHT, 80)
@@ -260,7 +261,7 @@ public class TableClothScenes {
 			.showSection(cloth1, Direction.DOWN);
 		scene.idle(20);
 
-		ItemStack diamondItem = new ItemStack(Items.DIAMOND);
+		ItemStack diamondItem = ItemStacks.of(Items.DIAMOND);
 		Vec3 filterSlot = util.vector()
 			.of(5.25, 1.825, 1);
 		scene.overlay()

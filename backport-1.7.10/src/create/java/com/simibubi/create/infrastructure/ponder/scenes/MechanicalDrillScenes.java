@@ -17,6 +17,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class MechanicalDrillScenes {
 
@@ -53,7 +54,7 @@ public class MechanicalDrillScenes {
 
 		scene.world().hideSection(util.select().position(breakingPos), Direction.UP);
 		ElementLink<EntityElement> plankEntity = scene.world().createItemEntity(util.vector().centerOf(breakingPos),
-																				util.vector().of(0, .1f, 0), new ItemStack(Items.OAK_PLANKS));
+																				util.vector().of(0, .1f, 0), ItemStacks.of(Items.OAK_PLANKS));
 		scene.idle(20);
 		scene.idle(15);
 
@@ -78,7 +79,7 @@ public class MechanicalDrillScenes {
 		}
 
 		scene.world().createItemEntity(util.vector().centerOf(breakingPos), util.vector().of(0, .1f, 0),
-									   new ItemStack(Items.OAK_PLANKS));
+									   ItemStacks.of(Items.OAK_PLANKS));
 		scene.idle(50);
 	}
 
@@ -145,7 +146,7 @@ public class MechanicalDrillScenes {
 		}
 
 		Vec3 m = util.vector().of(-.1, 0, 0);
-		ItemStack item = new ItemStack(Items.OAK_PLANKS);
+		ItemStack item = ItemStacks.of(Items.OAK_PLANKS);
 		scene.world().createItemEntity(util.vector().centerOf(p1), m, item);
 		scene.world().createItemEntity(util.vector().centerOf(p2), m, item);
 		scene.world().createItemEntity(util.vector().centerOf(p3), m, item);
@@ -199,7 +200,7 @@ public class MechanicalDrillScenes {
 		scene.world().setKineticSpeed(drills, 0);
 		scene.idle(10);
 		scene.overlay().showControls(util.vector().topOf(2, 3, 2), Pointing.DOWN, 60)
-			.withItem(new ItemStack(Blocks.OAK_PLANKS));
+			.withItem(ItemStacks.of(Blocks.OAK_PLANKS));
 		scene.idle(20);
 	}
 

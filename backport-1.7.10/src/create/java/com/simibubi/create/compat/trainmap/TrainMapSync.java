@@ -133,7 +133,7 @@ public class TrainMapSync {
 			waitingForTrain = other.waitingForTrain;
 		}
 
-		public Vec3 getPosition(int carriageIndex, boolean firstBogey, double time) {
+		public Vec3 getPositionAt(int carriageIndex, boolean firstBogey, double time) {
 			int startIndex = carriageIndex * 6 + (firstBogey ? 0 : 3);
 			if (positions == null || positions.length <= startIndex + 2)
 				return Vec3.ZERO;
@@ -239,8 +239,8 @@ public class TrainMapSync {
 				ResourceKey<World> carriageDim = (leadingDim == null || leadingDim != trailingDim) ? null : leadingDim;
 				entry.dimensions.add(carriageDim);
 
-				leadingPos = leading.getPosition(train.graph);
-				trailingPos = trailing.getPosition(train.graph);
+				leadingPos = leading.getPositionAt(train.graph);
+				trailingPos = trailing.getPositionAt(train.graph);
 			}
 
 			entry.positions[i * 6] = (float) leadingPos.x();

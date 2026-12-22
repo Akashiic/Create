@@ -11,28 +11,28 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforged.fml.util.thread.EffectiveSide;
 
 /** Deprecated so simi doensn't forget to remove debug calls **/
-@OnlyIn(value = Side.CLIENT)
+@SideOnly(Side.CLIENT)
 public class Debug {
 
 	@Deprecated
 	public static void debugChat(String message) {
-		if (Minecraft.getInstance().player != null) {
-            Minecraft.getInstance().player.displayClientMessage(Component.literal(message), false);
+		if (Minecraft.getMinecraft().thePlayer != null) {
+            Minecraft.getMinecraft().thePlayer.displayClientMessage(Component.literal(message), false);
         }
 	}
 
 	@Deprecated
 	public static void debugChatAndShowStack(String message, int depth) {
-		if (Minecraft.getInstance().player != null) {
-            Minecraft.getInstance().player.displayClientMessage(Component.literal(message).append("@")
+		if (Minecraft.getMinecraft().thePlayer != null) {
+            Minecraft.getMinecraft().thePlayer.displayClientMessage(Component.literal(message).append("@")
                 .append(debugStack(depth)), false);
         }
 	}
 
 	@Deprecated
 	public static void debugMessage(String message) {
-		if (Minecraft.getInstance().player != null) {
-            Minecraft.getInstance().player.displayClientMessage(Component.literal(message), true);
+		if (Minecraft.getMinecraft().thePlayer != null) {
+            Minecraft.getMinecraft().thePlayer.displayClientMessage(Component.literal(message), true);
         }
 	}
 

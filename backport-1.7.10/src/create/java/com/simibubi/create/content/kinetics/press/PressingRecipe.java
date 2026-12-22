@@ -48,7 +48,7 @@ public class PressingRecipe extends StandardProcessingRecipe<SingleRecipeInput> 
 	public void addAssemblyIngredients(List<Ingredient> list) {}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public Component getDescriptionForAssembly() {
 		return CreateLang.translateDirect("recipe.assembly.pressing");
 	}

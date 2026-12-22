@@ -75,6 +75,7 @@ import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, Clearable {
 	private boolean areFluidsMoving;
@@ -111,7 +112,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		inputInventory = new BasinInventory(9, this);
 		inputInventory.whenContentsChanged($ -> contentsChanged = true);
 		outputInventory = new BasinInventory(9, this).forbidInsertion()
-			.withMaxStackSize(Item.ABSOLUTE_MAX_STACK_SIZE);
+			.withMaxStackSize(ItemStacks.ABSOLUTE_MAX_STACK_SIZE);
 		areFluidsMoving = false;
 		itemCapability = new CombinedInvWrapper(inputInventory, outputInventory);
 		contentsChanged = true;
@@ -181,7 +182,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			return;
 
 		NBTHelper.iterateCompoundList(compound.getList("VisualizedItems", NBTBase.TAG_COMPOUND),
-			c -> visualizedOutputItems.add(IntAttached.with(OUTPUT_ANIMATION_TIME, ItemStack.parseOptional(c))));
+			c -> visualizedOutputItems.add(IntAttached.with(OUTPUT_ANIMATION_TIME, ItemStacks.parseOptional(c))));
 		NBTHelper.iterateCompoundList(compound.getList("VisualizedFluids", NBTBase.TAG_COMPOUND),
 			c -> visualizedOutputFluids
 				.add(IntAttached.with(OUTPUT_ANIMATION_TIME, FluidStack.parseOptional(c))));
@@ -196,7 +197,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		if (preferredSpoutput != null)
 			NBTHelper.writeEnum(compound, "PreferredSpoutput", preferredSpoutput);
 		NBTTagList disabledList = new NBTTagList();
-		disabledSpoutputs.forEach(d -> disabledList.add(NBTTagString.valueOf(d.name())));
+		disabledSpoutputs.forEach(d -> disabledList.add(new NBTTagString(d.name())));
 		compound.put("DisabledSpoutput", disabledList);
 		compound.put("Overflow", NBTHelper.writeItemList(spoutputBuffer));
 		compound.put("FluidOverflow",
@@ -225,7 +226,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		super.destroy();
 		ItemHelper.dropContents(level, worldPosition, inputInventory);
 		ItemHelper.dropContents(level, worldPosition, outputInventory);
-		spoutputBuffer.forEach(is -> Block.popResource(level, worldPosition, is));
+		spoutputBuffer.forEach(is -> BlockLogic.popResource(level, worldPosition, is));
 	}
 
 	@Override
@@ -316,11 +317,11 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			return;
 
 		for (int slot = 0; slot < outputInventory.getSlots(); slot++) {
-			ItemStack extractItem = outputInventory.extractItem(slot, Item.ABSOLUTE_MAX_STACK_SIZE, true);
+			ItemStack extractItem = outputInventory.extractItem(slot, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, true);
 			if (extractItem.isEmpty())
 				continue;
 			if (acceptOutputs(ImmutableList.of(extractItem), Collections.emptyList(), true))
-				acceptOutputs(ImmutableList.of(outputInventory.extractItem(slot, Item.ABSOLUTE_MAX_STACK_SIZE, false)), Collections.emptyList(),
+				acceptOutputs(ImmutableList.of(outputInventory.extractItem(slot, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, false)), Collections.emptyList(),
 					false);
 		}
 
@@ -404,7 +405,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			ItemStack itemStack = iterator.next();
 
 			if (direction == Direction.DOWN) {
-				Block.popResource(level, worldPosition, itemStack);
+				BlockLogic.popResource(level, worldPosition, itemStack);
 				iterator.remove();
 				update = true;
 				continue;

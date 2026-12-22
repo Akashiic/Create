@@ -53,6 +53,7 @@ import com.akashic.modern.world.level.levelgen.structure.templatesystem.Structur
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class MountedStorageManager {
 	// builders used during assembly, null afterward
@@ -448,7 +449,7 @@ public class MountedStorageManager {
 			} else if (data.contains("NoFuel")) {
 				this.addStorage(ItemVaultMountedStorage.fromLegacy(data), pos);
 			} else if (data.contains("Bottomless")) {
-				ItemStack supplied = ItemStack.parseOptional(data.getCompound("ProvidedStack"));
+				ItemStack supplied = ItemStacks.parseOptional(data.getCompound("ProvidedStack"));
 				this.addStorage(new CreativeCrateMountedStorage(supplied), pos);
 			} else if (data.contains("Synced")) {
 				this.addStorage(DepotMountedStorage.fromLegacy(data), pos);

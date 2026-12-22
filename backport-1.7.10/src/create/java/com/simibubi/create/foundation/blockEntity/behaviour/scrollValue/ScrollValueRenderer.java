@@ -30,12 +30,12 @@ import com.akashic.modern.world.phys.Vec3;
 public class ScrollValueRenderer {
 
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult target = mc.hitResult;
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult target = mc.getHitResult();
 		if (target == null || !(target instanceof BlockHitResult result))
 			return;
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
 		Direction face = result.getDirection();
 		boolean highlightFound = false;
@@ -52,7 +52,7 @@ public class ScrollValueRenderer {
 				continue;
 			}
 
-			ItemStack mainhandItem = mc.player.getItemInHand(InteractionHand.MAIN_HAND);
+			ItemStack mainhandItem = mc.thePlayer.getItemInHand(InteractionHand.MAIN_HAND);
 			boolean clipboard = behaviour.bypassesInput(mainhandItem);
 			if (behaviour.needsWrench && !AllItems.WRENCH.isIn(mainhandItem) && !clipboard)
 				continue;

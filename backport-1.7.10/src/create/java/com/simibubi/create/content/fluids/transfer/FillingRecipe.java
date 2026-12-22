@@ -66,7 +66,7 @@ public class FillingRecipe extends StandardProcessingRecipe<SingleRecipeInput> i
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public Component getDescriptionForAssembly() {
 		List<FluidStack> matchingFluidStacks = Arrays.asList(fluidIngredients.get(0)
 			.getFluids());

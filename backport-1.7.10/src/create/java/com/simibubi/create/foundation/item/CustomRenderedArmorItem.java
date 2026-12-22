@@ -12,6 +12,6 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public interface CustomRenderedArmorItem {
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	void renderArmorPiece(HumanoidArmorLayer<?, ?, ?> layer, PoseStack poseStack, MultiBufferSource bufferSource, EntityLivingBase entity, EquipmentSlot slot, int light, HumanoidModel<?> originalModel, ItemStack stack);
 }

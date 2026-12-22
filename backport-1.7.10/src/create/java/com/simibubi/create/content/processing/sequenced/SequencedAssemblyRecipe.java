@@ -209,7 +209,7 @@ public class SequencedAssemblyRecipe implements Recipe<RecipeWrapper> {
 		return AllRecipeTypes.SEQUENCED_ASSEMBLY.getType();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void addToTooltip(ItemTooltipEvent event) {
 		ItemStack stack = event.getItemStack();
 		if (!stack.has(AllDataComponents.SEQUENCED_ASSEMBLY))
@@ -217,7 +217,7 @@ public class SequencedAssemblyRecipe implements Recipe<RecipeWrapper> {
 		SequencedAssembly sequencedAssembly = stack.get(AllDataComponents.SEQUENCED_ASSEMBLY);
 		@SuppressWarnings({"RedundantCast", "DataFlowIssue"}) // The java compiler thinks `byKey` returns an Optional<RecipeHolder<?>>
 		Optional<RecipeHolder<? extends Recipe<?>>> optionalRecipe =
-			(Optional<RecipeHolder<?>>) Minecraft.getInstance().level.getRecipeManager()
+			(Optional<RecipeHolder<?>>) Minecraft.getMinecraft().theWorld.getRecipeManager()
 				.byKey(sequencedAssembly.id());
 		if (optionalRecipe.isEmpty())
 			return;

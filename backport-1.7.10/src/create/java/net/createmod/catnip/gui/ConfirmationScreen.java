@@ -97,7 +97,7 @@ public class ConfirmationScreen extends AbstractSimiScreen {
 		this.source = source;
 		Minecraft client = CatnipClientServices.CLIENT_HOOKS.getMinecraftFromScreen(source);
 		this.init(client, client.getWindow().getGuiScaledWidth(), client.getWindow().getGuiScaledHeight());
-		this.minecraft.screen = this;
+		this.minecraft.currentScreen = this;
 	}
 
 	@Override
@@ -176,7 +176,7 @@ public class ConfirmationScreen extends AbstractSimiScreen {
 	}
 
 	private void accept(Response success) {
-		minecraft.screen = source;
+		minecraft.currentScreen = source;
 		action.accept(success);
 	}
 

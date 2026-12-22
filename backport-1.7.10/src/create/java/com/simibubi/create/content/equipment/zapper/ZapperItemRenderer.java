@@ -17,6 +17,7 @@ import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.CrossCollisionBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemStacks;
 
 public abstract class ZapperItemRenderer extends CustomRenderedItemModelRenderer {
 
@@ -35,18 +36,18 @@ public abstract class ZapperItemRenderer extends CustomRenderedItemModelRenderer
 		ms.pushPose();
 		ms.translate(-0.3F, -0.45F, -0.0F);
 		ms.scale(0.25F, 0.25F, 0.25F);
-		BakedModel modelForState = Minecraft.getInstance()
+		BakedModel modelForState = Minecraft.getMinecraft()
 			.getBlockRenderer()
 			.getBlockModel(state);
 
 		if (state.getBlock() instanceof CrossCollisionBlock)
-			modelForState = Minecraft.getInstance()
+			modelForState = Minecraft.getMinecraft()
 				.getItemRenderer()
-				.getModel(new ItemStack(state.getBlock()), null, null, 0);
+				.getModel(ItemStacks.of(state.getBlock()), null, null, 0);
 
-		Minecraft.getInstance()
+		Minecraft.getMinecraft()
 			.getItemRenderer()
-			.render(new ItemStack(state.getBlock()), ItemDisplayContext.NONE, false, ms, buffer, light, overlay,
+			.render(ItemStacks.of(state.getBlock()), ItemDisplayContext.NONE, false, ms, buffer, light, overlay,
 				modelForState);
 		ms.popPose();
 	}

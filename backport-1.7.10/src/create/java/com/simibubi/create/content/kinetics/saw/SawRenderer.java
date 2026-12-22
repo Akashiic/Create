@@ -140,7 +140,7 @@ public class SawRenderer extends SafeBlockEntityRenderer<SawBlockEntity> {
 			if (stack.isEmpty())
 				continue;
 
-			ItemRenderer itemRenderer = Minecraft.getInstance()
+			ItemRenderer itemRenderer = Minecraft.getMinecraft()
 				.getItemRenderer();
 			BakedModel modelWithOverrides = itemRenderer.getModel(stack, be.getLevel(), null, 0);
 			boolean blockItem = modelWithOverrides.isGui3d();

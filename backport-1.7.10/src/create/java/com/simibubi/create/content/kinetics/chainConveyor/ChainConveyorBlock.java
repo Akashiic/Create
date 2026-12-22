@@ -29,6 +29,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChainConveyorBlock extends KineticBlock implements IBE<ChainConveyorBlockEntity>, IHaveBigOutline {
 
@@ -52,7 +53,7 @@ public class ChainConveyorBlock extends KineticBlock implements IBE<ChainConveyo
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (!level.isRemote && stack.is(Items.CHAIN))
 			return ItemInteractionResult.SUCCESS;
 		if (AllBlocks.PACKAGE_FROGPORT.isIn(stack))
@@ -90,7 +91,7 @@ public class ChainConveyorBlock extends KineticBlock implements IBE<ChainConveyo
 				int chainCost = ChainConveyorBlockEntity.getChainCost(targetPos);
 				while (chainCost > 0) {
 					player.getInventory()
-						.placeItemBackInInventory(new ItemStack(Items.CHAIN, Math.min(chainCost, 64)));
+						.placeItemBackInInventory(ItemStacks.of(Items.CHAIN, Math.min(chainCost, 64)));
 					chainCost -= 64;
 				}
 			}

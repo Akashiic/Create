@@ -39,7 +39,7 @@ public class ClipboardOverrides {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void registerModelOverridesClient(ClipboardBlockItem item) {
 		ItemProperties.register(item, ClipboardType.ID, (pStack, pLevel, pEntity, pSeed) ->
 			pStack.getOrDefault(AllDataComponents.CLIPBOARD_CONTENT, ClipboardContent.EMPTY).type().ordinal()

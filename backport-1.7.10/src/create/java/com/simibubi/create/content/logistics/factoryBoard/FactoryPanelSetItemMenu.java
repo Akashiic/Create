@@ -42,10 +42,10 @@ public class FactoryPanelSetItemMenu extends GhostItemMenu<FactoryPanelBehaviour
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected FactoryPanelBehaviour createOnClient(RegistryFriendlyByteBuf extraData) {
 		FactoryPanelPosition pos = FactoryPanelPosition.STREAM_CODEC.decode(extraData);
-		return FactoryPanelBehaviour.at(Minecraft.getInstance().level, pos);
+		return FactoryPanelBehaviour.at(Minecraft.getMinecraft().theWorld, pos);
 	}
 
 	@Override

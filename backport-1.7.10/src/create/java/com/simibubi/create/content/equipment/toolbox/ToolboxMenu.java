@@ -42,7 +42,7 @@ public class ToolboxMenu extends MenuBase<ToolboxBlockEntity> {
 		BlockPos readBlockPos = extraData.readBlockPos();
 		NBTTagCompound readNbt = extraData.readNbt();
 
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		TileEntity blockEntity = world.getBlockEntity(readBlockPos);
 		if (blockEntity instanceof ToolboxBlockEntity toolbox) {
 			toolbox.readClient(readNbt);

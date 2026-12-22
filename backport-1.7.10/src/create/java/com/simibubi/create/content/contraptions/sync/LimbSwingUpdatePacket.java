@@ -24,7 +24,7 @@ public record LimbSwingUpdatePacket(int entityId, Vec3 position, float limbSwing
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		Entity entity = player.clientLevel.getEntity(entityId);
 		if (entity == null)

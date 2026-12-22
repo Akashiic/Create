@@ -21,6 +21,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChassisScenes {
 
@@ -106,7 +107,7 @@ public class ChassisScenes {
 		scene.idle(10);
 
 		scene.overlay().showControls(util.vector().blockSurface(chassisPos, Direction.WEST), Pointing.LEFT, 30).rightClick()
-			.withItem(new ItemStack(Items.SLIME_BALL));
+			.withItem(ItemStacks.of(Items.SLIME_BALL));
 		scene.idle(7);
 		scene.world().modifyBlock(chassisPos, s -> s.setValue(LinearChassisBlock.STICKY_BOTTOM, true), false);
 		scene.effects().superGlue(chassisPos, Direction.WEST, false);
@@ -119,7 +120,7 @@ public class ChassisScenes {
 		scene.idle(70);
 
 		scene.overlay().showControls(util.vector().blockSurface(chassisPos, Direction.WEST), Pointing.LEFT, 15).rightClick()
-			.withItem(new ItemStack(Items.SLIME_BALL));
+			.withItem(ItemStacks.of(Items.SLIME_BALL));
 		scene.idle(7);
 		scene.world().modifyBlock(chassisPos, s -> s.setValue(LinearChassisBlock.STICKY_TOP, true), false);
 		scene.effects().superGlue(chassisPos, Direction.EAST, false);
@@ -337,7 +338,7 @@ public class ChassisScenes {
 
 		scene.addKeyframe();
 		scene.overlay().showControls(util.vector().blockSurface(chassisPos, Direction.WEST), Pointing.LEFT, 30).rightClick()
-			.withItem(new ItemStack(Items.SLIME_BALL));
+			.withItem(ItemStacks.of(Items.SLIME_BALL));
 		scene.idle(7);
 		scene.world().modifyBlock(chassisPos, s -> s.setValue(RadialChassisBlock.STICKY_WEST, true), false);
 		scene.effects().superGlue(chassisPos, Direction.WEST, false);
@@ -350,7 +351,7 @@ public class ChassisScenes {
 		scene.idle(70);
 
 		scene.overlay().showControls(util.vector().blockSurface(chassisPos, Direction.WEST), Pointing.LEFT, 15).rightClick()
-			.withItem(new ItemStack(Items.SLIME_BALL));
+			.withItem(ItemStacks.of(Items.SLIME_BALL));
 		scene.idle(7);
 		scene.world().modifyBlock(chassisPos, s -> s.setValue(RadialChassisBlock.STICKY_EAST, true)
 			.setValue(RadialChassisBlock.STICKY_NORTH, true)

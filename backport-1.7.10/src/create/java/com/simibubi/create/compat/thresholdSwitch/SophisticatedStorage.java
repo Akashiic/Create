@@ -8,6 +8,7 @@ import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 
 import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class SophisticatedStorage implements ThresholdSwitchCompat {
 
@@ -26,7 +27,7 @@ public class SophisticatedStorage implements ThresholdSwitchCompat {
 
 	@Override
 	public long getSpaceInSlot(IItemHandler inv, int slot) {
-		return ((long) inv.getSlotLimit(slot) * inv.getStackInSlot(slot).getOrDefault(DataComponents.MAX_STACK_SIZE, Item.DEFAULT_MAX_STACK_SIZE)) / Item.DEFAULT_MAX_STACK_SIZE;
+		return ((long) inv.getSlotLimit(slot) * inv.getStackInSlot(slot).getOrDefault(DataComponents.MAX_STACK_SIZE, ItemStacks.DEFAULT_MAX_STACK_SIZE)) / ItemStacks.DEFAULT_MAX_STACK_SIZE;
 	}
 
 }

@@ -49,6 +49,7 @@ import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.ticks.TickPriority;
+import com.akashic.modern.world.level.block.BlockLogic;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class EncasedPipeBlock extends ModernBlock
@@ -126,7 +127,7 @@ public class EncasedPipeBlock extends ModernBlock
 			return InteractionResult.SUCCESS;
 
 		context.getLevel()
-			.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), Block.getId(state));
+			.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), BlockLogic.getId(state));
 		BlockState equivalentPipe = transferSixWayProperties(state, AllBlocks.FLUID_PIPE.getDefaultState());
 
 		Direction firstFound = Direction.UP;

@@ -194,7 +194,7 @@ public class StationSummaryDisplaySource extends DisplaySource {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder,
 		boolean isFirstLine) {
 		if (isFirstLine) {

@@ -48,8 +48,8 @@ public class TimeOfDayDisplaySource extends SingleLineDisplaySource {
 		}
 
 		if (!isNatural) {
-			hours = sLevel.random.nextInt(70) + 24;
-			minutes = sLevel.random.nextInt(40) + 60;
+			hours = sLevel.rand.nextInt(70) + 24;
+			minutes = sLevel.rand.nextInt(40) + 60;
 		}
 
 		MutableComponent component = Component.literal(
@@ -74,7 +74,7 @@ public class TimeOfDayDisplaySource extends SingleLineDisplaySource {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder, boolean isFirstLine) {
 		super.initConfigurationWidgets(context, builder, isFirstLine);
 		if (isFirstLine)

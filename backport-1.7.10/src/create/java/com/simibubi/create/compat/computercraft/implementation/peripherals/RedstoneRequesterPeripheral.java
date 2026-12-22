@@ -123,7 +123,7 @@ public class RedstoneRequesterPeripheral extends SyncedPeripheral<RedstoneReques
 				if (arg instanceof String itemName) {
 					ResourceLocation resourceLocation = new ResourceLocation(itemName);
 					ItemLike item = BuiltInRegistries.ITEM.get(resourceLocation);
-					list.add(new BigItemStack(new ItemStack(item), 1));
+					list.add(new BigItemStack(ItemStacks.of(item), 1));
 				} else if (arg instanceof Map<?, ?> itemData) {
 					String itemName = "minecraft:air";
 					if (itemData.get("name") instanceof String) {
@@ -140,7 +140,7 @@ public class RedstoneRequesterPeripheral extends SyncedPeripheral<RedstoneReques
 					}
 					ResourceLocation resourceLocation = new ResourceLocation(itemName);
 					ItemLike item = BuiltInRegistries.ITEM.get(resourceLocation);
-					list.add(new BigItemStack(new ItemStack(item), count));
+					list.add(new BigItemStack(ItemStacks.of(item), count));
 				}
 			}
 		}

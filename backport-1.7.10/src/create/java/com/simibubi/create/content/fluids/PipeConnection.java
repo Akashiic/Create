@@ -215,8 +215,8 @@ public class PipeConnection {
 
 		if (hasPressure()) {
 			NBTTagList pressureData = new NBTTagList();
-			pressureData.add(NBTTagFloat.valueOf(getInboundPressure()));
-			pressureData.add(NBTTagFloat.valueOf(getOutwardPressure()));
+			pressureData.add(new NBTTagFloat(getInboundPressure()));
+			pressureData.add(new NBTTagFloat(getOutwardPressure()));
 			connectionData.put("Pressure", pressureData);
 		}
 
@@ -369,9 +369,9 @@ public class PipeConnection {
 		CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> spawnParticlesInner(world, pos, fluid));
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void spawnParticlesInner(World level, BlockPos pos, FluidStack fluid) {
-		if (level == Minecraft.getInstance().level)
+		if (level == Minecraft.getMinecraft().theWorld)
 			if (!isRenderEntityWithinDistance(pos))
 				return;
 		if (hasOpenEnd())
@@ -380,15 +380,15 @@ public class PipeConnection {
 			spawnRimParticles(level, pos, fluid, 1);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void spawnSplashOnRimInner(World world, BlockPos pos, FluidStack fluid) {
-		if (world == Minecraft.getInstance().level)
+		if (world == Minecraft.getMinecraft().theWorld)
 			if (!isRenderEntityWithinDistance(pos))
 				return;
 		spawnRimParticles(world, pos, fluid, SPLASH_PARTICLE_AMOUNT);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void spawnRimParticles(World world, BlockPos pos, FluidStack fluid, int amount) {
 		if (hasOpenEnd()) {
 			spawnPouringLiquid(world, pos, fluid, amount);
@@ -399,7 +399,7 @@ public class PipeConnection {
 		FluidFX.spawnRimParticles(world, pos, side, amount, particle, RIM_RADIUS);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void spawnPouringLiquid(World world, BlockPos pos, FluidStack fluid, int amount) {
 		ParticleOptions particle = FluidFX.getFluidParticle(fluid);
 		Vec3 directionVec = Vec3.atLowerCornerOf(side.getNormal());
@@ -409,9 +409,9 @@ public class PipeConnection {
 		FluidFX.spawnPouringLiquid(world, pos, amount, particle, RIM_RADIUS, directionVec, flow.inbound);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static boolean isRenderEntityWithinDistance(BlockPos pos) {
-		Entity renderViewEntity = Minecraft.getInstance()
+		Entity renderViewEntity = Minecraft.getMinecraft()
 			.getCameraEntity();
 		if (renderViewEntity == null)
 			return false;

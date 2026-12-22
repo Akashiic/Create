@@ -591,11 +591,11 @@ public class TrackPlacement {
 	static int hintAngle;
 	static Couple<List<BlockPos>> hints;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void clientTick() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		ItemStack stack = player.getMainHandItem();
-		HitResult hitResult = Minecraft.getInstance().hitResult;
+		HitResult hitResult = Minecraft.getMinecraft().getHitResult();
 		int restoreWarmup = extraTipWarmup;
 		extraTipWarmup = 0;
 
@@ -631,7 +631,7 @@ public class TrackPlacement {
 			return;
 
 		extraTipWarmup = restoreWarmup;
-		boolean maxTurns = Minecraft.getInstance().options.keySprint.isDown();
+		boolean maxTurns = Minecraft.getMinecraft().gameSettings.keySprint.isDown();
 		PlacementInfo info = tryConnect(level, player, pos, hitState, stack, false, maxTurns);
 		if (extraTipWarmup < 20)
 			extraTipWarmup++;
@@ -779,7 +779,7 @@ public class TrackPlacement {
 		lastLineCount = segCount;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static void line(int id, Vec3 v1, Vec3 o1, Vec3 ex) {
 		int color = Color.mixColors(0xEA5C2B, 0x95CD41, animation.getValue());
 		Outliner.getInstance().showLine(Pair.of("start", id), v1.subtract(o1), v1.add(ex))

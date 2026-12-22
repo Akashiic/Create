@@ -33,7 +33,7 @@ public class SuperBufferFactory {
 	}
 
 	public SuperByteBuffer createForBlock(BlockState renderedState) {
-		return createForBlock(Minecraft.getInstance().getBlockRenderer().getBlockModel(renderedState), renderedState);
+		return createForBlock(Minecraft.getMinecraft().getBlockRenderer().getBlockModel(renderedState), renderedState);
 	}
 
 	public SuperByteBuffer createForBlock(BakedModel model, BlockState referenceState) {

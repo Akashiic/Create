@@ -174,7 +174,7 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
 							.filter(compat -> compat.isFromThisMod(targetBlockEntity))
 							.map(compat -> compat.getSpaceInSlot(inv, finalSlot))
 							.findFirst()
-							.orElseGet(() -> (long) Math.min(stackInSlot.getOrDefault(DataComponents.MAX_STACK_SIZE, Item.DEFAULT_MAX_STACK_SIZE), inv.getSlotLimit(finalSlot)));
+							.orElseGet(() -> (long) Math.min(stackInSlot.getOrDefault(DataComponents.MAX_STACK_SIZE, ItemStacks.DEFAULT_MAX_STACK_SIZE), inv.getSlotLimit(finalSlot)));
 
 						int count = stackInSlot.getCount();
 						if (space == 0)
@@ -254,7 +254,7 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
 
 	public ItemStack getDisplayItemForScreen() {
 		BlockPos target = getTargetPos();
-		return new ItemStack(level.getBlockState(target)
+		return ItemStacks.of(level.getBlockState(target)
 			.getBlock());
 	}
 

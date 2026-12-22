@@ -63,7 +63,7 @@ public class ChangeThrottleInstruction extends ScheduleInstruction {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(ModularGuiLineBuilder builder) {
 		builder.addScrollInput(0, 50, (si, l) -> {
 			si.withRange(5, 101)

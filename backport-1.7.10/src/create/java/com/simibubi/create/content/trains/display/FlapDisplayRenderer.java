@@ -47,7 +47,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 		int light, int overlay) {
 		super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
 
-		FontRenderer fontRenderer = Minecraft.getInstance().font;
+		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
 		FontSet fontSet = fontRenderer.getFontSet(Style.DEFAULT_FONT);
 
 		float scale = 1 / 32f;
@@ -107,7 +107,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 		ms.popPose();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	static class FlapDisplayRenderOutput implements FormattedCharSink {
 
 		final MultiBufferSource bufferSource;
@@ -216,7 +216,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 		}
 
 		private FontSet getFontSet() {
-			return Minecraft.getInstance().font.getFontSet(Style.DEFAULT_FONT);
+			return Minecraft.getMinecraft().fontRenderer.getFontSet(Style.DEFAULT_FONT);
 		}
 
 		private RenderType renderTypeOf(BakedGlyph bakedglyph) {

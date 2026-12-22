@@ -71,7 +71,7 @@ public class ModernBlock extends Block {
     private static final ThreadLocal<TileEntity> BROKEN = new ThreadLocal<>();
 
     // Ordem em que o jogo moderno avisa os vizinhos sobre mudança de forma.
-    private static final Direction[] SHAPE_ORDER = { Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH,
+    static final Direction[] SHAPE_ORDER = { Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH,
         Direction.DOWN, Direction.UP };
     private static final String[] TOOLS = { "pickaxe", "axe", "shovel", "hoe" };
     private static final int MAX_SHAPE_CHAIN = 512;

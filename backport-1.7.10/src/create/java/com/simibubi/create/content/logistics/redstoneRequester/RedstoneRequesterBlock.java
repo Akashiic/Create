@@ -55,7 +55,7 @@ public class RedstoneRequesterBlock extends ModernBlock implements IBE<RedstoneR
 
 	@Override
 	protected void createBlockStateDefinition(
-		net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> pBuilder) {
+		net.minecraft.world.level.block.state.StateDefinition.Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(POWERED, AXIS));
 	}
 
@@ -87,7 +87,7 @@ public class RedstoneRequesterBlock extends ModernBlock implements IBE<RedstoneR
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		return onBlockEntityUse(level, pos, be -> be.use(player));
 	}
 
@@ -168,7 +168,7 @@ public class RedstoneRequesterBlock extends ModernBlock implements IBE<RedstoneR
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

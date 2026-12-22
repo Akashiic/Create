@@ -69,7 +69,7 @@ public final class FontHelper {
 		}
 
 		// Apply hard wrap
-		FontRenderer font = Minecraft.getInstance().font;
+		FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 		List<String> lines = new LinkedList<>();
 		StringBuilder currentLine = new StringBuilder();
 		int width = 0;

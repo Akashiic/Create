@@ -284,7 +284,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 				.load(context.blockEntityData.getList("InventoryPlayer", NBTBase.TAG_COMPOUND));
 			if (context.data.contains("HeldItem"))
 				deployerFakePlayer.setItemInHand(InteractionHand.MAIN_HAND,
-					ItemStack.parseOptional(context.world.registryAccess(), context.data.getCompound("HeldItem")));
+					ItemStacks.parseOptional(context.world.registryAccess(), context.data.getCompound("HeldItem")));
 			context.blockEntityData.remove("InventoryPlayer");
 			context.temporaryData = deployerFakePlayer;
 		}

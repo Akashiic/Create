@@ -81,7 +81,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 	}
 
 	public static void drawTube(PoseStack ms, MultiBufferSource buffer, String c, float height, DyeColor color, Random random) {
-		FontRenderer fontRenderer = Minecraft.getInstance().font;
+		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
 		float charWidth = fontRenderer.width(c);
 		float shadowOffset = .5f;
 		float flicker = random.nextFloat();
@@ -111,7 +111,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 	}
 
 	public static void drawInWorldString(PoseStack ms, MultiBufferSource buffer, String c, int color) {
-		FontRenderer fontRenderer = Minecraft.getInstance().font;
+		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
 		fontRenderer.drawInBatch(c, 0, 0, color, false, ms.last()
 			.pose(), buffer, FontRenderer.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
 		if (buffer instanceof BufferSource) {
@@ -125,7 +125,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 		int light, int overlay) {
 		BlockState blockState = be.getBlockState();
 		Direction facing = NixieTubeBlock.getFacing(blockState);
-		Vec3 observerVec = Minecraft.getInstance().cameraEntity.getEyePosition(partialTicks);
+		Vec3 observerVec = Minecraft.getMinecraft().renderViewEntity.getEyePosition(partialTicks);
 		var msr = TransformStack.of(ms);
 
 		if (facing == Direction.DOWN)

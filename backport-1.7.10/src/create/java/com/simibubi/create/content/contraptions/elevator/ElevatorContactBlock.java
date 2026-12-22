@@ -231,14 +231,14 @@ public class ElevatorContactBlock extends WrenchableDirectionalBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (player != null && AllItems.WRENCH.isIn(stack))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> withBlockEntityDo(level, pos, be -> this.displayScreen(be, player)));
 		return ItemInteractionResult.SUCCESS;
 	}
 
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void displayScreen(ElevatorContactBlockEntity be, EntityPlayer player) {
 		if (player instanceof EntityClientPlayerMP)
 			ScreenOpener

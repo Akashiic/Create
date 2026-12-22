@@ -51,8 +51,8 @@ public class CardboardArmorHandlerClient {
 
 		event.setCanceled(true);
 
-		if (player == Minecraft.getInstance().player
-			&& Minecraft.getInstance().options.getCameraType() == CameraType.FIRST_PERSON)
+		if (player == Minecraft.getMinecraft().thePlayer
+			&& Minecraft.getMinecraft().gameSettings.getCameraType() == CameraType.FIRST_PERSON)
 			return;
 
 		PoseStack ms = event.getPoseStack();
@@ -62,7 +62,7 @@ public class CardboardArmorHandlerClient {
 		ms.translate(0, -renderOffset.y, 0);
 
 		float movement = (float) player.position()
-			.subtract(player.xo, player.yo, player.zo)
+			.subtract(player.prevPosX, player.prevPosY, player.prevPosZ)
 			.length();
 
 		if (player.onGround())
@@ -70,7 +70,7 @@ public class CardboardArmorHandlerClient {
 				Math.min(Math.abs(Mth.cos((AnimationTickHolder.getRenderTime() % 256) / 2.0f)) * -renderOffset.y, movement * 5),
 				0);
 
-		float interpolatedYaw = Mth.lerp(event.getPartialTick(), player.yRotO, player.getYRot());
+		float interpolatedYaw = Mth.lerp(event.getPartialTick(), player.prevRotationYaw, player.getYRot());
 
 		float scale = player.getScale();
 		ms.scale(scale, scale, scale);

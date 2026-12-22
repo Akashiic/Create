@@ -102,7 +102,7 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
 
 		for (StoryBoardEntry storyBoard : entries) {
 			StructureTemplate activeTemplate = loadSchematic(storyBoard.getSchematicLocation());
-			PonderLevel level = new PonderLevel(BlockPos.ZERO, Minecraft.getInstance().level);
+			PonderLevel level = new PonderLevel(BlockPos.ZERO, Minecraft.getMinecraft().theWorld);
 			activeTemplate.placeInWorld(level, BlockPos.ZERO, BlockPos.ZERO, new StructurePlaceSettings(), level.rand,
 				LevelExt.UPDATE_CLIENTS);
 			level.createBackup();
@@ -123,7 +123,7 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
 	}
 
 	public static StructureTemplate loadSchematic(ResourceLocation location) {
-		return loadSchematic(Minecraft.getInstance().getResourceManager(), location);
+		return loadSchematic(Minecraft.getMinecraft().getResourceManager(), location);
 	}
 
 	public static StructureTemplate loadSchematic(ResourceManager resourceManager, ResourceLocation location) {
@@ -152,7 +152,7 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
 		StructureTemplate t = new StructureTemplate();
 		DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(resourceStream)));
 		NBTTagCompound nbt = NbtIo.read(stream, NbtAccounter.create(0x20000000L));
-		//t.load(Minecraft.getInstance().level.holderLookup(Registries.BLOCK), nbt);
+		//t.load(Minecraft.getMinecraft().theWorld.holderLookup(Registries.BLOCK), nbt);
 		t.load(BuiltInRegistries.BLOCK.asLookup(), nbt);
 		return t;
 	}

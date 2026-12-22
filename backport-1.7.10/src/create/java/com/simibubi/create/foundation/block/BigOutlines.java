@@ -24,18 +24,18 @@ public class BigOutlines {
 	static BlockHitResult result = null;
 
 	public static void pick() {
-		Minecraft mc = Minecraft.getInstance();
-		if (!(mc.cameraEntity instanceof EntityClientPlayerMP player))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (!(mc.renderViewEntity instanceof EntityClientPlayerMP player))
 			return;
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return;
 
 		result = null;
 
-		Vec3 origin = player.getEyePosition(AnimationTickHolder.getPartialTicks(mc.level));
+		Vec3 origin = player.getEyePosition(AnimationTickHolder.getPartialTicks(mc.theWorld));
 
-		double maxRange = mc.hitResult == null ? Double.MAX_VALUE
-			: mc.hitResult.getLocation()
+		double maxRange = mc.getHitResult() == null ? Double.MAX_VALUE
+			: mc.getHitResult().getLocation()
 				.distanceToSqr(origin) + 0.5;
 
 		double range = player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE);
@@ -48,12 +48,12 @@ public class BigOutlines {
 				for (int y = -1; y <= 1; y++) {
 					for (int z = -1; z <= 1; z++) {
 						p.set(pos.getX() + x, pos.getY() + y, pos.getZ() + z);
-						BlockState blockState = mc.level.getBlockState(p);
+						BlockState blockState = mc.theWorld.getBlockState(p);
 
 						if (!(blockState.getBlock() instanceof IHaveBigOutline))
 							continue;
 
-						BlockHitResult hit = blockState.getInteractionShape(mc.level, p)
+						BlockHitResult hit = blockState.getInteractionShape(mc.theWorld, p)
 								.clip(origin, target, p.immutable());
 						if (hit == null)
 							continue;
@@ -84,6 +84,6 @@ public class BigOutlines {
 		});
 
 		if (result != null)
-			mc.hitResult = result;
+			mc.getHitResult() = result;
 	}
 }

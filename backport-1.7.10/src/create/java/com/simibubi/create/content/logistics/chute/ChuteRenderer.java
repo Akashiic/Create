@@ -35,7 +35,7 @@ public class ChuteRenderer extends SafeBlockEntityRenderer<ChuteBlockEntity> {
 
 	public static void renderItem(ChuteBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer,
 		int light, int overlay) {
-		ItemRenderer itemRenderer = Minecraft.getInstance()
+		ItemRenderer itemRenderer = Minecraft.getMinecraft()
 			.getItemRenderer();
 		var msr = TransformStack.of(ms);
 		ms.pushPose();

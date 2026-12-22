@@ -1,11 +1,26 @@
 package com.akashic.modern.ext;
 
+import java.util.function.Consumer;
+
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.entity.player.PlayerCapabilities;
+import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
+import net.minecraft.network.play.server.S0BPacketAnimation;
+import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.MenuProvider;
+import com.akashic.modern.world.PlayerActions;
+import com.akashic.modern.world.entity.HumanoidArm;
 import com.akashic.modern.world.item.Hands;
+import com.akashic.modern.world.item.ItemCooldowns;
 import com.akashic.modern.world.item.ItemStacks;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityPlayer}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
@@ -42,11 +57,126 @@ public interface PlayerExt {
     }
 
     default boolean canInteractWithBlock(BlockPos pos, double extra) {
-        double reach = (isCreative() ? 5 : 4.5) + extra;
+        double reach = blockInteractionRange() + extra;
         double x = Math.max(Math.max(pos.getX() - player().posX, player().posX - pos.getX() - 1), 0);
         double eye = player().boundingBox.minY + player().getEyeHeight();
         double y = Math.max(Math.max(pos.getY() - eye, eye - pos.getY() - 1), 0);
         double z = Math.max(Math.max(pos.getZ() - player().posZ, player().posZ - pos.getZ() - 1), 0);
         return x * x + y * y + z * z < reach * reach;
+    }
+
+    default InventoryPlayer getInventory() {
+        return player().inventory;
+    }
+
+    default PlayerCapabilities getAbilities() {
+        return player().capabilities;
+    }
+
+    default void onUpdateAbilities() {
+        player().sendPlayerAbilities();
+    }
+
+    default Container containerMenu() {
+        return player().openContainer;
+    }
+
+    default void closeContainer() {
+        player().closeScreen();
+    }
+
+    /** Mensagem no chat ou, com {@code actionBar}, acima da barra de itens. */
+    default void displayClientMessage(Component message, boolean actionBar) {
+        PlayerActions.get().displayClientMessage(player(), message, actionBar);
+    }
+
+    default void sendSystemMessage(Component message) {
+        displayClientMessage(message, false);
+    }
+
+    default boolean openMenu(MenuProvider provider) {
+        return openMenu(provider, buf -> {});
+    }
+
+    default boolean openMenu(MenuProvider provider, BlockPos pos) {
+        return openMenu(provider, buf -> buf.writeBlockPos(pos));
+    }
+
+    default boolean openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
+        return player() instanceof EntityPlayerMP server && PlayerActions.get().openMenu(server, provider, extra);
+    }
+
+    default ItemCooldowns getCooldowns() {
+        return ItemCooldowns.of(player());
+    }
+
+    default HumanoidArm getMainArm() {
+        return HumanoidArm.RIGHT;
+    }
+
+    default void swing(InteractionHand hand) {
+        swing(hand, false);
+    }
+
+    default void swing(InteractionHand hand, boolean includeSelf) {
+        if (hand == InteractionHand.MAIN_HAND) {
+            player().swingItem();
+            if (includeSelf && player() instanceof EntityPlayerMP server)
+                server.playerNetServerHandler.sendPacket(new S0BPacketAnimation(server, 0));
+        } else Hands.get().swingOffhand(player());
+    }
+
+    default void startUsingItem(InteractionHand hand) {
+        ItemStack stack = getItemInHand(hand);
+        if (!stack.isEmpty()) player().setItemInUse(stack, stack.getMaxItemUseDuration());
+    }
+
+    default void stopUsingItem() {
+        player().clearItemInUse();
+    }
+
+    default ItemStack getUseItem() {
+        return ItemStacks.wrap(player().getItemInUse());
+    }
+
+    default int getUseItemRemainingTicks() {
+        return player().getItemInUseCount();
+    }
+
+    default EntityItem drop(ItemStack stack, boolean includeName) {
+        return stack.isEmpty() ? null : player().dropPlayerItemWithRandomChoice(stack, includeName);
+    }
+
+    default EntityItem drop(ItemStack stack, boolean scatter, boolean includeName) {
+        return stack.isEmpty() ? null : player().func_146097_a(stack, scatter, includeName);
+    }
+
+    default void causeFoodExhaustion(float amount) {
+        player().addExhaustion(amount);
+    }
+
+    default void giveExperiencePoints(int amount) {
+        player().addExperience(amount);
+    }
+
+    default boolean addItem(ItemStack stack) {
+        return player().inventory.addItemStackToInventory(stack);
+    }
+
+    /** Até onde a mão alcança um bloco. */
+    default double blockInteractionRange() {
+        return PlayerActions.get().blockReach(player());
+    }
+
+    default boolean mayUseItemAt(BlockPos pos, com.akashic.modern.core.Direction side, ItemStack stack) {
+        return player().canPlayerEdit(pos.getX(), pos.getY(), pos.getZ(), side.get3DDataValue(), ItemStacks.unwrap(stack));
+    }
+
+    default boolean isWithinBlockInteractionRange(BlockPos pos, double extra) {
+        return canInteractWithBlock(pos, extra);
+    }
+
+    default WorldServer serverLevel() {
+        return (WorldServer) player().worldObj;
     }
 }

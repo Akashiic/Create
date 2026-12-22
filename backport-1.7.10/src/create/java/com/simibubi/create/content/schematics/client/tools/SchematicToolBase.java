@@ -66,7 +66,7 @@ public abstract class SchematicToolBase implements ISchematicTool {
 	}
 
 	public void updateTargetPos() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 
 		// Select Blueprint
 		if (schematicHandler.isDeployed()) {

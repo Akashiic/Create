@@ -18,7 +18,7 @@ public class ScreenOpener {
 	private static GuiScreen backSteppedFrom = null;
 
 	public static void open(@Nullable GuiScreen screen) {
-		open(Minecraft.getInstance().screen, screen);
+		open(Minecraft.getMinecraft().currentScreen, screen);
 	}
 
 	public static void open(@Nullable GuiScreen current, @Nullable GuiScreen toOpen) {
@@ -74,7 +74,7 @@ public class ScreenOpener {
 		if (!screen.isEquivalentTo((NavigatableSimiScreen) previouslyRenderedScreen))
 			return false;
 
-		openPreviousScreen(Minecraft.getInstance().screen, screen);
+		openPreviousScreen(Minecraft.getMinecraft().currentScreen, screen);
 		return true;
 	}
 
@@ -97,13 +97,13 @@ public class ScreenOpener {
 	}
 
 	private static void openScreen(@Nullable GuiScreen screen) {
-		Minecraft.getInstance()
+		Minecraft.getMinecraft()
 			.tell(() -> {
-				Minecraft.getInstance()
-					.setScreen(screen);
+				Minecraft.getMinecraft()
+					.displayGuiScreen(screen);
 				GuiScreen previouslyRenderedScreen = getPreviouslyRenderedScreen();
 				if (previouslyRenderedScreen != null && screen instanceof NavigatableSimiScreen)
-					previouslyRenderedScreen.init(Minecraft.getInstance(), screen.width, screen.height);
+					previouslyRenderedScreen.init(Minecraft.getMinecraft(), screen.width, screen.height);
 			});
 	}
 

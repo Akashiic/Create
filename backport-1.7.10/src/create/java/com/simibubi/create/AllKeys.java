@@ -106,13 +106,13 @@ public enum AllKeys {
 		if (key == InputConstants.UNKNOWN.getValue())
 			return false;
 
-		return InputConstants.isKeyDown(Minecraft.getInstance()
+		return InputConstants.isKeyDown(Minecraft.getMinecraft()
 			.getWindow()
 			.getWindow(), key);
 	}
 
 	public static boolean isMouseButtonDown(int button) {
-		return GLFW.glfwGetMouseButton(Minecraft.getInstance()
+		return GLFW.glfwGetMouseButton(Minecraft.getMinecraft()
 			.getWindow()
 			.getWindow(), button) == 1;
 	}

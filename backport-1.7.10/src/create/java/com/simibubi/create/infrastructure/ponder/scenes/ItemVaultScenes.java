@@ -16,6 +16,7 @@ import com.akashic.modern.core.Direction;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ItemVaultScenes {
 
@@ -85,7 +86,7 @@ public class ItemVaultScenes {
 			.pointAt(util.vector().topOf(2, 2, 3));
 
 		ItemStack[] junk =
-			{new ItemStack(Items.APPLE), new ItemStack(Items.GOLD_INGOT, 8), new ItemStack(Items.TUFF, 32)};
+			{ItemStacks.of(Items.APPLE), ItemStacks.of(Items.GOLD_INGOT, 8), ItemStacks.of(Items.TUFF, 32)};
 		for (int i = 0; i < junk.length + 2; i++) {
 			scene.idle(4);
 

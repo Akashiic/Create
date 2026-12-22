@@ -139,15 +139,15 @@ public class ExtendoGripItem extends ModernItem {
 	}
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void dontMissEntitiesWhenYouHaveHighReachDistance(InputEvent.InteractionKeyMappingTriggered event) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
-		if (mc.level == null || player == null)
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
+		if (mc.theWorld == null || player == null)
 			return;
 		if (!isHoldingExtendoGrip(player))
 			return;
-		if (mc.hitResult instanceof BlockHitResult && mc.hitResult.getType() != Type.MISS)
+		if (mc.getHitResult() instanceof BlockHitResult && mc.getHitResult().getType() != Type.MISS)
 			return;
 
 		// Modified version of GameRenderer#getMouseOver
@@ -157,7 +157,7 @@ public class ExtendoGripItem extends ModernItem {
 		Vec3 Vector3d = player.getEyePosition(AnimationTickHolder.getPartialTicks());
 		Vec3 Vector3d1 = player.getViewVector(1.0F);
 		Vec3 Vector3d2 = Vector3d.add(Vector3d1.x * d0, Vector3d1.y * d0, Vector3d1.z * d0);
-		AABB AABB = player.getBoundingBox()
+		AABB AABB = player.getBoundingBoxAABB()
 			.expandTowards(Vector3d1.scale(d0))
 			.inflate(1.0D, 1.0D, 1.0D);
 		EntityHitResult entityraytraceresult =
@@ -168,8 +168,8 @@ public class ExtendoGripItem extends ModernItem {
 			Entity entity1 = entityraytraceresult.getEntity();
 			Vec3 Vector3d3 = entityraytraceresult.getLocation();
 			double d2 = Vector3d.distanceToSqr(Vector3d3);
-			if (d2 < d0 * d0 || mc.hitResult == null || mc.hitResult.getType() == Type.MISS) {
-				mc.hitResult = entityraytraceresult;
+			if (d2 < d0 * d0 || mc.getHitResult() == null || mc.getHitResult().getType() == Type.MISS) {
+				mc.getHitResult() = entityraytraceresult;
 				if (entity1 instanceof EntityLivingBase || entity1 instanceof ItemFrame)
 					mc.crosshairPickEntity = entity1;
 			}
@@ -272,7 +272,7 @@ public class ExtendoGripItem extends ModernItem {
 	}
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void notifyServerOfLongRangeAttacks(AttackEntityEvent event) {
 		Entity entity = event.getEntity();
 		Entity target = event.getTarget();
@@ -284,7 +284,7 @@ public class ExtendoGripItem extends ModernItem {
 	}
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void notifyServerOfLongRangeInteractions(PlayerInteractEvent.EntityInteract event) {
 		Entity entity = event.getEntity();
 		Entity target = event.getTarget();
@@ -296,7 +296,7 @@ public class ExtendoGripItem extends ModernItem {
 	}
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void notifyServerOfLongRangeSpecificInteractions(PlayerInteractEvent.EntityInteractSpecific event) {
 		EntityPlayer entity = event.getEntity();
 		Entity target = event.getTarget();
@@ -314,7 +314,7 @@ public class ExtendoGripItem extends ModernItem {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
 		consumer.accept(SimpleCustomRenderer.create(this, new ExtendoGripItemRenderer()));
 	}

@@ -116,7 +116,7 @@ public interface ModClientHooksHelper {
 
 	@Deprecated(forRemoval = true)
 	default BlockRenderDispatcher getBlockRenderDispatcher() {
-		return Minecraft.getInstance().getBlockRenderer();
+		return Minecraft.getMinecraft().getBlockRenderer();
 	}
 
 	@Deprecated(forRemoval = true)

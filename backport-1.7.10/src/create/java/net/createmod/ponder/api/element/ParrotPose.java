@@ -43,7 +43,7 @@ public abstract class ParrotPose {
 
 		@Override
 		public void tick(PonderScene scene, Parrot entity, Vec3 location) {
-			entity.yRotO = entity.getYRot();
+			entity.prevRotationYaw = entity.getYRot();
 			entity.setYRot(entity.getYRot() - 2);
 		}
 
@@ -54,7 +54,7 @@ public abstract class ParrotPose {
 		@Override
 		public void tick(PonderScene scene, Parrot entity, Vec3 location) {
 			double length = entity.position()
-				.subtract(entity.xOld, entity.yOld, entity.zOld)
+				.subtract(entity.lastTickPosX, entity.lastTickPosY, entity.lastTickPosZ)
 				.length();
 			entity.setOnGround(false);
 			double phase = Math.min(length * 15, 8);
@@ -100,7 +100,7 @@ public abstract class ParrotPose {
 
 		@Override
 		protected Vec3 getFacedVec(PonderScene scene) {
-			Minecraft minecraft = Minecraft.getInstance();
+			Minecraft minecraft = Minecraft.getMinecraft();
 			Window w = minecraft.getWindow();
 			double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
 			double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();

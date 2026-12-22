@@ -21,7 +21,7 @@ public record ContraptionStallPacket(int entityId, double x, double y, double z,
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		AbstractContraptionEntity.handleStallPacket(this);
 	}

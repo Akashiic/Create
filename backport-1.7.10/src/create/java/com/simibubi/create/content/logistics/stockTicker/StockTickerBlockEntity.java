@@ -244,11 +244,11 @@ public class StockTickerBlockEntity extends StockCheckingBlockEntity implements 
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public boolean addToTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		if (receivedPayments.isEmpty())
 			return false;
-		if (!behaviour.mayAdministrate(Minecraft.getInstance().player))
+		if (!behaviour.mayAdministrate(Minecraft.getMinecraft().thePlayer))
 			return false;
 
 		CreateLang.translate("stock_ticker.contains_payments")

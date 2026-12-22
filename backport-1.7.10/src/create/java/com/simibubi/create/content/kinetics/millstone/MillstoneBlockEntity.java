@@ -70,7 +70,7 @@ public class MillstoneBlockEntity extends KineticBlockEntity implements Clearabl
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void tickAudio() {
 		super.tickAudio();
 

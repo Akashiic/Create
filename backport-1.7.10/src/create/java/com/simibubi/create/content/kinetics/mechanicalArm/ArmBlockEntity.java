@@ -52,6 +52,7 @@ import com.akashic.modern.world.level.chunk.ChunkSource;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class ArmBlockEntity extends KineticBlockEntity implements TransformableBlockEntity, Clearable {
 
@@ -234,7 +235,7 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 	public void destroy() {
 		super.destroy();
 		if (!heldItem.isEmpty())
-			Block.popResource(level, worldPosition, heldItem);
+			BlockLogic.popResource(level, worldPosition, heldItem);
 	}
 
 	@Nullable
@@ -544,7 +545,7 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 		NBTTagList interactionPointTagBefore = interactionPointTag;
 
 		super.read(tag, clientPacket);
-		heldItem = ItemStack.parseOptional(tag.getCompound("HeldItem"));
+		heldItem = ItemStacks.parseOptional(tag.getCompound("HeldItem"));
 		phase = NBTHelper.readEnum(tag, "Phase", Phase.class);
 		chasedPointIndex = tag.getInt("TargetPointIndex");
 		chasedPointProgress = tag.getFloat("MovementProgress");

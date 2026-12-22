@@ -44,7 +44,7 @@ public class TrainMapSyncPacket implements ClientboundPacketPayload {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		TrainMapSyncClient.receive(this);
 	}

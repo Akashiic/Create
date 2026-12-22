@@ -45,7 +45,7 @@ public abstract class ShootableGadgetRenderHandler {
 	}
 
 	public void shoot(InteractionHand hand, Vec3 location) {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		boolean rightHand = hand == InteractionHand.MAIN_HAND ^ player.getMainArm() == HumanoidArm.LEFT;
 		if (rightHand) {
 			rightHandAnimation = .2f;
@@ -74,8 +74,8 @@ public abstract class ShootableGadgetRenderHandler {
 		if (!appliesTo(heldItem))
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
-		AbstractClientPlayer player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		AbstractClientPlayer player = mc.thePlayer;
 		PlayerRenderer playerrenderer = (PlayerRenderer) mc.getEntityRenderDispatcher()
 			.getRenderer(player);
 		ItemInHandRenderer firstPersonRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
@@ -85,7 +85,7 @@ public abstract class ShootableGadgetRenderHandler {
 		int light = event.getPackedLight();
 		float pt = event.getPartialTick();
 
-		boolean rightHand = event.getHand() == InteractionHand.MAIN_HAND ^ mc.player.getMainArm() == HumanoidArm.LEFT;
+		boolean rightHand = event.getHand() == InteractionHand.MAIN_HAND ^ mc.thePlayer.getMainArm() == HumanoidArm.LEFT;
 		float recoil = rightHand ? Mth.lerp(pt, lastRightHandAnimation, rightHandAnimation)
 			: Mth.lerp(pt, lastLeftHandAnimation, leftHandAnimation);
 		float equipProgress = event.getEquipProgress();
@@ -130,7 +130,7 @@ public abstract class ShootableGadgetRenderHandler {
 		ms.mulPose(Axis.YP.rotationDegrees(flip * f6 * 70.0F));
 		ms.mulPose(Axis.ZP.rotationDegrees(flip * f5 * -20.0F));
 		transformTool(ms, flip, equipProgress, recoil, pt);
-		firstPersonRenderer.renderItem(mc.player, heldItem,
+		firstPersonRenderer.renderItem(mc.thePlayer, heldItem,
 			rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
 				: ItemDisplayContext.FIRST_PERSON_LEFT_HAND,
 			!rightHand, ms, buffer, light);
@@ -140,7 +140,7 @@ public abstract class ShootableGadgetRenderHandler {
 	}
 
 	public void dontAnimateItem(InteractionHand hand) {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		boolean rightHand = hand == InteractionHand.MAIN_HAND ^ player.getMainArm() == HumanoidArm.LEFT;
 		dontReequipRight |= rightHand;
 		dontReequipLeft |= !rightHand;

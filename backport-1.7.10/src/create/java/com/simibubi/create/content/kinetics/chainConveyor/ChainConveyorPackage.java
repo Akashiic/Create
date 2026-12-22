@@ -15,6 +15,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChainConveyorPackage {
 
@@ -101,7 +102,7 @@ public class ChainConveyorPackage {
 
 	public static ChainConveyorPackage read(NBTTagCompound compoundTag) {
 		float pos = compoundTag.getFloat("Position");
-		ItemStack item = ItemStack.parseOptional(compoundTag.getCompound("Item"));
+		ItemStack item = ItemStacks.parseOptional(compoundTag.getCompound("Item"));
 		if (compoundTag.contains("NetID"))
 			return new ChainConveyorPackage(pos, item, compoundTag.getInt("NetID"));
 		return new ChainConveyorPackage(pos, item);

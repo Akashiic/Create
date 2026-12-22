@@ -21,6 +21,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.level.storage.loot.LootParams;
 import com.akashic.modern.world.phys.HitResult;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class GearboxBlock extends RotatedPillarKineticBlock implements IBE<GearboxBlockEntity> {
 
@@ -38,7 +39,7 @@ public class GearboxBlock extends RotatedPillarKineticBlock implements IBE<Gearb
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
 		if (state.getValue(AXIS).isVertical())
 			return super.getDrops(state, builder);
-		return Arrays.asList(new ItemStack(AllItems.VERTICAL_GEARBOX.get()));
+		return Arrays.asList(ItemStacks.of(AllItems.VERTICAL_GEARBOX.get()));
 	}
 
 	@Override
@@ -46,7 +47,7 @@ public class GearboxBlock extends RotatedPillarKineticBlock implements IBE<Gearb
 			EntityPlayer player) {
 		if (state.getValue(AXIS).isVertical())
 			return super.getCloneItemStack(state, target, level, pos, player);
-		return new ItemStack(AllItems.VERTICAL_GEARBOX.get());
+		return ItemStacks.of(AllItems.VERTICAL_GEARBOX.get());
 	}
 
 	@Override

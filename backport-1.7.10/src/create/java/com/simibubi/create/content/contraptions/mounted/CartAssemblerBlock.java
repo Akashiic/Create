@@ -165,7 +165,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		Item previousItem = getRailItem(state);
 		Item heldItem = stack.getItem();
 		if (heldItem != previousItem) {
@@ -182,7 +182,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 			if (!player.isCreative()) {
 				stack.shrink(1);
 				player.getInventory()
-					.placeItemBackInInventory(new ItemStack(previousItem));
+					.placeItemBackInInventory(ItemStacks.of(previousItem));
 			}
 			return ItemInteractionResult.SUCCESS;
 		}
@@ -252,8 +252,8 @@ public class CartAssemblerBlock extends BaseRailBlock
 	@Override
 	public ItemRequirement getRequiredItems(BlockState state, TileEntity be) {
 		ArrayList<ItemStack> requiredItems = new ArrayList<>();
-		requiredItems.add(new ItemStack(getRailItem(state)));
-		requiredItems.add(new ItemStack(asItem()));
+		requiredItems.add(ItemStacks.of(getRailItem(state)));
+		requiredItems.add(ItemStacks.of(asItem()));
 		return new ItemRequirement(ItemUseType.CONSUME, requiredItems);
 	}
 
@@ -312,7 +312,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

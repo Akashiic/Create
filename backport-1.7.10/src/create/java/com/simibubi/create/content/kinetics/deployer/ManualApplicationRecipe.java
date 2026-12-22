@@ -35,6 +35,8 @@ import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.neoforge.items.wrapper.RecipeWrapper;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 @EventBusSubscriber
 public class ManualApplicationRecipe extends ItemApplicationRecipe {
@@ -80,7 +82,7 @@ public class ManualApplicationRecipe extends ItemApplicationRecipe {
 		BlockState transformedBlock = recipe.transformBlock(blockState, level.rand);
 		level.setBlock(pos, transformedBlock, LevelExt.UPDATE_ALL);
 		recipe.rollResults(level.rand)
-			.forEach(stack -> Block.popResource(level, pos, stack));
+			.forEach(stack -> BlockLogic.popResource(level, pos, stack));
 
 		boolean creative = event.getEntity() != null && event.getEntity()
 			.isCreative();
@@ -146,7 +148,7 @@ public class ManualApplicationRecipe extends ItemApplicationRecipe {
 
 	public boolean testBlock(BlockState in) {
 		return ingredients.get(0)
-			.test(new ItemStack(in.getBlock()
+			.test(ItemStacks.of(in.getBlock()
 				.asItem()));
 	}
 

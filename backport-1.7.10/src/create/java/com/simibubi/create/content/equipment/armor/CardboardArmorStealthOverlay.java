@@ -18,7 +18,7 @@ import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtension
 public class CardboardArmorStealthOverlay extends Gui implements IClientItemExtensions {
 
 	public CardboardArmorStealthOverlay() {
-		super(Minecraft.getInstance());
+		super(Minecraft.getMinecraft());
 	}
 
 	private static final ResourceLocation PACKAGE_BLUR_LOCATION = Create.asResource("textures/misc/package_blur.png");
@@ -28,7 +28,7 @@ public class CardboardArmorStealthOverlay extends Gui implements IClientItemExte
 		.chase(0, 0.25f, Chaser.EXP);
 
 	public static void clientTick() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (player == null)
 			return;
 
@@ -38,7 +38,7 @@ public class CardboardArmorStealthOverlay extends Gui implements IClientItemExte
 
 	@Override
 	public void renderHelmetOverlay(ItemStack stack, EntityPlayer player, int width, int height, float partialTick) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		float value = opacity.getValue(partialTick);
 		if (value == 0)
 			return;

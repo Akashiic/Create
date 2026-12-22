@@ -36,6 +36,7 @@ import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult.Type;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PloughMovementBehaviour extends BlockBreakingMovementBehaviour {
 
@@ -128,7 +129,7 @@ public class PloughMovementBehaviour extends BlockBreakingMovementBehaviour {
 			brokenState.getDrops(new LootParams.Builder(world).withParameter(LootContextParams.BLOCK_STATE, brokenState)
 					.withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
 					.withParameter(LootContextParams.THIS_ENTITY, getPlayer(context))
-					.withParameter(LootContextParams.TOOL, new ItemStack(Items.IRON_SHOVEL)))
+					.withParameter(LootContextParams.TOOL, ItemStacks.of(Items.IRON_SHOVEL)))
 				.forEach(s -> collectOrDropItem(context, s));
 		}
 	}
@@ -143,7 +144,7 @@ public class PloughMovementBehaviour extends BlockBreakingMovementBehaviour {
 	private PloughFakePlayer getPlayer(MovementContext context) {
 		if (!(context.temporaryData instanceof PloughFakePlayer) && context.world != null) {
 			PloughFakePlayer player = new PloughFakePlayer((WorldServer) context.world);
-			ItemStack heldItem = new ItemStack(Items.DIAMOND_HOE);
+			ItemStack heldItem = ItemStacks.of(Items.DIAMOND_HOE);
 			heldItem.set(DataComponents.UNBREAKABLE, new Unbreakable(false));
 			player.setItemInHand(InteractionHand.MAIN_HAND, heldItem);
 			context.temporaryData = player;

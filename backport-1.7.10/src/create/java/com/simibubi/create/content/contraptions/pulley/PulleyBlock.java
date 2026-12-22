@@ -60,7 +60,7 @@ public class PulleyBlock extends HorizontalAxisKineticBlock implements IBE<Pulle
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (!player.mayBuild())
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (player.isShiftKeyDown())
@@ -90,7 +90,7 @@ public class PulleyBlock extends HorizontalAxisKineticBlock implements IBE<Pulle
 		}
 
 		@Override
-		protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+		public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 			return false;
 		}
 

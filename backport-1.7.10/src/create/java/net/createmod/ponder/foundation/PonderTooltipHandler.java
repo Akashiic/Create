@@ -53,7 +53,7 @@ public class PonderTooltipHandler {
 
 	public static void deferredTick() {
 		deferTick = false;
-		Minecraft instance = Minecraft.getInstance();
+		Minecraft instance = Minecraft.getMinecraft();
 		GuiScreen currentScreen = instance.screen;
 
 		if (hoveredStack.isEmpty() || trackingStack.isEmpty()) {
@@ -106,7 +106,7 @@ public class PonderTooltipHandler {
 	}
 
 	protected static void updateHovered(ItemStack stack) {
-		Minecraft instance = Minecraft.getInstance();
+		Minecraft instance = Minecraft.getMinecraft();
 		GuiScreen currentScreen = instance.screen;
 		boolean inPonderUI = currentScreen instanceof PonderUI;
 
@@ -171,7 +171,7 @@ public class PonderTooltipHandler {
 			.component();
 
 		if (progress > 0 && RenderSystem.isOnRenderThread()) {
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			float charWidth = font.width("|");
 			float tipWidth = font.width(holdW);
 

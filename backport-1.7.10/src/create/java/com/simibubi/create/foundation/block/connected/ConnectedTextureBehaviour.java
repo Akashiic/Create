@@ -11,6 +11,7 @@ import java.util.Random;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public abstract class ConnectedTextureBehaviour {
 
@@ -38,7 +39,7 @@ public abstract class ConnectedTextureBehaviour {
 		BlockState blockState = reader.getBlockState(pos);
 		BlockState blockingState = reader.getBlockState(blockingPos);
 
-		if (!Block.isFaceFull(blockingState.getShape(reader, blockingPos), face.getOpposite()))
+		if (!BlockLogic.isFaceFull(blockingState.getShape(reader, blockingPos), face.getOpposite()))
 			return false;
 		if (face.getAxis()
 			.choose(pos.getX(), pos.getY(), pos.getZ()) != face.getAxis()

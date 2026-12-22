@@ -42,7 +42,7 @@ public class CarriageContraptionEntityRenderer extends ContraptionEntityRenderer
 		if (carriage == null)
 			return;
 
-		Vec3 position = entity.getPosition(partialTicks);
+		Vec3 position = entity.getPositionAt(partialTicks);
 
 		float viewYRot = entity.getViewYRot(partialTicks);
 		float viewXRot = entity.getViewXRot(partialTicks);

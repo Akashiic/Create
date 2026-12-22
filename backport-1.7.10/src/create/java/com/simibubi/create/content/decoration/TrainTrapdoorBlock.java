@@ -38,7 +38,7 @@ public class TrainTrapdoorBlock extends TrapDoorBlock implements IWrenchable {
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		state = state.cycle(OPEN);
 		level.setBlock(pos, state, UPDATE_CLIENTS);
 		if (state.getValue(WATERLOGGED))

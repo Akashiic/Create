@@ -20,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TrackScenes {
 
@@ -199,7 +200,7 @@ public class TrackScenes {
 
 		scene.overlay().showControls(util.vector().topOf(12, 3, 11), Pointing.LEFT, 30).withItem(trackStack);
 		scene.idle(4);
-		ItemStack smoothStone = new ItemStack(Blocks.SMOOTH_STONE);
+		ItemStack smoothStone = ItemStacks.of(Blocks.SMOOTH_STONE);
 		scene.overlay().showControls(util.vector().topOf(12, 3, 11), Pointing.RIGHT, 26).withItem(smoothStone);
 		scene.idle(30);
 
@@ -222,7 +223,7 @@ public class TrackScenes {
 
 		scene.overlay().showControls(util.vector().topOf(12, 2, 7), Pointing.LEFT, 30).withItem(trackStack);
 		scene.idle(4);
-		smoothStone = new ItemStack(Blocks.SMOOTH_STONE_SLAB);
+		smoothStone = ItemStacks.of(Blocks.SMOOTH_STONE_SLAB);
 		scene.overlay().showControls(util.vector().topOf(12, 2, 7), Pointing.RIGHT, 26).withItem(smoothStone);
 		scene.idle(30);
 

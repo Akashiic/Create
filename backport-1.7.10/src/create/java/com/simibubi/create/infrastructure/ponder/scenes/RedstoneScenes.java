@@ -37,6 +37,7 @@ import com.akashic.modern.world.level.block.RedStoneWireBlock;
 import com.akashic.modern.world.level.block.state.properties.IntegerProperty;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class RedstoneScenes {
 
@@ -662,7 +663,7 @@ public class RedstoneScenes {
 		scene.idle(90);
 
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(3, 1, 3), Direction.UP), Pointing.DOWN, 30)
-			.withItem(new ItemStack(Items.BLUE_DYE));
+			.withItem(ItemStacks.of(Items.BLUE_DYE));
 		scene.idle(7);
 		scene.world().setBlocks(util.select().fromTo(1, 1, 3, 3, 1, 3), AllBlocks.NIXIE_TUBES.get(DyeColor.BLUE)
 			.getDefaultState()
@@ -778,9 +779,9 @@ public class RedstoneScenes {
 			.pointAt(backSlot);
 		scene.idle(60);
 
-		ItemStack iron = new ItemStack(Items.IRON_INGOT);
-		ItemStack gold = new ItemStack(Items.GOLD_INGOT);
-		ItemStack sapling = new ItemStack(Items.OAK_SAPLING);
+		ItemStack iron = ItemStacks.of(Items.IRON_INGOT);
+		ItemStack gold = ItemStacks.of(Items.GOLD_INGOT);
+		ItemStack sapling = ItemStacks.of(Items.OAK_SAPLING);
 
 		scene.overlay().showControls(frontSlot, Pointing.UP, 30).withItem(iron);
 		scene.idle(7);

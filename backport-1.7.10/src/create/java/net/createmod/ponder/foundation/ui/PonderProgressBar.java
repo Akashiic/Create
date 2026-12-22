@@ -159,7 +159,7 @@ public class PonderProgressBar extends AbstractSimiWidget {
 	private void drawKeyframe(GuiGraphics graphics, PonderScene activeScene, boolean selected, int keyframeTime, int keyframePos, Color startColor, Color endColor, int height) {
 		PoseStack poseStack = graphics.pose();
 		if (selected) {
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			UIRenderHelper.drawGradientRect(poseStack.last().pose(), 320, ((float) keyframePos), 9f, keyframePos + 2f, 9f + height, endColor, startColor);
 			poseStack.pushPose();
 			poseStack.translate(0, 0, 320);

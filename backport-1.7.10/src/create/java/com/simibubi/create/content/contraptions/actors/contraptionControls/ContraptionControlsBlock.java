@@ -30,7 +30,7 @@ public class ContraptionControlsBlock extends ControlsBlock implements IBE<Contr
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		return onBlockEntityUse(level, pos, cte -> {
 			cte.pressButton();
 			if (!level.isRemote) {

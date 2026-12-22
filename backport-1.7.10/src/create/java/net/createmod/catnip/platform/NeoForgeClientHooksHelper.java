@@ -52,11 +52,11 @@ import com.akashic.modern.neoforge.client.RenderTypeHelper;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
-	private final Map<ResourceLocation, ParticleProvider<?>> particleProviders = ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).ponder$getProviders();
+	private final Map<ResourceLocation, ParticleProvider<?>> particleProviders = ((ParticleEngineAccessor) Minecraft.getMinecraft().effectRenderer).ponder$getProviders();
 
 	@Override
 	public Locale getCurrentLocale() {
-		return Minecraft.getInstance().getLanguageManager().getJavaLocale();
+		return Minecraft.getMinecraft().getLanguageManager().getJavaLocale();
 	}
 
 	@Override
@@ -77,7 +77,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	@Override
 	public boolean isKeyPressed(KeyBinding mapping) {
 		int keyCode = mapping.getKey().getValue();
-		long window = Minecraft.getInstance().getWindow().getWindow();
+		long window = Minecraft.getMinecraft().getWindow().getWindow();
 		return InputConstants.isKeyDown(window, keyCode) && mapping.isConflictContextAndModifierActive();
 	}
 
@@ -122,7 +122,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	@Override
 	public Iterable<RenderType> getRenderTypesForBlockModel(BlockState state, Random random,
 															@Nullable TileEntity beWithModelData) {
-		BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+		BakedModel model = Minecraft.getMinecraft().getBlockRenderer().getBlockModel(state);
 		ModelData modelData = beWithModelData != null ? beWithModelData.getModelData() : ModelData.EMPTY;
 		return model.getRenderTypes(state, random, modelData);
 	}
@@ -130,7 +130,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	@Override
 	public boolean doesBlockModelContainRenderType(RenderType layer, BlockState state, Random random,
 												   @Nullable TileEntity beWithModelData) {
-		BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+		BakedModel model = Minecraft.getMinecraft().getBlockRenderer().getBlockModel(state);
 		ModelData modelData = beWithModelData != null ? beWithModelData.getModelData() : ModelData.EMPTY;
 		return model.getRenderTypes(state, random, modelData).contains(layer);
 	}
@@ -161,7 +161,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 				blockModel, 1, 1, 1, LightTexture.FULL_BRIGHT,
 				OverlayTexture.NO_OVERLAY, modelData, null);
 		} else {
-			int blockColor = Minecraft.getInstance().getBlockColors().getColor(blockState, null, null, 0);
+			int blockColor = Minecraft.getMinecraft().getBlockColors().getColor(blockState, null, null, 0);
 			Color rgb = new Color(blockColor == -1 ? color : blockColor);
 
 			for (RenderType chunkType : blockModel.getRenderTypes(blockState, new Random(42L),

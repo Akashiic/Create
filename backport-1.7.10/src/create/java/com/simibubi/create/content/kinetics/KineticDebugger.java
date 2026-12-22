@@ -38,7 +38,7 @@ public class KineticDebugger {
 		if (be == null)
 			return;
 
-		World world = Minecraft.getInstance().level;
+		World world = Minecraft.getMinecraft().theWorld;
 		BlockPos toOutline = be.hasSource() ? be.source : be.getBlockPos();
 		BlockState state = be.getBlockState();
 		VoxelShape shape = world.getBlockState(toOutline)
@@ -66,12 +66,12 @@ public class KineticDebugger {
 	}
 
 	public static boolean isF3DebugModeActive() {
-		return Minecraft.getInstance().getDebugOverlay().showDebugScreen();
+		return Minecraft.getMinecraft().getDebugOverlay().showDebugScreen();
 	}
 
 	public static KineticBlockEntity getSelectedBE() {
-		HitResult obj = Minecraft.getInstance().hitResult;
-		WorldClient world = Minecraft.getInstance().level;
+		HitResult obj = Minecraft.getMinecraft().getHitResult();
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		if (obj == null)
 			return null;
 		if (world == null)

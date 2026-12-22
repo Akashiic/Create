@@ -21,6 +21,7 @@ import com.akashic.modern.core.Direction;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.AABB;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class StockLinkScenes {
 
@@ -253,7 +254,7 @@ public class StockLinkScenes {
 		scene.overlay()
 			.showControls(util.vector()
 				.centerOf(link2), Pointing.DOWN, 40)
-			.withItem(new ItemStack(Items.BARRIER));
+			.withItem(ItemStacks.of(Items.BARRIER));
 
 		scene.idle(20);
 		scene.overlay()

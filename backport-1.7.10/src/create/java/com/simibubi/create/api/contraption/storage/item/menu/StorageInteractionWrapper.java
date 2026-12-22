@@ -9,6 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class StorageInteractionWrapper extends ItemHandlerContainer {
 	private final Predicate<EntityPlayer> stillValid;
@@ -27,7 +28,7 @@ public class StorageInteractionWrapper extends ItemHandlerContainer {
 
 	@Override
 	public int getMaxStackSize() {
-		return Item.ABSOLUTE_MAX_STACK_SIZE;
+		return ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 	}
 
 	@Override

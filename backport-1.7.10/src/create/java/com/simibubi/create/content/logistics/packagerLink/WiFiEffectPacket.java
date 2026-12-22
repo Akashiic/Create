@@ -27,9 +27,9 @@ public record WiFiEffectPacket(BlockPos pos) implements ClientboundPacketPayload
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		TileEntity blockEntity = Minecraft.getInstance().level.getBlockEntity(pos);
+		TileEntity blockEntity = Minecraft.getMinecraft().theWorld.getBlockEntity(pos);
 			if (blockEntity instanceof PackagerLinkBlockEntity plbe)
 				plbe.playEffect();
 			if (blockEntity instanceof StockTickerBlockEntity plbe)

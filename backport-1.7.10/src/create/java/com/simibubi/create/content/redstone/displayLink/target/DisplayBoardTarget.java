@@ -87,7 +87,7 @@ public class DisplayBoardTarget extends DisplayTarget {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getMultiblockBounds(World level, BlockPos pos) {
 		AABB baseShape = super.getMultiblockBounds(level, pos);
 		TileEntity be = level.getBlockEntity(pos);

@@ -105,7 +105,7 @@ public class DeployerScenes {
 		}
 		scene.idle(50);
 
-		ItemStack pot = new ItemStack(Items.FLOWER_POT);
+		ItemStack pot = ItemStacks.of(Items.FLOWER_POT);
 		Vec3 frontVec = util.vector().blockSurface(deployerPos, Direction.WEST)
 			.add(-.125, 0, 0);
 
@@ -132,7 +132,7 @@ public class DeployerScenes {
 
 		scene.world().showSection(util.select().position(deployerPos.above()), Direction.DOWN);
 
-		ItemStack tulip = new ItemStack(Items.RED_TULIP);
+		ItemStack tulip = ItemStacks.of(Items.RED_TULIP);
 		Vec3 entitySpawn = util.vector().topOf(deployerPos.above(3));
 
 		ElementLink<EntityElement> entity1 =
@@ -167,7 +167,7 @@ public class DeployerScenes {
 			.text("Deployers carry a filter slot");
 		scene.idle(50);
 
-		ItemStack shears = new ItemStack(Items.SHEARS);
+		ItemStack shears = ItemStacks.of(Items.SHEARS);
 
 		scene.overlay().showControls(filterSlot, Pointing.DOWN, 40).rightClick()
 			.withItem(shears);
@@ -184,13 +184,13 @@ public class DeployerScenes {
 			entity.setColor(DyeColor.PINK);
 			Vec3 p = util.vector().topOf(util.grid().at(1, 0, 2));
 			entity.setPos(p.x, p.y, p.z);
-			entity.xo = p.x;
-			entity.yo = p.y;
-			entity.zo = p.z;
+			entity.prevPosX = p.x;
+			entity.prevPosY = p.y;
+			entity.prevPosZ = p.z;
 			WalkAnimationState animation = entity.walkAnimation;
 			animation.update(-animation.position(), 1);
 			animation.setSpeed(1);
-			entity.yRotO = 210;
+			entity.prevRotationYaw = 210;
 			entity.setYRot(210);
 			entity.yHeadRotO = 210;
 			entity.yHeadRot = 210;
@@ -228,7 +228,7 @@ public class DeployerScenes {
 			.text("...and only non-matching items will be extracted");
 		scene.world().flapFunnel(deployerPos.north(), true);
 		scene.world().createItemEntity(util.vector().centerOf(deployerPos.north())
-			.subtract(0, .45, 0), util.vector().of(0, 0, -0.1), new ItemStack(Items.PINK_WOOL));
+			.subtract(0, .45, 0), util.vector().of(0, 0, -0.1), ItemStacks.of(Items.PINK_WOOL));
 
 		scene.markAsFinished();
 		for (int i = 0; i < 10; i++) {
@@ -260,7 +260,7 @@ public class DeployerScenes {
 		scene.world().showSection(grassBlock, Direction.DOWN);
 		scene.idle(10);
 
-		ItemStack tool = new ItemStack(Items.GOLDEN_HOE);
+		ItemStack tool = ItemStacks.of(Items.GOLDEN_HOE);
 		scene.overlay().showControls(util.vector().topOf(deployerPos), Pointing.DOWN, 30).withItem(tool);
 		scene.idle(7);
 		scene.world().modifyBlockEntityNBT(deployerSelection, DeployerBlockEntity.class,
@@ -306,7 +306,7 @@ public class DeployerScenes {
 			scene.world().moveDeployer(deployerPos, -1, 25);
 			if (i == 3)
 				scene.world().createItemEntity(util.vector().centerOf(breakingPos), util.vector().of(0, 0, 0),
-											   new ItemStack(Blocks.DIRT));
+											   ItemStacks.of(Blocks.DIRT));
 			scene.idle(26);
 
 			if (i == 0)
@@ -569,7 +569,7 @@ public class DeployerScenes {
 			.text("The Filter slot can be used to specify which items to pull");
 		scene.idle(70);
 
-		ItemStack poppy = new ItemStack(Items.POPPY);
+		ItemStack poppy = ItemStacks.of(Items.POPPY);
 		scene.overlay().showControls(filterSlot, Pointing.DOWN, 30).withItem(poppy);
 		scene.idle(7);
 		scene.world().setFilterData(deployerSelection, DeployerBlockEntity.class, poppy);

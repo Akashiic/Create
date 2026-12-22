@@ -37,7 +37,7 @@ public abstract class SafeBlockEntityRenderer<T extends ModernBlockEntity> imple
 		if (level instanceof PonderLevel)
 			return false;
 
-		LevelRendererAccessor accessor = (LevelRendererAccessor) Minecraft.getInstance().levelRenderer;
+		LevelRendererAccessor accessor = (LevelRendererAccessor) Minecraft.getMinecraft().levelRenderer;
 		Frustum frustum = accessor.create$getCapturedFrustum() != null ?
 			accessor.create$getCapturedFrustum() :
 			accessor.create$getCullingFrustum();

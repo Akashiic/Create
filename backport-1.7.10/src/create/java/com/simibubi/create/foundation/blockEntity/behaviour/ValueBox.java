@@ -40,7 +40,7 @@ public class ValueBox extends ChasingAABBOutline {
 	protected AllIcons outline = AllIcons.VALUE_BOX_HOVER_4PX;
 
 	public ValueBox(Component label, AABB bb, BlockPos pos) {
-		this(label, bb, pos, Minecraft.getInstance().level.getBlockState(pos));
+		this(label, bb, pos, Minecraft.getMinecraft().theWorld.getBlockState(pos));
 	}
 
 	public ValueBox(Component label, AABB bb, BlockPos pos, BlockState state) {
@@ -48,7 +48,7 @@ public class ValueBox extends ChasingAABBOutline {
 		this.label = label;
 		this.pos = pos;
 		this.blockState = state;
-		this.level = new WeakReference<>(Minecraft.getInstance().level);
+		this.level = new WeakReference<>(Minecraft.getMinecraft().theWorld);
 	}
 
 	public ValueBox transform(ValueBoxTransform transform) {
@@ -131,13 +131,13 @@ public class ValueBox extends ChasingAABBOutline {
 			if (count == null)
 				return;
 
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			ms.translate(17.5, -5, 7);
 
 			boolean isFilter = stack.getItem() instanceof FilterItem;
 			boolean isEmpty = stack.isEmpty();
 
-			ItemRenderer itemRenderer = Minecraft.getInstance()
+			ItemRenderer itemRenderer = Minecraft.getMinecraft()
 				.getItemRenderer();
 			BakedModel modelWithOverrides = itemRenderer.getModel(stack, null, null, 0);
 			boolean blockItem = modelWithOverrides.isGui3d();
@@ -179,7 +179,7 @@ public class ValueBox extends ChasingAABBOutline {
 		@Override
 		public void renderContents(PoseStack ms, MultiBufferSource buffer) {
 			super.renderContents(ms, buffer);
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			float scale = 3;
 			ms.scale(scale, scale, 1);
 			ms.translate(-4, -3.75, 5);
@@ -226,13 +226,13 @@ public class ValueBox extends ChasingAABBOutline {
 
 	private static void drawString(PoseStack ms, MultiBufferSource buffer, Component text, float x, float y,
 								   int color) {
-		Minecraft.getInstance().font.drawInBatch(text, x, y, color, false, ms.last()
+		Minecraft.getMinecraft().fontRenderer.drawInBatch(text, x, y, color, false, ms.last()
 			.pose(), buffer, FontRenderer.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
 	}
 
 	private static void drawString8x(PoseStack ms, MultiBufferSource buffer, Component text, float x, float y,
 									 int color) {
-		Minecraft.getInstance().font.drawInBatch8xOutline(text.getVisualOrderText(), x, y, color, 0xff333333, ms.last()
+		Minecraft.getMinecraft().fontRenderer.drawInBatch8xOutline(text.getVisualOrderText(), x, y, color, 0xff333333, ms.last()
 			.pose(), buffer, LightTexture.FULL_BRIGHT);
 	}
 

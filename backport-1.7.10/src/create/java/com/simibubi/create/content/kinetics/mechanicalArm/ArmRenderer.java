@@ -43,7 +43,7 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 		if (usingFlywheel && !hasItem)
 			return;
 
-		ItemRenderer itemRenderer = Minecraft.getInstance()
+		ItemRenderer itemRenderer = Minecraft.getMinecraft()
 			.getItemRenderer();
 
 		BakedModel bakedModel = itemRenderer.getModel(item, be.getLevel(), null, 0);

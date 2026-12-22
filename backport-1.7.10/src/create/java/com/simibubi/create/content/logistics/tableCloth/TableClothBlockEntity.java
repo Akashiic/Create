@@ -59,6 +59,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class TableClothBlockEntity extends SmartBlockEntity implements TransformableBlockEntity, Clearable {
 
@@ -126,7 +127,7 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 		super.lazyTick();
 		BlockPos relativePos = worldPosition.relative(facing);
 		sideOccluded = AllBlockTags.TABLE_CLOTHS.matches(level.getBlockState(relativePos))
-			|| Block.isFaceFull(level.getBlockState(relativePos.below())
+			|| BlockLogic.isFaceFull(level.getBlockState(relativePos.below())
 			.getOcclusionShape(level, relativePos.below()), facing.getOpposite());
 	}
 

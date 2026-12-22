@@ -43,6 +43,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class DepotBehaviour extends BlockEntityBehaviour implements Clearable {
 	public static final BehaviourType<DepotBehaviour> TYPE = new BehaviourType<>();
@@ -61,7 +62,7 @@ public class DepotBehaviour extends BlockEntityBehaviour implements Clearable {
 
 	public DepotBehaviour(SmartBlockEntity be) {
 		super(be);
-		maxStackSize = () -> getHeldItemStack().isEmpty() ? Item.ABSOLUTE_MAX_STACK_SIZE : getHeldItemStack().getMaxStackSize();
+		maxStackSize = () -> getHeldItemStack().isEmpty() ? ItemStacks.ABSOLUTE_MAX_STACK_SIZE : getHeldItemStack().getMaxStackSize();
 		canAcceptItems = () -> true;
 		canFunnelsPullFrom = $ -> true;
 		acceptedItems = $ -> true;
@@ -214,9 +215,9 @@ public class DepotBehaviour extends BlockEntityBehaviour implements Clearable {
 		BlockPos pos = getPos();
 		ItemHelper.dropContents(level, pos, processingOutputBuffer);
 		for (TransportedItemStack transportedItemStack : incoming)
-			Block.popResource(level, pos, transportedItemStack.stack);
+			BlockLogic.popResource(level, pos, transportedItemStack.stack);
 		if (!getHeldItemStack().isEmpty())
-			Block.popResource(level, pos, getHeldItemStack());
+			BlockLogic.popResource(level, pos, getHeldItemStack());
 	}
 
 	@Override
@@ -275,7 +276,7 @@ public class DepotBehaviour extends BlockEntityBehaviour implements Clearable {
 		for (TransportedItemStack transportedItemStack : incoming)
 			cumulativeStackSize += transportedItemStack.stack.getCount();
 
-		int depotSlotMaxStackSize = maxStackSize.get() == 0 ? Item.ABSOLUTE_MAX_STACK_SIZE : maxStackSize.get();
+		int depotSlotMaxStackSize = maxStackSize.get() == 0 ? ItemStacks.ABSOLUTE_MAX_STACK_SIZE : maxStackSize.get();
 		int itemMaxStackSize = toInsert.getMaxStackSize();
 		return Math.min(depotSlotMaxStackSize, itemMaxStackSize) - cumulativeStackSize;
 	}

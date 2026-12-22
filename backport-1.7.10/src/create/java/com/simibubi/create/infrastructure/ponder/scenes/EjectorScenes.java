@@ -24,6 +24,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class EjectorScenes {
 
@@ -117,8 +118,8 @@ public class EjectorScenes {
 			.placeNearTarget();
 		scene.idle(60);
 
-		ItemStack copperBlock = new ItemStack(Items.COPPER_BLOCK);
-		ItemStack copperIngot = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copperBlock = ItemStacks.of(Items.COPPER_BLOCK);
+		ItemStack copperIngot = ItemStacks.of(Items.COPPER_INGOT);
 		scene.overlay().showControls(util.vector().topOf(ejectorPos).add(0.5, 0, 0), Pointing.RIGHT, 30).withItem(copperBlock);
 		scene.idle(7);
 		scene.world().createItemOnBeltLike(ejectorPos, Direction.NORTH, copperBlock);
@@ -268,10 +269,10 @@ public class EjectorScenes {
 		scene.idle(90);
 
 		scene.overlay().showControls(util.vector().topOf(util.grid().at(4, 1, 3)), Pointing.DOWN, 20)
-			.withItem(new ItemStack(Items.COPPER_INGOT));
+			.withItem(ItemStacks.of(Items.COPPER_INGOT));
 		scene.world().showSection(coverbelt, Direction.SOUTH);
 		scene.idle(7);
-		scene.world().createItemOnBelt(util.grid().at(4, 1, 3), Direction.UP, new ItemStack(Items.COPPER_INGOT, 64));
+		scene.world().createItemOnBelt(util.grid().at(4, 1, 3), Direction.UP, ItemStacks.of(Items.COPPER_INGOT, 64));
 		scene.idle(40);
 		scene.world().multiplyKineticSpeed(util.select().everywhere(), 1 / 16f);
 		scene.overlay().showText(80)
@@ -305,7 +306,7 @@ public class EjectorScenes {
 
 		BlockPos ejectorPos = util.grid().at(4, 1, 2);
 		Vec3 topOf = util.vector().topOf(ejectorPos.above(2));
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copper = ItemStacks.of(Items.COPPER_INGOT);
 
 		for (int i = 0; i < 3; i++) {
 			scene.world().createItemEntity(topOf, util.vector().of(0, 0.1, 0), copper);

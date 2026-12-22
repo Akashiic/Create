@@ -180,7 +180,7 @@ public class TrainMapRenderer implements AutoCloseable {
 		public ResourceLocation location;
 
 		public TrainMapInstance(Couple<Integer> sectionKey) {
-			TextureManager textureManager = Minecraft.getInstance()
+			TextureManager textureManager = Minecraft.getMinecraft()
 				.getTextureManager();
 
 			this.sectionKey = sectionKey;

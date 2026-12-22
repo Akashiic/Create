@@ -18,6 +18,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PackagerScenes {
 
@@ -72,7 +73,7 @@ public class PackagerScenes {
 				.of(-2, -1, 0), 0);
 		scene.idle(20);
 
-		ItemStack dirt = new ItemStack(Items.DIRT);
+		ItemStack dirt = ItemStacks.of(Items.DIRT);
 		scene.overlay()
 			.showControls(util.vector()
 				.of(2.5, 3, 2.5), Pointing.DOWN, 40)
@@ -434,7 +435,7 @@ public class PackagerScenes {
 
 		ItemStack warehouseBox = PackageStyles.getDefaultBox()
 			.copy();
-		ItemStack factoryBox = PackageItem.containing(List.of(new ItemStack(Items.IRON_INGOT)));
+		ItemStack factoryBox = PackageItem.containing(List.of(ItemStacks.of(Items.IRON_INGOT)));
 		PackageItem.addAddress(warehouseBox, "Warehouse");
 		PackageItem.addAddress(factoryBox, "Factory");
 

@@ -31,6 +31,7 @@ import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class GaugeBlock extends DirectionalAxisKineticBlock implements IBE<GaugeBlockEntity> {
 
@@ -113,7 +114,7 @@ public class GaugeBlock extends DirectionalAxisKineticBlock implements IBE<Gauge
 			return false;
 		if (getRotationAxis(state) == Axis.Y && face != state.getValue(FACING))
 			return false;
-		if (!Block.shouldRenderFace(state, world, pos, face, pos.relative(face)) && !(world instanceof WrappedLevel))
+		if (!BlockLogic.shouldRenderFace(state, world, pos, face, pos.relative(face)) && !(world instanceof WrappedLevel))
 			return false;
 		return true;
 	}
@@ -175,7 +176,7 @@ public class GaugeBlock extends DirectionalAxisKineticBlock implements IBE<Gauge
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

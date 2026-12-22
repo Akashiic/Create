@@ -22,7 +22,7 @@ public record ContraptionColliderLockPacket(int contraption, double offset, int 
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		ContraptionCollider.lockPacketReceived(contraption, sender, offset);
 	}

@@ -35,7 +35,7 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 	public int hoverWarmup;
 
 	public ValueSettingsClient() {
-		mc = Minecraft.getInstance();
+		mc = Minecraft.getMinecraft();
 	}
 
 	public void cancelIfWarmupAlreadyStarted(PlayerInteractEvent.RightClickBlock event) {
@@ -66,26 +66,26 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 			hoverTicks--;
 		if (interactHeldTicks == -1)
 			return;
-		EntityPlayer player = mc.player;
+		EntityPlayer player = mc.thePlayer;
 
 		if (!ValueSettingsInputHandler.canInteract(player) || AllBlocks.CLIPBOARD.isIn(player.getMainHandItem())) {
 			cancelInteraction();
 			return;
 		}
-		HitResult hitResult = mc.hitResult;
+		HitResult hitResult = mc.getHitResult();
 		if (!(hitResult instanceof BlockHitResult blockHitResult) || !blockHitResult.getBlockPos()
 			.equals(interactHeldPos)) {
 			cancelInteraction();
 			return;
 		}
-		BlockEntityBehaviour behaviour = BlockEntityBehaviour.get(mc.level, interactHeldPos, interactHeldBehaviour);
+		BlockEntityBehaviour behaviour = BlockEntityBehaviour.get(mc.theWorld, interactHeldPos, interactHeldBehaviour);
 		if (!(behaviour instanceof ValueSettingsBehaviour valueSettingBehaviour)
 			|| valueSettingBehaviour.bypassesInput(player.getMainHandItem())
 			|| !valueSettingBehaviour.testHit(blockHitResult.getLocation())) {
 			cancelInteraction();
 			return;
 		}
-		if (!mc.options.keyUse.isDown()) {
+		if (!mc.gameSettings.keyUse.isDown()) {
 			CatnipServices.NETWORK.sendToServer(new ValueSettingsPacket(interactHeldPos, 0, 0, interactHeldHand, blockHitResult,
 					interactHeldFace, false, valueSettingBehaviour.netId()));
 			valueSettingBehaviour.onShortInteract(player, interactHeldHand, interactHeldFace, blockHitResult);
@@ -104,7 +104,7 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 	}
 
 	public void showHoverTip(List<MutableComponent> tip) {
-		if (mc.screen != null)
+		if (mc.currentScreen != null)
 			return;
 		if (hoverWarmup < 6) {
 			hoverWarmup += 2;
@@ -117,8 +117,8 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || !ValueSettingsInputHandler.canInteract(mc.player))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || !ValueSettingsInputHandler.canInteract(mc.thePlayer))
 			return;
 		if (hoverTicks == 0 || lastHoverTip == null)
 			return;
@@ -134,7 +134,7 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 
 		for (int i = 0; i < lastHoverTip.size(); i++) {
 			MutableComponent mutableComponent = lastHoverTip.get(i);
-			guiGraphics.drawString(mc.font, mutableComponent, x - mc.font.width(mutableComponent) / 2, y,
+			guiGraphics.drawString(mc.fontRenderer, mutableComponent, x - mc.fontRenderer.width(mutableComponent) / 2, y,
 				(i == 0 ? titleColor : color).getRGB());
 			y += 12;
 		}

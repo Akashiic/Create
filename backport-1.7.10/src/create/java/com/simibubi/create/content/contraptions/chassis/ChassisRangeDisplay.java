@@ -87,8 +87,8 @@ public class ChassisRangeDisplay {
 	static List<GroupEntry> groupEntries = new ArrayList<>();
 
 	public static void tick() {
-		EntityPlayer player = Minecraft.getInstance().player;
-		World world = Minecraft.getInstance().level;
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+		World world = Minecraft.getMinecraft().theWorld;
 		boolean hasWrench = AllItems.WRENCH.isIn(player.getMainHandItem());
 
 		for (Iterator<BlockPos> iterator = entries.keySet()
@@ -113,7 +113,7 @@ public class ChassisRangeDisplay {
 		if (!hasWrench)
 			return;
 
-		HitResult over = Minecraft.getInstance().hitResult;
+		HitResult over = Minecraft.getMinecraft().getHitResult();
 		if (!(over instanceof BlockHitResult ray))
 			return;
 		BlockPos pos = ray.getBlockPos();
@@ -146,7 +146,7 @@ public class ChassisRangeDisplay {
 	private static boolean tickEntry(Entry entry, boolean hasWrench) {
 		ChassisBlockEntity chassisBlockEntity = entry.be;
 		World beWorld = chassisBlockEntity.getLevel();
-		World world = Minecraft.getInstance().level;
+		World world = Minecraft.getMinecraft().theWorld;
 
 		if (chassisBlockEntity.isRemoved() || beWorld == null || beWorld != world
 			|| !world.isLoaded(chassisBlockEntity.getBlockPos())) {

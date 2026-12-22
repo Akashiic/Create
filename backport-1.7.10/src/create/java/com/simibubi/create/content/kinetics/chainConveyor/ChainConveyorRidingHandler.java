@@ -30,11 +30,11 @@ public class ChainConveyorRidingHandler {
 		chainPosition = position;
 		ridingConnection = connection;
 		catchingUp = 20;
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.level.getBlockEntity(ridingChainConveyor) instanceof ChainConveyorBlockEntity clbe)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.theWorld.getBlockEntity(ridingChainConveyor) instanceof ChainConveyorBlockEntity clbe)
 			flipped = clbe.getSpeed() < 0;
 
-		Component component = Component.translatable("mount.onboard", mc.options.keyShift.getTranslatedKeyMessage());
+		Component component = Component.translatable("mount.onboard", mc.gameSettings.keyShift.getTranslatedKeyMessage());
 		mc.gui.setOverlayMessage(component, false);
 		mc.getSoundManager()
 			.play(SimpleSoundInstance.forUI(SoundEvents.CHAIN_HIT, 1f, 0.5f));
@@ -43,15 +43,15 @@ public class ChainConveyorRidingHandler {
 	public static void clientTick() {
 		if (ridingChainConveyor == null)
 			return;
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		if (mc.isPaused())
 			return;
-		if (!mc.player.isHolding(AllItemTags.CHAIN_RIDEABLE::matches)) {
+		if (!mc.thePlayer.isHolding(AllItemTags.CHAIN_RIDEABLE::matches)) {
 			stopRiding();
 			return;
 		}
-		TileEntity blockEntity = mc.level.getBlockEntity(ridingChainConveyor);
-		if (mc.player.isShiftKeyDown() || !(blockEntity instanceof ChainConveyorBlockEntity clbe)) {
+		TileEntity blockEntity = mc.theWorld.getBlockEntity(ridingChainConveyor);
+		if (mc.thePlayer.isShiftKeyDown() || !(blockEntity instanceof ChainConveyorBlockEntity clbe)) {
 			stopRiding();
 			return;
 		}
@@ -62,14 +62,14 @@ public class ChainConveyorRidingHandler {
 
 		clbe.prepareStats();
 
-		float chainYOffset = 0.5f * mc.player.getScale();
-		Vec3 playerPosition = mc.player.position()
-			.add(0, mc.player.getBoundingBox()
+		float chainYOffset = 0.5f * mc.thePlayer.getScale();
+		Vec3 playerPosition = mc.thePlayer.position()
+			.add(0, mc.thePlayer.getBoundingBoxAABB()
 				.getYsize() + chainYOffset, 0);
 
 		updateTargetPosition(mc, clbe);
 
-		blockEntity = mc.level.getBlockEntity(ridingChainConveyor);
+		blockEntity = mc.theWorld.getBlockEntity(ridingChainConveyor);
 		if (!(blockEntity instanceof ChainConveyorBlockEntity))
 			return;
 
@@ -98,7 +98,7 @@ public class ChainConveyorRidingHandler {
 			return;
 		}
 
-		mc.player.setDeltaMovement(mc.player.getDeltaMovement()
+		mc.thePlayer.setDeltaMovement(mc.thePlayer.getDeltaMovement()
 			.scale(0.75)
 			.add(diff.scale(0.25)));
 		if (AnimationTickHolder.getTicks() % 10 == 0)
@@ -110,7 +110,7 @@ public class ChainConveyorRidingHandler {
 			CatnipServices.NETWORK.sendToServer(new ServerboundChainConveyorRidingPacket(ridingChainConveyor, true));
 		ridingChainConveyor = null;
 		ridingConnection = null;
-		Minecraft.getInstance()
+		Minecraft.getMinecraft()
 			.getSoundManager()
 			.play(SimpleSoundInstance.forUI(SoundEvents.CHAIN_HIT, 0.75f, 0.35f));
 	}
@@ -140,7 +140,7 @@ public class ChainConveyorRidingHandler {
 				return;
 
 			// transfer to other
-			if (mc.level.getBlockEntity(clbe.getBlockPos()
+			if (mc.theWorld.getBlockEntity(clbe.getBlockPos()
 				.offset(ridingConnection)) instanceof ChainConveyorBlockEntity clbe2) {
 				chainPosition = clbe.wrapAngle(stats.tangentAngle() + 180 + 2 * 35 * (clbe.reversed ? -1 : 1));
 				ridingChainConveyor = clbe2.getBlockPos();
@@ -159,7 +159,7 @@ public class ChainConveyorRidingHandler {
 		for (BlockPos connection : clbe.connections) {
 			double diff = Vec3.atLowerCornerOf(connection)
 				.normalize()
-				.distanceToSqr(mc.player.getLookAngle()
+				.distanceToSqr(mc.thePlayer.getLookAngle()
 					.normalize());
 			if (diff > bestDiff)
 				continue;

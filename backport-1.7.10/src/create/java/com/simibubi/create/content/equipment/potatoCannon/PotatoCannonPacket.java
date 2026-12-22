@@ -38,13 +38,13 @@ public class PotatoCannonPacket extends ShootGadgetPacket {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void handleAdditional() {
 		CreateClient.POTATO_CANNON_RENDER_HANDLER.beforeShoot(pitch, location, motion, item);
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected ShootableGadgetRenderHandler getHandler() {
 		return CreateClient.POTATO_CANNON_RENDER_HANDLER;
 	}

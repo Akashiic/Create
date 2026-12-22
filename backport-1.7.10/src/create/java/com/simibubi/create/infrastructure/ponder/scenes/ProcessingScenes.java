@@ -90,7 +90,7 @@ public class ProcessingScenes {
 			.placeNearTarget();
 		scene.idle(70);
 
-		ItemStack itemStack = new ItemStack(Items.WHEAT);
+		ItemStack itemStack = ItemStacks.of(Items.WHEAT);
 		Vec3 entitySpawn = util.vector().topOf(millstone.above(3));
 
 		ElementLink<EntityElement> entity1 =
@@ -132,7 +132,7 @@ public class ProcessingScenes {
 		BlockPos beltPos = util.grid().at(1, 1, 2);
 		scene.world().createItemOnBelt(beltPos, Direction.EAST, flour);
 		scene.idle(15);
-		scene.world().createItemOnBelt(beltPos, Direction.EAST, new ItemStack(Items.WHEAT_SEEDS));
+		scene.world().createItemOnBelt(beltPos, Direction.EAST, ItemStacks.of(Items.WHEAT_SEEDS));
 		scene.idle(20);
 
 		scene.overlay().showText(50)
@@ -204,8 +204,8 @@ public class ProcessingScenes {
 		scene.effects().rotationDirectionIndicator(center.east());
 		scene.idle(30);
 
-		ItemStack input = new ItemStack(Items.GOLD_ORE);
-		ItemStack output = new ItemStack(Items.RAW_GOLD);
+		ItemStack input = ItemStacks.of(Items.GOLD_ORE);
+		ItemStack output = ItemStacks.of(Items.RAW_GOLD);
 		Vec3 entitySpawn = util.vector().topOf(center.above(2));
 
 		ElementLink<EntityElement> entity1 =
@@ -310,7 +310,7 @@ public class ProcessingScenes {
 			.placeNearTarget()
 			.text("The Input items can be dropped or placed on a Depot under the Press");
 		scene.idle(50);
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copper = ItemStacks.of(Items.COPPER_INGOT);
 		scene.world().createItemOnBeltLike(depotPos, Direction.NORTH, copper);
 		Vec3 depotCenter = util.vector().centerOf(depotPos.south());
 		scene.overlay().showControls(depotCenter, Pointing.UP, 30).withItem(copper);
@@ -403,9 +403,9 @@ public class ProcessingScenes {
 		BlockPos pressPos = util.grid().at(1, 4, 2);
 		Vec3 basinSide = util.vector().blockSurface(basin, Direction.WEST);
 
-		ItemStack blue = new ItemStack(Items.BLUE_DYE);
-		ItemStack red = new ItemStack(Items.RED_DYE);
-		ItemStack purple = new ItemStack(Items.PURPLE_DYE);
+		ItemStack blue = ItemStacks.of(Items.BLUE_DYE);
+		ItemStack red = ItemStacks.of(Items.RED_DYE);
+		ItemStack purple = ItemStacks.of(Items.PURPLE_DYE);
 
 		scene.overlay().showText(60)
 			.pointAt(basinSide)
@@ -485,8 +485,8 @@ public class ProcessingScenes {
 		BlockPos pressPos = util.grid().at(1, 4, 2);
 		Vec3 basinSide = util.vector().blockSurface(basin, Direction.WEST);
 
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
-		ItemStack copperBlock = new ItemStack(Items.COPPER_BLOCK);
+		ItemStack copper = ItemStacks.of(Items.COPPER_INGOT);
+		ItemStack copperBlock = ItemStacks.of(Items.COPPER_BLOCK);
 
 		scene.overlay().showText(60)
 			.pointAt(basinSide)
@@ -518,8 +518,8 @@ public class ProcessingScenes {
 			.text("Compacting includes any filled 2x2 or 3x3 Crafting Recipe, plus a couple extra ones");
 
 		scene.idle(30);
-		ItemStack log = new ItemStack(Items.OAK_LOG);
-		ItemStack bark = new ItemStack(Items.OAK_WOOD);
+		ItemStack log = ItemStacks.of(Items.OAK_LOG);
+		ItemStack bark = ItemStacks.of(Items.OAK_WOOD);
 
 		scene.overlay().showControls(util.vector().topOf(basin), Pointing.DOWN, 30).withItem(log);
 		scene.idle(30);
@@ -572,7 +572,7 @@ public class ProcessingScenes {
 			Blaze blazeEntity = EntityType.BLAZE.create(w);
 			Vec3 v = util.vector().topOf(center);
 			blazeEntity.setPosRaw(v.x, v.y, v.z);
-			blazeEntity.setYRot(blazeEntity.yRotO = 180);
+			blazeEntity.setYRot(blazeEntity.prevRotationYaw = 180);
 			return blazeEntity;
 		});
 
@@ -619,7 +619,7 @@ public class ProcessingScenes {
 		scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
 		scene.idle(20);
 		scene.overlay().showControls(util.vector().topOf(center.east().above()), Pointing.DOWN, 40).rightClick()
-				.withItem(new ItemStack(Items.FLINT_AND_STEEL));
+				.withItem(ItemStacks.of(Items.FLINT_AND_STEEL));
 		scene.idle(7);
 		scene.world().setBlock(util.grid().at(3, 1, 2), AllBlocks.LIT_BLAZE_BURNER.getDefaultState(), false);
 		scene.idle(10);
@@ -631,7 +631,7 @@ public class ProcessingScenes {
 			.placeNearTarget();
 		scene.idle(80);
 		scene.overlay().showControls(util.vector().topOf(center.east().above()), Pointing.DOWN, 40).rightClick()
-				.withItem(new ItemStack(Items.SOUL_SAND));
+				.withItem(ItemStacks.of(Items.SOUL_SAND));
 		scene.idle(7);
 		scene.world().modifyBlock(util.grid().at(3, 1, 2),
 			s -> s.setValue(LitBlazeBurnerBlock.FLAME_TYPE, LitBlazeBurnerBlock.FlameType.SOUL), false);
@@ -673,7 +673,7 @@ public class ProcessingScenes {
 		scene.idle(20);
 		scene.world().setBlock(burner.above(), Blocks.AIR.defaultBlockState(), false);
 		scene.overlay().showControls(util.vector().topOf(burner), Pointing.DOWN, 15).rightClick()
-			.withItem(new ItemStack(Items.OAK_PLANKS));
+			.withItem(ItemStacks.of(Items.OAK_PLANKS));
 		scene.idle(7);
 		scene.world().modifyBlock(burner, s -> s.setValue(BlazeBurnerBlock.HEAT_LEVEL, HeatLevel.KINDLED), false);
 		scene.idle(20);
@@ -739,7 +739,7 @@ public class ProcessingScenes {
 			.placeNearTarget();
 		scene.idle(10);
 
-		ItemStack stack = new ItemStack(Items.BRICK);
+		ItemStack stack = ItemStacks.of(Items.BRICK);
 		for (int i = 0; i < 4; i++) {
 			scene.world().createItemEntity(util.vector().centerOf(basinPos.above(3)), util.vector().of(0, 0, 0), stack);
 			scene.idle(10);
@@ -823,11 +823,11 @@ public class ProcessingScenes {
 			.makeCompactingParticleEffect(util.vector().centerOf(basinPos), stack));
 		scene.world().modifyBlockEntityNBT(util.select().position(basinPos), BasinBlockEntity.class, nbt -> {
 			nbt.put("VisualizedItems",
-				NBTHelper.writeCompoundList(ImmutableList.of(IntAttached.with(1, new ItemStack(Blocks.BRICKS))),
+				NBTHelper.writeCompoundList(ImmutableList.of(IntAttached.with(1, ItemStacks.of(Blocks.BRICKS))),
 					ia -> (NBTTagCompound) ia.getValue().saveOptional(scene.world().getHolderLookupProvider())));
 		});
 		scene.idle(4);
-		scene.overlay().showControls(util.vector().topOf(basinPos.below().north()), Pointing.RIGHT, 30).withItem(new ItemStack(Items.BRICKS));
+		scene.overlay().showControls(util.vector().topOf(basinPos.below().north()), Pointing.RIGHT, 30).withItem(ItemStacks.of(Items.BRICKS));
 
 		scene.overlay().showText(60)
 			.attachKeyFrame()
@@ -858,7 +858,7 @@ public class ProcessingScenes {
 		scene.world().modifyBlockEntity(pressPos, type, pte -> pte.getPressingBehaviour()
 			.makeCompactingParticleEffect(util.vector().centerOf(basinPos), nugget));
 
-		ItemStack ingot = new ItemStack(Items.COPPER_INGOT);
+		ItemStack ingot = ItemStacks.of(Items.COPPER_INGOT);
 		scene.idle(30);
 		scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.RIGHT, 30).withItem(ingot);
 		scene.idle(30);
@@ -868,7 +868,7 @@ public class ProcessingScenes {
 		scene.world().modifyBlockEntity(pressPos, type, pte -> pte.getPressingBehaviour()
 			.makeCompactingParticleEffect(util.vector().centerOf(basinPos), ingot));
 
-		ItemStack block = new ItemStack(Items.COPPER_BLOCK);
+		ItemStack block = ItemStacks.of(Items.COPPER_BLOCK);
 		scene.idle(30);
 		scene.overlay().showControls(util.vector().topOf(basinPos), Pointing.RIGHT, 30).withItem(block);
 		scene.overlay().showText(70)

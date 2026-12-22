@@ -41,9 +41,9 @@ public class CustomRotationParticle extends SimpleAnimatedParticle {
 	@Override
 	public void render(VertexConsumer builder, Camera camera, float partialTicks) {
 		Vec3 cameraPos = camera.getPosition();
-		float originX = (float) (Mth.lerp(partialTicks, xo, x) - cameraPos.x());
-		float originY = (float) (Mth.lerp(partialTicks, yo, y) - cameraPos.y());
-		float originZ = (float) (Mth.lerp(partialTicks, zo, z) - cameraPos.z());
+		float originX = (float) (Mth.lerp(partialTicks, prevPosX, x) - cameraPos.x());
+		float originY = (float) (Mth.lerp(partialTicks, prevPosY, y) - cameraPos.y());
+		float originZ = (float) (Mth.lerp(partialTicks, prevPosZ, z) - cameraPos.z());
 
 		Vector3f[] vertices = new Vector3f[] {
 				new Vector3f(-1.0F, -1.0F, 0.0F),

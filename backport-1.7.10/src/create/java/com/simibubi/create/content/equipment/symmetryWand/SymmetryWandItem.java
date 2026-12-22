@@ -49,6 +49,7 @@ import com.akashic.modern.neoforge.common.util.BlockSnapshot;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ModernItem;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class SymmetryWandItem extends ModernItem {
 
@@ -146,7 +147,7 @@ public class SymmetryWandItem extends ModernItem {
 		return new InteractionResultHolder<>(InteractionResult.SUCCESS, wand);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void openWandGUI(ItemStack wand, InteractionHand hand) {
 		ScreenOpener.open(new SymmetryWandScreen(wand, hand));
 	}
@@ -286,7 +287,7 @@ public class SymmetryWandItem extends ModernItem {
 			BlockState blockstate = world.getBlockState(position);
 			if (!blockstate.isAir()) {
 				targets.add(position);
-				world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, position, Block.getId(blockstate));
+				world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, position, BlockLogic.getId(blockstate));
 				world.setBlock(position, air, LevelExt.UPDATE_ALL);
 
 				if (!player.isCreative()) {
@@ -295,7 +296,7 @@ public class SymmetryWandItem extends ModernItem {
 						player.getMainHandItem()
 							.mineBlock(world, blockstate, position, player);
 					TileEntity blockEntity = blockstate.hasBlockEntity() ? world.getBlockEntity(position) : null;
-					Block.dropResources(blockstate, world, pos, blockEntity, player, player.getMainHandItem()); // Add fortune, silk touch and other loot modifiers
+					BlockLogic.dropResources(blockstate, world, pos, blockEntity, player, player.getMainHandItem()); // Add fortune, silk touch and other loot modifiers
 				}
 			}
 		}
@@ -312,7 +313,7 @@ public class SymmetryWandItem extends ModernItem {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
 		consumer.accept(SimpleCustomRenderer.create(this, new SymmetryWandItemRenderer()));
 	}

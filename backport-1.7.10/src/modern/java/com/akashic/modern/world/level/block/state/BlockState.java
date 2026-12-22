@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
@@ -13,17 +14,29 @@ import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.BlockStairs;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.IFluidBlock;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.Flattening.FlatBlock;
+import com.akashic.modern.core.Holder;
+import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
+import com.akashic.modern.world.ItemInteractionResult;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.ModernBlock;
@@ -34,6 +47,9 @@ import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.material.PushReaction;
+import com.akashic.modern.world.level.storage.loot.LootParams;
+import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -60,6 +76,7 @@ public final class BlockState {
     }
 
     public static BlockState of(Block block, int meta) {
+        if (block instanceof FlatBlock flat) return flat.real();
         if (block instanceof ModernBlock modern) return modern.getStateDefinition().get(meta, false);
         if (meta < 0 || meta > 15) return new BlockState(block, meta, false, null);
         BlockState[] cache = PLAIN.computeIfAbsent(block, b -> new BlockState[16]);
@@ -85,7 +102,7 @@ public final class BlockState {
     }
 
     public boolean is(Block other) {
-        return block == other;
+        return other instanceof FlatBlock flat ? flat.matches(this) : block == other;
     }
 
     public boolean is(Predicate<BlockState> test) {
@@ -317,5 +334,192 @@ public final class BlockState {
             sep = ",";
         }
         return sb.append(']').toString();
+    }
+
+    /** Estado depois de mudar o vizinho de um lado. Blocos que não são do port não têm essa etapa. */
+    public BlockState updateShape(Direction side, BlockState neighbor, World level, BlockPos pos, BlockPos neighborPos) {
+        return block instanceof ModernBlock m ? m.updateShape(this, side, neighbor, level, pos, neighborPos) : this;
+    }
+
+    public void updateNeighbourShapes(World level, BlockPos pos, int flags) {
+        ModernBlock.afterBlockChanged(level, pos, flags);
+    }
+
+    public VoxelShape getBlockSupportShape(IBlockAccess level, BlockPos pos) {
+        if (block instanceof ModernBlock m) return m.getBlockSupportShape(this, level, pos);
+        return level instanceof World world ? getCollisionShape(world, pos) : getShape(level, pos);
+    }
+
+    public VoxelShape getVisualShape(IBlockAccess level, BlockPos pos, CollisionContext context) {
+        return block instanceof ModernBlock m ? m.getVisualShape(this, level, pos, context) : getShape(level, pos, context);
+    }
+
+    public VoxelShape getInteractionShape(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m ? m.getInteractionShape(this, level, pos) : Shapes.empty();
+    }
+
+    public VoxelShape getOcclusionShape(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m ? m.getOcclusionShape(this, level, pos)
+            : block.isOpaqueCube() ? Shapes.block() : Shapes.empty();
+    }
+
+    public float getDestroyProgress(EntityPlayer player, IBlockAccess level, BlockPos pos) {
+        return block.getPlayerRelativeBlockHardness(player, (World) level, pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    public void spawnAfterBreak(WorldServer level, BlockPos pos, ItemStack tool, boolean experience) {
+        if (!experience || block instanceof ModernBlock) return;
+        int amount = block.getExpDrop(level, meta, 0);
+        if (amount > 0) block.dropXpOnBlockBreak(level, pos.getX(), pos.getY(), pos.getZ(), amount);
+    }
+
+    public List<ItemStack> getDrops(LootParams.Builder params) {
+        return block instanceof ModernBlock m ? m.getDrops(this, params) : List.of();
+    }
+
+    public ItemStack getCloneItemStack(HitResult target, World level, BlockPos pos, EntityPlayer player) {
+        if (block instanceof ModernBlock m) return m.getCloneItemStack(this, target, level, pos, player);
+        net.minecraft.item.Item item = block.getItem(level, pos.getX(), pos.getY(), pos.getZ());
+        return item == null ? ItemStacks.EMPTY
+            : new ItemStack(item, 1, block.getDamageValue(level, pos.getX(), pos.getY(), pos.getZ()));
+    }
+
+    public ItemInteractionResult useItemOn(ItemStack stack, World level, EntityPlayer player, InteractionHand hand,
+        BlockHitResult hit) {
+        return block instanceof ModernBlock m ? m.useItemOn(stack, this, level, hit.getBlockPos(), player, hand, hit)
+            : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    public InteractionResult useWithoutItem(World level, EntityPlayer player, BlockHitResult hit) {
+        BlockPos pos = hit.getBlockPos();
+        if (block instanceof ModernBlock m) return m.useWithoutItem(this, level, pos, player, hit);
+        com.akashic.modern.world.phys.Vec3 at = hit.getLocation();
+        return block.onBlockActivated(
+            level,
+            pos.getX(),
+            pos.getY(),
+            pos.getZ(),
+            player,
+            hit.getDirection()
+                .get3DDataValue(),
+            (float) (at.x - pos.getX()),
+            (float) (at.y - pos.getY()),
+            (float) (at.z - pos.getZ())) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+    }
+
+    public void tick(WorldServer level, BlockPos pos, Random random) {
+        block.updateTick(level, pos.getX(), pos.getY(), pos.getZ(), random);
+    }
+
+    public void randomTick(WorldServer level, BlockPos pos, Random random) {
+        if (block instanceof ModernBlock m) m.randomTick(this, level, pos, random);
+        else block.updateTick(level, pos.getX(), pos.getY(), pos.getZ(), random);
+    }
+
+    public boolean isRandomlyTicking() {
+        return block.getTickRandomly();
+    }
+
+    public void entityInside(World level, BlockPos pos, Entity entity) {
+        block.onEntityCollidedWithBlock(level, pos.getX(), pos.getY(), pos.getZ(), entity);
+    }
+
+    public void onPlace(World level, BlockPos pos, BlockState old, boolean moving) {
+        if (block instanceof ModernBlock m) m.onPlace(this, level, pos, old, moving);
+    }
+
+    public void onRemove(World level, BlockPos pos, BlockState next, boolean moving) {
+        if (block instanceof ModernBlock m) m.onRemove(this, level, pos, next, moving);
+    }
+
+    public boolean liquid() {
+        return getMaterial().isLiquid();
+    }
+
+    public boolean isSolid() {
+        return getMaterial().blocksMovement();
+    }
+
+    public boolean blocksMotion() {
+        return getMaterial().blocksMovement();
+    }
+
+    public boolean ignitedByLava() {
+        return getMaterial().getCanBurn();
+    }
+
+    public boolean requiresCorrectToolForDrops() {
+        return !getMaterial().isToolNotRequired();
+    }
+
+    public boolean isSignalSource() {
+        return block.canProvidePower();
+    }
+
+    public int getSignal(IBlockAccess level, BlockPos pos, Direction side) {
+        return block instanceof ModernBlock m ? m.getSignal(this, level, pos, side)
+            : block.isProvidingWeakPower(level, pos.getX(), pos.getY(), pos.getZ(), side.get3DDataValue());
+    }
+
+    public int getDirectSignal(IBlockAccess level, BlockPos pos, Direction side) {
+        return block instanceof ModernBlock m ? m.getDirectSignal(this, level, pos, side)
+            : block.isProvidingStrongPower(level, pos.getX(), pos.getY(), pos.getZ(), side.get3DDataValue());
+    }
+
+    public boolean canRedstoneConnectTo(IBlockAccess level, BlockPos pos, Direction side) {
+        if (block instanceof ModernBlock m) return m.canConnectRedstone(this, level, pos, side);
+        return block.canConnectRedstone(level, pos.getX(), pos.getY(), pos.getZ(), side == null ? -1 : side.get2DDataValue());
+    }
+
+    public boolean hasAnalogOutputSignal() {
+        return block.hasComparatorInputOverride();
+    }
+
+    public int getAnalogOutputSignal(World level, BlockPos pos) {
+        return block instanceof ModernBlock m ? m.getAnalogOutputSignal(this, level, pos)
+            : block.getComparatorInputOverride(level, pos.getX(), pos.getY(), pos.getZ(), 0);
+    }
+
+    public SoundType getSoundType(World level, BlockPos pos, Entity entity) {
+        return block instanceof ModernBlock m ? m.getSoundType(this, level, pos, entity) : block.stepSound;
+    }
+
+    public int getLightEmission(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m ? m.getLightEmission(this, level, pos) : block.getLightValue();
+    }
+
+    public int getLightEmission() {
+        return getLightEmission(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+    }
+
+    public boolean propagatesSkylightDown(IBlockAccess level, BlockPos pos) {
+        return block instanceof ModernBlock m ? m.propagatesSkylightDown(this, level, pos) : block.getLightOpacity() == 0;
+    }
+
+    public boolean canBeReplaced(BlockPlaceContext context) {
+        return block instanceof ModernBlock m ? m.canBeReplaced(this, context) : canBeReplaced();
+    }
+
+    public boolean isValidSpawn(IBlockAccess level, BlockPos pos, Object type) {
+        return block.canCreatureSpawn(
+            net.minecraft.entity.EnumCreatureType.monster,
+            level,
+            pos.getX(),
+            pos.getY(),
+            pos.getZ());
+    }
+
+    public Holder<Block> getBlockHolder() {
+        return BuiltInRegistries.BLOCK.wrapAsHolder(block);
+    }
+
+    public java.util.stream.Stream<TagKey<Block>> getTags() {
+        return TagManager.tagsOf(block, meta);
+    }
+
+    public Map<Property<?>, Comparable<?>> getValues() {
+        Map<Property<?>, Comparable<?>> values = new java.util.LinkedHashMap<>();
+        for (Property<?> p : getProperties()) values.put(p, getValue(p));
+        return values;
     }
 }

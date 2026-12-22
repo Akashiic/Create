@@ -28,7 +28,7 @@ public class RepeatingSound {
 		if (AnimationTickHolder.getTicks() % repeatDelay != 0)
 			return;
 
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		Vec3 meanPos = scape.getMeanPos();
 
 		world.playLocalSound(meanPos.x, meanPos.y, meanPos.z, event, SoundSource.AMBIENT,

@@ -33,9 +33,9 @@ public class AirFlowParticle extends SimpleAnimatedParticle {
 		selectSprite(7);
 		Vec3 offset = VecHelper.offsetRandomly(Vec3.ZERO, random, .25f);
 		this.setPos(x + offset.x, y + offset.y, z + offset.z);
-		this.xo = this.x;
-		this.yo = this.y;
-		this.zo = this.z;
+		this.prevPosX = this.x;
+		this.prevPosY = this.y;
+		this.prevPosZ = this.z;
 		setColor(0xEEEEEE);
 		setAlpha(.25f);
 	}
@@ -50,9 +50,9 @@ public class AirFlowParticle extends SimpleAnimatedParticle {
 			remove();
 			return;
 		}
-		this.xo = this.x;
-		this.yo = this.y;
-		this.zo = this.z;
+		this.prevPosX = this.x;
+		this.prevPosY = this.y;
+		this.prevPosZ = this.z;
 		if (this.age++ >= this.lifetime) {
 			remove();
 		} else {

@@ -95,20 +95,20 @@ public class ClipboardBlockEntity extends SmartBlockEntity {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void readClientSide(NBTTagCompound tag) {
-		Minecraft mc = Minecraft.getInstance();
-		if (!(mc.screen instanceof ClipboardScreen cs))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (!(mc.currentScreen instanceof ClipboardScreen cs))
 			return;
 		if (tag.contains("LastEdit") && tag.getUUID("LastEdit")
-			.equals(mc.player.getUUID()))
+			.equals(mc.thePlayer.getUUID()))
 			return;
 		if (!worldPosition.equals(cs.targetedBlock))
 			return;
 		cs.reopenWith(components().getOrDefault(AllDataComponents.CLIPBOARD_CONTENT, ClipboardContent.EMPTY));
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void advertiseToAddressHelper() {
 		AddressEditBoxHelper.advertiseClipboard(this);
 	}

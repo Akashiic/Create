@@ -278,12 +278,12 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 		else if (value instanceof Number v) {
 			// If number is numerical integer
 			if (v.intValue() == v.doubleValue())
-				return NBTTagInt.valueOf(v.intValue());
+				return new NBTTagInt(v.intValue());
 			else
-				return NBTTagDouble.valueOf(v.doubleValue());
+				return new NBTTagDouble(v.doubleValue());
 
 		} else if (value instanceof String v)
-			return NBTTagString.valueOf(v);
+			return new NBTTagString(v);
 		else if (value instanceof Map<?, ?> v && v.containsKey(1.0)) { // List
 			NBTTagList list = new NBTTagList();
 			for (double i = 1; i <= v.size(); i++) {

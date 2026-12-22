@@ -24,7 +24,7 @@ public abstract class HeldItemGhostItemMenu extends GhostItemMenu<ItemStack> {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected ItemStack createOnClient(RegistryFriendlyByteBuf extraData) {
 		return ItemStack.STREAM_CODEC.decode(extraData);
 	}

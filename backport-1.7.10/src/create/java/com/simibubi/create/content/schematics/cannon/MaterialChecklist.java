@@ -28,6 +28,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.component.WrittenBookContent;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class MaterialChecklist {
 
@@ -77,7 +78,7 @@ public class MaterialChecklist {
 	}
 
 	public ItemStack createWrittenBook() {
-		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+		ItemStack book = ItemStacks.of(Items.WRITTEN_BOOK);
 
 		List<Filterable<Component>> pages = new ArrayList<>();
 
@@ -123,7 +124,7 @@ public class MaterialChecklist {
 			}
 
 			itemsWritten++;
-			textComponent.append(entry(new ItemStack(item), amount, true, true));
+			textComponent.append(entry(ItemStacks.of(item), amount, true, true));
 		}
 
 		for (Item item : completed) {
@@ -136,7 +137,7 @@ public class MaterialChecklist {
 			}
 
 			itemsWritten++;
-			textComponent.append(entry(new ItemStack(item), getRequiredAmount(item), false, true));
+			textComponent.append(entry(ItemStacks.of(item), getRequiredAmount(item), false, true));
 		}
 
 		pages.add(Filterable.passThrough(textComponent));
@@ -200,8 +201,8 @@ public class MaterialChecklist {
 			}
 
 			itemsWritten++;
-			currentPage.add(new ClipboardEntry(false, entry(new ItemStack(item), amount, true, false))
-				.displayItem(new ItemStack(item), amount));
+			currentPage.add(new ClipboardEntry(false, entry(ItemStacks.of(item), amount, true, false))
+				.displayItem(ItemStacks.of(item), amount));
 		}
 
 		for (Item item : completed) {
@@ -214,8 +215,8 @@ public class MaterialChecklist {
 			}
 
 			itemsWritten++;
-			currentPage.add(new ClipboardEntry(true, entry(new ItemStack(item), getRequiredAmount(item), false, false))
-				.displayItem(new ItemStack(item), 0));
+			currentPage.add(new ClipboardEntry(true, entry(ItemStacks.of(item), getRequiredAmount(item), false, false))
+				.displayItem(ItemStacks.of(item), 0));
 		}
 
 		pages.add(currentPage);
@@ -230,7 +231,7 @@ public class MaterialChecklist {
 	public int getRequiredAmount(Item item) {
 		int amount = required.getOrDefault(item, 0);
 		if (damageRequired.containsKey(item))
-			amount += (int) Math.ceil(damageRequired.getInt(item) / (float) new ItemStack(item).getMaxDamage());
+			amount += (int) Math.ceil(damageRequired.getInt(item) / (float) ItemStacks.of(item).getMaxDamage());
 		return amount;
 	}
 

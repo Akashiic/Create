@@ -146,8 +146,8 @@ public class SubMenuConfigScreen extends ConfigScreen {
 			}
 
 			String command = change.annotations.get("Execute");
-			if (minecraft.player != null && command != null && command.startsWith("/")) {
-				minecraft.player.connection.sendCommand(command.substring(1));
+			if (minecraft.thePlayer != null && command != null && command.startsWith("/")) {
+				minecraft.thePlayer.connection.sendCommand(command.substring(1));
 			}
 		});
 		clearChanges();
@@ -313,7 +313,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 		if (minecraft.hasSingleplayerServer())
 			return;
 
-		canEdit = minecraft != null && minecraft.player != null && minecraft.player.hasPermissions(2);
+		canEdit = minecraft != null && minecraft.thePlayer != null && minecraft.thePlayer.hasPermissions(2);
 
 		Couple<Color> red = AbstractSimiWidget.COLOR_FAIL;
 		Couple<Color> green = AbstractSimiWidget.COLOR_SUCCESS;
@@ -379,7 +379,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 		super.renderWindow(graphics, mouseX, mouseY, partialTicks);
 
 		int x = width / 2;
-		graphics.drawCenteredString(minecraft.font, ConfigScreen.modID + " > " + type.toString().toLowerCase(Locale.ROOT) + " > " + title, x, 15, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		graphics.drawCenteredString(minecraft.fontRenderer, ConfigScreen.modID + " > " + type.toString().toLowerCase(Locale.ROOT) + " > " + title, x, 15, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
 	}
 
 	@Override

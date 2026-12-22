@@ -151,14 +151,14 @@ public class FactoryPanelConnectionHandler {
 		if (connectingFrom == null || connectingFromBox == null)
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
-		FactoryPanelBehaviour at = FactoryPanelBehaviour.at(mc.level, connectingFrom);
+		Minecraft mc = Minecraft.getMinecraft();
+		FactoryPanelBehaviour at = FactoryPanelBehaviour.at(mc.theWorld, connectingFrom);
 
 		if (!connectingFrom.pos()
-			.closerThan(mc.player.blockPosition(), 16) || at == null) {
+			.closerThan(mc.thePlayer.blockPosition(), 16) || at == null) {
 			connectingFrom = null;
 			connectingFromBox = null;
-			mc.player.displayClientMessage(Component.empty(), true);
+			mc.thePlayer.displayClientMessage(Component.empty(), true);
 			return;
 		}
 
@@ -167,7 +167,7 @@ public class FactoryPanelConnectionHandler {
 			.colored(AnimationTickHolder.getTicks() % 16 > 8 ? 0x38b764 : 0xa7f070)
 			.lineWidth(1 / 16f);
 
-		mc.player.displayClientMessage(
+		mc.thePlayer.displayClientMessage(
 			CreateLang.translate(relocating ? "factory_panel.click_to_relocate" : "factory_panel.click_second_panel")
 				.component(),
 			true);
@@ -177,7 +177,7 @@ public class FactoryPanelConnectionHandler {
 
 		validRelocationTarget = null;
 
-		if (!(mc.hitResult instanceof BlockHitResult bhr) || bhr.getType() == Type.MISS)
+		if (!(mc.getHitResult() instanceof BlockHitResult bhr) || bhr.getType() == Type.MISS)
 			return;
 
 		Vec3 offsetPos = bhr.getLocation()
@@ -194,9 +194,9 @@ public class FactoryPanelConnectionHandler {
 			.choose(diff.getX(), diff.getY(), diff.getZ()) != 0)
 			return;
 		if (!AllBlocks.FACTORY_GAUGE.get()
-			.canSurvive(blockState, mc.level, pos))
+			.canSurvive(blockState, mc.theWorld, pos))
 			return;
-		if (AllBlocks.PACKAGER.has(mc.level.getBlockState(pos.relative(facing.getOpposite()))))
+		if (AllBlocks.PACKAGER.has(mc.theWorld.getBlockState(pos.relative(facing.getOpposite()))))
 			return;
 
 		validRelocationTarget = new FactoryPanelPosition(pos, slot);
@@ -211,11 +211,11 @@ public class FactoryPanelConnectionHandler {
 	public static boolean onRightClick() {
 		if (connectingFrom == null || connectingFromBox == null)
 			return false;
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		boolean missed = false;
 
 		if (relocating) {
-			if (mc.player.isShiftKeyDown())
+			if (mc.thePlayer.isShiftKeyDown())
 				validRelocationTarget = null;
 			if (validRelocationTarget != null)
 				CatnipServices.NETWORK.sendToServer(new FactoryPanelConnectionPacket(validRelocationTarget, connectingFrom, true));
@@ -224,7 +224,7 @@ public class FactoryPanelConnectionHandler {
 			connectingFromBox = null;
 
 			if (validRelocationTarget == null)
-				mc.player.displayClientMessage(CreateLang.translate("factory_panel.relocation_aborted")
+				mc.thePlayer.displayClientMessage(CreateLang.translate("factory_panel.relocation_aborted")
 					.component(), true);
 
 			relocating = false;
@@ -232,22 +232,22 @@ public class FactoryPanelConnectionHandler {
 			return true;
 		}
 
-		if (mc.hitResult instanceof BlockHitResult bhr && bhr.getType() != Type.MISS) {
-			TileEntity blockEntity = mc.level.getBlockEntity(bhr.getBlockPos());
+		if (mc.getHitResult() instanceof BlockHitResult bhr && bhr.getType() != Type.MISS) {
+			TileEntity blockEntity = mc.theWorld.getBlockEntity(bhr.getBlockPos());
 			FactoryPanelSupportBehaviour behaviour =
-				BlockEntityBehaviour.get(mc.level, bhr.getBlockPos(), FactoryPanelSupportBehaviour.TYPE);
+				BlockEntityBehaviour.get(mc.theWorld, bhr.getBlockPos(), FactoryPanelSupportBehaviour.TYPE);
 
 			// Connecting redstone or display links
 			if (behaviour != null) {
-				FactoryPanelBehaviour at = FactoryPanelBehaviour.at(mc.level, connectingFrom);
+				FactoryPanelBehaviour at = FactoryPanelBehaviour.at(mc.theWorld, connectingFrom);
 				String checkForIssues = checkForIssues(at, behaviour);
 				if (checkForIssues != null) {
-					mc.player.displayClientMessage(CreateLang.translate(checkForIssues)
+					mc.thePlayer.displayClientMessage(CreateLang.translate(checkForIssues)
 						.style(EnumChatFormatting.RED)
 						.component(), true);
 					connectingFrom = null;
 					connectingFromBox = null;
-					AllSoundEvents.DENY.playAt(mc.level, mc.player.blockPosition(), 1, 1, false);
+					AllSoundEvents.DENY.playAt(mc.theWorld, mc.thePlayer.blockPosition(), 1, 1, false);
 					return true;
 				}
 
@@ -258,7 +258,7 @@ public class FactoryPanelConnectionHandler {
 					FactoryPanelPosition panelPosition = new FactoryPanelPosition(blockEntity.getBlockPos(), slot);
 					FactoryPanelConnection connection = new FactoryPanelConnection(panelPosition, 1);
 					Vec3 diff =
-						connection.calculatePathDiff(mc.level.getBlockState(connectingFrom.pos()), connectingFrom);
+						connection.calculatePathDiff(mc.theWorld.getBlockState(connectingFrom.pos()), connectingFrom);
 					if (bestDistance < diff.lengthSqr())
 						continue;
 					bestDistance = diff.lengthSqr();
@@ -267,7 +267,7 @@ public class FactoryPanelConnectionHandler {
 
 				CatnipServices.NETWORK.sendToServer(new FactoryPanelConnectionPacket(bestPosition, connectingFrom, false));
 
-				mc.player.displayClientMessage(CreateLang
+				mc.thePlayer.displayClientMessage(CreateLang
 					.translate("factory_panel.link_connected", blockEntity.getBlockState()
 						.getBlock()
 						.getName())
@@ -276,8 +276,8 @@ public class FactoryPanelConnectionHandler {
 
 				connectingFrom = null;
 				connectingFromBox = null;
-				mc.player.level()
-					.playLocalSound(mc.player.blockPosition(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS,
+				mc.thePlayer.level()
+					.playLocalSound(mc.thePlayer.blockPosition(), SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS,
 						0.5f, 0.5f, false);
 				return true;
 			}
@@ -286,11 +286,11 @@ public class FactoryPanelConnectionHandler {
 				missed = true;
 		}
 
-		if (!mc.player.isShiftKeyDown() && !missed)
+		if (!mc.thePlayer.isShiftKeyDown() && !missed)
 			return false;
 		connectingFrom = null;
 		connectingFromBox = null;
-		mc.player.displayClientMessage(CreateLang.translate("factory_panel.connection_aborted")
+		mc.thePlayer.displayClientMessage(CreateLang.translate("factory_panel.connection_aborted")
 			.component(), true);
 		return true;
 	}

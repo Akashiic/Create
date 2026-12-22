@@ -32,11 +32,11 @@ public class RadialWrenchHandler {
 		if (COOLDOWN > 0)
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.gameMode == null || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.playerController == null || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
-		EntityClientPlayerMP player = mc.player;
+		EntityClientPlayerMP player = mc.thePlayer;
 		if (player == null)
 			return;
 
@@ -46,7 +46,7 @@ public class RadialWrenchHandler {
 		if (heldItem.getItem() != AllItems.WRENCH.get())
 			return;
 
-		HitResult objectMouseOver = mc.hitResult;
+		HitResult objectMouseOver = mc.getHitResult();
 		if (!(objectMouseOver instanceof BlockHitResult blockHitResult))
 			return;
 

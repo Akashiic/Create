@@ -7,7 +7,7 @@ import net.minecraft.util.ResourceLocation;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-@OnlyIn(Side.CLIENT)
+@SideOnly(Side.CLIENT)
 public class SuperGlueRenderer extends EntityRenderer<SuperGlueEntity> {
 
 	public SuperGlueRenderer(EntityRendererProvider.Context context) {

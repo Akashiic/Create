@@ -68,7 +68,7 @@ public class DepotItemHandler implements IItemHandler {
 			return behaviour.processingOutputBuffer.getSlotLimit(slot - 1);
 
 		int max = behaviour.maxStackSize.get();
-		return max == 0 ? Item.ABSOLUTE_MAX_STACK_SIZE : max;
+		return max == 0 ? ItemStacks.ABSOLUTE_MAX_STACK_SIZE : max;
 	}
 
 	@Override

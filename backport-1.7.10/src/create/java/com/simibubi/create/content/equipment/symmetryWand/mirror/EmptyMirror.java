@@ -52,7 +52,7 @@ public class EmptyMirror extends SymmetryMirror {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public PartialModel getModel() {
 		return null;
 	}

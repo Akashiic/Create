@@ -28,7 +28,7 @@ public record ServerDebugInfoPacket(String serverInfo) implements ClientboundPac
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		StringBuilder output = new StringBuilder();
 		List<DebugInfoSection> clientInfo = DebugInformation.getClientInfo();
@@ -38,7 +38,7 @@ public record ServerDebugInfoPacket(String serverInfo) implements ClientboundPac
 		output.append(this.serverInfo);
 
 		String text = output.toString();
-		Minecraft.getInstance().keyboardHandler.setClipboard(text);
+		Minecraft.getMinecraft().keyboardHandler.setClipboard(text);
 		CreateLang.translate("command.debuginfo.saved_to_clipboard")
 				.color(DyeHelper.getDyeColors(DyeColor.LIME)
 						.getFirst())

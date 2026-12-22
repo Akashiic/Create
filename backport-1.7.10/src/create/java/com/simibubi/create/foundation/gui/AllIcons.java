@@ -183,18 +183,18 @@ public class AllIcons implements ScreenElement {
 		return new AllIcons(x = 0, ++y);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void bind() {
 		RenderSystem.setShaderTexture(0, ICON_ATLAS);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@Override
 	public void render(GuiGraphics graphics, int x, int y) {
 		graphics.blit(ICON_ATLAS, x, y, 0, iconX, iconY, 16, 16, 256, 256);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void render(PoseStack ms, MultiBufferSource buffer, int color) {
 		VertexConsumer builder = buffer.getBuffer(RenderType.text(ICON_ATLAS));
 		Matrix4f matrix = ms.last().pose();
@@ -217,7 +217,7 @@ public class AllIcons implements ScreenElement {
 		vertex(builder, matrix, vec4, rgb, u2, v1, light);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void vertex(VertexConsumer builder, Matrix4f matrix, Vec3 vec, Color rgb, float u, float v, int light) {
 		builder.addVertex(matrix, (float) vec.x, (float) vec.y, (float) vec.z)
 			.setColor(rgb.getRed(), rgb.getGreen(), rgb.getBlue(), 255)
@@ -225,7 +225,7 @@ public class AllIcons implements ScreenElement {
 			.setLight(light);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public DelegatedStencilElement asStencil() {
 		return new DelegatedStencilElement().withStencilRenderer((ms, w, h, alpha) -> this.render(ms, 0, 0)).withBounds(16, 16);
 	}

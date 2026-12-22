@@ -88,7 +88,7 @@ public class DisplayLinkPeripheral extends SyncedPeripheral<DisplayLinkBlockEnti
 		int y = cursorY.get();
 
 		for (int i = tag.size(); i <= y; i++) {
-			tag.add(NBTTagString.valueOf(""));
+			tag.add(new NBTTagString(""));
 		}
 
 		StringBuilder builder = new StringBuilder(tag.getString(y));
@@ -96,7 +96,7 @@ public class DisplayLinkPeripheral extends SyncedPeripheral<DisplayLinkBlockEnti
 		builder.append(" ".repeat(Math.max(0, x - builder.length())));
 		builder.replace(x, x + text.length(), text);
 
-		tag.set(y, NBTTagString.valueOf(builder.toString()));
+		tag.set(y, new NBTTagString(builder.toString()));
 
 		synchronized (blockEntity) {
 			blockEntity.getSourceConfig().put(TAG_KEY, tag);
@@ -110,7 +110,7 @@ public class DisplayLinkPeripheral extends SyncedPeripheral<DisplayLinkBlockEnti
 		NBTTagList tag = blockEntity.getSourceConfig().getList(TAG_KEY, NBTBase.TAG_STRING);
 
 		if (tag.size() > cursorY.get())
-			tag.set(cursorY.get(), NBTTagString.valueOf(""));
+			tag.set(cursorY.get(), new NBTTagString(""));
 
 		synchronized (blockEntity) {
 			blockEntity.getSourceConfig().put(TAG_KEY, tag);

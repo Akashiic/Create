@@ -98,7 +98,7 @@ public class FluidFX {
 	}
 
 	private static World world() {
-		return Minecraft.getInstance().level;
+		return Minecraft.getMinecraft().theWorld;
 	}
 
 }

@@ -118,7 +118,7 @@ public class FrogAndConveyorScenes {
 			.showSection(conv2S, Direction.DOWN);
 		scene.idle(20);
 
-		ItemStack chainItem = new ItemStack(Items.CHAIN);
+		ItemStack chainItem = ItemStacks.of(Items.CHAIN);
 		scene.overlay()
 			.showControls(util.vector()
 				.topOf(conv1), Pointing.DOWN, 117)
@@ -325,23 +325,23 @@ public class FrogAndConveyorScenes {
 		protected void renderLast(PonderLevel world, MultiBufferSource buffer, GuiGraphics graphics, float fade,
 								  float pt) {
 			PoseStack poseStack = graphics.pose();
-			EntityRenderDispatcher entityrenderermanager = Minecraft.getInstance()
+			EntityRenderDispatcher entityrenderermanager = Minecraft.getMinecraft()
 				.getEntityRenderDispatcher();
 
 			if (entity == null) {
 				entity = pose.create(world);
-				entity.setYRot(entity.yRotO = 180);
+				entity.setYRot(entity.prevRotationYaw = 180);
 			}
 
 			if (wrench == null) {
 				wrench = new EntityItem(world, 0, 0, 0, AllItems.WRENCH.asStack());
-				wrench.setYRot(wrench.yRotO = 180);
+				wrench.setYRot(wrench.prevRotationYaw = 180);
 			}
 
-			double lx = Mth.lerp(pt, entity.xo, entity.getX());
-			double ly = Mth.lerp(pt, entity.yo, entity.getY());
-			double lz = Mth.lerp(pt, entity.zo, entity.getZ());
-			float angle = AngleHelper.angleLerp(pt, entity.yRotO, entity.getYRot());
+			double lx = Mth.lerp(pt, entity.prevPosX, entity.getX());
+			double ly = Mth.lerp(pt, entity.prevPosY, entity.getY());
+			double lz = Mth.lerp(pt, entity.prevPosZ, entity.getZ());
+			float angle = AngleHelper.angleLerp(pt, entity.prevRotationYaw, entity.getYRot());
 
 			poseStack.pushPose();
 			poseStack.translate(location.x, location.y, location.z);
@@ -358,10 +358,10 @@ public class FrogAndConveyorScenes {
 			poseStack.mulPose(Axis.ZP.rotationDegrees(90));
 			poseStack.scale(1.5f, 1.5f, 1.5f);
 			poseStack.translate(-0.1, 0.2, -0.6);
-			BakedModel bakedmodel = Minecraft.getInstance()
+			BakedModel bakedmodel = Minecraft.getMinecraft()
 				.getItemRenderer()
 				.getModel(wrench.getItem(), world, null, 0);
-			Minecraft.getInstance()
+			Minecraft.getMinecraft()
 				.getItemRenderer()
 				.render(wrench.getItem(), ItemDisplayContext.GROUND, false, poseStack, buffer,
 					lightCoordsFromFade(fade), OverlayTexture.NO_OVERLAY, bakedmodel);
@@ -836,7 +836,7 @@ public class FrogAndConveyorScenes {
 				.blockSurface(util.grid()
 					.at(6, 1, 2), Direction.UP)
 				.add(0.5, 0, 0), Pointing.DOWN, 40)
-			.withItem(new ItemStack(Items.DIAMOND));
+			.withItem(ItemStacks.of(Items.DIAMOND));
 		scene.idle(25);
 
 		scene.addKeyframe();
@@ -876,7 +876,7 @@ public class FrogAndConveyorScenes {
 				.blockSurface(util.grid()
 					.at(0, 1, 5), Direction.UP)
 				.add(0.5, 0, 0), Pointing.DOWN, 40)
-			.withItem(new ItemStack(Items.DIAMOND));
+			.withItem(ItemStacks.of(Items.DIAMOND));
 		scene.idle(60);
 
 		scene.overlay()

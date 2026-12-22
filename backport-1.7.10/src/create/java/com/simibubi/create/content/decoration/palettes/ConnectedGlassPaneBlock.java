@@ -12,7 +12,7 @@ public class ConnectedGlassPaneBlock extends GlassPaneBlock {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction side) {
 		if (side.getAxis()
 			.isVertical())

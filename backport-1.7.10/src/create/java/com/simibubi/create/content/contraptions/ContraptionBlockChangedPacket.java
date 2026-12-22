@@ -22,7 +22,7 @@ public record ContraptionBlockChangedPacket(int entityId, BlockPos localPos, Blo
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		AbstractContraptionEntity.handleBlockChangedPacket(this);
 	}

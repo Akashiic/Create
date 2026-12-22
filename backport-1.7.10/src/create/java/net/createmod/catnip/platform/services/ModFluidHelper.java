@@ -27,7 +27,7 @@ public interface ModFluidHelper<R> {
 		if (texture != null)
 			return texture;
 
-		return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(MissingTextureAtlasSprite.getLocation());
+		return Minecraft.getMinecraft().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(MissingTextureAtlasSprite.getLocation());
 	}
 
 	boolean isLighterThanAir(R fluid);

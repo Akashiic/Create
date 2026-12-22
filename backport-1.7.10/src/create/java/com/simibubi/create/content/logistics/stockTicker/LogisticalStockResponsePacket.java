@@ -31,9 +31,9 @@ public record LogisticalStockResponsePacket(boolean lastPacket, BlockPos pos, Li
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		if (Minecraft.getInstance().level.getBlockEntity(pos) instanceof StockTickerBlockEntity stbe)
+		if (Minecraft.getMinecraft().theWorld.getBlockEntity(pos) instanceof StockTickerBlockEntity stbe)
 			stbe.receiveStockPacket(items, lastPacket);
 	}
 }

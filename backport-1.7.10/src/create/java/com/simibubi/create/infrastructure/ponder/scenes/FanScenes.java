@@ -25,6 +25,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class FanScenes {
 
@@ -112,8 +113,8 @@ public class FanScenes {
 			.text("When passing through lava, the Air Flow becomes Heated");
 		scene.idle(80);
 
-		ItemStack stack = new ItemStack(Items.GOLD_ORE);
-		ItemStack smelted = new ItemStack(Items.GOLD_INGOT);
+		ItemStack stack = ItemStacks.of(Items.GOLD_ORE);
+		ItemStack smelted = ItemStacks.of(Items.GOLD_INGOT);
 
 		ElementLink<EntityElement> entityLink = scene.world().createItemEntity(util.vector().centerOf(blockPos.west(2)
 			.above(2)), util.vector().of(0, 0.1, 0), stack);
@@ -182,8 +183,8 @@ public class FanScenes {
 			.text("Air Flows passing through water create a Washing Setup");
 		scene.idle(70);
 
-		stack = new ItemStack(Items.RED_SAND, 16);
-		ItemStack washed = new ItemStack(Items.GOLD_NUGGET, 16);
+		stack = ItemStacks.of(Items.RED_SAND, 16);
+		ItemStack washed = ItemStacks.of(Items.GOLD_NUGGET, 16);
 
 		entityLink = scene.world().createItemEntity(util.vector().centerOf(blockPos.west(2)
 			.above(2)), util.vector().of(0, 0.1, 0), stack);
@@ -226,8 +227,8 @@ public class FanScenes {
 			.above()), Direction.DOWN);
 		scene.world().setBlock(blockPos.above(), Blocks.WATER.defaultBlockState(), false);
 
-		ItemStack sand = new ItemStack(Items.SAND);
-		ItemStack clay = new ItemStack(Items.CLAY_BALL);
+		ItemStack sand = ItemStacks.of(Items.SAND);
+		ItemStack clay = ItemStacks.of(Items.CLAY_BALL);
 
 		scene.idle(20);
 		BlockPos depos = util.grid().at(3, 4, 2);
@@ -262,7 +263,7 @@ public class FanScenes {
 		scene.idle(60);
 		scene.effects().emitParticles(depotTop, scene.effects().simpleParticleEmitter(ParticleTypes.SPIT, Vec3.ZERO), .5f, 25);
 		scene.idle(25);
-		scene.world().changeBeltItemTo(transported, new ItemStack(Items.CLAY_BALL));
+		scene.world().changeBeltItemTo(transported, ItemStacks.of(Items.CLAY_BALL));
 		scene.effects().emitParticles(depotTop, scene.effects().simpleParticleEmitter(ParticleTypes.SPIT, Vec3.ZERO), .5f, 25);
 		scene.idle(60);
 

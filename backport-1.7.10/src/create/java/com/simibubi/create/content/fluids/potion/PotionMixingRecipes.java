@@ -32,6 +32,7 @@ import com.akashic.modern.neoforge.common.brewing.IBrewingRecipe;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PotionMixingRecipes {
 
@@ -71,7 +72,7 @@ public class PotionMixingRecipes {
 		List<Item> allowedSupportedContainers = new ArrayList<>();
 		List<ItemStack> supportedContainerStacks = new ArrayList<>();
 		for (Item container : SUPPORTED_CONTAINERS) {
-			ItemStack stack = new ItemStack(container);
+			ItemStack stack = ItemStacks.of(container);
 			supportedContainerStacks.add(stack);
 			if (((PotionBrewingAccessor) potionBrewing).create$isContainer(stack)) {
 				allowedSupportedContainers.add(container);

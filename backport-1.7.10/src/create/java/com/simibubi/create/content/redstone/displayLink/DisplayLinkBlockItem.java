@@ -18,9 +18,9 @@ public class DisplayLinkBlockItem extends ClickToLinkBlockItem {
 		super(pBlock, pProperties);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getSelectionBounds(BlockPos pos) {
-		World world = Minecraft.getInstance().level;
+		World world = Minecraft.getMinecraft().theWorld;
 		DisplayTarget target = DisplayTarget.get(world, pos);
 		if (target != null)
 			return target.getMultiblockBounds(world, pos);

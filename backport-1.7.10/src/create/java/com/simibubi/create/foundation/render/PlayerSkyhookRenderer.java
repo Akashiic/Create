@@ -45,7 +45,7 @@ public class PlayerSkyhookRenderer {
 	}
 
 	private static void setHangingPose(boolean isLeftArmMain, HumanoidModel<?> model) {
-		if (Minecraft.getInstance().isPaused())
+		if (Minecraft.getMinecraft().isPaused())
 			return;
 
 		model.head.x = 0;

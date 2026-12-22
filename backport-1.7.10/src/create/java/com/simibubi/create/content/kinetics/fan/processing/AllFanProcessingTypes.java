@@ -257,7 +257,7 @@ public class AllFanProcessingTypes {
 		public void affectEntity(Entity entity, World level) {
 			if (level.isRemote) {
 				if (entity instanceof Horse) {
-					Vec3 p = entity.getPosition(0);
+					Vec3 p = entity.getPositionAt(0);
 					Vec3 v = p.add(0, 0.5f, 0)
 						.add(VecHelper.offsetRandomly(Vec3.ZERO, level.rand, 1)
 							.multiply(1, 0.2f, 1)
@@ -299,7 +299,7 @@ public class AllFanProcessingTypes {
 					horse.spawnAtLocation(horse.getBodyArmorItem());
 
 				skeletonHorse.deserializeNBT(serializeNBT);
-				skeletonHorse.setPos(horse.getPosition(0));
+				skeletonHorse.setPos(horse.getPositionAt(0));
 				level.addFreshEntity(skeletonHorse);
 				horse.discard();
 			}

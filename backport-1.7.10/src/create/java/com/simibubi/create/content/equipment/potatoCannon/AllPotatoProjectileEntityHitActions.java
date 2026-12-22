@@ -44,6 +44,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.event.entity.EntityTeleportEvent;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class AllPotatoProjectileEntityHitActions {
 
@@ -179,7 +180,7 @@ public class AllPotatoProjectileEntityHitActions {
 				return false;
 
 			FakePlayer dummy = ZOMBIE_CONVERTERS.get(world);
-			dummy.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLDEN_APPLE, 1));
+			dummy.setItemInHand(InteractionHand.MAIN_HAND, ItemStacks.of(Items.GOLDEN_APPLE, 1));
 			zombieVillager.mobInteract(dummy, InteractionHand.MAIN_HAND);
 			return true;
 		}

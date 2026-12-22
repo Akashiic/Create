@@ -37,6 +37,7 @@ import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.level.block.entity.BeehiveBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class AllMountedDispenseItemBehaviors {
 	private static final MountedDispenseBehavior SPAWN_EGG = new DefaultMountedDispenseBehavior() {
@@ -158,7 +159,7 @@ public class AllMountedDispenseItemBehaviors {
 
 			if (block instanceof BeehiveBlock hive && state.is(BlockTags.BEEHIVES) && state.getValue(BeehiveBlock.HONEY_LEVEL) >= 5) {
 				hive.releaseBeesAndResetHoneyLevel(context.world, state, interactionPos, null, BeehiveBlockEntity.BeeReleaseStatus.BEE_RELEASED);
-				MountedDispenseBehavior.placeItemInInventory(new ItemStack(Items.HONEY_BOTTLE), context, pos);
+				MountedDispenseBehavior.placeItemInInventory(ItemStacks.of(Items.HONEY_BOTTLE), context, pos);
 				stack.shrink(1);
 				return stack;
 			} else if (context.world.getFluidState(interactionPos).is(FluidTags.WATER)) {

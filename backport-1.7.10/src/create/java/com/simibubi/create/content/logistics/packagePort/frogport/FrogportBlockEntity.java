@@ -49,6 +49,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
 import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class FrogportBlockEntity extends PackagePortBlockEntity implements IHaveHoveringInformation {
 
@@ -360,7 +361,7 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 			animatedPackage = null;
 		if (tag.contains("AnimatedPackage")) {
 			deferAnimationInward = tag.getBoolean("Deposit");
-			deferAnimationStart = ItemStack.parseOptional(tag.getCompound("AnimatedPackage"));
+			deferAnimationStart = ItemStacks.parseOptional(tag.getCompound("AnimatedPackage"));
 		}
 		if (clientPacket && tag.contains("Anticipate"))
 			anticipate();

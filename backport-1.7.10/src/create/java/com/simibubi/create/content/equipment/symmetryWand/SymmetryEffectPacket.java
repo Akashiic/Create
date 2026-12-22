@@ -27,7 +27,7 @@ public record SymmetryEffectPacket(BlockPos mirror, List<BlockPos> positions) im
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		if (player.position().distanceTo(Vec3.atLowerCornerOf(mirror)) > 100)
 			return;

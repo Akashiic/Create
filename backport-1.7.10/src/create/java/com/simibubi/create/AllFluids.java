@@ -49,6 +49,7 @@ import com.akashic.modern.neoforge.fluids.FluidInteractionRegistry;
 import com.akashic.modern.neoforge.fluids.FluidInteractionRegistry.InteractionInformation;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.FluidType;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class AllFluids {
 	private static final CreateRegistrate REGISTRATE = Create.registrate();
@@ -166,7 +167,7 @@ public class AllFluids {
 				BlockPos pos = pSource.pos().relative(pSource.state().getValue(DispenserBlock.FACING));
 				World level = pSource.level();
 				if (dispensibleContainerItem.emptyContents(null, level, pos, null, pStack)) {
-					return new ItemStack(Items.BUCKET);
+					return ItemStacks.of(Items.BUCKET);
 				}
 				return DEFAULT.dispense(pSource, pStack);
 			}

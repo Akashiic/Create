@@ -130,6 +130,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import com.akashic.modern.neoforge.registries.GameData;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public abstract class Contraption {
 
@@ -288,7 +289,7 @@ public abstract class Contraption {
 			return;
 
 		for (OrientedContraptionEntity orientedCE : world.getEntitiesOfClass(OrientedContraptionEntity.class,
-			contraptionEntity.getBoundingBox()
+			contraptionEntity.getBoundingBoxAABB()
 				.inflate(1)))
 			if (stabilizedSubContraptions.containsKey(orientedCE.getUUID()))
 				orientedCE.startRiding(contraptionEntity);
@@ -1011,7 +1012,7 @@ public abstract class Contraption {
 
 	public void removeBlocksFromWorld(World world, BlockPos offset) {
 		glueToRemove.forEach(glue -> {
-			superglue.add(glue.getBoundingBox()
+			superglue.add(glue.getBoundingBoxAABB()
 				.move(Vec3.atLowerCornerOf(offset.offset(anchor))
 					.scale(-1)));
 			glue.discard();
@@ -1133,9 +1134,9 @@ public abstract class Contraption {
 					.isEmpty())) {
 					if (targetPos.getY() == world.getMinBuildHeight())
 						targetPos = targetPos.above();
-					world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, targetPos, Block.getId(state));
+					world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, targetPos, BlockLogic.getId(state));
 					if (shouldDropBlocks) {
-						Block.dropResources(state, world, targetPos, null);
+						BlockLogic.dropResources(state, world, targetPos, null);
 					}
 					continue;
 				}

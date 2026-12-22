@@ -26,6 +26,7 @@ import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class EncasedShaftBlock extends AbstractEncasedShaftBlock
 	implements IBE<KineticBlockEntity>, SpecialBlockItemRequirement, EncasedBlock {
@@ -42,7 +43,7 @@ public class EncasedShaftBlock extends AbstractEncasedShaftBlock
 		if (context.getLevel().isRemote)
 			return InteractionResult.SUCCESS;
 		context.getLevel()
-			.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), Block.getId(state));
+			.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), BlockLogic.getId(state));
 		KineticBlockEntity.switchToBlockState(context.getLevel(), context.getClickedPos(),
 			AllBlocks.SHAFT.getDefaultState()
 				.setValue(AXIS, state.getValue(AXIS)));

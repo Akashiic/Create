@@ -162,7 +162,7 @@ public class PonderUI extends AbstractPonderScreen {
 
 	protected PonderUI(List<PonderScene> scenes) {
 		ResourceLocation location = scenes.get(0).getLocation();
-		stack = new ItemStack(RegisteredObjectsHelper.getItemOrBlock(location));
+		stack = ItemStacks.of(RegisteredObjectsHelper.getItemOrBlock(location));
 
 		tags = new ArrayList<>(PonderIndex.getTagAccess().getTags(location));
 
@@ -362,7 +362,7 @@ public class PonderUI extends AbstractPonderScreen {
 		 * 31, () -> { }).showing(chapter)); }
 		 */
 
-		Options bindings = minecraft.options;
+		Options bindings = minecraft.gameSettings;
 		int spacing = 8;
 		int bX = (width - 20) / 2 - (70 + 2 * spacing);
 		int bY = height - 20 - 31;
@@ -560,7 +560,7 @@ public class PonderUI extends AbstractPonderScreen {
 					entry -> entry.getKey() == finalScene.getLocation()).map(Map.Entry::getValue).toList();
 			PonderStoryBoardEntry sb = list.get(index);
 			StructureTemplate activeTemplate = PonderSceneRegistry.loadSchematic(sb.getSchematicLocation());
-			PonderLevel world = new PonderLevel(BlockPos.ZERO, Minecraft.getInstance().level);
+			PonderLevel world = new PonderLevel(BlockPos.ZERO, Minecraft.getMinecraft().theWorld);
 			activeTemplate.placeInWorld(world, BlockPos.ZERO, BlockPos.ZERO, new StructurePlaceSettings(),
 										RandomSource.create(), LevelExt.UPDATE_CLIENTS);
 			world.createBackup();
@@ -752,7 +752,7 @@ public class PonderUI extends AbstractPonderScreen {
 
 					MutableComponent text = Ponder.lang()
 						.translate(AbstractPonderScreen.IDENTIFY_MODE,
-							((MutableComponent) minecraft.options.keyDrop.getTranslatedKeyMessage())
+							((MutableComponent) minecraft.gameSettings.keyDrop.getTranslatedKeyMessage())
 								.withStyle(EnumChatFormatting.WHITE))
 						.style(EnumChatFormatting.GRAY)
 						.component();
@@ -833,7 +833,7 @@ public class PonderUI extends AbstractPonderScreen {
 		// Tags
 		List<PonderTag> sceneTags = activeScene.getTags();
 		boolean highlightAll = sceneTags.stream().anyMatch(tag -> tag.getId() == PonderTag.Highlight.ALL);
-		double s = Minecraft.getInstance()
+		double s = Minecraft.getMinecraft()
 			.getWindow()
 			.getGuiScale();
 		IntStream.range(0, tagButtons.size())
@@ -1187,7 +1187,7 @@ public class PonderUI extends AbstractPonderScreen {
 	public static float getPartialTicks() {
 		float renderPartialTicks = AnimationTickHolder.getPartialTicksUI();
 
-		if (Minecraft.getInstance().screen instanceof PonderUI ui) {
+		if (Minecraft.getMinecraft().currentScreen instanceof PonderUI ui) {
 			if (ui.identifyMode)
 				return ponderPartialTicksPaused;
 

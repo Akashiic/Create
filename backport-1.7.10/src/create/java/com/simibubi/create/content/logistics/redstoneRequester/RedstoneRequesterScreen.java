@@ -77,7 +77,7 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 		addRenderableWidget(addressBox);
 
 		confirmButton = new IconButton(x + bgWidth - 30, y + bgHeight - 25, AllIcons.I_CONFIRM);
-		confirmButton.withCallback(() -> minecraft.player.closeContainer());
+		confirmButton.withCallback(() -> minecraft.thePlayer.closeContainer());
 		addRenderableWidget(confirmButton);
 
 		allowPartial = new IconButton(x + 12, y + bgHeight - 25, AllIcons.I_PARTIAL_REQUESTS);

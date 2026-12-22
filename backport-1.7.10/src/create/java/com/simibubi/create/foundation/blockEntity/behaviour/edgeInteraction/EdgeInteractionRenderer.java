@@ -31,14 +31,14 @@ import com.akashic.modern.world.phys.Vec3;
 public class EdgeInteractionRenderer {
 
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult target = mc.hitResult;
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult target = mc.getHitResult();
 		if (target == null || !(target instanceof BlockHitResult result))
 			return;
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
-		EntityPlayer player = mc.player;
+		EntityPlayer player = mc.thePlayer;
 		ItemStack heldItem = player.getMainHandItem();
 
 		if (player.isShiftKeyDown())

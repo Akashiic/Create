@@ -151,7 +151,7 @@ public class FluidTankBlock extends ModernBlock implements IWrenchable, IBE<Flui
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		boolean onClient = level.isRemote;
 
 		if (stack.isEmpty())

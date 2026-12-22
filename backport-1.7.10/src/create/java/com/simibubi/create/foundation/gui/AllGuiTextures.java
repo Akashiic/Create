@@ -296,12 +296,12 @@ public enum AllGuiTextures implements ScreenElement, TextureSheetSegment {
 		return location;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void render(GuiGraphics graphics, int x, int y) {
 		graphics.blit(location, x, y, startX, startY, width, height);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void render(GuiGraphics graphics, int x, int y, Color c) {
 		bind();
 		UIRenderHelper.drawColoredTexture(graphics, c, x, y, startX, startY, width, height);

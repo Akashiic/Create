@@ -41,7 +41,7 @@ public class LargeWaterWheelBlockItem extends BlockItem {
 		return result;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void showBounds(BlockPlaceContext context) {
 		BlockPos pos = context.getClickedPos();
 		Axis axis = ((LargeWaterWheelBlock) getBlock()).getAxisForPlacement(context);

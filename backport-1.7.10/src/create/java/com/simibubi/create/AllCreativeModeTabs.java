@@ -54,6 +54,7 @@ import net.minecraft.block.Block;
 
 import com.akashic.modern.neoforged.bus.api.IEventBus;
 import com.akashic.modern.neoforge.registries.DeferredRegister;
+import com.akashic.modern.world.item.ItemStacks;
 
 
 public class AllCreativeModeTabs {
@@ -86,9 +87,9 @@ public class AllCreativeModeTabs {
 			MutableObject<Predicate<Item>> isItem3d = new MutableObject<>(item -> false);
 			if (CatnipServices.PLATFORM.getEnv().isClient())
 				isItem3d.setValue(item -> {
-					ItemRenderer itemRenderer = Minecraft.getInstance()
+					ItemRenderer itemRenderer = Minecraft.getMinecraft()
 						.getItemRenderer();
-					BakedModel model = itemRenderer.getModel(new ItemStack(item), null, null, 0);
+					BakedModel model = itemRenderer.getModel(ItemStacks.of(item), null, null, 0);
 					return model.isGui3d();
 				});
 			IS_ITEM_3D_PREDICATE = isItem3d.getValue();
@@ -192,12 +193,12 @@ public class AllCreativeModeTabs {
 
 			Map<ItemProviderEntry<?, ?>, Function<Item, ItemStack>> simpleFactories = Map.of(
 				AllItems.COPPER_BACKTANK, item -> {
-					ItemStack stack = new ItemStack(item);
+					ItemStack stack = ItemStacks.of(item);
 					stack.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAirWithoutEnchants());
 					return stack;
 				},
 				AllItems.NETHERITE_BACKTANK, item -> {
-					ItemStack stack = new ItemStack(item);
+					ItemStack stack = ItemStacks.of(item);
 					stack.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAirWithoutEnchants());
 					return stack;
 				}
@@ -212,7 +213,7 @@ public class AllCreativeModeTabs {
 				if (factory != null) {
 					return factory.apply(item);
 				}
-				return new ItemStack(item);
+				return ItemStacks.of(item);
 			};
 		}
 

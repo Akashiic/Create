@@ -114,7 +114,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		clearWidgets();
 
 		confirmButton = new IconButton(leftPos + bg.getWidth() - 42, topPos + bg.getHeight() - 30, AllIcons.I_CONFIRM);
-		confirmButton.withCallback(() -> minecraft.player.closeContainer());
+		confirmButton.withCallback(() -> minecraft.thePlayer.closeContainer());
 		addRenderableWidget(confirmButton);
 
 		cyclicIndicator = new Indicator(leftPos + 21, topPos + 196, CommonComponents.EMPTY);
@@ -343,7 +343,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		if (viableGraphs.isEmpty())
 			viableGraphs = new HashSet<>(railwayManager.trackNetworks.values());
 
-		Vec3 position = minecraft.player.position();
+		Vec3 position = minecraft.thePlayer.position();
 		Set<String> visited = new HashSet<>();
 
 		return viableGraphs.stream()
@@ -710,7 +710,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 					renderActionTooltip(graphics,
 						ImmutableList.of(CreateLang.translateDirect("gui.schedule.duplicate")), mx, my);
 					if (click == 0) {
-						entries.add(entries.indexOf(entry), entry.clone(minecraft.level.registryAccess()));
+						entries.add(entries.indexOf(entry), entry.clone(minecraft.theWorld.registryAccess()));
 						init();
 					}
 					return true;
@@ -897,7 +897,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 			return super.keyPressed(pKeyCode, pScanCode, pModifiers);
 		InputConstants.Key mouseKey = InputConstants.getKey(pKeyCode, pScanCode);
 		boolean hitEnter = getFocused() instanceof EditBox && (pKeyCode == 257 || pKeyCode == 335);
-		boolean hitE = getFocused() == null || minecraft.options.keyInventory.isActiveAndMatches(mouseKey);
+		boolean hitE = getFocused() == null || minecraft.gameSettings.keyInventory.isActiveAndMatches(mouseKey);
 		if (hitEnter) {
 			onEditorClose.accept(true);
 			stopEditing();

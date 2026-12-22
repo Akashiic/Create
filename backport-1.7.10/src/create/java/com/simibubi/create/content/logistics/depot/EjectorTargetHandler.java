@@ -93,7 +93,7 @@ public class EjectorTargetHandler {
 		int h = 0;
 		int v = 0;
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		String key = "weighted_ejector.target_not_valid";
 		EnumChatFormatting colour = EnumChatFormatting.WHITE;
 
@@ -149,7 +149,7 @@ public class EjectorTargetHandler {
 	}
 
 	public static void tick() {
-		EntityPlayer player = Minecraft.getInstance().player;
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 
 		if (player == null)
 			return;
@@ -170,15 +170,15 @@ public class EjectorTargetHandler {
 	}
 
 	protected static void drawArc() {
-		Minecraft mc = Minecraft.getInstance();
-		boolean wrench = AllItems.WRENCH.isIn(mc.player.getMainHandItem());
+		Minecraft mc = Minecraft.getMinecraft();
+		boolean wrench = AllItems.WRENCH.isIn(mc.thePlayer.getMainHandItem());
 
 		if (currentSelection == null)
 			return;
 		if (currentItem == null && !wrench)
 			return;
 
-		HitResult objectMouseOver = mc.hitResult;
+		HitResult objectMouseOver = mc.getHitResult();
 		if (!(objectMouseOver instanceof BlockHitResult blockRayTraceResult))
 			return;
 		if (blockRayTraceResult.getType() == Type.MISS)
@@ -210,7 +210,7 @@ public class EjectorTargetHandler {
 		int intColor = valid ? 0x9ede73 : 0xff7171;
 		Vector3f color = new Color(intColor).asVectorF();
 		DustParticleOptions data = new DustParticleOptions(color, 1);
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 
 		AABB bb = new AABB(0, 0, 0, 1, 0, 1).move(currentSelection.offset(-validX, -yDiff, -validZ));
 		Outliner.getInstance().chaseAABB("valid", bb)
@@ -228,12 +228,12 @@ public class EjectorTargetHandler {
 	private static void checkForWrench(ItemStack heldItem) {
 		if (!AllItems.WRENCH.isIn(heldItem))
 			return;
-		HitResult objectMouseOver = Minecraft.getInstance().hitResult;
+		HitResult objectMouseOver = Minecraft.getMinecraft().getHitResult();
 		if (!(objectMouseOver instanceof BlockHitResult result))
 			return;
 		BlockPos pos = result.getBlockPos();
 
-		TileEntity be = Minecraft.getInstance().level.getBlockEntity(pos);
+		TileEntity be = Minecraft.getMinecraft().theWorld.getBlockEntity(pos);
 		if (!(be instanceof EjectorBlockEntity)) {
 			lastHoveredBlockPos = -1;
 			currentSelection = null;
@@ -254,7 +254,7 @@ public class EjectorTargetHandler {
 	}
 
 	public static void drawOutline(BlockPos selection) {
-		World world = Minecraft.getInstance().level;
+		World world = Minecraft.getMinecraft().theWorld;
 		if (selection == null)
 			return;
 

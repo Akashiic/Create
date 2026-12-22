@@ -17,6 +17,7 @@ import com.akashic.modern.world.item.component.WritableBookContent;
 import com.akashic.modern.world.item.component.WrittenBookContent;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.LecternBlockEntity;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class LecternDisplayTarget extends DisplayTarget {
 
@@ -70,7 +71,7 @@ public class LecternDisplayTarget extends DisplayTarget {
 	}
 
 	private ItemStack signBook(ItemStack book) {
-		ItemStack written = new ItemStack(Items.WRITTEN_BOOK);
+		ItemStack written = ItemStacks.of(Items.WRITTEN_BOOK);
 		WritableBookContent bookContents = book.get(DataComponents.WRITABLE_BOOK_CONTENT);
 
 		List<Filterable<Component>> list = bookContents.pages().stream().map(filterable -> filterable.<Component>map(Component::literal)).toList();

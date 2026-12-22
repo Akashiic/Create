@@ -25,6 +25,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class SteamScenes {
 
@@ -330,7 +331,7 @@ public class SteamScenes {
 		scene.idle(25);
 
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(4, 1, 3), Direction.EAST), Pointing.RIGHT, 60)
-				.withItem(new ItemStack(Items.OAK_LOG))
+				.withItem(ItemStacks.of(Items.OAK_LOG))
 				.rightClick();
 		scene.idle(10);
 		scene.world().setBlocks(burners, AllBlocks.BLAZE_BURNER.getDefaultState()

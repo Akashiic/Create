@@ -46,7 +46,7 @@ public class JourneyTrainMap implements IClientPlugin {
 	}
 
 	public static void tick() {
-		if (!AllConfigs.client().showTrainMapOverlay.get() || !(Minecraft.getInstance().screen instanceof Fullscreen)) {
+		if (!AllConfigs.client().showTrainMapOverlay.get() || !(Minecraft.getMinecraft().currentScreen instanceof Fullscreen)) {
 			if (requesting)
 				TrainMapSyncClient.stopRequesting();
 			requesting = false;
@@ -58,8 +58,8 @@ public class JourneyTrainMap implements IClientPlugin {
 	}
 
 	public static void mouseClick(Pre event) {
-		Minecraft mc = Minecraft.getInstance();
-		if (!(mc.screen instanceof Fullscreen screen))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (!(mc.currentScreen instanceof Fullscreen screen))
 			return;
 
 		Window window = mc.getWindow();
@@ -93,7 +93,7 @@ public class JourneyTrainMap implements IClientPlugin {
 			return;
 		}
 
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		Window window = mc.getWindow();
 
 		double guiScale = (double) window.getScreenWidth() / window.getGuiScaledWidth();
@@ -121,7 +121,7 @@ public class JourneyTrainMap implements IClientPlugin {
 		pose.popPose();
 
 		if (!renderToggleWidgetAndTooltip(graphics, screen, mX, mY) && tooltip != null)
-			RemovedGuiUtils.drawHoveringText(graphics, tooltip, mX, mY, screen.width, screen.height, 256, mc.font);
+			RemovedGuiUtils.drawHoveringText(graphics, tooltip, mX, mY, screen.width, screen.height, 256, mc.fontRenderer);
 	}
 
 	private static boolean renderToggleWidgetAndTooltip(GuiGraphics graphics, GuiScreen screen, int mouseX,
@@ -131,7 +131,7 @@ public class JourneyTrainMap implements IClientPlugin {
 			return false;
 
 		RemovedGuiUtils.drawHoveringText(graphics, List.of(CreateLang.translate("train_map.toggle")
-			.component()), mouseX, mouseY + 20, screen.width, screen.height, 256, Minecraft.getInstance().font);
+			.component()), mouseX, mouseY + 20, screen.width, screen.height, 256, Minecraft.getMinecraft().fontRenderer);
 		return true;
 	}
 

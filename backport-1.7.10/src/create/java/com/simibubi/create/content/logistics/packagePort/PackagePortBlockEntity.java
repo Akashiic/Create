@@ -34,6 +34,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public abstract class PackagePortBlockEntity extends SmartBlockEntity implements MenuProvider, Clearable {
 	public boolean acceptsPackages;
@@ -123,7 +124,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 	public void drop(ItemStack box) {
 		if (box.isEmpty())
 			return;
-		Block.popResource(level, worldPosition, box);
+		BlockLogic.popResource(level, worldPosition, box);
 	}
 
 	@Override

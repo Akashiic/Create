@@ -27,6 +27,7 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockBehaviour;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class TrackMaterial {
@@ -50,10 +51,10 @@ public class TrackMaterial {
 	@Nullable
 	private final TrackMaterial.TrackType.TrackBlockFactory customFactory;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected TrackModelHolder modelHolder;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public TrackModelHolder getModelHolder() {
 		return modelHolder;
 	}
@@ -94,7 +95,7 @@ public class TrackMaterial {
 	}
 
 	public ItemStack asStack(int count) {
-		return new ItemStack(getBlock(), count);
+		return ItemStacks.of(getBlock(), count);
 	}
 
 	public TrackBlock createBlock(ModernBlock.Properties properties) {
@@ -165,7 +166,7 @@ public class TrackMaterial {
 		return TrackMaterial.ANDESITE;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public record TrackModelHolder(PartialModel tie, PartialModel leftSegment, PartialModel rightSegment) {
 		static final TrackModelHolder DEFAULT = new TrackModelHolder(AllPartialModels.TRACK_TIE,
 			AllPartialModels.TRACK_SEGMENT_LEFT, AllPartialModels.TRACK_SEGMENT_RIGHT);

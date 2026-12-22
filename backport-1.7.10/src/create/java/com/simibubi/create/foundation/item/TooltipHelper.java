@@ -82,7 +82,7 @@ public class TooltipHelper {
 
 		// Split words
 		List<String> words = new LinkedList<>();
-		BreakIterator iterator = BreakIterator.getLineInstance(Minecraft.getInstance().getLocale());
+		BreakIterator iterator = BreakIterator.getLineInstance(Minecraft.getMinecraft().getLocale());
 		iterator.setText(s);
 		int start = iterator.first();
 		for (int end = iterator.next(); end != BreakIterator.DONE; start = end, end = iterator.next()) {
@@ -91,7 +91,7 @@ public class TooltipHelper {
 		}
 
 		// Apply hard wrap
-		FontRenderer font = Minecraft.getInstance().font;
+		FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 		List<String> lines = new LinkedList<>();
 		StringBuilder currentLine = new StringBuilder();
 		int width = 0;

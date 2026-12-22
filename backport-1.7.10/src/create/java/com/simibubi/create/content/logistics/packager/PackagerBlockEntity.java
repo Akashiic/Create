@@ -583,8 +583,8 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 		signBasedAddress = compound.getString("SignAddress");
 		customComputerAddress = compound.getString("ComputerAddress");
 		hasCustomComputerAddress = compound.getBoolean("HasComputerAddress");
-		heldBox = ItemStack.parseOptional(compound.getCompound("HeldBox"));
-		previouslyUnwrapped = ItemStack.parseOptional(compound.getCompound("InsertedBox"));
+		heldBox = ItemStacks.parseOptional(compound.getCompound("HeldBox"));
+		previouslyUnwrapped = ItemStacks.parseOptional(compound.getCompound("InsertedBox"));
 		if (clientPacket)
 			return;
 		queuedExitingPackages = NBTHelper.readCompoundList(compound.getList("QueuedExitingPackages", NBTBase.TAG_COMPOUND),

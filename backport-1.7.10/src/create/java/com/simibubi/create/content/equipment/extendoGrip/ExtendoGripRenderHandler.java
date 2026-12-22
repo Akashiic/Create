@@ -44,7 +44,7 @@ public class ExtendoGripRenderHandler {
 			return;
 		if (!(main.getItem() instanceof BlockItem))
 			return;
-		if (!Minecraft.getInstance()
+		if (!Minecraft.getMinecraft()
 			.getItemRenderer()
 			.getModel(main, null, null, 0)
 			.isGui3d())
@@ -55,8 +55,8 @@ public class ExtendoGripRenderHandler {
 	@SubscribeEvent
 	public static void onRenderPlayerHand(RenderHandEvent event) {
 		ItemStack heldItem = event.getItemStack();
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		boolean rightHand = event.getHand() == InteractionHand.MAIN_HAND ^ player.getMainArm() == HumanoidArm.LEFT;
 
 		ItemStack offhandItem = getRenderedOffHandStack();
@@ -66,7 +66,7 @@ public class ExtendoGripRenderHandler {
 
 		PoseStack ms = event.getPoseStack();
 		var msr = TransformStack.of(ms);
-		AbstractClientPlayer abstractclientplayerentity = mc.player;
+		AbstractClientPlayer abstractclientplayerentity = mc.thePlayer;
 		RenderSystem.setShaderTexture(0, abstractclientplayerentity.getSkin().texture());
 
 		float flip = rightHand ? 1.0F : -1.0F;
@@ -112,7 +112,7 @@ public class ExtendoGripRenderHandler {
 			ItemInHandRenderer firstPersonRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
 			ItemDisplayContext transform =
 				rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
-			firstPersonRenderer.renderItem(mc.player, notInOffhand ? heldItem : offhandItem, transform, !rightHand,
+			firstPersonRenderer.renderItem(mc.thePlayer, notInOffhand ? heldItem : offhandItem, transform, !rightHand,
 				event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight());
 
 			if (!notInOffhand) {
@@ -128,7 +128,7 @@ public class ExtendoGripRenderHandler {
 					ms.scale(1.25f, 1.25f, 1.25f);
 				}
 
-				firstPersonRenderer.renderItem(mc.player, heldItem, transform, !rightHand, event.getPoseStack(),
+				firstPersonRenderer.renderItem(mc.thePlayer, heldItem, transform, !rightHand, event.getPoseStack(),
 					event.getMultiBufferSource(), event.getPackedLight());
 			}
 
@@ -139,11 +139,11 @@ public class ExtendoGripRenderHandler {
 	}
 
 	private static ItemStack getRenderedMainHandStack() {
-		return Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().mainHandItem;
+		return Minecraft.getMinecraft().getEntityRenderDispatcher().getItemInHandRenderer().mainHandItem;
 	}
 
 	private static ItemStack getRenderedOffHandStack() {
-		return Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().offHandItem;
+		return Minecraft.getMinecraft().getEntityRenderDispatcher().getItemInHandRenderer().offHandItem;
 	}
 
 }

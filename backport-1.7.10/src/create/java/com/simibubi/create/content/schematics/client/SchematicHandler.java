@@ -77,8 +77,8 @@ public class SchematicHandler implements LayeredDraw.Layer {
 	}
 
 	public void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.gameMode.getPlayerMode() == GameType.SPECTATOR) {
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.playerController.getPlayerMode() == GameType.SPECTATOR) {
 			if (active) {
 				active = false;
 				syncCooldown = 0;
@@ -91,7 +91,7 @@ public class SchematicHandler implements LayeredDraw.Layer {
 		if (activeSchematicItem != null && transformation != null)
 			transformation.tick();
 
-		EntityClientPlayerMP player = mc.player;
+		EntityClientPlayerMP player = mc.thePlayer;
 		ItemStack stack = findBlueprintInHand(player);
 		if (stack == null) {
 			active = false;
@@ -137,7 +137,7 @@ public class SchematicHandler implements LayeredDraw.Layer {
 	}
 
 	private void setupRenderer() {
-		World clientWorld = Minecraft.getInstance().level;
+		World clientWorld = Minecraft.getMinecraft().theWorld;
 		StructureTemplate schematic =
 			SchematicItem.loadSchematic(clientWorld, activeSchematicItem);
 		Vec3i size = schematic.getSize();
@@ -159,7 +159,7 @@ public class SchematicHandler implements LayeredDraw.Layer {
 				blockEntity.setLevel(w);
 			fixControllerBlockEntities(w);
 		} catch (Exception e) {
-			Minecraft.getInstance().player.displayClientMessage(CreateLang.translate("schematic.error")
+			Minecraft.getMinecraft().thePlayer.displayClientMessage(CreateLang.translate("schematic.error")
 				.component(), false);
 			Create.LOGGER.error("Failed to load Schematic for Previewing", e);
 			return;
@@ -256,8 +256,8 @@ public class SchematicHandler implements LayeredDraw.Layer {
 
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || !active)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || !active)
 			return;
 		if (activeSchematicItem != null)
 			this.overlay.renderOn(guiGraphics, activeHotbarSlot);
@@ -271,11 +271,11 @@ public class SchematicHandler implements LayeredDraw.Layer {
 			return false;
 		if (!pressed || button != 1)
 			return false;
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.player.isShiftKeyDown())
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.thePlayer.isShiftKeyDown())
 			return false;
-		if (mc.hitResult instanceof BlockHitResult blockRayTraceResult) {
-			BlockState clickedBlock = mc.level.getBlockState(blockRayTraceResult.getBlockPos());
+		if (mc.getHitResult() instanceof BlockHitResult blockRayTraceResult) {
+			BlockState clickedBlock = mc.theWorld.getBlockState(blockRayTraceResult.getBlockPos());
 			if (AllBlocks.SCHEMATICANNON.has(clickedBlock))
 				return false;
 			if (AllBlocks.DEPLOYER.has(clickedBlock))
@@ -376,7 +376,7 @@ public class SchematicHandler implements LayeredDraw.Layer {
 
 	public void deploy() {
 		if (!deployed) {
-			List<ToolType> tools = ToolType.getTools(Minecraft.getInstance().player.isCreative());
+			List<ToolType> tools = ToolType.getTools(Minecraft.getMinecraft().thePlayer.isCreative());
 			selectionScreen = new ToolSelectionScreen(tools, this::equip);
 		}
 		deployed = true;

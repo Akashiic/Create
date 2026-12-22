@@ -36,7 +36,7 @@ public class BogeyStyle {
 	public final NBTTagCompound defaultData;
 	private final Map<BogeySizes.BogeySize, Supplier<? extends AbstractBogeyBlock<?>>> sizes;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private Map<BogeySizes.BogeySize, SizeRenderer> sizeRenderers;
 
 	public BogeyStyle(ResourceLocation id, ResourceLocation cycleGroup, Component displayName,
@@ -81,7 +81,7 @@ public class BogeyStyle {
 				.orElse((AbstractBogeyBlock) getBlockForSize(currentSize));
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void render(BogeySize size, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay, float wheelAngle, @Nullable NBTTagCompound bogeyData, boolean inContraption) {
 		if (bogeyData == null)
 			bogeyData = new NBTTagCompound();
@@ -94,7 +94,7 @@ public class BogeyStyle {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@Nullable
 	public BogeyVisual createVisual(BogeySize size, VisualizationContext ctx, float partialTick, boolean inContraption) {
 		SizeRenderer renderer = sizeRenderers.get(size);
@@ -104,7 +104,7 @@ public class BogeyStyle {
 		return null;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public record SizeRenderer(BogeyRenderer renderer, BogeyVisualizer visualizer) {
 	}
 

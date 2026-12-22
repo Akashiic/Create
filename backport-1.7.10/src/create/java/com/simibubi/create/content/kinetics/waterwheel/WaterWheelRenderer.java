@@ -139,7 +139,7 @@ public class WaterWheelRenderer<T extends WaterWheelBlockEntity> extends Kinetic
 	}
 
 	private static TextureAtlasSprite getSpriteOnSide(BlockState state, Direction side) {
-		BakedModel model = Minecraft.getInstance()
+		BakedModel model = Minecraft.getMinecraft()
 			.getBlockRenderer()
 			.getBlockModel(state);
 		if (model == null)

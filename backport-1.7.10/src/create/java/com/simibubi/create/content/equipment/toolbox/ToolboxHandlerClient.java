@@ -48,12 +48,12 @@ public class ToolboxHandlerClient {
 	}
 
 	public static boolean onPickItem() {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		if (player == null)
 			return false;
 		World level = player.level();
-		HitResult hitResult = mc.hitResult;
+		HitResult hitResult = mc.getHitResult();
 
 		if (hitResult == null || hitResult.getType() == HitResult.Type.MISS)
 			return false;
@@ -103,15 +103,15 @@ public class ToolboxHandlerClient {
 	}
 
 	public static void onKeyInput(int key, boolean pressed) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.gameMode == null || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.playerController == null || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		if (!AllKeys.TOOLBELT.doesModifierAndCodeMatch(key))
 			return;
 		if (COOLDOWN > 0)
 			return;
-		EntityClientPlayerMP player = mc.player;
+		EntityClientPlayerMP player = mc.thePlayer;
 		if (player == null)
 			return;
 		World level = player.level();
@@ -158,15 +158,15 @@ public class ToolboxHandlerClient {
 	public static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		int width = guiGraphics.guiWidth();
 		int height = guiGraphics.guiHeight();
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		int x = width / 2 - 90;
 		int y = height - 23;
 		RenderSystem.enableDepthTest();
 
-		EntityPlayer player = mc.player;
+		EntityPlayer player = mc.thePlayer;
 		NBTTagCompound persistentData = player.getPersistentData();
 		if (!persistentData.contains("CreateToolboxData"))
 			return;

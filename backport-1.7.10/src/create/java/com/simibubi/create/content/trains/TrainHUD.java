@@ -52,8 +52,8 @@ public class TrainHUD {
 		else
 			currentPrompt = null;
 
-		Minecraft mc = Minecraft.getInstance();
-		displayedPromptSize.chase(currentPrompt != null ? mc.font.width(currentPrompt) + 17 : 0, .5f, Chaser.EXP);
+		Minecraft mc = Minecraft.getMinecraft();
+		displayedPromptSize.chase(currentPrompt != null ? mc.fontRenderer.width(currentPrompt) + 17 : 0, .5f, Chaser.EXP);
 		displayedPromptSize.tickChaser();
 
 		Carriage carriage = getCarriage();
@@ -70,10 +70,10 @@ public class TrainHUD {
 		displayedThrottle.chase(editedThrottle != null ? editedThrottle : train.throttle, .75f, Chaser.EXP);
 		displayedThrottle.tickChaser();
 
-		boolean isSprintKeyPressed = ControlsUtil.isActuallyPressed(mc.options.keySprint);
+		boolean isSprintKeyPressed = ControlsUtil.isActuallyPressed(mc.gameSettings.keySprint);
 
 		if (isSprintKeyPressed && honkPacketCooldown-- <= 0) {
-			train.determineHonk(mc.level);
+			train.determineHonk(mc.theWorld);
 			if (train.lowHonk != null) {
 				CatnipServices.NETWORK.sendToServer(new HonkPacket.Serverbound(train, true));
 				honkPacketCooldown = 5;
@@ -109,8 +109,8 @@ public class TrainHUD {
 
 	private static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		float partialTicks = deltaTracker.getGameTimeDeltaPartialTick(false);
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		if (!(ControlsHandler.getContraption() instanceof CarriageContraptionEntity cce))
@@ -118,7 +118,7 @@ public class TrainHUD {
 		Carriage carriage = cce.getCarriage();
 		if (carriage == null)
 			return;
-		Entity cameraEntity = Minecraft.getInstance()
+		Entity cameraEntity = Minecraft.getMinecraft()
 			.getCameraEntity();
 		if (cameraEntity == null)
 			return;
@@ -154,7 +154,7 @@ public class TrainHUD {
 
 			poseStack.popPose();
 
-			FontRenderer font = mc.font;
+			FontRenderer font = mc.fontRenderer;
 			if (currentPrompt != null && font.width(currentPrompt) < promptSize - 10) {
 				poseStack.pushPose();
 				poseStack.translate(font.width(currentPrompt) / -2f + 82, -27, 100);

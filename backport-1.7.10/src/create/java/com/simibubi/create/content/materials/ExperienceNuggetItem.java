@@ -46,7 +46,7 @@ public class ExperienceNuggetItem extends ModernItem {
 			if (value == 0)
 				continue;
 
-			Vec3 offset = VecHelper.offsetRandomly(Vec3.ZERO, pLevel.random, 1)
+			Vec3 offset = VecHelper.offsetRandomly(Vec3.ZERO, pLevel.rand, 1)
 				.normalize();
 			Vec3 look = pPlayer.getLookAngle();
 			Vec3 motion = look.scale(0.2)
@@ -54,7 +54,7 @@ public class ExperienceNuggetItem extends ModernItem {
 				.add(offset.scale(.1));
 			Vec3 cross = look.cross(VecHelper.rotate(new Vec3(-.75f, 0, 0), -pPlayer.getYRot(), Axis.Y));
 
-			Vec3 global = offset.add(pPlayer.getPosition(1));
+			Vec3 global = offset.add(pPlayer.getPositionAt(1));
 			global = pPlayer.getEyePosition()
 				.add(look.scale(.5f))
 				.add(cross);

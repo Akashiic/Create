@@ -92,6 +92,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BeltBlock extends HorizontalKineticBlock
 	implements IBE<BeltBlockEntity>, SpecialBlockItemRequirement, TransformableBlock, ProperWaterloggedBlock {
@@ -242,7 +243,7 @@ public class BeltBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (player.isShiftKeyDown() || !player.mayBuild())
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		boolean isWrench = AllItems.WRENCH.isIn(stack);
@@ -503,7 +504,7 @@ public class BeltBlock extends HorizontalKineticBlock
 				.setValue(BlockStateProperties.AXIS, getRotationAxis(currentState));
 			world.setBlock(currentPos, ProperWaterloggedBlock.withWater(world,
 				hasPulley ? shaftState : Blocks.AIR.defaultBlockState(), currentPos), LevelExt.UPDATE_ALL);
-			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, currentPos, Block.getId(currentState));
+			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, currentPos, BlockLogic.getId(currentState));
 		}
 	}
 
@@ -724,7 +725,7 @@ public class BeltBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

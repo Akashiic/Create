@@ -21,6 +21,7 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.RedStoneWireBlock;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class DebugScenes {
 
@@ -217,7 +218,7 @@ public class DebugScenes {
 		scene.idle(20);
 
 		scene.overlay().showControls(util.vector().of(1, 4.5, 3.5), Pointing.LEFT, 20).rightClick()
-			.withItem(new ItemStack(Blocks.POLISHED_ANDESITE));
+			.withItem(ItemStacks.of(Blocks.POLISHED_ANDESITE));
 		scene.world().showSection(util.select().layer(4), Direction.DOWN);
 
 		scene.idle(40);
@@ -397,7 +398,7 @@ public class DebugScenes {
 		scene.world.showSection(util.select.layersFrom(1), Direction.DOWN);
 
 		ItemStack brassItem = AllItems.BRASS_INGOT.asStack();
-		ItemStack copperItem = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copperItem = ItemStacks.of(Items.COPPER_INGOT);
 
 		for (int z = 4; z >= 2; z--) {
 			scene.world.createItemEntity(util.vector.centerOf(0, 4, z), Vec3.ZERO, brassItem.copy());

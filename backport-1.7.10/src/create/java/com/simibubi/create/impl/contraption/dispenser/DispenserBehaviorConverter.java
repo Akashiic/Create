@@ -32,6 +32,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
+import com.akashic.modern.world.item.ItemStacks;
 
 public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, MountedDispenseBehavior> {
 	INSTANCE;
@@ -39,7 +40,7 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 	@Override
 	@Nullable
 	public MountedDispenseBehavior get(Item item) {
-		DispenseItemBehavior vanilla = getDispenseMethod(new ItemStack(item));
+		DispenseItemBehavior vanilla = getDispenseMethod(ItemStacks.of(item));
 		if (vanilla == null)
 			return null;
 

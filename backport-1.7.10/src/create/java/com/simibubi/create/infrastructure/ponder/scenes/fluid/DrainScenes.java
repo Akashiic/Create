@@ -19,6 +19,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class DrainScenes {
 
@@ -50,7 +51,7 @@ public class DrainScenes {
 			.pointAt(util.vector().blockSurface(drainPos.west(), Direction.UP));
 		scene.idle(50);
 
-		ItemStack lavaBucket = new ItemStack(Items.LAVA_BUCKET);
+		ItemStack lavaBucket = ItemStacks.of(Items.LAVA_BUCKET);
 		scene.overlay().showControls(util.vector().blockSurface(drainPos.west(), Direction.UP), Pointing.DOWN, 40).rightClick()
 				.withItem(lavaBucket);
 		scene.idle(7);

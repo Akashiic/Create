@@ -145,9 +145,9 @@ public abstract class ClickToLinkBlockItem extends BlockItem {
 	private static BlockPos lastShownPos = null;
 	private static AABB lastShownAABB = null;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void clientTick() {
-		EntityPlayer player = Minecraft.getInstance().player;
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 		if (player == null)
 			return;
 		ItemStack heldItemMainhand = player.getMainHandItem();
@@ -181,9 +181,9 @@ public abstract class ClickToLinkBlockItem extends BlockItem {
 		return true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getSelectionBounds(BlockPos pos) {
-		World world = Minecraft.getInstance().level;
+		World world = Minecraft.getMinecraft().theWorld;
 		BlockState state = world.getBlockState(pos);
 		VoxelShape shape = state.getShape(world, pos);
 		return shape.isEmpty() ? new AABB(BlockPos.ZERO)

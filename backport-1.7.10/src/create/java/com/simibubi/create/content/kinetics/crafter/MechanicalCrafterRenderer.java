@@ -74,7 +74,7 @@ public class MechanicalCrafterRenderer extends SafeBlockEntityRenderer<Mechanica
 				ms.pushPose();
 				ms.translate(0, 0, -1 / 256f);
 				ms.mulPose(Axis.YP.rotationDegrees(180));
-				Minecraft.getInstance()
+				Minecraft.getMinecraft()
 					.getItemRenderer()
 					.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, ms, buffer, be.getLevel(), 0);
 				ms.popPose();
@@ -125,7 +125,7 @@ public class MechanicalCrafterRenderer extends SafeBlockEntityRenderer<Mechanica
 				TransformStack.of(ms)
 					.rotateYDegrees(180)
 					.translate(0, 0, (x + y * 3 + offset * 9) / 1024f );
-				Minecraft.getInstance()
+				Minecraft.getMinecraft()
 					.getItemRenderer()
 					.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, ms, buffer, be.getLevel(), 0);
 				ms.popPose();
@@ -154,7 +154,7 @@ public class MechanicalCrafterRenderer extends SafeBlockEntityRenderer<Mechanica
 						return;
 					ms.pushPose();
 					ms.mulPose(Axis.YP.rotationDegrees(180));
-					Minecraft.getInstance()
+					Minecraft.getMinecraft()
 						.getItemRenderer()
 						.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, ms, buffer, be.getLevel(), 0);
 					ms.popPose();

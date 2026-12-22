@@ -18,6 +18,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChangeTitleInstruction extends TextScheduleInstruction {
 
@@ -46,7 +47,7 @@ public class ChangeTitleInstruction extends TextScheduleInstruction {
 	}
 
 	private ItemStack icon() {
-		return new ItemStack(Items.NAME_TAG);
+		return ItemStacks.of(Items.NAME_TAG);
 	}
 
 	@Override

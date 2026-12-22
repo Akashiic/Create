@@ -60,7 +60,7 @@ public abstract class TrainHUDUpdatePacket implements CustomPacketPayload {
 		}
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
 			Train train = Create.RAILWAYS.sided(null).trains.get(trainId);
 			if (train == null)

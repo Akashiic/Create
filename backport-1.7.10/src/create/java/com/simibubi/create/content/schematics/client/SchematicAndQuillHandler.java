@@ -59,7 +59,7 @@ public class SchematicAndQuillHandler {
 
 		AABB bb = new AABB(Vec3.atLowerCornerOf(firstPos), Vec3.atLowerCornerOf(secondPos));
 		Vec3i vec = selectedFace.getNormal();
-		Vec3 projectedView = Minecraft.getInstance().gameRenderer.getMainCamera()
+		Vec3 projectedView = Minecraft.getMinecraft().getGameRenderer().getMainCamera()
 			.getPosition();
 		if (bb.contains(projectedView))
 			delta *= -1;
@@ -82,7 +82,7 @@ public class SchematicAndQuillHandler {
 
 		firstPos = BlockPos.containing(bb.minX, bb.minY, bb.minZ);
 		secondPos = BlockPos.containing(bb.maxX, bb.maxY, bb.maxZ);
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		CreateLang.translate("schematicAndQuill.dimensions", (int) bb.getXsize() + 1, (int) bb.getYsize() + 1,
 				(int) bb.getZsize() + 1)
 			.sendStatus(player);
@@ -96,7 +96,7 @@ public class SchematicAndQuillHandler {
 		if (!isActive())
 			return false;
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 
 		if (player.isShiftKeyDown()) {
 			discard();
@@ -128,7 +128,7 @@ public class SchematicAndQuillHandler {
 	}
 
 	public void discard() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		firstPos = null;
 		secondPos = null;
 		CreateLang.translate("schematicAndQuill.abort")
@@ -139,7 +139,7 @@ public class SchematicAndQuillHandler {
 		if (!isActive())
 			return;
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (AllKeys.ACTIVATE_TOOL.isPressed()) {
 			float pt = AnimationTickHolder.getPartialTicks();
 			Vec3 targetVec = player.getEyePosition(pt)
@@ -167,7 +167,7 @@ public class SchematicAndQuillHandler {
 		if (secondPos != null) {
 			AABB bb = new AABB(Vec3.atLowerCornerOf(firstPos), Vec3.atLowerCornerOf(secondPos)).expandTowards(1, 1, 1)
 				.inflate(.45f);
-			Vec3 projectedView = Minecraft.getInstance().gameRenderer.getMainCamera()
+			Vec3 projectedView = Minecraft.getMinecraft().getGameRenderer().getMainCamera()
 				.getPosition();
 			boolean inside = bb.contains(projectedView);
 			PredicateTraceResult result =
@@ -196,20 +196,20 @@ public class SchematicAndQuillHandler {
 	}
 
 	private boolean isActive() {
-		return isPresent() && AllItems.SCHEMATIC_AND_QUILL.isIn(Minecraft.getInstance().player.getMainHandItem());
+		return isPresent() && AllItems.SCHEMATIC_AND_QUILL.isIn(Minecraft.getMinecraft().thePlayer.getMainHandItem());
 	}
 
 	private boolean isPresent() {
-		return Minecraft.getInstance() != null && Minecraft.getInstance().level != null
-			&& Minecraft.getInstance().screen == null;
+		return Minecraft.getMinecraft() != null && Minecraft.getMinecraft().theWorld != null
+			&& Minecraft.getMinecraft().currentScreen == null;
 	}
 
 	public void saveSchematic(String string, boolean convertImmediately) {
 		SchematicExportResult result = SchematicExport.saveSchematic(
 			CreatePaths.SCHEMATICS_DIR, string, false,
-			Minecraft.getInstance().level, firstPos, secondPos
+			Minecraft.getMinecraft().theWorld, firstPos, secondPos
 		);
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (result == null) {
 			CreateLang.translate("schematicAndQuill.failed")
 				.style(EnumChatFormatting.RED)

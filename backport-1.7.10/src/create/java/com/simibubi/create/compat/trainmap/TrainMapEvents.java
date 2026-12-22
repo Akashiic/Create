@@ -18,8 +18,8 @@ public class TrainMapEvents {
 
 	@SubscribeEvent
 	public static void tick(ClientTickEvent.Post event) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.theWorld == null)
 			return;
 
 		if (Mods.FTBCHUNKS.isLoaded())

@@ -46,8 +46,8 @@ public class BasinFluidParticle extends FluidStackParticle {
 				.normalize()
 				.scale(.375);
 			targetPos = centerOf.add(diff);
-			xo = x = centerOfBasin.x;
-			zo = z = centerOfBasin.z;
+			prevPosX = x = centerOfBasin.x;
+			prevPosZ = z = centerOfBasin.z;
 		}
 	}
 

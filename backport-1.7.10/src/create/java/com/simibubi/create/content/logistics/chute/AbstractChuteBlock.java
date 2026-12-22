@@ -191,7 +191,7 @@ public abstract class AbstractChuteBlock extends ModernBlock implements IWrencha
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player,
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player,
 											  InteractionHand hand, BlockHitResult hitResult) {
 		if (!stack.isEmpty())
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

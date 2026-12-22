@@ -46,7 +46,7 @@ public class SchematicannonBlock extends ModernBlock implements IBE<Schematicann
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		if (level.isRemote)
 			return InteractionResult.SUCCESS;
 		withBlockEntityDo(level, pos,

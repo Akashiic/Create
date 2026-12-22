@@ -39,7 +39,7 @@ public class PackagePortMenu extends MenuBase<PackagePortBlockEntity> {
 	@Override
 	protected PackagePortBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
 		BlockPos readBlockPos = extraData.readBlockPos();
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		TileEntity blockEntity = world.getBlockEntity(readBlockPos);
 		if (blockEntity instanceof PackagePortBlockEntity ppbe)
 			return ppbe;

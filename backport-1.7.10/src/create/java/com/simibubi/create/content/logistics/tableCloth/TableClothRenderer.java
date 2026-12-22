@@ -58,7 +58,7 @@ public class TableClothRenderer extends SmartBlockEntityRenderer<TableClothBlock
 				ms.mulPose(Axis.YP.rotationDegrees(-i * (360f / stacks.size()) - 45f));
 			}
 
-			BakedModel bakedModel = Minecraft.getInstance()
+			BakedModel bakedModel = Minecraft.getMinecraft()
 				.getItemRenderer()
 				.getModel(entry, null, null, 0);
 			boolean blockItem = bakedModel.isGui3d();

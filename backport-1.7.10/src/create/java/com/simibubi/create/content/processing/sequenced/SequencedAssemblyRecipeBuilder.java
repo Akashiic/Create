@@ -24,6 +24,7 @@ import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.level.ItemLike;
 
 import com.akashic.modern.neoforge.common.conditions.ICondition;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class SequencedAssemblyRecipeBuilder {
 
@@ -87,7 +88,7 @@ public class SequencedAssemblyRecipeBuilder {
 	}
 
 	public SequencedAssemblyRecipeBuilder addOutput(ItemLike item, float weight) {
-		return addOutput(new ItemStack(item), weight);
+		return addOutput(ItemStacks.of(item), weight);
 	}
 
 	public SequencedAssemblyRecipeBuilder addOutput(ItemStack item, float weight) {

@@ -33,7 +33,7 @@ public abstract class GhostBlockRenderer {
 		@Override
 		public void render(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, GhostBlockParams params) {
 			BlockState state = params.state;
-			BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+			BakedModel model = Minecraft.getMinecraft().getBlockRenderer().getBlockModel(state);
 			BlockPos pos = params.pos;
 
 			ms.pushPose();
@@ -47,7 +47,7 @@ public abstract class GhostBlockRenderer {
 		@Override
 		public void render(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, GhostBlockParams params) {
 			BlockState state = params.state;
-			BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+			BakedModel model = Minecraft.getMinecraft().getBlockRenderer().getBlockModel(state);
 			BlockPos pos = params.pos;
 			float alpha = params.alphaSupplier.get() * .75f * PlacementClient.getCurrentAlpha();
 			VertexConsumer vb = new ColoringVertexConsumer(buffer.getEarlyBuffer(RenderType.translucent()), 1, 1, 1, alpha);

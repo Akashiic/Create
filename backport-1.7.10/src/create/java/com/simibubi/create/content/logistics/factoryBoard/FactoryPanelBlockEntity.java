@@ -34,6 +34,7 @@ import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class FactoryPanelBlockEntity extends SmartBlockEntity {
 	public EnumMap<PanelSlot, FactoryPanelBehaviour> panels;
@@ -126,7 +127,7 @@ public class FactoryPanelBlockEntity extends SmartBlockEntity {
 		super.destroy();
 		int panelCount = activePanels();
 		if (panelCount > 1)
-			Block.popResource(level, worldPosition, AllBlocks.FACTORY_GAUGE.asStack(panelCount - 1));
+			BlockLogic.popResource(level, worldPosition, AllBlocks.FACTORY_GAUGE.asStack(panelCount - 1));
 	}
 
 	public boolean addPanel(PanelSlot slot, UUID frequency) {

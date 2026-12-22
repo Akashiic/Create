@@ -48,7 +48,7 @@ public class StockKeeperCategoryMenu extends MenuBase<StockTickerBlockEntity> {
 	protected StockTickerBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
 		BlockPos blockPos = extraData.readBlockPos();
 		return AllBlocks.STOCK_TICKER.get()
-			.getBlockEntity(Minecraft.getInstance().level, blockPos);
+			.getBlockEntity(Minecraft.getMinecraft().theWorld, blockPos);
 	}
 
 	@Override

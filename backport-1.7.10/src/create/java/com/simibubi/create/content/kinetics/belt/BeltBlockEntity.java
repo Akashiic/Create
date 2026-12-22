@@ -55,6 +55,7 @@ import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 	public Map<Entity, TransportedEntityInfo> passengers;
@@ -437,7 +438,7 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 
 		if (casing != CasingType.NONE)
 			level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, worldPosition,
-				Block.getId(casing == CasingType.ANDESITE ? AllBlocks.ANDESITE_CASING.getDefaultState()
+				BlockLogic.getId(casing == CasingType.ANDESITE ? AllBlocks.ANDESITE_CASING.getDefaultState()
 					: AllBlocks.BRASS_CASING.getDefaultState()));
 		if (blockState.getValue(BeltBlock.CASING) != shouldBlockHaveCasing)
 			KineticBlockEntity.switchToBlockState(level, worldPosition,

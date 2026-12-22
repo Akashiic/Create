@@ -16,7 +16,7 @@ public class FixLightingCommand {
 			.requires(cs -> cs.hasPermission(0))
 			.executes(ctx -> {
 				NeoForgeConfig.CLIENT.experimentalForgeLightPipelineEnabled.set(true);
-				Minecraft.getInstance().levelRenderer.allChanged();
+				Minecraft.getMinecraft().levelRenderer.allChanged();
 
 				ctx.getSource().sendSuccess(() -> Component.literal("NeoForge's experimental block rendering pipeline is now enabled."), true);
 				return Command.SINGLE_SUCCESS;

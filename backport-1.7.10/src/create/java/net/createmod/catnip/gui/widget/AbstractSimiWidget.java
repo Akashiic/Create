@@ -120,7 +120,7 @@ public abstract class AbstractSimiWidget extends AbstractWidget implements Ticka
 			int ttx = this.lockedTooltipX == -1 ? mouseX : this.lockedTooltipX + this.getX();
 			int tty = this.lockedTooltipY == -1 ? mouseY : this.lockedTooltipY + this.getY();
 
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			graphics.renderComponentTooltip(font, tooltip, ttx, tty);
 		}
 	}

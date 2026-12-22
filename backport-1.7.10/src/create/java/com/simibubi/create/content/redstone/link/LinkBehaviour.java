@@ -150,8 +150,8 @@ public class LinkBehaviour extends BlockEntityBehaviour implements IRedstoneLink
 		newPosition = positionInTag != positionKey;
 
 		super.read(nbt, clientPacket);
-		frequencyFirst = Frequency.of(ItemStack.parseOptional(nbt.getCompound("FrequencyFirst")));
-		frequencyLast = Frequency.of(ItemStack.parseOptional(nbt.getCompound("FrequencyLast")));
+		frequencyFirst = Frequency.of(ItemStacks.parseOptional(nbt.getCompound("FrequencyFirst")));
+		frequencyLast = Frequency.of(ItemStacks.parseOptional(nbt.getCompound("FrequencyLast")));
 	}
 
 	public void setFrequency(boolean first, ItemStack stack) {
@@ -247,8 +247,8 @@ public class LinkBehaviour extends BlockEntityBehaviour implements IRedstoneLink
 			return false;
 		if (simulate)
 			return true;
-		setFrequency(true, ItemStack.parseOptional(tag.getCompound("First")));
-		setFrequency(false, ItemStack.parseOptional(tag.getCompound("Last")));
+		setFrequency(true, ItemStacks.parseOptional(tag.getCompound("First")));
+		setFrequency(false, ItemStacks.parseOptional(tag.getCompound("Last")));
 		return true;
 	}
 

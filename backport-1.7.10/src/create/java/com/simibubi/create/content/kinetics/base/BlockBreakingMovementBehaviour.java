@@ -87,7 +87,7 @@ public class BlockBreakingMovementBehaviour implements MovementBehaviour {
 		}
 		entity.setDeltaMovement(entity.getDeltaMovement()
 			.add(motionBoost));
-		entity.hurtMarked = true;
+		entity.velocityChanged = true;
 	}
 
 	protected DamageSource getDamageSource(World level) {

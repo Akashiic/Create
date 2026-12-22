@@ -25,6 +25,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChuteScenes {
 
@@ -43,7 +44,7 @@ public class ChuteScenes {
 		scene.world().moveSection(top, util.vector().of(0, 0, -1), 0);
 		scene.idle(20);
 
-		ItemStack stack = new ItemStack(Items.COPPER_BLOCK);
+		ItemStack stack = ItemStacks.of(Items.COPPER_BLOCK);
 		scene.world().createItemEntity(util.vector().centerOf(util.grid().at(3, 3, 2)), util.vector().of(0, -0.1, 0), stack);
 		scene.idle(20);
 		ElementLink<EntityElement> remove =
@@ -183,7 +184,7 @@ public class ChuteScenes {
 
 		scene.world().showSection(util.select().fromTo(2, 2, 2, 4, 1, 5)
 			.add(util.select().position(3, 0, 5)), Direction.DOWN);
-		ItemStack stack = new ItemStack(Items.COPPER_BLOCK);
+		ItemStack stack = ItemStacks.of(Items.COPPER_BLOCK);
 		scene.world().createItemOnBelt(util.grid().at(4, 1, 2), Direction.EAST, stack);
 		scene.idle(10);
 		scene.rotateCameraY(60);
@@ -236,7 +237,7 @@ public class ChuteScenes {
 		scene.world().showSection(util.select().position(2, 4, 2), Direction.DOWN);
 		scene.idle(15);
 
-		ItemStack copper = new ItemStack(Items.IRON_INGOT);
+		ItemStack copper = ItemStacks.of(Items.IRON_INGOT);
 		scene.overlay().showControls(filter.add(0, 0.125, 0), Pointing.DOWN, 40).rightClick()
 			.withItem(copper);
 		scene.idle(7);

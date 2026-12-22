@@ -17,6 +17,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class DetectorScenes {
 
@@ -56,8 +57,8 @@ public class DetectorScenes {
 		scene.world().moveSection(chestLink, util.vector().of(0, 0, 1), 0);
 		scene.idle(15);
 
-		ItemStack copperIngot = new ItemStack(Items.COPPER_INGOT);
-		ItemStack amethystItem = new ItemStack(Blocks.AMETHYST_BLOCK);
+		ItemStack copperIngot = ItemStacks.of(Items.COPPER_INGOT);
+		ItemStack amethystItem = ItemStacks.of(Blocks.AMETHYST_BLOCK);
 
 		scene.overlay().showControls(util.vector().blockSurface(observerPos.north(), Direction.NORTH), Pointing.RIGHT, 40)
 				.withItem(copperIngot);
@@ -121,7 +122,7 @@ public class DetectorScenes {
 		scene.world().showSection(chuteObserver, Direction.DOWN);
 		scene.idle(2);
 		scene.world().setFilterData(util.select().position(4, 2, 4), SmartObserverBlockEntity.class,
-									new ItemStack(Items.LAVA_BUCKET));
+									ItemStacks.of(Items.LAVA_BUCKET));
 		scene.world().showSection(pipeObserver, Direction.DOWN);
 		scene.idle(5);
 		scene.world().showSection(chute, Direction.WEST);
@@ -226,7 +227,7 @@ public class DetectorScenes {
 		scene.world().showSection(inFunnel, Direction.DOWN);
 		scene.idle(10);
 		scene.world().showSection(redstone, Direction.SOUTH);
-		ItemStack ironIngot = new ItemStack(Items.IRON_INGOT, 32);
+		ItemStack ironIngot = ItemStacks.of(Items.IRON_INGOT, 32);
 
 		for (int i = 0; i < 5; i++) {
 			scene.world().createItemOnBelt(util.grid().at(3, 0, 0), Direction.NORTH, ironIngot);

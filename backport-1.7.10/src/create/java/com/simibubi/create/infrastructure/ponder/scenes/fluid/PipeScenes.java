@@ -41,6 +41,7 @@ import com.akashic.modern.neoforge.common.NeoForgeMod;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PipeScenes {
 
@@ -541,7 +542,7 @@ public class PipeScenes {
 		ItemStack bucket = AllFluids.CHOCOLATE.get()
 			.getFluidType()
 			.getBucket(chocolate);
-		ItemStack milkBucket = new ItemStack(Items.MILK_BUCKET);
+		ItemStack milkBucket = ItemStacks.of(Items.MILK_BUCKET);
 		scene.overlay().showControls(filterVec, Pointing.DOWN, 80).rightClick()
 			.withItem(bucket);
 		scene.idle(7);

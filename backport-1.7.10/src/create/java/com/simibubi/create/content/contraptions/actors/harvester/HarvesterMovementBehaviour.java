@@ -85,7 +85,7 @@ public class HarvesterMovementBehaviour implements MovementBehaviour {
 		float effectChance = 1;
 
 		if (stateVisited.is(BlockTags.LEAVES)) {
-			item = new ItemStack(Items.SHEARS);
+			item = ItemStacks.of(Items.SHEARS);
 			effectChance = .45f;
 		}
 
@@ -93,7 +93,7 @@ public class HarvesterMovementBehaviour implements MovementBehaviour {
 		BlockState state = stateVisited;
 		BlockHelper.destroyBlockAs(world, pos, null, item, effectChance, stack -> {
 			if (AllConfigs.server().kinetics.harvesterReplants.get() && !seedSubtracted.getValue()
-				&& ItemHelper.sameItem(stack, new ItemStack(state.getBlock()))) {
+				&& ItemHelper.sameItem(stack, ItemStacks.of(state.getBlock()))) {
 				stack.shrink(1);
 				seedSubtracted.setTrue();
 			}

@@ -30,13 +30,13 @@ public class ZapperBeamPacket extends ShootGadgetPacket {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected ShootableGadgetRenderHandler getHandler() {
 		return CreateClient.ZAPPER_RENDER_HANDLER;
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void handleAdditional() {
 		CreateClient.ZAPPER_RENDER_HANDLER.addBeam(new LaserBeam(location, target));
 	}

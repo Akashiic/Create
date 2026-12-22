@@ -25,6 +25,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class DisplayScenes {
 
@@ -170,7 +171,7 @@ public class DisplayScenes {
 		scene.world().moveSection(chestElement, util.vector().of(0, -3, 0), 0);
 		scene.idle(10);
 		scene.world().setDisplayBoardText(board, 1,
-			Component.literal(418 + " ").append(new ItemStack(Items.DEEPSLATE).getHoverName()));
+			Component.literal(418 + " ").append(ItemStacks.of(Items.DEEPSLATE).getHoverName()));
 		scene.world().setDisplayBoardText(board, 2, Component.literal(14 + " ").append(AllBlocks.COGWHEEL.asStack()
 			.getHoverName()));
 		scene.world().flashDisplayLink(linkPos);
@@ -337,7 +338,7 @@ public class DisplayScenes {
 		scene.world().flashDisplayLink(linkPos);
 		scene.idle(50);
 
-		scene.overlay().showControls(target, Pointing.RIGHT, 40).withItem(new ItemStack(Items.PINK_DYE))
+		scene.overlay().showControls(target, Pointing.RIGHT, 40).withItem(ItemStacks.of(Items.PINK_DYE))
 			.rightClick();
 		scene.idle(6);
 		scene.world().dyeDisplayBoard(board, 0, DyeColor.PINK);
@@ -350,7 +351,7 @@ public class DisplayScenes {
 			.placeNearTarget();
 		scene.idle(25);
 
-		scene.overlay().showControls(target.add(0, -.5f, 0), Pointing.RIGHT, 40).withItem(new ItemStack(Items.LIME_DYE))
+		scene.overlay().showControls(target.add(0, -.5f, 0), Pointing.RIGHT, 40).withItem(ItemStacks.of(Items.LIME_DYE))
 			.rightClick();
 		scene.idle(6);
 		scene.world().dyeDisplayBoard(board, 1, DyeColor.LIME);
@@ -399,7 +400,7 @@ public class DisplayScenes {
 		scene.world().showSection(link, Direction.EAST);
 		scene.idle(10);
 		scene.world().flashDisplayLink(linkPos);
-		scene.world().setDisplayBoardText(board, 1, new ItemStack(Items.CALCITE).getHoverName());
+		scene.world().setDisplayBoardText(board, 1, ItemStacks.of(Items.CALCITE).getHoverName());
 		scene.idle(10);
 		scene.world().showSection(redstone, Direction.EAST);
 		scene.idle(20);
@@ -417,13 +418,13 @@ public class DisplayScenes {
 
 		scene.idle(50);
 		scene.world().removeItemsFromBelt(depotPos);
-		ItemStack item = new ItemStack(Items.AMETHYST_BLOCK);
+		ItemStack item = ItemStacks.of(Items.AMETHYST_BLOCK);
 		scene.world().createItemOnBeltLike(depotPos, Direction.SOUTH, item);
 		scene.idle(20);
 
 		scene.idle(30);
 		scene.world().removeItemsFromBelt(depotPos);
-		item = new ItemStack(Items.GOLD_BLOCK);
+		item = ItemStacks.of(Items.GOLD_BLOCK);
 		scene.world().createItemOnBeltLike(depotPos, Direction.SOUTH, item);
 		scene.idle(50);
 

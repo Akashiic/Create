@@ -43,14 +43,14 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 		super.reset(scene);
 		setPose(initialPose.get());
 		entity.setPosRaw(0, 0, 0);
-		entity.xo = 0;
-		entity.yo = 0;
-		entity.zo = 0;
-		entity.xOld = 0;
-		entity.yOld = 0;
-		entity.zOld = 0;
-		entity.setXRot(entity.xRotO = 0);
-		entity.setYRot(entity.yRotO = 180);
+		entity.prevPosX = 0;
+		entity.prevPosY = 0;
+		entity.prevPosZ = 0;
+		entity.lastTickPosX = 0;
+		entity.lastTickPosY = 0;
+		entity.lastTickPosZ = 0;
+		entity.setXRot(entity.prevRotationPitch = 0);
+		entity.setYRot(entity.prevRotationYaw = 180);
 	}
 
 	@Override
@@ -58,26 +58,26 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 		super.tick(scene);
 		if (entity == null) {
 			entity = pose.create(scene.getWorld());
-			entity.setYRot(entity.yRotO = 180);
+			entity.setYRot(entity.prevRotationYaw = 180);
 		}
 
-		entity.tickCount++;
+		entity.ticksExisted++;
 		entity.yHeadRotO = entity.yHeadRot;
 		entity.oFlapSpeed = entity.flapSpeed;
 		entity.oFlap = entity.flap;
 		entity.setOnGround(true);
 
-		entity.xo = entity.getX();
-		entity.yo = entity.getY();
-		entity.zo = entity.getZ();
-		entity.yRotO = entity.getYRot();
-		entity.xRotO = entity.getXRot();
+		entity.prevPosX = entity.getX();
+		entity.prevPosY = entity.getY();
+		entity.prevPosZ = entity.getZ();
+		entity.prevRotationYaw = entity.getYRot();
+		entity.prevRotationPitch = entity.getXRot();
 
 		pose.tick(scene, entity, location);
 
-		entity.xOld = entity.getX();
-		entity.yOld = entity.getY();
-		entity.zOld = entity.getZ();
+		entity.lastTickPosX = entity.getX();
+		entity.lastTickPosY = entity.getY();
+		entity.lastTickPosZ = entity.getZ();
 	}
 
 	@Override
@@ -87,9 +87,9 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 		entity.setPos(position.x, position.y, position.z);
 		if (!immediate)
 			return;
-		entity.xo = position.x;
-		entity.yo = position.y;
-		entity.zo = position.z;
+		entity.prevPosX = position.x;
+		entity.prevPosY = position.y;
+		entity.prevPosZ = position.z;
 	}
 
 	@Override
@@ -100,8 +100,8 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 		entity.setYRot((float) eulers.y);
 		if (!immediate)
 			return;
-		entity.xRotO = entity.getXRot();
-		entity.yRotO = entity.getYRot();
+		entity.prevRotationPitch = entity.getXRot();
+		entity.prevRotationYaw = entity.getYRot();
 	}
 
 	@Override
@@ -117,20 +117,20 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 	@Override
 	protected void renderLast(PonderLevel world, MultiBufferSource buffer, GuiGraphics graphics, float fade, float pt) {
 		PoseStack poseStack = graphics.pose();
-		EntityRenderDispatcher entityrenderermanager = Minecraft.getInstance()
+		EntityRenderDispatcher entityrenderermanager = Minecraft.getMinecraft()
 			.getEntityRenderDispatcher();
 
 		if (entity == null) {
 			entity = pose.create(world);
-			entity.setYRot(entity.yRotO = 180);
+			entity.setYRot(entity.prevRotationYaw = 180);
 		}
 
 		poseStack.pushPose();
 		poseStack.translate(location.x, location.y, location.z);
-		poseStack.translate(Mth.lerp(pt, entity.xo, entity.getX()), Mth.lerp(pt, entity.yo, entity.getY()),
-			Mth.lerp(pt, entity.zo, entity.getZ()));
+		poseStack.translate(Mth.lerp(pt, entity.prevPosX, entity.getX()), Mth.lerp(pt, entity.prevPosY, entity.getY()),
+			Mth.lerp(pt, entity.prevPosZ, entity.getZ()));
 
-		float angle = AngleHelper.angleLerp(pt, entity.yRotO, entity.getYRot());
+		float angle = AngleHelper.angleLerp(pt, entity.prevRotationYaw, entity.getYRot());
 		poseStack.mulPose(Axis.YP.rotationDegrees(angle));
 
 		entityrenderermanager.render(entity, 0, 0, 0, 0, pt, poseStack, buffer, lightCoordsFromFade(fade));

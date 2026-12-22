@@ -41,6 +41,7 @@ import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class MechanicalCrafterBlock extends HorizontalKineticBlock
 	implements IBE<MechanicalCrafterBlockEntity>, ICogWheel {
@@ -100,7 +101,7 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 			MechanicalCrafterBlockEntity crafter = CrafterHelper.getCrafter(worldIn, pos);
 			if (crafter != null) {
 				if (crafter.covered)
-					Block.popResource(worldIn, pos, AllItems.CRAFTER_SLOT_COVER.asStack());
+					BlockLogic.popResource(worldIn, pos, AllItems.CRAFTER_SLOT_COVER.asStack());
 				if (!isMoving)
 					crafter.ejectWholeGrid();
 			}
@@ -155,7 +156,7 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		TileEntity blockEntity = level.getBlockEntity(pos);
 		if (!(blockEntity instanceof MechanicalCrafterBlockEntity crafter))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

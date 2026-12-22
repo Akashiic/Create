@@ -20,6 +20,7 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.phys.AABB;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class NBTHelper {
 
@@ -86,18 +87,18 @@ public class NBTHelper {
 	public static List<ItemStack> readItemList(NBTTagList stacks) {
 		List<ItemStack> list = new ArrayList<>();
 		for (int i = 0; i < stacks.size(); i++)
-			list.add(i, ItemStack.parseOptional(stacks.getCompound(i)));
+			list.add(i, ItemStacks.parseOptional(stacks.getCompound(i)));
 		return list;
 	}
 
 	public static NBTTagList writeAABB(AABB bb) {
 		NBTTagList bbtag = new NBTTagList();
-		bbtag.add(NBTTagFloat.valueOf((float) bb.minX));
-		bbtag.add(NBTTagFloat.valueOf((float) bb.minY));
-		bbtag.add(NBTTagFloat.valueOf((float) bb.minZ));
-		bbtag.add(NBTTagFloat.valueOf((float) bb.maxX));
-		bbtag.add(NBTTagFloat.valueOf((float) bb.maxY));
-		bbtag.add(NBTTagFloat.valueOf((float) bb.maxZ));
+		bbtag.add(new NBTTagFloat((float) bb.minX));
+		bbtag.add(new NBTTagFloat((float) bb.minY));
+		bbtag.add(new NBTTagFloat((float) bb.minZ));
+		bbtag.add(new NBTTagFloat((float) bb.maxX));
+		bbtag.add(new NBTTagFloat((float) bb.maxY));
+		bbtag.add(new NBTTagFloat((float) bb.maxZ));
 		return bbtag;
 	}
 
@@ -111,9 +112,9 @@ public class NBTHelper {
 
 	public static NBTTagList writeVec3i(Vec3i vec) {
 		NBTTagList tag = new NBTTagList();
-		tag.add(NBTTagInt.valueOf(vec.getX()));
-		tag.add(NBTTagInt.valueOf(vec.getY()));
-		tag.add(NBTTagInt.valueOf(vec.getZ()));
+		tag.add(new NBTTagInt(vec.getX()));
+		tag.add(new NBTTagInt(vec.getY()));
+		tag.add(new NBTTagInt(vec.getZ()));
 		return tag;
 	}
 

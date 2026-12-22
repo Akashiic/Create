@@ -143,7 +143,7 @@ public class DisplayLinkBlock extends WrenchableDirectionalBlock implements IBE<
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		if (player == null)
 			return InteractionResult.PASS;
 		if (player.isShiftKeyDown())
@@ -152,7 +152,7 @@ public class DisplayLinkBlock extends WrenchableDirectionalBlock implements IBE<
 		return InteractionResult.SUCCESS;
 	}
 
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void displayScreen(DisplayLinkBlockEntity be, EntityPlayer player) {
 		if (!(player instanceof EntityClientPlayerMP))
 			return;
@@ -164,7 +164,7 @@ public class DisplayLinkBlock extends WrenchableDirectionalBlock implements IBE<
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

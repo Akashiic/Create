@@ -34,6 +34,7 @@ import com.akashic.modern.world.item.crafting.RecipeHolder;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class RecipeGridHandler {
 
@@ -212,7 +213,7 @@ public class RecipeGridHandler {
 				NBTTagCompound entry = (NBTTagCompound) inbt;
 				int x = entry.getInt("x");
 				int y = entry.getInt("y");
-				ItemStack stack = ItemStack.parseOptional(entry.getCompound("item"));
+				ItemStack stack = ItemStacks.parseOptional(entry.getCompound("item"));
 				items.grid.put(Pair.of(x, y), stack);
 			});
 			return items;

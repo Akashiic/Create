@@ -189,7 +189,7 @@ public class ItemDrainBlockEntity extends SmartBlockEntity implements IHaveGoggl
 					EntityItem entity = new EntityItem(level, outPos.x, outPos.y + 6 / 16f, outPos.z, ejected);
 					entity.setDeltaMovement(outMotion);
 					entity.setDefaultPickUpDelay();
-					entity.hurtMarked = true;
+					entity.velocityChanged = true;
 					level.addFreshEntity(entity);
 
 					heldItem = null;

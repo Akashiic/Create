@@ -61,7 +61,7 @@ public class BracketedKineticBlockModel extends BakedModelWrapper<BakedModel> {
 
 		public void putBracket(BlockState state) {
 			if (state != null) {
-				this.bracket = Minecraft.getInstance()
+				this.bracket = Minecraft.getMinecraft()
 					.getBlockRenderer()
 					.getBlockModel(state);
 			}

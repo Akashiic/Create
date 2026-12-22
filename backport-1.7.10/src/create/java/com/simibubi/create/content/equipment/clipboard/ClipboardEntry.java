@@ -107,7 +107,7 @@ public class ClipboardEntry {
 	public int hashCode() {
 		int result = Boolean.hashCode(checked);
 		result = 31 * result + text.hashCode();
-		result = 31 * result + ItemStack.hashItemAndComponents(icon);
+		result = 31 * result + ItemStacks.hashItemAndComponents(icon);
 		return result;
 	}
 }

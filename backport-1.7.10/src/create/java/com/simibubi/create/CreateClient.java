@@ -139,11 +139,11 @@ public class CreateClient {
 	}
 
 	public static void checkGraphicsFanciness() {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.thePlayer == null)
 			return;
 
-		if (mc.options.graphicsMode().get() != GraphicsStatus.FABULOUS)
+		if (mc.gameSettings.graphicsMode().get() != GraphicsStatus.FABULOUS)
 			return;
 
 		if (AllConfigs.client().ignoreFabulousWarning.get())
@@ -159,7 +159,7 @@ public class CreateClient {
                             Component.literal("Click here to disable this warning")));
             });
 
-		mc.player.displayClientMessage(text, false);
+		mc.thePlayer.displayClientMessage(text, false);
 	}
 
 }

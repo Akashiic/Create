@@ -64,7 +64,7 @@ public class UIRenderHelper {
 
 	public static void init() {
 		RenderSystem.recordRenderCall(() -> {
-			Window mainWindow = Minecraft.getInstance().getWindow();
+			Window mainWindow = Minecraft.getMinecraft().getWindow();
 			framebuffer = CustomRenderTarget.create(mainWindow);
 		});
 	}
@@ -390,7 +390,7 @@ public class UIRenderHelper {
 		}
 
 		public void renderWithAlpha(PoseStack poseStack, float alpha) {
-			Window window = Minecraft.getInstance().getWindow();
+			Window window = Minecraft.getMinecraft().getWindow();
 
 			float guiScaledWidth = window.getGuiScaledWidth();
 			float guiScaledHeight = window.getGuiScaledHeight();
@@ -402,8 +402,8 @@ public class UIRenderHelper {
 
 			RenderSystem.disableDepthTest();
 
-			Minecraft minecraft = Minecraft.getInstance();
-			ShaderInstance shaderinstance = minecraft.gameRenderer.blitShader;
+			Minecraft minecraft = Minecraft.getMinecraft();
+			ShaderInstance shaderinstance = minecraft.getGameRenderer().blitShader;
 			shaderinstance.setSampler("DiffuseSampler", colorTextureId);
 			//Matrix4f matrix4f = Matrix4f.orthographic(guiScaledWidth, -guiScaledHeight, 1000.0F, 3000.0F);
 			Matrix4f matrix4f = poseStack.last().pose();

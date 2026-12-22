@@ -46,20 +46,20 @@ public class SoulParticle extends CustomRotationParticle {
 		this.quadSize = 0.5f;
 		this.setSize(this.quadSize, this.quadSize);
 
-		this.loopLength = loopFrames + (int) (this.random.nextFloat() * 5f - 4f);
-		this.startTicks = startFrames + (int) (this.random.nextFloat() * 5f - 4f);
-		this.endTicks = endFrames + (int) (this.random.nextFloat() * 5f - 4f);
-		this.numLoops = (int) (1f + this.random.nextFloat() * 2f);
+		this.loopLength = loopFrames + (int) (this.rand.nextFloat() * 5f - 4f);
+		this.startTicks = startFrames + (int) (this.rand.nextFloat() * 5f - 4f);
+		this.endTicks = endFrames + (int) (this.rand.nextFloat() * 5f - 4f);
+		this.numLoops = (int) (1f + this.rand.nextFloat() * 2f);
 
 		this.setFrame(0);
 		this.stoppedByCollision = true; // disable movement
-		this.mirror = this.random.nextBoolean();
+		this.mirror = this.rand.nextBoolean();
 
 		this.isPerimeter = data instanceof PerimeterData;
 		this.isExpandingPerimeter = data instanceof ExpandingPerimeterData;
 		this.animationStage = !isPerimeter ? new StartAnimation(this) : new PerimeterAnimation(this);
 		if (isPerimeter) {
-			yo = y -= .5f - 1 / 128f;
+			prevPosY = y -= .5f - 1 / 128f;
 			totalFrames = perimeterFrames;
 			isVisible = false;
 		}

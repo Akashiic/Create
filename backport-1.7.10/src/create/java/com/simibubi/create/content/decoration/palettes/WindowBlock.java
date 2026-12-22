@@ -19,7 +19,7 @@ public class WindowBlock extends ConnectedGlassBlock {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public boolean skipRendering(BlockState state, BlockState adjacentBlockState, Direction side) {
 		if (state.getBlock() == adjacentBlockState.getBlock()) {
 			return true;

@@ -19,7 +19,7 @@ public class AnimationTickHolder {
 	}
 
 	public static void tick() {
-		if (!Minecraft.getInstance()
+		if (!Minecraft.getMinecraft()
 			.isPaused()) {
 			ticks = (ticks + 1) % 1_728_000; // wrap around every 24 hours so we maintain enough floating point precision
 		} else {
@@ -57,7 +57,7 @@ public class AnimationTickHolder {
 	 * @return the fraction between the current tick to the next tick, frozen during game pause [0-1]
 	 */
 	public static float getPartialTicks() {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		return mc.getTimer().getGameTimeDeltaPartialTick(false);
 	}
 
@@ -66,7 +66,7 @@ public class AnimationTickHolder {
 	 */
 	// TODO - Check if one of the getGameTimeDeltaPartialTick methods can be used here instead
 	public static float getPartialTicksUI() {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		DeltaTracker timer = mc.getTimer();
 
 		if (timer instanceof TimerAccessor timerAccessor) {

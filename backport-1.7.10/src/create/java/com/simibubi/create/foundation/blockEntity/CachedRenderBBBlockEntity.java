@@ -15,7 +15,7 @@ public abstract class CachedRenderBBBlockEntity extends SyncedBlockEntity {
 		super(type, pos, state);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getRenderBoundingBox() {
 		if (renderBoundingBox == null) {
 			renderBoundingBox = createRenderBoundingBox();

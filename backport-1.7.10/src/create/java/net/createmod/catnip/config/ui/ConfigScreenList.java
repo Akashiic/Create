@@ -246,7 +246,7 @@ public class ConfigScreenList extends ObjectSelectionList<ConfigScreenList.Entry
 		protected LerpedFloat highlightAnimation = LerpedFloat.linear().startWithValue(0);
 
 		public LabeledEntry(String label) {
-			this.label = new TextStencilElement(Minecraft.getInstance().font, label);
+			this.label = new TextStencilElement(Minecraft.getMinecraft().fontRenderer, label);
 			this.label.withElementRenderer((graphics, width, height, alpha) -> UIRenderHelper.angledGradient(graphics, 0, 0, height / 2, height, width, UIRenderHelper.COLOR_TEXT_STRONG_ACCENT));
 			labelTooltip = new ArrayList<>();
 		}
@@ -289,7 +289,7 @@ public class ConfigScreenList extends ObjectSelectionList<ConfigScreenList.Entry
 			UIRenderHelper.streak(graphics, 0, x - 10, y + height / 2, height - 6, width / 8 * 7, new Color(0xdd_000000));
 			UIRenderHelper.streak(graphics, 180, x + (int) (width * 1.35f) + 10, y + height / 2, height - 6, width / 8 * 7, new Color(0xdd_000000));
 			MutableComponent component = label.getComponent();
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			if (font.width(component) > getLabelWidth(width) - 10) {
 				label.withText(font.substrByWidth(component, getLabelWidth(width) - 15).getString() + "...");
 			}

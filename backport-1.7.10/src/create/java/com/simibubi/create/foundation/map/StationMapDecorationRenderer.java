@@ -44,7 +44,7 @@ public class StationMapDecorationRenderer implements IMapDecorationRenderer {
 		poseStack.popPose();
 
 		if (decoration.name().isPresent()) {
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			Component component = decoration.name().get();
 			float f6 = (float)font.width(component);
 //			float f7 = Mth.clamp(25.0F / f6, 0.0F, 6.0F / 9.0F);

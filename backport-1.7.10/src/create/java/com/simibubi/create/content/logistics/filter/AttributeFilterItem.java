@@ -22,6 +22,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class AttributeFilterItem extends FilterItem {
 	protected AttributeFilterItem(Properties properties) {
@@ -92,7 +93,7 @@ public class AttributeFilterItem extends FilterItem {
 			if (attribute instanceof InTagAttribute(TagKey<Item> tag)) {
 				List<ItemStack> stacks = new ArrayList<>();
 				for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
-					stacks.add(new ItemStack(holder.value()));
+					stacks.add(ItemStacks.of(holder.value()));
 				}
 				return stacks.toArray(ItemStack[]::new);
 			}

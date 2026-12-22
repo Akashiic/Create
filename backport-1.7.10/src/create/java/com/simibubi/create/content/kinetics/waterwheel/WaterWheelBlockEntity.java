@@ -37,6 +37,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 
@@ -99,7 +100,7 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 			return ItemInteractionResult.SUCCESS;
 		this.material = material;
 		notifyUpdate();
-		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, worldPosition, Block.getId(material));
+		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, worldPosition, BlockLogic.getId(material));
 		return ItemInteractionResult.SUCCESS;
 	}
 

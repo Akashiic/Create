@@ -28,6 +28,7 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.properties.RailShape;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class CartAssemblerScenes {
 
@@ -463,7 +464,7 @@ public class CartAssemblerScenes {
 		scene.idle(30);
 
 		scene.overlay().showControls(util.vector().topOf(assembler), Pointing.DOWN, 50)
-			.withItem(new ItemStack(Items.POWERED_RAIL));
+			.withItem(ItemStacks.of(Items.POWERED_RAIL));
 		scene.idle(7);
 		scene.world().setBlock(assembler, AllBlocks.CART_ASSEMBLER.getDefaultState()
 			.setValue(CartAssemblerBlock.RAIL_SHAPE, RailShape.EAST_WEST)
@@ -519,7 +520,7 @@ public class CartAssemblerScenes {
 		scene.idle(15);
 
 		scene.overlay().showControls(util.vector().topOf(assembler.above()), Pointing.UP, 40)
-			.withItem(new ItemStack(Items.CHARCOAL));
+			.withItem(ItemStacks.of(Items.CHARCOAL));
 		scene.idle(7);
 		scene.overlay().showText(80)
 			.pointAt(util.vector().blockSurface(assembler.above(2), Direction.WEST))

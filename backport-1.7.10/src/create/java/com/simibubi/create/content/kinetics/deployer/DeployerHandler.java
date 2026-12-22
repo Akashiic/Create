@@ -77,6 +77,7 @@ import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class DeployerHandler {
 	private static final Map<BlockPos, List<EntityItem>> CAPTURED_BLOCK_DROPS = new HashMap<>();
@@ -414,7 +415,7 @@ public class DeployerHandler {
 		if (!canHarvest)
 			return true;
 
-		Block.getDrops(blockstate, world, pos, blockEntity, player, prevHeldItem)
+		BlockLogic.getDrops(blockstate, world, pos, blockEntity, player, prevHeldItem)
 			.forEach(item -> player.getInventory().placeItemBackInInventory(item));
 		blockstate.spawnAfterBreak(world, pos, prevHeldItem, true);
 		return true;

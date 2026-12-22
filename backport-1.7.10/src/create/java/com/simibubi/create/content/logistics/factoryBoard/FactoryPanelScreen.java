@@ -73,7 +73,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 
 	public FactoryPanelScreen(FactoryPanelBehaviour behaviour) {
 		this.behaviour = behaviour;
-		minecraft = Minecraft.getInstance();
+		minecraft = Minecraft.getMinecraft();
 		restocker = behaviour.panelBE().restocker;
 		availableCraftingRecipe = null;
 		craftingActive = !behaviour.activeCraftingArrangement.isEmpty();
@@ -85,7 +85,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		outputConfig = new BigItemStack(behaviour.getFilter(), behaviour.recipeOutput);
 		inputConfig = connections.stream()
 			.map(c -> {
-				FactoryPanelBehaviour b = FactoryPanelBehaviour.at(minecraft.level, c.from);
+				FactoryPanelBehaviour b = FactoryPanelBehaviour.at(minecraft.theWorld, c.from);
 				return b == null ? new BigItemStack(ItemStacks.EMPTY, 0) : new BigItemStack(b.getFilter(), c.amount);
 			})
 			.toList();
@@ -171,7 +171,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		addRenderableWidget(addressBox);
 
 		confirmButton = new IconButton(x + sizeX - 33, y + sizeY - 25, AllIcons.I_CONFIRM);
-		confirmButton.withCallback(() -> minecraft.setScreen(null));
+		confirmButton.withCallback(() -> minecraft.displayGuiScreen(null));
 		confirmButton.setToolTip(CreateLang.translate("gui.factory_panel.save_and_close")
 			.component());
 		addRenderableWidget(confirmButton);
@@ -179,7 +179,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		deleteButton = new IconButton(x + sizeX - 55, y + sizeY - 25, AllIcons.I_TRASH);
 		deleteButton.withCallback(() -> {
 			sendReset = true;
-			minecraft.setScreen(null);
+			minecraft.displayGuiScreen(null);
 		});
 		deleteButton.setToolTip(CreateLang.translate("gui.factory_panel.reset")
 			.component());
@@ -194,7 +194,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		newInputButton = new IconButton(x + 31, y + 47, AllIcons.I_ADD);
 		newInputButton.withCallback(() -> {
 			FactoryPanelConnectionHandler.startConnection(behaviour);
-			minecraft.setScreen(null);
+			minecraft.displayGuiScreen(null);
 		});
 		newInputButton.setToolTip(CreateLang.translate("gui.factory_panel.connect_input")
 			.component());
@@ -202,7 +202,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		relocateButton = new IconButton(x + 31, y + 67, AllIcons.I_MOVE_GAUGE);
 		relocateButton.withCallback(() -> {
 			FactoryPanelConnectionHandler.startRelocating(behaviour);
-			minecraft.setScreen(null);
+			minecraft.displayGuiScreen(null);
 		});
 		relocateButton.setToolTip(CreateLang.translate("gui.factory_panel.relocate")
 			.component());
@@ -219,7 +219,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 				craftingActive = !craftingActive;
 				init();
 				if (craftingActive) {
-					outputConfig.count = availableCraftingRecipe.getResultItem(minecraft.level.registryAccess())
+					outputConfig.count = availableCraftingRecipe.getResultItem(minecraft.theWorld.registryAccess())
 						.getCount();
 				}
 			});
@@ -588,7 +588,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 	}
 
 	public void playButtonSound() {
-		Minecraft.getInstance()
+		Minecraft.getMinecraft()
 			.getSoundManager()
 			.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, 0.25f));
 	}
@@ -675,7 +675,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 			.map(i -> i.getItem())
 			.collect(Collectors.toSet());
 
-		WorldClient level = Minecraft.getInstance().level;
+		WorldClient level = Minecraft.getMinecraft().theWorld;
 
 		availableCraftingRecipe = level.getRecipeManager()
 			.getAllRecipesFor(RecipeType.CRAFTING)

@@ -27,6 +27,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PressingBehaviour extends BeltProcessingBehaviour {
 
@@ -79,7 +80,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
 
 		if (clientPacket) {
 			NBTHelper.iterateCompoundList(compound.getList("ParticleItems", NBTBase.TAG_COMPOUND),
-				c -> particleItems.add(ItemStack.parseOptional(c)));
+				c -> particleItems.add(ItemStacks.parseOptional(c)));
 			spawnParticles();
 		}
 	}

@@ -30,8 +30,7 @@ public record SoundEvent(ResourceLocation location) implements Supplier<SoundEve
 
     /** Nome no formato que o 1.7.10 toca. */
     public String id() {
-        return location.getResourceDomain()
-            .equals("minecraft") ? location.getResourcePath() : location.toString();
+        return LegacySoundNames.get(location);
     }
 
     @Override

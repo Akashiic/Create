@@ -25,6 +25,7 @@ import com.akashic.modern.neoforge.client.model.QuadTransformers;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelData.Builder;
 import com.akashic.modern.neoforge.client.model.data.ModelProperty;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public abstract class CopycatModel extends BakedModelWrapperWithData {
 
@@ -79,7 +80,7 @@ public abstract class CopycatModel extends BakedModelWrapperWithData {
 
 			if (!copycatBlock.canFaceBeOccluded(state, face))
 				continue;
-			if (!Block.shouldRenderFace(material, level, pos, face, neighbourPos))
+			if (!BlockLogic.shouldRenderFace(material, level, pos, face, neighbourPos))
 				occlusionData.occlude(face);
 		}
 	}
@@ -109,7 +110,7 @@ public abstract class CopycatModel extends BakedModelWrapperWithData {
 		ModelData wrappedData = data.get(WRAPPED_DATA_PROPERTY);
 		if (wrappedData == null)
 			wrappedData = ModelData.EMPTY;
-		if (renderType != null && !Minecraft.getInstance()
+		if (renderType != null && !Minecraft.getMinecraft()
 			.getBlockRenderer()
 			.getBlockModel(material)
 			.getRenderTypes(material, rand, wrappedData)
@@ -163,7 +164,7 @@ public abstract class CopycatModel extends BakedModelWrapperWithData {
 	}
 
 	public static BakedModel getModelOf(BlockState state) {
-		return Minecraft.getInstance()
+		return Minecraft.getMinecraft()
 			.getBlockRenderer()
 			.getBlockModel(state);
 	}

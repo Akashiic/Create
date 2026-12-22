@@ -23,6 +23,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelData.Builder;
 import com.akashic.modern.neoforge.client.model.data.ModelProperty;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class CTModel extends BakedModelWrapperWithData {
 
@@ -47,7 +48,7 @@ public class CTModel extends BakedModelWrapperWithData {
 		for (Direction face : Iterate.directions) {
 			BlockState actualState = world.getBlockState(pos);
 			if (!behaviour.buildContextForOccludedDirections()
-				&& !Block.shouldRenderFace(state, world, pos, face, mutablePos.setWithOffset(pos, face))
+				&& !BlockLogic.shouldRenderFace(state, world, pos, face, mutablePos.setWithOffset(pos, face))
 				&& !(actualState.getBlock()instanceof CopycatBlock ufb
 					&& !ufb.canFaceBeOccluded(actualState, face)))
 				continue;

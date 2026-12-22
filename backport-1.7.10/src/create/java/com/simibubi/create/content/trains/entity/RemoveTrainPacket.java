@@ -21,7 +21,7 @@ public record RemoveTrainPacket(UUID id) implements ClientboundPacketPayload {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		CreateClient.RAILWAYS.trains.remove(this.id);
 	}

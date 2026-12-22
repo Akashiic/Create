@@ -60,7 +60,7 @@ public class ItemRequirement {
 	}
 
 	public ItemRequirement(ItemUseType usage, Item item) {
-		this(usage, new ItemStack(item));
+		this(usage, ItemStacks.of(item));
 	}
 
 	public ItemRequirement(ItemUseType usage, List<ItemStack> requiredItems) {
@@ -108,15 +108,15 @@ public class ItemRequirement {
 		// double slab needs two items
 		if (state.hasProperty(BlockStateProperties.SLAB_TYPE)
 			&& state.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE)
-			return new ItemRequirement(ItemUseType.CONSUME, new ItemStack(item, 2));
+			return new ItemRequirement(ItemUseType.CONSUME, ItemStacks.of(item, 2));
 		if (block instanceof TurtleEggBlock)
-			return new ItemRequirement(ItemUseType.CONSUME, new ItemStack(item, state.getValue(TurtleEggBlock.EGGS)
+			return new ItemRequirement(ItemUseType.CONSUME, ItemStacks.of(item, state.getValue(TurtleEggBlock.EGGS)
 				.intValue()));
 		if (block instanceof SeaPickleBlock)
-			return new ItemRequirement(ItemUseType.CONSUME, new ItemStack(item, state.getValue(SeaPickleBlock.PICKLES)
+			return new ItemRequirement(ItemUseType.CONSUME, ItemStacks.of(item, state.getValue(SeaPickleBlock.PICKLES)
 				.intValue()));
 		if (block instanceof SnowLayerBlock)
-			return new ItemRequirement(ItemUseType.CONSUME, new ItemStack(item, state.getValue(SnowLayerBlock.LAYERS)
+			return new ItemRequirement(ItemUseType.CONSUME, ItemStacks.of(item, state.getValue(SnowLayerBlock.LAYERS)
 				.intValue()));
 		// FD's rich soil extends FarmBlock so this is to make sure the cost is correct (it should be rich soil not dirt)
 		if (block == BuiltInRegistries.BLOCK.get(Mods.FD.asResource("rich_soil_farmland")))
@@ -127,10 +127,10 @@ public class ItemRequirement {
 			return new ItemRequirement(new StrictNbtStackRequirement(bannerBE.getItem(), ItemUseType.CONSUME));
 		// Tall grass doesnt exist as a block so use 2 grass blades
 		if (block == Blocks.TALL_GRASS)
-			return new ItemRequirement(ItemUseType.CONSUME, new ItemStack(Items.SHORT_GRASS, 2));
+			return new ItemRequirement(ItemUseType.CONSUME, ItemStacks.of(Items.SHORT_GRASS, 2));
 		// Large ferns don't exist as blocks so use 2 ferns instead
 		if (block == Blocks.LARGE_FERN)
-			return new ItemRequirement(ItemUseType.CONSUME, new ItemStack(Items.FERN, 2));
+			return new ItemRequirement(ItemUseType.CONSUME, ItemStacks.of(Items.FERN, 2));
 
 		return new ItemRequirement(ItemUseType.CONSUME, item);
 	}
@@ -154,7 +154,7 @@ public class ItemRequirement {
 
 		if (entity instanceof ArmorStand armorStand) {
 			List<StackRequirement> requirements = new ArrayList<>();
-			requirements.add(new StackRequirement(new ItemStack(Items.ARMOR_STAND), ItemUseType.CONSUME));
+			requirements.add(new StackRequirement(ItemStacks.of(Items.ARMOR_STAND), ItemUseType.CONSUME));
 			armorStand.getAllSlots()
 				.forEach(s -> requirements
 					.add(new StrictNbtStackRequirement(ComponentProcessors.withUnsafeComponentsDiscarded(s), ItemUseType.CONSUME)));

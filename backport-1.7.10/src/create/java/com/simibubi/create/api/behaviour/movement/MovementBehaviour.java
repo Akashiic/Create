@@ -21,6 +21,7 @@ import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.item.ItemStacks;
 
 /**
  * MovementBehaviors, also known as Actors, provide behavior to blocks mounted on contraptions.
@@ -55,7 +56,7 @@ public interface MovementBehaviour {
 		Block block = context.state.getBlock();
 		if (block == null)
 			return null;
-		return new ItemStack(block);
+		return ItemStacks.of(block);
 	}
 
 	default void onDisabledByControls(MovementContext context) {
@@ -110,11 +111,11 @@ public interface MovementBehaviour {
 		return false;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	default void renderInContraption(MovementContext context, VirtualRenderWorld renderWorld,
 		ContraptionMatrices matrices, MultiBufferSource buffer) {}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@Nullable
 	default ActorVisual createVisual(VisualizationContext visualizationContext, VirtualRenderWorld simulationWorld,
 		MovementContext movementContext) {

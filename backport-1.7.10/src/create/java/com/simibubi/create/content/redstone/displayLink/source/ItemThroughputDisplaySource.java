@@ -68,11 +68,11 @@ public class ItemThroughputDisplaySource extends AccumulatedItemCountDisplaySour
 		if (rates.size() != POOL_SIZE) {
 			rates = new NBTTagList();
 			for (int i = 0; i < POOL_SIZE; i++)
-				rates.add(NBTTagFloat.valueOf(-1));
+				rates.add(new NBTTagFloat(-1));
 		}
 
 		int poolIndex = conf.getInt("Index") % POOL_SIZE;
-		rates.set(poolIndex, NBTTagFloat.valueOf((float) (amount / (double) (gameTime - previousTime))));
+		rates.set(poolIndex, new NBTTagFloat((float) (amount / (double) (gameTime - previousTime))));
 
 		float rate = 0;
 		int validIntervals = 0;
@@ -99,7 +99,7 @@ public class ItemThroughputDisplaySource extends AccumulatedItemCountDisplaySour
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder,
 		boolean isFirstLine) {
 		super.initConfigurationWidgets(context, builder, isFirstLine);

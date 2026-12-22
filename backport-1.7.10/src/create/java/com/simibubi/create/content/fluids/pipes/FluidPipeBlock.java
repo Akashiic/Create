@@ -54,6 +54,8 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.world.ticks.TickPriority;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 import com.akashic.modern.world.phys.shapes.Shapes;
 
 public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock, IWrenchableWithBracket,
@@ -120,7 +122,7 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		ItemInteractionResult result = tryEncase(state, level, pos, stack, player, hand, hitResult);
 		if (result.consumesAction())
 			return result;
@@ -146,7 +148,7 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 		if (blockTypeChanged && !world.isRemote)
 			FluidPropagator.propagateChangedPipe(world, pos, state);
 		if (state != newState && !isMoving)
-			removeBracket(world, pos, true).ifPresent(stack -> Block.popResource(world, pos, stack));
+			removeBracket(world, pos, true).ifPresent(stack -> BlockLogic.popResource(world, pos, stack));
 		if (state.hasBlockEntity() && (blockTypeChanged || !newState.hasBlockEntity()))
 			world.removeBlockEntity(pos);
 	}
@@ -315,11 +317,11 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 		BlockState bracket = behaviour.removeBracket(inOnReplacedContext);
 		if (bracket == null)
 			return Optional.empty();
-		return Optional.of(new ItemStack(bracket.getBlock()));
+		return Optional.of(ItemStacks.of(bracket.getBlock()));
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

@@ -26,12 +26,12 @@ import com.akashic.modern.world.phys.Vec3;
 
 public class BeltConnectorHandler {
 	public static void tick() {
-		EntityPlayer player = Minecraft.getInstance().player;
-		World level = Minecraft.getInstance().level;
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+		World level = Minecraft.getMinecraft().theWorld;
 
 		if (player == null || level == null)
 			return;
-		if (Minecraft.getInstance().screen != null)
+		if (Minecraft.getMinecraft().currentScreen != null)
 			return;
 
 		Random random = level.rand;
@@ -53,7 +53,7 @@ public class BeltConnectorHandler {
 			Axis axis = level.getBlockState(first)
 				.getValue(BlockStateProperties.AXIS);
 
-			HitResult rayTrace = Minecraft.getInstance().hitResult;
+			HitResult rayTrace = Minecraft.getMinecraft().getHitResult();
 			if (rayTrace == null || !(rayTrace instanceof BlockHitResult)) {
 				if (random.nextInt(50) == 0) {
 					level.addParticle(new DustParticleOptions(new Vector3f(.3f, .9f, .5f), 1),

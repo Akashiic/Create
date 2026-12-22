@@ -15,7 +15,7 @@ public interface PotatoProjectileRenderMode {
 	Codec<PotatoProjectileRenderMode> CODEC = CreateBuiltInRegistries.POTATO_PROJECTILE_RENDER_MODE.byNameCodec()
 		.dispatch(PotatoProjectileRenderMode::codec, Function.identity());
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	void transform(PoseStack ms, PotatoProjectileEntity entity, float pt);
 
 	MapCodec<? extends PotatoProjectileRenderMode> codec();

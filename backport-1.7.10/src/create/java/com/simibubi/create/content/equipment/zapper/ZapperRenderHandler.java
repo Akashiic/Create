@@ -59,16 +59,16 @@ public class ZapperRenderHandler extends ShootableGadgetRenderHandler {
 	@Override
 	protected void playSound(InteractionHand hand, Vec3 position) {
 		float pitch = hand == InteractionHand.MAIN_HAND ? 0.1f : 0.9f;
-		Minecraft mc = Minecraft.getInstance();
-		AllSoundEvents.WORLDSHAPER_PLACE.play(mc.level, mc.player, position, 0.1f, pitch);
+		Minecraft mc = Minecraft.getMinecraft();
+		AllSoundEvents.WORLDSHAPER_PLACE.play(mc.theWorld, mc.thePlayer, position, 0.1f, pitch);
 	}
 
 	public void addBeam(LaserBeam beam) {
-		Random random = Minecraft.getInstance().level.rand;
+		Random random = Minecraft.getMinecraft().theWorld.rand;
 		double x = beam.end.x;
 		double y = beam.end.y;
 		double z = beam.end.z;
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		Supplier<Double> randomSpeed = () -> (random.nextDouble() - .5d) * .2f;
 		Supplier<Double> randomOffset = () -> (random.nextDouble() - .5d) * .2f;
 		for (int i = 0; i < 10; i++) {

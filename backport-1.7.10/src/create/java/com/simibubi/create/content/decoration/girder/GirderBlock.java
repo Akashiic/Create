@@ -63,6 +63,7 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, IWrenchable {
@@ -97,7 +98,7 @@ public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, 
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (player == null)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
@@ -145,7 +146,7 @@ public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, 
 
 	@Override
 	public void tick(BlockState p_60462_, WorldServer p_60463_, BlockPos p_60464_, Random p_60465_) {
-		Block.updateOrDestroy(p_60462_, Block.updateFromNeighbourShapes(p_60462_, p_60463_, p_60464_), p_60463_,
+		Block.updateOrDestroy(p_60462_, BlockLogic.updateFromNeighbourShapes(p_60462_, p_60463_, p_60464_), p_60463_,
 			p_60464_, 3);
 	}
 
@@ -307,7 +308,7 @@ public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, 
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 
@@ -331,7 +332,7 @@ public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, 
 		VoxelShape shape = blockState.getShape(world, relative);
 		if (shape.isEmpty())
 			return false;
-		if (Block.isFaceFull(shape, side.getOpposite()) && blockState.isSolid())
+		if (BlockLogic.isFaceFull(shape, side.getOpposite()) && blockState.isSolid())
 			return true;
 		return AbstractChuteBlock.getChuteFacing(blockState) == Direction.DOWN;
 	}

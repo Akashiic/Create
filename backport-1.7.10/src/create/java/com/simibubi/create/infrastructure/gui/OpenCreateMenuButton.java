@@ -38,9 +38,9 @@ public class OpenCreateMenuButton extends Button {
 	@Override
 	public void renderString(GuiGraphics graphics, FontRenderer pFont, int pColor) {
 		ItemStack icon = AllItems.GOGGLES.asStack();
-		BakedModel bakedmodel = Minecraft.getInstance()
+		BakedModel bakedmodel = Minecraft.getMinecraft()
 			.getItemRenderer()
-			.getModel(icon, Minecraft.getInstance().level, Minecraft.getInstance().player, 0);
+			.getModel(icon, Minecraft.getMinecraft().theWorld, Minecraft.getMinecraft().thePlayer, 0);
 		if (bakedmodel == null)
 			return;
 		
@@ -48,7 +48,7 @@ public class OpenCreateMenuButton extends Button {
 	}
 
 	public static void click(Button b) {
-		ScreenOpener.open(new CreateMainMenuScreen(Minecraft.getInstance().screen));
+		ScreenOpener.open(new CreateMainMenuScreen(Minecraft.getMinecraft().currentScreen));
 	}
 
 	public record SingleMenuRow(String leftTextKey, String rightTextKey) {

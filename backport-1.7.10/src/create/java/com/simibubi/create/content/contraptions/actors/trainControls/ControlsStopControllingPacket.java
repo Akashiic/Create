@@ -15,7 +15,7 @@ public enum ControlsStopControllingPacket implements ClientboundPacketPayload {
 	public static final StreamCodec<ByteBuf, ControlsStopControllingPacket> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		ControlsHandler.stopControlling();
 	}

@@ -63,7 +63,7 @@ public record ArmPlacementPacket(NBTTagList tag, BlockPos pos) implements Server
 		}
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
 			ArmInteractionPointHandler.flushSettings(pos);
 		}

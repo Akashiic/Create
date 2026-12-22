@@ -14,6 +14,8 @@ import java.util.stream.Stream;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
+import com.akashic.modern.core.Flattening.FlatBlock;
+import com.akashic.modern.core.Flattening.FlatItem;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.DataComponentPatch;
@@ -236,7 +238,7 @@ public interface ItemStackExt {
     }
 
     default boolean is(Item item) {
-        return stack().getItem() == item;
+        return item instanceof FlatItem flat ? flat.matches(stack()) : stack().getItem() == item;
     }
 
     default boolean is(TagKey<Item> tag) {
@@ -244,6 +246,7 @@ public interface ItemStackExt {
     }
 
     default boolean is(Block block) {
+        if (block instanceof FlatBlock) return is(block.asItem());
         return !isEmpty() && Block.getBlockFromItem(stack().getItem()) == block && stack().getItem() != null;
     }
 }

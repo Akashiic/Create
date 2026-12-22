@@ -26,9 +26,9 @@ public record RedstoneRequesterEffectPacket(BlockPos pos, boolean success) imple
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		if (Minecraft.getInstance().level.getBlockEntity(pos) instanceof RedstoneRequesterBlockEntity plbe)
+		if (Minecraft.getMinecraft().theWorld.getBlockEntity(pos) instanceof RedstoneRequesterBlockEntity plbe)
 			plbe.playEffect(success);
 	}
 }

@@ -71,9 +71,9 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	public PackageEntity(EntityType<?> entityTypeIn, World worldIn) {
 		super((EntityType<? extends EntityLivingBase>) entityTypeIn, worldIn);
 		box = ItemStacks.EMPTY;
-		setYRot(this.random.nextFloat() * 360.0F);
+		setYRot(this.rand.nextFloat() * 360.0F);
 		setYHeadRot(getYRot());
-		yRotO = getYRot();
+		prevRotationYaw = getYRot();
 		insertionDelay = 30;
 	}
 
@@ -135,20 +135,20 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 			return;
 		if (getDeltaMovement().length() < 1 / 128f)
 			return;
-		if (tickCount >= 20)
+		if (ticksExisted >= 20)
 			return;
 
 		Vec3 motion = getDeltaMovement().scale(.75f);
-		AABB bb = getBoundingBox();
+		AABB bb = getBoundingBoxAABB();
 		List<VoxelShape> entityStream = level().getEntityCollisions(this, bb.expandTowards(motion));
 		motion = collideBoundingBox(this, motion, bb, level(), entityStream);
 
 		Vec3 clientPos = position().add(motion);
 		if (lerpSteps != 0)
-			clientPos = VecHelper.lerp(Math.min(1, tickCount / 20f), clientPos, new Vec3(lerpX, lerpY, lerpZ));
-		if (tickCount < 5)
+			clientPos = VecHelper.lerp(Math.min(1, ticksExisted / 20f), clientPos, new Vec3(lerpX, lerpY, lerpZ));
+		if (ticksExisted < 5)
 			setPos(clientPos.x, clientPos.y, clientPos.z);
-		if (tickCount < 20)
+		if (ticksExisted < 20)
 			lerpTo(clientPos.x, clientPos.y, clientPos.z, getYRot(), getXRot(), lerpSteps == 0 ? 3 : lerpSteps);
 	}
 
@@ -240,7 +240,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 
 	@Override
 	public boolean canCollideWith(Entity pEntity) {
-		return pEntity instanceof PackageEntity && pEntity.getBoundingBox().maxY < getBoundingBox().minY + .125f;
+		return pEntity instanceof PackageEntity && pEntity.getBoundingBoxAABB().maxY < getBoundingBoxAABB().minY + .125f;
 	}
 
 	@Override
@@ -270,9 +270,9 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 			tossedBy = new WeakReference<>(null); // no nudging
 
 		if (isOtherPackage) {
-			if (entityIn.getBoundingBox().minY < this.getBoundingBox().maxY)
+			if (entityIn.getBoundingBoxAABB().minY < this.getBoundingBoxAABB().maxY)
 				super.push(entityIn);
-		} else if (entityIn.getBoundingBox().minY <= this.getBoundingBox().minY) {
+		} else if (entityIn.getBoundingBoxAABB().minY <= this.getBoundingBoxAABB().minY) {
 			super.push(entityIn);
 		}
 	}
@@ -362,7 +362,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	}
 
 	private void destroy(DamageSource source) {
-		CatnipServices.NETWORK.sendToClientsTrackingEntity(this, new PackageDestroyPacket(getBoundingBox().getCenter(), box));
+		CatnipServices.NETWORK.sendToClientsTrackingEntity(this, new PackageDestroyPacket(getBoundingBoxAABB().getCenter(), box));
 		AllSoundEvents.PACKAGE_POP.playOnServer(level(), blockPosition());
 		if (level() instanceof WorldServer serverLevel)
 			this.dropAllDeathLoot(serverLevel, source);
@@ -393,7 +393,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	@Override
 	public void readAdditionalSaveData(NBTTagCompound compound) {
 		super.readAdditionalSaveData(compound);
-		box = ItemStack.parseOptional(level().registryAccess(), compound.getCompound("Box"));
+		box = ItemStacks.parseOptional(level().registryAccess(), compound.getCompound("Box"));
 		refreshDimensions();
 	}
 

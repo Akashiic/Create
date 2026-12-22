@@ -22,6 +22,7 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TrainStationScenes {
 
@@ -101,7 +102,7 @@ public class TrainStationScenes {
 		scene.effects().indicateSuccess(stationPos);
 
 		scene.idle(20);
-		scene.overlay().showControls(marker, Pointing.DOWN, 60).withItem(new ItemStack(Items.BARRIER));
+		scene.overlay().showControls(marker, Pointing.DOWN, 60).withItem(ItemStacks.of(Items.BARRIER));
 		scene.idle(6);
 		scene.overlay().chaseBoundingBoxOutline(PonderPalette.RED, bb, bb, 1);
 		scene.overlay().chaseBoundingBoxOutline(PonderPalette.RED, bb, bb.inflate(.45f, 1 / 16f, .45f), 80);
@@ -207,7 +208,7 @@ public class TrainStationScenes {
 		scene.idle(55);
 
 		scene.overlay().showControls(util.vector().topOf(util.grid().at(5, 3, 5)), Pointing.DOWN, 40)
-			.withItem(new ItemStack(Items.CHARCOAL));
+			.withItem(ItemStacks.of(Items.CHARCOAL));
 		scene.idle(10);
 		scene.overlay().showText(90)
 			.pointAt(util.vector().blockSurface(util.grid().at(5, 3, 5), Direction.WEST))
@@ -288,7 +289,7 @@ public class TrainStationScenes {
 		scene.idle(85);
 
 		scene.overlay().showControls(stationTop, Pointing.DOWN, 75).rightClick()
-			.withItem(new ItemStack(Items.FILLED_MAP));
+			.withItem(ItemStacks.of(Items.FILLED_MAP));
 		scene.idle(15);
 		scene.overlay().showText(70)
 			.pointAt(stationTop)

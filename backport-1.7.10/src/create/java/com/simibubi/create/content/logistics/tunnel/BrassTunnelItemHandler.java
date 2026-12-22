@@ -66,7 +66,7 @@ public class BrassTunnelItemHandler implements IItemHandler, Clearable {
 			return beltCapability.getSlotLimit(slot);
 		}
 
-		return Item.ABSOLUTE_MAX_STACK_SIZE;
+		return ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 	}
 
 	@Override

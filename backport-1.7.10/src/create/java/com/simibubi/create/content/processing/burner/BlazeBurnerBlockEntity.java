@@ -138,19 +138,19 @@ public class BlazeBurnerBlockEntity extends SmartBlockEntity {
 		return null;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private boolean shouldTickAnimation() {
 		// Offload the animation tick to the visual when flywheel in enabled
 		return !VisualizationManager.supportsVisualization(level);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	void tickAnimation() {
 		boolean active = getHeatLevelFromBlock().isAtLeast(HeatLevel.FADING) && isValidBlockAbove();
 
 		if (!active) {
 			float target = 0;
-			EntityClientPlayerMP player = Minecraft.getInstance().player;
+			EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 			if (player != null && !player.isInvisible()) {
 				double x;
 				double z;

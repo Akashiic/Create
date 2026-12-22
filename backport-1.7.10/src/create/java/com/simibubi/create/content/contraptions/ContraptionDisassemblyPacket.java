@@ -18,7 +18,7 @@ public record ContraptionDisassemblyPacket(int entityId, StructureTransform tran
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		AbstractContraptionEntity.handleDisassemblyPacket(this);
 	}

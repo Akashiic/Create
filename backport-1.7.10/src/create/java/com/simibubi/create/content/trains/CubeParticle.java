@@ -95,7 +95,7 @@ public class CubeParticle extends EntityFX {
 	@Override
 	public void tick() {
 		if (this.hot && this.age > 0) {
-			if (this.yo == this.y) {
+			if (this.prevPosY == this.y) {
 				billowing = true;
 				stoppedByCollision = false; // Prevent motion being ignored due to vertical collision
 				if (this.xd == 0 && this.zd == 0) {
@@ -118,9 +118,9 @@ public class CubeParticle extends EntityFX {
 	@Override
 	public void render(VertexConsumer builder, Camera renderInfo, float p_225606_3_) {
 		Vec3 projectedView = renderInfo.getPosition();
-		float lerpedX = (float) (Mth.lerp(p_225606_3_, this.xo, this.x) - projectedView.x());
-		float lerpedY = (float) (Mth.lerp(p_225606_3_, this.yo, this.y) - projectedView.y());
-		float lerpedZ = (float) (Mth.lerp(p_225606_3_, this.zo, this.z) - projectedView.z());
+		float lerpedX = (float) (Mth.lerp(p_225606_3_, this.prevPosX, this.x) - projectedView.x());
+		float lerpedY = (float) (Mth.lerp(p_225606_3_, this.prevPosY, this.y) - projectedView.y());
+		float lerpedZ = (float) (Mth.lerp(p_225606_3_, this.prevPosZ, this.z) - projectedView.z());
 
 		// int light = getBrightnessForRender(p_225606_3_);
 		int light = LightTexture.FULL_BRIGHT;

@@ -121,7 +121,7 @@ public class PonderButton extends BoxWidget {
 			PoseStack poseStack = graphics.pose();
 			poseStack.pushPose();
 			poseStack.translate(0, 0, z + 10);
-			graphics.drawCenteredString(Minecraft.getInstance().font, shortcut.getTranslatedKeyMessage().getString().toLowerCase(
+			graphics.drawCenteredString(Minecraft.getMinecraft().fontRenderer, shortcut.getTranslatedKeyMessage().getString().toLowerCase(
 				Locale.ROOT), getX() + width / 2 + 8, getY() + height - 6, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().scaleAlpha(fade.getValue()).getRGB());
 			poseStack.popPose();
 		}

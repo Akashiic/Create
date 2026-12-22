@@ -177,7 +177,7 @@ public class RadialWrenchMenu extends AbstractSimiScreen {
 	public void tick() {
 		ticksOpen++;
 		if (!level.getBlockState(pos).is(state.getBlock()))
-			Minecraft.getInstance().setScreen(null);
+			Minecraft.getMinecraft().displayGuiScreen(null);
 		super.tick();
 	}
 
@@ -241,7 +241,7 @@ public class RadialWrenchMenu extends AbstractSimiScreen {
 			return;
 
 		PoseStack poseStack = graphics.pose();
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (player == null)
 			return;
 

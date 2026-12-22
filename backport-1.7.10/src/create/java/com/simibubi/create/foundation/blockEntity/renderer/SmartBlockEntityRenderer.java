@@ -31,12 +31,12 @@ public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBl
 
 	protected void renderNameplateOnHover(T blockEntity, Component tag, float yOffset, PoseStack ms,
 		MultiBufferSource buffer, int light) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		if (blockEntity.isVirtual())
 			return;
-		if (mc.player.distanceToSqr(Vec3.atCenterOf(blockEntity.getBlockPos())) > 4096.0f)
+		if (mc.thePlayer.distanceToSqr(Vec3.atCenterOf(blockEntity.getBlockPos())) > 4096.0f)
 			return;
-		HitResult hitResult = mc.hitResult;
+		HitResult hitResult = mc.getHitResult();
 		if (!(hitResult instanceof BlockHitResult bhr) || bhr.getType() == Type.MISS || !bhr.getBlockPos()
 			.equals(blockEntity.getBlockPos()))
 			return;
@@ -49,9 +49,9 @@ public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBl
 		ms.scale(0.025F, -0.025F, 0.025F);
 		Matrix4f matrix4f = ms.last()
 			.pose();
-		float f2 = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
+		float f2 = Minecraft.getMinecraft().gameSettings.getBackgroundOpacity(0.25F);
 		int j = (int) (f2 * 255.0F) << 24;
-		FontRenderer font = mc.font;
+		FontRenderer font = mc.fontRenderer;
 		float f1 = (float) (-font.width(tag) / 2);
 		font.drawInBatch(tag, f1, (float) 0, 553648127, false, matrix4f, buffer, FontRenderer.DisplayMode.SEE_THROUGH, j,
 			light);

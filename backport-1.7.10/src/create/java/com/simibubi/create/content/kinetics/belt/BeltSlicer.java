@@ -46,6 +46,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BeltSlicer {
 
@@ -99,7 +100,7 @@ public class BeltSlicer {
 			world.setBlock(pos, ProperWaterloggedBlock.withWater(world, Blocks.AIR.defaultBlockState(), pos),
 				LevelExt.UPDATE_ALL | LevelExt.UPDATE_MOVE_BY_PISTON);
 			world.removeBlockEntity(pos);
-			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, BlockLogic.getId(state));
 
 			if (!creative && AllBlocks.BELT.has(replacedState)
 				&& replacedState.getValue(BeltBlock.PART) == BeltPart.PULLEY)
@@ -127,7 +128,7 @@ public class BeltSlicer {
 							pos.getZ() + .5f, transportedItemStack.stack);
 						entity.setDeltaMovement(Vec3.ZERO);
 						entity.setDefaultPickUpDelay();
-						entity.hurtMarked = true;
+						entity.velocityChanged = true;
 						world.addFreshEntity(entity);
 					} else
 						segmentBE.getInventory()
@@ -459,20 +460,20 @@ public class BeltSlicer {
 		return subtract.dot(beltVector) > 0 == (part == BeltPart.END);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void tickHoveringInformation() {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult target = mc.hitResult;
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult target = mc.getHitResult();
 		if (target == null || !(target instanceof BlockHitResult result))
 			return;
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
 		BlockState state = world.getBlockState(pos);
-		ItemStack held = mc.player.getItemInHand(InteractionHand.MAIN_HAND);
-		ItemStack heldOffHand = mc.player.getItemInHand(InteractionHand.OFF_HAND);
+		ItemStack held = mc.thePlayer.getItemInHand(InteractionHand.MAIN_HAND);
+		ItemStack heldOffHand = mc.thePlayer.getItemInHand(InteractionHand.OFF_HAND);
 
-		if (mc.player.isShiftKeyDown())
+		if (mc.thePlayer.isShiftKeyDown())
 			return;
 		if (!AllBlocks.BELT.has(state))
 			return;
@@ -481,17 +482,17 @@ public class BeltSlicer {
 
 		// TODO: Populate feedback in the methods for clientside
 		if (AllItems.WRENCH.isIn(held) || AllItems.WRENCH.isIn(heldOffHand))
-			useWrench(state, world, pos, mc.player, InteractionHand.MAIN_HAND, result, feedback);
+			useWrench(state, world, pos, mc.thePlayer, InteractionHand.MAIN_HAND, result, feedback);
 		else if (AllItems.BELT_CONNECTOR.isIn(held) || AllItems.BELT_CONNECTOR.isIn(heldOffHand))
-			useConnector(state, world, pos, mc.player, InteractionHand.MAIN_HAND, result, feedback);
+			useConnector(state, world, pos, mc.thePlayer, InteractionHand.MAIN_HAND, result, feedback);
 		else
 			return;
 
 		if (feedback.langKey != null)
-			mc.player.displayClientMessage(CreateLang.translateDirect(feedback.langKey)
+			mc.thePlayer.displayClientMessage(CreateLang.translateDirect(feedback.langKey)
 				.withStyle(feedback.formatting), true);
 		else
-			mc.player.displayClientMessage(CommonComponents.EMPTY, true);
+			mc.thePlayer.displayClientMessage(CommonComponents.EMPTY, true);
 
 		if (feedback.bb != null)
 			Outliner.getInstance().chaseAABB("BeltSlicer", feedback.bb)

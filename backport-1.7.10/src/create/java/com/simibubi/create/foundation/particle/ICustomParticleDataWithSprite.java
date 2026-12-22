@@ -28,16 +28,16 @@ public interface ICustomParticleDataWithSprite<T extends ParticleOptions> extend
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	default ParticleProvider<T> getFactory() {
 		throw new IllegalAccessError("This particle type uses a metaFactory!");
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public SpriteParticleRegistration<T> getMetaFactory();
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public default void register(ParticleType<T> type, RegisterParticleProvidersEvent event) {
 		event.registerSpriteSet(type, getMetaFactory());
 	}

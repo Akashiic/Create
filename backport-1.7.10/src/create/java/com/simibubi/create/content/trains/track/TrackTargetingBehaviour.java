@@ -281,7 +281,7 @@ public class TrackTargetingBehaviour<T extends TrackEdgePoint> extends BlockEnti
 			double length = Mth.floor(bc.getLength() * 2);
 			int seg = targetBezier.segment() + 1;
 			double t = seg / length;
-			return BlockPos.containing(bc.getPosition(t));
+			return BlockPos.containing(bc.getPositionAt(t));
 		}
 		return target;
 	}
@@ -311,7 +311,7 @@ public class TrackTargetingBehaviour<T extends TrackEdgePoint> extends BlockEnti
 		STATION, SIGNAL, DUAL_SIGNAL, OBSERVER;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void render(World level, BlockPos pos, AxisDirection direction,
 							  BezierTrackPointLocation bezier, PoseStack ms, MultiBufferSource buffer, int light, int overlay,
 							  RenderedTrackOverlayType type, float scale) {

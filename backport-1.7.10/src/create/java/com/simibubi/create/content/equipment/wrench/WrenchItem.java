@@ -27,6 +27,7 @@ import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtension
 import com.akashic.modern.neoforge.event.entity.player.AttackEntityEvent;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class WrenchItem extends ModernItem {
 
@@ -35,7 +36,7 @@ public class WrenchItem extends ModernItem {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
 		consumer.accept(SimpleCustomRenderer.create(this, new WrenchItemRenderer()));
 	}
@@ -73,7 +74,7 @@ public class WrenchItem extends ModernItem {
 		if (!(world instanceof WorldServer))
 			return InteractionResult.SUCCESS;
 		if (player != null && !player.isCreative())
-			Block.getDrops(state, (WorldServer) world, pos, world.getBlockEntity(pos), player, context.getItemInHand())
+			BlockLogic.getDrops(state, (WorldServer) world, pos, world.getBlockEntity(pos), player, context.getItemInHand())
 				.forEach(itemStack -> player.getInventory().placeItemBackInInventory(itemStack));
 		state.spawnAfterBreak((WorldServer) world, pos, ItemStacks.EMPTY, true);
 		world.destroyBlock(pos, false);

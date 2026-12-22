@@ -26,6 +26,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.ItemLike;
 import net.minecraft.block.Block;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class CreateAdvancement {
 
@@ -157,7 +158,7 @@ public class CreateAdvancement {
 		}
 
 		Builder icon(ItemLike item) {
-			return icon(new ItemStack(item));
+			return icon(ItemStacks.of(item));
 		}
 
 		Builder icon(ItemStack stack) {

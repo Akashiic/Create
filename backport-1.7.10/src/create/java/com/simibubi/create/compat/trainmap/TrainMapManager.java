@@ -49,9 +49,9 @@ import com.akashic.modern.world.phys.Vec3;
 public class TrainMapManager {
 
 	public static void tick() {
-		ResourceKey<World> playerDimension = Minecraft.getInstance().level.dimension();
+		ResourceKey<World> playerDimension = Minecraft.getMinecraft().theWorld.dimension();
 
-		if (Mods.XAEROWORLDMAP.isLoaded() && XaeroTrainMap.isMapOpen(Minecraft.getInstance().screen)) {
+		if (Mods.XAEROWORLDMAP.isLoaded() && XaeroTrainMap.isMapOpen(Minecraft.getMinecraft().currentScreen)) {
 			ResourceKey<World> renderedDimension = XaeroTrainMap.getRenderedDimension();
 			tick(renderedDimension != null ? renderedDimension : playerDimension);
 		} else {
@@ -263,7 +263,7 @@ public class TrainMapManager {
 
 				double tLength = station.getLocationOn(edge);
 				double t = tLength / edge.getLength();
-				Vec3 position = edge.getPosition(graph, t);
+				Vec3 position = edge.getPositionAt(graph, t);
 
 				int x = Mth.floor(position.x());
 				int y = Mth.floor(position.z());
@@ -338,7 +338,7 @@ public class TrainMapManager {
 
 			for (int i = 0; i < carriages.size(); i++) {
 				for (boolean firstBogey : Iterate.trueAndFalse)
-					avgY += trainEntry.getPosition(i, firstBogey, time)
+					avgY += trainEntry.getPositionAt(i, firstBogey, time)
 						.y();
 			}
 
@@ -347,8 +347,8 @@ public class TrainMapManager {
 			for (int i = 0; i < carriages.size(); i++) {
 				Carriage carriage = carriages.get(i);
 
-				Vec3 pos1 = trainEntry.getPosition(i, true, time);
-				Vec3 pos2 = trainEntry.getPosition(i, false, time);
+				Vec3 pos1 = trainEntry.getPositionAt(i, true, time);
+				Vec3 pos2 = trainEntry.getPositionAt(i, false, time);
 
 				ResourceKey<World> dim = trainEntry.dimensions.get(i);
 				if (dim == null || dim != TrainMapRenderer.INSTANCE.trackingDim)
@@ -732,7 +732,7 @@ public class TrainMapManager {
 	}
 
 	private static int mapYtoAlpha(double y) {
-		int minY = Minecraft.getInstance().level.getMinBuildHeight();
+		int minY = Minecraft.getMinecraft().theWorld.getMinBuildHeight();
 		return Mth.clamp(32 + Mth.floor((y - minY) / 4.0), 0, 255);
 	}
 

@@ -30,13 +30,13 @@ public class TrackMaterialFactory {
 	@Nullable
 	private TrackMaterial.TrackType.TrackBlockFactory customFactory = null;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private TrackMaterial.TrackModelHolder modelHolder;
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private PartialModel tieModel;
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private PartialModel leftSegmentModel;
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private PartialModel rightSegmentModel;
 
 	public TrackMaterialFactory(ResourceLocation id) {

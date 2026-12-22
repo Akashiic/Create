@@ -26,7 +26,7 @@ public record ClientboundConfigPacket(String path, String value) implements Clie
 
 	@Override
 	public void handle(EntityClientPlayerMP player) {
-		if (Minecraft.getInstance().player == null) {
+		if (Minecraft.getMinecraft().thePlayer == null) {
 			return;
 		}
 

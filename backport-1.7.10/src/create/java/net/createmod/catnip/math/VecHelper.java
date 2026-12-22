@@ -131,9 +131,9 @@ public class VecHelper {
 
 	public static NBTTagList writeNBT(Vec3 vec) {
 		NBTTagList listnbt = new NBTTagList();
-		listnbt.add(NBTTagDouble.valueOf(vec.x));
-		listnbt.add(NBTTagDouble.valueOf(vec.y));
-		listnbt.add(NBTTagDouble.valueOf(vec.z));
+		listnbt.add(new NBTTagDouble(vec.x));
+		listnbt.add(new NBTTagDouble(vec.y));
+		listnbt.add(new NBTTagDouble(vec.z));
 		return listnbt;
 	}
 
@@ -245,7 +245,7 @@ public class VecHelper {
 		 * Result is (dist right of center screen, dist up from center screen, if < 0,
 		 * then in front of view plane)
 		 */
-		Camera ari = Minecraft.getInstance().gameRenderer.getMainCamera();
+		Camera ari = Minecraft.getMinecraft().getGameRenderer().getMainCamera();
 		Vec3 camera_pos = ari.getPosition();
 		Quaternionf camera_rotation_conj = new Quaternionf(ari.rotation());
 		camera_rotation_conj.conjugate();
@@ -256,8 +256,8 @@ public class VecHelper {
 
 		// ----- compensate for view bobbing (if active) -----
 		// the following code adapted from GameRenderer::applyBobbing (to invert it)
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.bobView().get()) {
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.bobView().get()) {
 			Entity renderViewEntity = mc.getCameraEntity();
 			if (renderViewEntity instanceof EntityPlayer playerEntity) {
 				float walkDist_modified = playerEntity.walkDist;
@@ -283,7 +283,7 @@ public class VecHelper {
 		}
 
 		// ----- adjust for fov -----
-		float fov = (float) ((GameRendererAccessor) mc.gameRenderer).catnip$callGetFov(ari, partialTicks, true);
+		float fov = (float) ((GameRendererAccessor) mc.getGameRenderer()).catnip$callGetFov(ari, partialTicks, true);
 
 		float half_height = (float) mc.getWindow()
 			.getGuiScaledHeight() / 2;

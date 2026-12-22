@@ -101,6 +101,7 @@ import com.akashic.modern.world.ticks.LevelTickAccess;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class TrackBlock extends ModernBlock
@@ -436,7 +437,7 @@ public class TrackBlock extends ModernBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (level.isRemote)
 			return ItemInteractionResult.SUCCESS;
 		for (Entry<BlockPos, BoundingBox> entry : StationBlockEntity.assemblyAreas.get(level)
@@ -646,7 +647,7 @@ public class TrackBlock extends ModernBlock
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public PartialModel prepareAssemblyOverlay(IBlockAccess world, BlockPos pos, BlockState state, Direction direction,
 											   PoseStack ms) {
 		TransformStack.of(ms)
@@ -655,7 +656,7 @@ public class TrackBlock extends ModernBlock
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public <Self extends Affine<Self>> PartialModel prepareTrackOverlay(Affine<Self> affine, IBlockAccess world, BlockPos pos, BlockState state,
 																		BezierTrackPointLocation bezierPoint, AxisDirection direction, RenderedTrackOverlayType type) {
 		Vec3 axis = null;
@@ -672,10 +673,10 @@ public class TrackBlock extends ModernBlock
 				double tpre = (seg - 1) / length;
 				double tpost = (seg + 1) / length;
 
-				offset = bc.getPosition(t);
+				offset = bc.getPositionAt(t);
 				normal = bc.getNormal(t);
-				diff = bc.getPosition(tpost)
-					.subtract(bc.getPosition(tpre))
+				diff = bc.getPositionAt(tpost)
+					.subtract(bc.getPositionAt(tpre))
 					.normalize();
 
 				affine.translate(offset.subtract(Vec3.atBottomCenterOf(pos)));
@@ -756,7 +757,7 @@ public class TrackBlock extends ModernBlock
 
 		List<ItemStack> stacks = new ArrayList<>();
 		while (sameTypeTrackAmount > 0) {
-			stacks.add(new ItemStack(state.getBlock(), Math.min(sameTypeTrackAmount, 64)));
+			stacks.add(ItemStacks.of(state.getBlock(), Math.min(sameTypeTrackAmount, 64)));
 			sameTypeTrackAmount -= 64;
 		}
 		for (TrackMaterial material : otherTrackAmounts.keySet()) {

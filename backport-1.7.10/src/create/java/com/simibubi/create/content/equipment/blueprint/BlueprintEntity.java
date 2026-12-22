@@ -70,6 +70,7 @@ import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BlueprintEntity extends HangingEntity
 	implements IEntityWithComplexSpawn, SpecialEntityItemRequirement, ISyncPersistentData, IInteractionChecker {
@@ -141,8 +142,8 @@ public class BlueprintEntity extends HangingEntity
 				.isHorizontal() ? 180 + verticalOrientation.toYRot() : 0);
 		}
 
-		this.xRotO = getXRot();
-		this.yRotO = getYRot();
+		this.prevRotationPitch = getXRot();
+		this.prevRotationYaw = getYRot();
 		this.recalculateBoundingBox();
 	}
 
@@ -237,7 +238,7 @@ public class BlueprintEntity extends HangingEntity
 					.move(newDirection, k + i1)
 					.move(upDirection, l + j1);
 				BlockState blockstate = this.level().getBlockState(blockpos$mutable);
-				if (Block.canSupportCenter(this.level(), blockpos$mutable, this.direction))
+				if (BlockLogic.canSupportCenter(this.level(), blockpos$mutable, this.direction))
 					continue;
 				if (!blockstate.isSolid() && !DiodeBlock.isDiode(blockstate)) {
 					return false;
@@ -245,7 +246,7 @@ public class BlueprintEntity extends HangingEntity
 			}
 		}
 
-		return this.level().getEntities(this, this.getBoundingBox(), HANGING_ENTITY)
+		return this.level().getEntities(this, this.getBoundingBoxAABB(), HANGING_ENTITY)
 			.isEmpty();
 	}
 
@@ -268,7 +269,7 @@ public class BlueprintEntity extends HangingEntity
 		Vec3 look = source.getViewVector(1);
 		Vec3 target = eyePos.add(look.scale(attrib));
 
-		Optional<Vec3> rayTrace = getBoundingBox().clip(eyePos, target);
+		Optional<Vec3> rayTrace = getBoundingBoxAABB().clip(eyePos, target);
 		if (!rayTrace.isPresent())
 			return super.skipAttackInteraction(source);
 
@@ -321,7 +322,7 @@ public class BlueprintEntity extends HangingEntity
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void lerpTo(double pX, double pY, double pZ, float pYRot, float pXRot, int pSteps) {
 		BlockPos blockpos =
 				this.pos.offset(BlockPos.containing(pX - this.getX(), pY - this.getY(), pZ - this.getZ()));
@@ -402,7 +403,7 @@ public class BlueprintEntity extends HangingEntity
 
 					if (result.isEmpty()) {
 						success = false;
-					} else if (result.getCount() + amountCrafted > Math.min(Item.ABSOLUTE_MAX_STACK_SIZE, result.getMaxStackSize())) {
+					} else if (result.getCount() + amountCrafted > Math.min(ItemStacks.ABSOLUTE_MAX_STACK_SIZE, result.getMaxStackSize())) {
 						success = false;
 					} else {
 						amountCrafted += result.getCount();

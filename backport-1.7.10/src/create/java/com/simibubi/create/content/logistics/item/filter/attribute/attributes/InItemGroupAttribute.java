@@ -22,6 +22,7 @@ import com.akashic.modern.world.item.CreativeModeTab;
 import com.akashic.modern.world.item.CreativeModeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class InItemGroupAttribute implements ItemAttribute {
 
@@ -37,7 +38,7 @@ public class InItemGroupAttribute implements ItemAttribute {
 	}
 
 	private static boolean tabContainsItem(CreativeModeTab tab, ItemStack stack) {
-		return tab.contains(stack) || tab.contains(new ItemStack(stack.getItem()));
+		return tab.contains(stack) || tab.contains(ItemStacks.of(stack.getItem()));
 	}
 
 	@Override

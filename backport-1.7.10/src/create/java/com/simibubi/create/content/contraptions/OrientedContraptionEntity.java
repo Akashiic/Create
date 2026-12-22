@@ -360,7 +360,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		boolean rotating = false;
 		Vec3 movementVector = riding.getDeltaMovement();
 		Vec3 locationDiff = riding.position()
-			.subtract(riding.xo, riding.yo, riding.zo);
+			.subtract(riding.prevPosX, riding.prevPosY, riding.prevPosZ);
 		if (!(riding instanceof AbstractMinecart))
 			movementVector = locationDiff;
 		Vec3 motion = movementVector.normalize();
@@ -385,7 +385,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 			}
 
 			prevYaw = yaw;
-			float maxApproachSpeed = (float) (motion.length() * 12f / (Math.max(1, getBoundingBox().getXsize() / 6f)));
+			float maxApproachSpeed = (float) (motion.length() * 12f / (Math.max(1, getBoundingBoxAABB().getXsize() / 6f)));
 			float yawHint = AngleHelper.getShortestAngleDiff(yaw, yawFromVector(locationDiff));
 			float approach = AngleHelper.getShortestAngleDiff(yaw, targetYaw, yawHint);
 			approach = Mth.clamp(approach, -maxApproachSpeed, maxApproachSpeed);
@@ -512,7 +512,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void applyLocalTransforms(PoseStack matrixStack, float partialTicks) {
 		float angleInitialYaw = getInitialYaw();
 		float angleYaw = getViewYRot(partialTicks);
@@ -539,7 +539,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 			.uncenter();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void repositionOnContraption(PoseStack matrixStack, float partialTicks, Entity ridingEntity) {
 		Vec3 pos = getContraptionOffset(partialTicks, ridingEntity);
 		matrixStack.translate(pos.x, pos.y, pos.z);
@@ -547,7 +547,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
 	// Minecarts do not always render at their exact location, so the contraption
 	// has to adjust aswell
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void repositionOnCart(PoseStack matrixStack, float partialTicks, Entity ridingEntity) {
 		Vec3 cartPos = getCartOffset(partialTicks, ridingEntity);
 
@@ -557,26 +557,26 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		matrixStack.translate(cartPos.x, cartPos.y, cartPos.z);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private Vec3 getContraptionOffset(float partialTicks, Entity ridingEntity) {
 		AbstractContraptionEntity parent = (AbstractContraptionEntity) ridingEntity;
 		Vec3 passengerPosition = parent.getPassengerPosition(this, partialTicks);
 		if (passengerPosition == null)
 			return Vec3.ZERO;
 
-		double x = passengerPosition.x - Mth.lerp(partialTicks, this.xOld, this.getX());
-		double y = passengerPosition.y - Mth.lerp(partialTicks, this.yOld, this.getY());
-		double z = passengerPosition.z - Mth.lerp(partialTicks, this.zOld, this.getZ());
+		double x = passengerPosition.x - Mth.lerp(partialTicks, this.lastTickPosX, this.getX());
+		double y = passengerPosition.y - Mth.lerp(partialTicks, this.lastTickPosY, this.getY());
+		double z = passengerPosition.z - Mth.lerp(partialTicks, this.lastTickPosZ, this.getZ());
 
 		return new Vec3(x, y, z);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private Vec3 getCartOffset(float partialTicks, Entity ridingEntity) {
 		AbstractMinecart cart = (AbstractMinecart) ridingEntity;
-		double cartX = Mth.lerp(partialTicks, cart.xOld, cart.getX());
-		double cartY = Mth.lerp(partialTicks, cart.yOld, cart.getY());
-		double cartZ = Mth.lerp(partialTicks, cart.zOld, cart.getZ());
+		double cartX = Mth.lerp(partialTicks, cart.lastTickPosX, cart.getX());
+		double cartY = Mth.lerp(partialTicks, cart.lastTickPosY, cart.getY());
+		double cartZ = Mth.lerp(partialTicks, cart.lastTickPosZ, cart.getZ());
 		Vec3 cartPos = cart.getPos(cartX, cartY, cartZ);
 
 		if (cartPos != null) {
@@ -597,9 +597,9 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		return Vec3.ZERO;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void handleRelocationPacket(ContraptionRelocationPacket packet) {
-		if (Minecraft.getInstance().level.getEntity(packet.entityId()) instanceof OrientedContraptionEntity oce)
+		if (Minecraft.getMinecraft().theWorld.getEntity(packet.entityId()) instanceof OrientedContraptionEntity oce)
 			oce.nonDamageTicks = 10;
 	}
 }

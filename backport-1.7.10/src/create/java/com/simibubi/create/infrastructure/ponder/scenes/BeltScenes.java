@@ -158,7 +158,7 @@ public class BeltScenes {
 		scene.idle(70);
 
 		scene.overlay().showControls(util.vector().topOf(shaftLocation.east()), Pointing.DOWN, 50).rightClick()
-				.withItem(new ItemStack(Items.BLUE_DYE));
+				.withItem(ItemStacks.of(Items.BLUE_DYE));
 		scene.idle(7);
 		scene.world().modifyBlockEntityNBT(util.select().fromTo(0, 1, 2, 4, 1, 2), BeltBlockEntity.class,
 			nbt -> NBTHelper.writeEnum(nbt, "Dye", DyeColor.BLUE));
@@ -337,7 +337,7 @@ public class BeltScenes {
 		scene.idle(10);
 		scene.special().movePointOfInterest(util.grid().at(2, 2, 0));
 
-		ItemStack stack = new ItemStack(Items.COPPER_BLOCK);
+		ItemStack stack = ItemStacks.of(Items.COPPER_BLOCK);
 		ElementLink<EntityElement> item =
 			scene.world().createItemEntity(util.vector().centerOf(0, 4, 2), util.vector().of(0, 0, 0), stack);
 		scene.idle(13);
@@ -500,9 +500,9 @@ public class BeltScenes {
 		scene.idle(70);
 
 		scene.overlay().showControls(topOf, Pointing.DOWN, 20).rightClick()
-			.withItem(new ItemStack(Items.COPPER_BLOCK));
+			.withItem(ItemStacks.of(Items.COPPER_BLOCK));
 		scene.idle(7);
-		scene.world().createItemOnBeltLike(depotPos, Direction.NORTH, new ItemStack(Items.COPPER_BLOCK));
+		scene.world().createItemOnBeltLike(depotPos, Direction.NORTH, ItemStacks.of(Items.COPPER_BLOCK));
 		scene.idle(10);
 		scene.overlay().showText(70)
 			.attachKeyFrame()
@@ -523,14 +523,14 @@ public class BeltScenes {
 			.text("Just like Mechanical Belts, it can provide items to processing")
 			.placeNearTarget()
 			.pointAt(util.vector().blockSurface(depotPos.above(2), Direction.WEST));
-		ItemStack bottle = new ItemStack(Items.BUCKET);
+		ItemStack bottle = ItemStacks.of(Items.BUCKET);
 		scene.world().createItemOnBeltLike(depotPos, Direction.NORTH, bottle);
 		scene.idle(20);
 		scene.world().modifyBlockEntityNBT(util.select().position(depotPos.above(2)), SpoutBlockEntity.class,
 			nbt -> nbt.putInt("ProcessingTicks", 20));
 		scene.idle(20);
 		scene.world().removeItemsFromBelt(depotPos);
-		scene.world().createItemOnBeltLike(depotPos, Direction.UP, new ItemStack(Items.WATER_BUCKET));
+		scene.world().createItemOnBeltLike(depotPos, Direction.UP, ItemStacks.of(Items.WATER_BUCKET));
 		scene.world().modifyBlockEntityNBT(util.select().position(depotPos.above(2)), SpoutBlockEntity.class,
 			nbt -> nbt.putBoolean("Splash", true));
 		scene.idle(30);
@@ -544,7 +544,7 @@ public class BeltScenes {
 
 		BlockPos pressPos = depotPos.above(2)
 			.west();
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copper = ItemStacks.of(Items.COPPER_INGOT);
 		scene.world().createItemOnBeltLike(depotPos, Direction.NORTH, copper);
 		Vec3 depotCenter = util.vector().centerOf(depotPos);
 		scene.idle(10);

@@ -19,25 +19,25 @@ import com.akashic.modern.world.phys.HitResult.Type;
 public class TableClothOverlayRenderer {
 
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
-		HitResult mouseOver = mc.hitResult;
+		HitResult mouseOver = mc.getHitResult();
 		if (mouseOver == null)
 			return;
 
-		ItemStack heldItem = mc.player.getMainHandItem();
+		ItemStack heldItem = mc.thePlayer.getMainHandItem();
 
 		if (mouseOver.getType() != Type.ENTITY) {
 			if (!(mouseOver instanceof BlockHitResult bhr))
 				return;
-			if (!(mc.level.getBlockEntity(bhr.getBlockPos()) instanceof TableClothBlockEntity dcbe))
+			if (!(mc.theWorld.getBlockEntity(bhr.getBlockPos()) instanceof TableClothBlockEntity dcbe))
 				return;
 			if (!dcbe.isShop())
 				return;
 			if (AllBlocks.CLIPBOARD.isIn(heldItem))
 				return;
-			if (dcbe.targetsPriceTag(mc.player, bhr))
+			if (dcbe.targetsPriceTag(mc.thePlayer, bhr))
 				return;
 
 			int alreadyPurchased = 0;
@@ -58,12 +58,12 @@ public class TableClothOverlayRenderer {
 
 		if (list == null || stockTickerPosition == null)
 			return;
-		if (!(mc.level.getBlockEntity(stockTickerPosition) instanceof StockTickerBlockEntity tickerBE))
+		if (!(mc.theWorld.getBlockEntity(stockTickerPosition) instanceof StockTickerBlockEntity tickerBE))
 			return;
 		if (!tickerBE.behaviour.freqId.equals(list.shopNetwork()))
 			return;
 
-		BlueprintOverlayRenderer.displayShoppingList(list.bakeEntries(mc.level, null));
+		BlueprintOverlayRenderer.displayShoppingList(list.bakeEntries(mc.theWorld, null));
 		return;
 
 	}

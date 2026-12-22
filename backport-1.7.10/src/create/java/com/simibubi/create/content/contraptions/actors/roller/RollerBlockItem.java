@@ -8,6 +8,7 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class RollerBlockItem extends BlockItem {
 
@@ -20,7 +21,7 @@ public class RollerBlockItem extends BlockItem {
 		BlockPos clickedPos = ctx.getClickedPos();
 		World level = ctx.getLevel();
 		BlockState blockStateBelow = level.getBlockState(clickedPos.below());
-		if (!Block.isFaceFull(blockStateBelow.getCollisionShape(level, clickedPos.below()), Direction.UP))
+		if (!BlockLogic.isFaceFull(blockStateBelow.getCollisionShape(level, clickedPos.below()), Direction.UP))
 			return super.place(ctx);
 		Direction clickedFace = ctx.getClickedFace();
 		return super.place(BlockPlaceContext.at(ctx, clickedPos.relative(Direction.UP), clickedFace));

@@ -37,7 +37,7 @@ public record ContraptionSeatMappingPacket(int entityId, Map<UUID, Integer> mapp
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		Entity entityByID = player.clientLevel.getEntity(entityId);
 		if (!(entityByID instanceof AbstractContraptionEntity contraptionEntity))

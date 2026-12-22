@@ -22,16 +22,16 @@ public abstract class ShootGadgetPacket implements ClientboundPacketPayload {
 		this.self = self;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected abstract void handleAdditional();
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected abstract ShootableGadgetRenderHandler getHandler();
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		Entity renderViewEntity = Minecraft.getInstance()
+		Entity renderViewEntity = Minecraft.getMinecraft()
 				.getCameraEntity();
 		if (renderViewEntity == null)
 			return;

@@ -31,7 +31,7 @@ public class HauntedBellBlockEntity extends AbstractBellBlockEntity {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public PartialModel getBellModel() {
 		return AllPartialModels.HAUNTED_BELL;
 	}

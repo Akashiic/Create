@@ -54,6 +54,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 
 import javax.annotation.Nullable;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 	implements IBE<ClipboardBlockEntity>, IWrenchable, ProperWaterloggedBlock, SpecialBlockItemRequirement {
@@ -98,7 +100,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		if (player.isShiftKeyDown()) {
 			breakAndCollect(state, level, pos, player);
 			return InteractionResult.SUCCESS;
@@ -111,9 +113,9 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 		});
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void openScreen(EntityPlayer player, DataComponentMap components, BlockPos pos) {
-		if (Minecraft.getInstance().player == player)
+		if (Minecraft.getMinecraft().thePlayer == player)
 			ScreenOpener.open(new ClipboardScreen(player.getInventory().selected, components, pos));
 	}
 
@@ -142,7 +144,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	@Override
 	public ItemStack getCloneItemStack(World level, BlockPos pos, BlockState state) {
-		return applyComponentsToDropStack(new ItemStack(this), level.getBlockEntity(pos));
+		return applyComponentsToDropStack(ItemStacks.of(this), level.getBlockEntity(pos));
 	}
 
 	@Override
@@ -151,7 +153,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 			return state;
 		if (level.isRemote || player.isCreative())
 			return state;
-		Block.popResource(level, pos, applyComponentsToDropStack(new ItemStack(this), cbe));
+		BlockLogic.popResource(level, pos, applyComponentsToDropStack(ItemStacks.of(this), cbe));
 
 		return state;
 	}
@@ -160,7 +162,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 	public List<ItemStack> getDrops(BlockState pState, LootParams.Builder pBuilder) {
 		if (!(pBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof ClipboardBlockEntity cbe))
 			return super.getDrops(pState, pBuilder);
-		ItemStack drop = applyComponentsToDropStack(new ItemStack(this), cbe);
+		ItemStack drop = applyComponentsToDropStack(ItemStacks.of(this), cbe);
 		pBuilder.withDynamicDrop(ShulkerBoxBlock.CONTENTS, c -> c.accept(drop.copy()));
 		return ImmutableList.of(drop);
 	}
@@ -199,7 +201,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	@Override
 	public ItemRequirement getRequiredItems(BlockState state, @Nullable TileEntity blockEntity) {
-		ItemStack clipboardStack = new ItemStack(AllBlocks.CLIPBOARD.asItem());
+		ItemStack clipboardStack = ItemStacks.of(AllBlocks.CLIPBOARD.asItem());
 		if (blockEntity instanceof ClipboardBlockEntity clipboard) {
 			clipboardStack.applyComponents(clipboard.components());
 		}

@@ -25,6 +25,7 @@ import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TimeOfDayCondition extends ScheduleWaitCondition {
 
@@ -63,7 +64,7 @@ public class TimeOfDayCondition extends ScheduleWaitCondition {
 
 	@Override
 	public Pair<ItemStack, Component> getSummary() {
-		return Pair.of(new ItemStack(Items.STRUCTURE_VOID),
+		return Pair.of(ItemStacks.of(Items.STRUCTURE_VOID),
 			getDigitalDisplay(intData("Hour"), intData("Minute"), false));
 	}
 
@@ -98,7 +99,7 @@ public class TimeOfDayCondition extends ScheduleWaitCondition {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public boolean renderSpecialIcon(GuiGraphics graphics, int x, int y) {
 		int displayHr = (intData("Hour") + 12) % 24;
 		float progress = (displayHr * 60f + intData("Minute")) / (24 * 60);
@@ -109,7 +110,7 @@ public class TimeOfDayCondition extends ScheduleWaitCondition {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(ModularGuiLineBuilder builder) {
 		MutableObject<ScrollInput> minuteInput = new MutableObject<>();
 		MutableObject<ScrollInput> hourInput = new MutableObject<>();

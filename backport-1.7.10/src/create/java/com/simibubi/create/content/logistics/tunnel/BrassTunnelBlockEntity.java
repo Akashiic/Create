@@ -57,6 +57,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHaveGoggleInformation, Clearable {
 
@@ -426,7 +427,7 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 					EntityItem entity = new EntityItem(level, outPos.x, outPos.y + 6 / 16f, outPos.z, ejected);
 					entity.setDeltaMovement(outMotion);
 					entity.setDefaultPickUpDelay();
-					entity.hurtMarked = true;
+					entity.velocityChanged = true;
 					level.addFreshEntity(entity);
 				}
 
@@ -629,7 +630,7 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 		connectedLeft = compound.getBoolean("ConnectedLeft");
 		connectedRight = compound.getBoolean("ConnectedRight");
 
-		stackToDistribute = ItemStack.parseOptional(compound.getCompound("StackToDistribute"));
+		stackToDistribute = ItemStacks.parseOptional(compound.getCompound("StackToDistribute"));
 		stackEnteredFrom =
 			compound.contains("StackEnteredFrom") ? NBTHelper.readEnum(compound, "StackEnteredFrom", Direction.class)
 				: null;
@@ -745,7 +746,7 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 	@Override
 	public void destroy() {
 		super.destroy();
-		Block.popResource(level, worldPosition, stackToDistribute);
+		BlockLogic.popResource(level, worldPosition, stackToDistribute);
 		stackEnteredFrom = null;
 	}
 

@@ -19,7 +19,7 @@ public class PackagePortAutomationInventoryWrapper extends ItemHandlerWrapper {
 
 	@Override
 	public ItemStack extractItem(int slot, int amount, boolean simulate) {
-		ItemStack preview = super.extractItem(slot, Item.ABSOLUTE_MAX_STACK_SIZE, true);
+		ItemStack preview = super.extractItem(slot, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, true);
 
 		if (!PackageItem.isPackage(preview))
 			return ItemStacks.EMPTY;

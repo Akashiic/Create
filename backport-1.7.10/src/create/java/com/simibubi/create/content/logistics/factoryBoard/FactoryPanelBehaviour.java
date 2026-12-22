@@ -1060,7 +1060,7 @@ public class FactoryPanelBehaviour extends FilteringBehaviour implements MenuPro
 		};
 	}
 
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void displayScreen(EntityPlayer player) {
 		if (player instanceof EntityClientPlayerMP)
 			ScreenOpener.open(new FactoryPanelScreen(this));

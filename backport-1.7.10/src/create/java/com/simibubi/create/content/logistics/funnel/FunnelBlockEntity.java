@@ -132,7 +132,7 @@ public class FunnelBlockEntity extends SmartBlockEntity implements IHaveHovering
 		Entity lastEntity = lastObserved != null ? lastObserved.get() : null;
 		if (lastEntity != null && lastEntity.isAlive()) {
 			AABB area = getEntityOverflowScanningArea();
-			if (lastEntity.getBoundingBox().intersects(area))
+			if (lastEntity.getBoundingBoxAABB().intersects(area))
 				return;
 			lastObserved = null;
 		}

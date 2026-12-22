@@ -87,7 +87,7 @@ public class TrainCommand {
 
 		BlockPos pos = positionInDimension.get();
 
-		serverPlayer.teleportTo(
+		serverPlayer.moveAndSync(
 			serverLevel,
 			pos.getX(),
 			pos.getY() + 5,

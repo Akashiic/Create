@@ -36,7 +36,7 @@ public class FluidStackParticle extends TextureSheetParticle {
 		clientFluid = IClientFluidTypeExtensions.of(fluid.getFluid());
 
 		this.fluid = fluid;
-		this.setSprite(Minecraft.getInstance()
+		this.setSprite(Minecraft.getMinecraft()
 			.getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
 			.apply(clientFluid.getStillTexture(fluid)));
 
@@ -51,8 +51,8 @@ public class FluidStackParticle extends TextureSheetParticle {
 		this.zd = vz;
 
 		this.quadSize /= 2.0F;
-		this.uo = this.random.nextFloat() * 3.0F;
-		this.vo = this.random.nextFloat() * 3.0F;
+		this.uo = this.rand.nextFloat() * 3.0F;
+		this.vo = this.rand.nextFloat() * 3.0F;
 	}
 
 	@Override

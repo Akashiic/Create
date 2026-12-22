@@ -31,7 +31,7 @@ public class CarriageCouplingRenderer {
 		VertexConsumer vb = buffer.getBuffer(RenderType.solid());
 		BlockState air = Blocks.AIR.defaultBlockState();
 		float partialTicks = AnimationTickHolder.getPartialTicks();
-		World level = Minecraft.getInstance().level;
+		World level = Minecraft.getMinecraft().theWorld;
 
 		for (Train train : trains) {
 			List<Carriage> carriages = train.carriages;
@@ -63,8 +63,8 @@ public class CarriageCouplingRenderer {
 				float yRot = AngleHelper.deg(Mth.atan2(diffZ, diffX)) + 90;
 				float xRot = AngleHelper.deg(Math.atan2(diffY, Math.sqrt(diffX * diffX + diffZ * diffZ)));
 
-				Vec3 position = entity.getPosition(partialTicks);
-				Vec3 position2 = entity2.getPosition(partialTicks);
+				Vec3 position = entity.getPositionAt(partialTicks);
+				Vec3 position2 = entity2.getPositionAt(partialTicks);
 
 				ms.pushPose();
 

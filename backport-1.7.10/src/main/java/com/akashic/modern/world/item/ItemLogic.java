@@ -22,7 +22,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
  * Métodos que um item do jogo moderno pode sobrescrever. Fica numa interface porque {@link ModernItem} e
  * {@link BlockItem} precisam herdar de classes diferentes do 1.7.10.
  */
-public interface ItemLogic {
+public interface ItemLogic extends com.akashic.modern.ext.ItemExt {
 
     ItemProperties properties();
 

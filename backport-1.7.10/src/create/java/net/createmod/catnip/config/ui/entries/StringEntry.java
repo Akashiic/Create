@@ -13,7 +13,7 @@ public class StringEntry extends ValueEntry<String> {
 
 	public StringEntry(String label, ModConfigSpec.ConfigValue<String> value, ModConfigSpec.ValueSpec spec, ModConfig.Type configType) {
 		super(label, value, spec, configType);
-		textField = new ConfigTextField(Minecraft.getInstance().font, 0, 0, 200, 20);
+		textField = new ConfigTextField(Minecraft.getMinecraft().fontRenderer, 0, 0, 200, 20);
 		textField.setValue(value.get());
 
 		textField.setResponder(this::setValue);

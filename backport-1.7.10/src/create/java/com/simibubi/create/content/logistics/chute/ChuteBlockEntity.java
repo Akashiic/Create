@@ -59,6 +59,7 @@ import com.akashic.modern.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 /*
  * Commented Code: Chutes create air streams and act similarly to encased fans
  * (Unfinished)
@@ -238,7 +239,7 @@ public class ChuteBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			ItemStack entityItem = itemEntity.getItem();
 			if (!canAcceptItem(entityItem))
 				continue;
-			setItem(entityItem.copy(), (float) (itemEntity.getBoundingBox()
+			setItem(entityItem.copy(), (float) (itemEntity.getBoundingBoxAABB()
 				.getCenter().y - worldPosition.getY()));
 			itemEntity.discard();
 			break;
@@ -397,7 +398,7 @@ public class ChuteBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 
 		if (FunnelBlock.getFunnelFacing(level.getBlockState(worldPosition.below())) == Direction.DOWN)
 			return false;
-		if (Block.canSupportRigidBlock(level, worldPosition.below()))
+		if (BlockLogic.canSupportRigidBlock(level, worldPosition.below()))
 			return false;
 
 		if (!simulate) {
@@ -555,7 +556,7 @@ public class ChuteBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 	@Override
 	protected void read(NBTTagCompound compound, boolean clientPacket) {
 		ItemStack previousItem = item;
-		item = ItemStack.parseOptional(compound.getCompound("Item"));
+		item = ItemStacks.parseOptional(compound.getCompound("Item"));
 		itemPosition.startWithValue(compound.getFloat("ItemPosition"));
 		pull = compound.getFloat("Pull");
 		push = compound.getFloat("Push");

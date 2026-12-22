@@ -165,14 +165,14 @@ public class TrackBlockItem extends BlockItem {
 	}
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void sendExtenderPacket(PlayerInteractEvent.RightClickBlock event) {
 		ItemStack stack = event.getItemStack();
 		if (!event.getLevel().isRemote)
 			return;
 		if (!AllTags.AllBlockTags.TRACKS.matches(stack))
 			return;
-		if (Minecraft.getInstance().options.keySprint.isDown())
+		if (Minecraft.getMinecraft().gameSettings.keySprint.isDown())
 			CatnipServices.NETWORK.sendToServer(new PlaceExtendedCurvePacket(event.getHand() == InteractionHand.MAIN_HAND, true));
 	}
 

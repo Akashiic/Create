@@ -31,9 +31,9 @@ public record PackageDestroyPacket(Vec3 location, ItemStack box) implements Clie
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		WorldClient level = Minecraft.getInstance().level;
+		WorldClient level = Minecraft.getMinecraft().theWorld;
 		Vec3 motion = VecHelper.offsetRandomly(Vec3.ZERO, level.rand, .125f);
 		Vec3 pos = location.add(motion.scale(4));
 		level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, box), pos.x, pos.y,

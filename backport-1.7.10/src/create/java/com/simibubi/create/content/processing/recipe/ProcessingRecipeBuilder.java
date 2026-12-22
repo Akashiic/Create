@@ -29,6 +29,7 @@ import com.akashic.modern.neoforge.common.crafting.ICustomIngredient;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.crafting.FluidIngredient;
 import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.akashic.modern.world.item.ItemStacks;
 
 public abstract class ProcessingRecipeBuilder<P extends ProcessingRecipeParams, R extends ProcessingRecipe<?, P>, S extends ProcessingRecipeBuilder<P, R, S>> {
 	protected ResourceLocation recipeId;
@@ -170,7 +171,7 @@ public abstract class ProcessingRecipeBuilder<P extends ProcessingRecipeParams, 
 	}
 
 	public S output(float chance, ItemLike item, int amount) {
-		return output(chance, new ItemStack(item, amount));
+		return output(chance, ItemStacks.of(item, amount));
 	}
 
 	public S output(ItemStack output) {

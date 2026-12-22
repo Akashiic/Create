@@ -16,7 +16,7 @@ public abstract class CustomRenderedItemModelRenderer extends BlockEntityWithout
 
 	@Override
 	public void renderByItem(ItemStack stack, ItemDisplayContext transformType, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
-		CustomRenderedItemModel mainModel = (CustomRenderedItemModel) Minecraft.getInstance()
+		CustomRenderedItemModel mainModel = (CustomRenderedItemModel) Minecraft.getMinecraft()
 			.getItemRenderer()
 			.getModel(stack, null, null, 0);
 		PartialItemModelRenderer renderer = PartialItemModelRenderer.of(stack, transformType, ms, buffer, overlay);

@@ -26,7 +26,7 @@ public class ChapterLabel extends AbstractSimiWidget {
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 		UIRenderHelper.streak(graphics, 0, getX(), getY() + height / 2, height - 2, width);
-		graphics.drawString(Minecraft.getInstance().font, chapter.getTitle(), getX() + 50,
+		graphics.drawString(Minecraft.getMinecraft().fontRenderer, chapter.getTitle(), getX() + 50,
 			getY() + 20, UIRenderHelper.COLOR_TEXT_ACCENT.getFirst().getRGB());
 
 		button.doRender(graphics, mouseX, mouseY, partialTicks);

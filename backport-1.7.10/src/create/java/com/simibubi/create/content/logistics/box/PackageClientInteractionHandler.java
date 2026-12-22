@@ -18,14 +18,14 @@ public class PackageClientInteractionHandler {
 	// in creative mode
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void onPlayerPunchPackage(AttackEntityEvent event) {
 		EntityPlayer attacker = event.getEntity();
 		if (!attacker.level()
 			.isRemote)
 			return;
-		Minecraft mc = Minecraft.getInstance();
-		if (attacker != mc.player)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (attacker != mc.thePlayer)
 			return;
 		if (!(event.getTarget() instanceof PackageEntity))
 			return;

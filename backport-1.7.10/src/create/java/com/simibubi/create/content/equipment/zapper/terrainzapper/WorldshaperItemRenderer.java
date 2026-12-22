@@ -36,7 +36,7 @@ public class WorldshaperItemRenderer extends ZapperItemRenderer {
 
 		renderer.renderSolid(model.getOriginalModel(), light);
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		boolean leftHanded = player.getMainArm() == HumanoidArm.LEFT;
 		boolean mainHand = player.getMainHandItem() == stack;
 		boolean offHand = player.getOffhandItem() == stack;

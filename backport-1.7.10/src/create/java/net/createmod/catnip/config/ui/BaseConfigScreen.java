@@ -168,7 +168,7 @@ public class BaseConfigScreen extends ConfigScreen {
 			serverConfigWidget.active = false;
 			serverConfigWidget.updateGradientFromState();
 			serverText.withElementRenderer(DISABLED_RENDERER);
-		} else if (minecraft.level == null) {
+		} else if (minecraft.theWorld == null) {
 			serverText.withElementRenderer(DISABLED_RENDERER);
 			serverConfigWidget.getToolTip()
 				.add(Component.translatable("catnip.ui.server_config_unavailable"));

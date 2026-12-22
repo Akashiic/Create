@@ -76,7 +76,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 		clearWidgets();
 
 		confirmButton = new IconButton(leftPos + bg.getWidth() - 25, topPos + imageHeight - 25, AllIcons.I_CONFIRM);
-		confirmButton.withCallback(() -> minecraft.player.closeContainer());
+		confirmButton.withCallback(() -> minecraft.thePlayer.closeContainer());
 		addRenderableWidget(confirmButton);
 
 		stopEditing();
@@ -388,7 +388,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 		InputConstants.Key mouseKey = InputConstants.getKey(pKeyCode, pScanCode);
 		boolean hitEscape = pKeyCode == GLFW.GLFW_KEY_ESCAPE;
 		boolean hitEnter = getFocused() instanceof EditBox && (pKeyCode == 257 || pKeyCode == 335);
-		boolean hitE = getFocused() == null && minecraft.options.keyInventory.isActiveAndMatches(mouseKey);
+		boolean hitE = getFocused() == null && minecraft.gameSettings.keyInventory.isActiveAndMatches(mouseKey);
 		if (hitE || hitEnter || hitEscape) {
 			stopEditing();
 			return true;

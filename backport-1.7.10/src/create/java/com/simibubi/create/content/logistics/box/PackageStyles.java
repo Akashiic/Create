@@ -11,6 +11,7 @@ import com.simibubi.create.Create;
 
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PackageStyles {
 	public record PackageStyle(String type, int width, int height, float riggingOffset, boolean rare) {
@@ -59,11 +60,11 @@ public class PackageStyles {
 
 	public static ItemStack getRandomBox() {
 		List<PackageItem> pool = STYLE_PICKER.nextInt(RARE_CHANCE) == 0 ? RARE_BOXES : STANDARD_BOXES;
-		return new ItemStack(pool.get(STYLE_PICKER.nextInt(pool.size())));
+		return ItemStacks.of(pool.get(STYLE_PICKER.nextInt(pool.size())));
 	}
 
 	public static ItemStack getDefaultBox() {
-		return new ItemStack(ALL_BOXES.get(0));
+		return ItemStacks.of(ALL_BOXES.get(0));
 	}
 
 	private static PackageStyle rare(String name) {

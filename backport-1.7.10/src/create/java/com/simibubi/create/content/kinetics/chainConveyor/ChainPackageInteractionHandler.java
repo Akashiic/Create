@@ -16,10 +16,10 @@ import com.akashic.modern.world.phys.Vec3;
 public class ChainPackageInteractionHandler {
 
 	public static boolean onUse() {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		MutableBoolean success = new MutableBoolean(false);
 
-		ChainConveyorPackage.physicsDataCache.get(mc.level)
+		ChainConveyorPackage.physicsDataCache.get(mc.theWorld)
 			.asMap()
 			.forEach((i, data) -> {
 				if (success.booleanValue())
@@ -30,9 +30,9 @@ public class ChainPackageInteractionHandler {
 					.expandTowards(0, 0.5, 0)
 					.inflate(0.45);
 
-				double range = mc.player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 1;
-				Vec3 from = mc.player.getEyePosition();
-				Vec3 to = RaycastHelper.getTraceTarget(mc.player, range, from);
+				double range = mc.thePlayer.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 1;
+				Vec3 from = mc.thePlayer.getEyePosition();
+				Vec3 to = RaycastHelper.getTraceTarget(mc.thePlayer, range, from);
 
 				if (bounds.clip(from, to)
 					.isEmpty())

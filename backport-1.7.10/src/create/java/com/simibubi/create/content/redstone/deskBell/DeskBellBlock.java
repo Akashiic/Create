@@ -69,7 +69,7 @@ public class DeskBellBlock extends WrenchableDirectionalBlock
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
+	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		playSound(player, level, pos);
 		if (level.isRemote)
 			return InteractionResult.SUCCESS;
@@ -133,7 +133,7 @@ public class DeskBellBlock extends WrenchableDirectionalBlock
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

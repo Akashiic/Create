@@ -47,7 +47,7 @@ public class AttributeFilterMenu extends AbstractFilterMenu {
 	@Override
 	protected void init(InventoryPlayer inv, ItemStack contentHolder) {
 		super.init(inv, contentHolder);
-		ItemStack stack = new ItemStack(Items.NAME_TAG);
+		ItemStack stack = ItemStacks.of(Items.NAME_TAG);
 		stack.set(DataComponents.CUSTOM_NAME, Component.literal("Selected Tags").withStyle(EnumChatFormatting.RESET, EnumChatFormatting.BLUE));
 		ghostInventory.setStackInSlot(1, stack);
 	}

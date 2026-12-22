@@ -177,7 +177,7 @@ public class SchematicannonRenderer extends SafeBlockEntityRenderer<Schematicann
 				}
 				float scale = .3f;
 				ms.scale(scale, scale, scale);
-				Minecraft.getInstance()
+				Minecraft.getMinecraft()
 					.getBlockRenderer()
 					.renderSingleBlock(state, ms, buffer, light, overlay,
 						VirtualRenderHelper.VIRTUAL_DATA, null);
@@ -185,7 +185,7 @@ public class SchematicannonRenderer extends SafeBlockEntityRenderer<Schematicann
 				// Render the item
 				float scale = 1.2f;
 				ms.scale(scale, scale, scale);
-				Minecraft.getInstance()
+				Minecraft.getMinecraft()
 					.getItemRenderer()
 					.renderStatic(launched.stack, ItemDisplayContext.GROUND, light, overlay, ms, buffer, blockEntity.getLevel(), 0);
 			}

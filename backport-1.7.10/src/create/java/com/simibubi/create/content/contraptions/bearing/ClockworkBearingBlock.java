@@ -22,7 +22,7 @@ public class ClockworkBearingBlock extends BearingBlock implements IBE<Clockwork
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (!player.mayBuild())
 			return ItemInteractionResult.FAIL;
 		if (player.isShiftKeyDown())

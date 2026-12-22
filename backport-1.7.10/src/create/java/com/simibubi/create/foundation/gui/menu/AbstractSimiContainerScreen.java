@@ -30,7 +30,7 @@ import net.minecraft.inventory.Container;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-@OnlyIn(Side.CLIENT)
+@SideOnly(Side.CLIENT)
 public abstract class AbstractSimiContainerScreen<T extends Container> extends AbstractContainerScreen<T> {
 
 	protected int windowXOffset, windowYOffset;
@@ -189,7 +189,7 @@ public abstract class AbstractSimiContainerScreen<T extends Container> extends A
 	}
 
 	protected void playUiSound(SoundEvent sound, float volume, float pitch) {
-		Minecraft.getInstance()
+		Minecraft.getMinecraft()
 			.getSoundManager()
 			.play(SimpleSoundInstance.forUI(sound, pitch, volume * 0.25f));
 	}

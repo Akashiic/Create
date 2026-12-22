@@ -20,7 +20,7 @@ import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExte
 import com.akashic.modern.neoforge.fluids.FluidStack;
 
 public class NeoForgeFluidHelper implements ModFluidHelper<FluidStack> {
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@Override
 	public int getColor(FluidStack stack, @Nullable IBlockAccess level, @Nullable BlockPos pos) {
 		Fluid fluid = stack.getFluid();
@@ -35,12 +35,12 @@ public class NeoForgeFluidHelper implements ModFluidHelper<FluidStack> {
 		return fluid.getFluid().getFluidType().getLightLevel();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@Override
 	@Nullable
 	public TextureAtlasSprite getStillTexture(FluidStack fluid) {
 		ResourceLocation id = IClientFluidTypeExtensions.of(fluid.getFluid()).getStillTexture(fluid);
-		return id == null ? null : Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id);
+		return id == null ? null : Minecraft.getMinecraft().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id);
 	}
 
 	@Override

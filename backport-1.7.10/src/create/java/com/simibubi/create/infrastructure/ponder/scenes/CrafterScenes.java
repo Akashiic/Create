@@ -25,6 +25,7 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class CrafterScenes {
 
@@ -139,7 +140,7 @@ public class CrafterScenes {
 		scene.rotateCameraY(-60);
 
 		scene.idle(40);
-		ItemStack planks = new ItemStack(Items.OAK_PLANKS);
+		ItemStack planks = ItemStacks.of(Items.OAK_PLANKS);
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(1, 3, 2), Direction.NORTH), Pointing.RIGHT, 40)
 				.rightClick()
 				.withItem(planks);
@@ -156,11 +157,11 @@ public class CrafterScenes {
 			.placeNearTarget();
 		scene.idle(60);
 
-		ItemStack redstoneDust = new ItemStack(Items.REDSTONE);
-		ItemStack iron = new ItemStack(Items.IRON_INGOT);
-		ItemStack cobble = new ItemStack(Items.COBBLESTONE);
+		ItemStack redstoneDust = ItemStacks.of(Items.REDSTONE);
+		ItemStack iron = ItemStacks.of(Items.IRON_INGOT);
+		ItemStack cobble = ItemStacks.of(Items.COBBLESTONE);
 
-		scene.world().setCraftingResult(util.grid().at(1, 1, 2), new ItemStack(Items.PISTON));
+		scene.world().setCraftingResult(util.grid().at(1, 1, 2), ItemStacks.of(Items.PISTON));
 
 		scene.world().modifyBlockEntity(util.grid().at(2, 3, 2), type, mct -> mct.getInventory()
 			.insertItem(0, planks.copy(), false));
@@ -195,9 +196,9 @@ public class CrafterScenes {
 
 		scene.world().removeItemsFromBelt(depotPos);
 
-		ItemStack stick = new ItemStack(Items.STICK);
+		ItemStack stick = ItemStacks.of(Items.STICK);
 
-		scene.world().setCraftingResult(util.grid().at(1, 1, 2), new ItemStack(Items.IRON_PICKAXE));
+		scene.world().setCraftingResult(util.grid().at(1, 1, 2), ItemStacks.of(Items.IRON_PICKAXE));
 
 		scene.world().modifyBlockEntity(util.grid().at(1, 3, 2), type, mct -> mct.getInventory()
 			.insertItem(0, iron.copy(), false));
@@ -256,7 +257,7 @@ public class CrafterScenes {
 		scene.idle(10);
 		scene.world().showSection(funnel, Direction.WEST);
 		scene.rotateCameraY(60);
-		ItemStack planks = new ItemStack(Items.OAK_PLANKS);
+		ItemStack planks = ItemStacks.of(Items.OAK_PLANKS);
 		scene.world().createItemOnBelt(util.grid().at(4, 1, 2), Direction.EAST, planks.copy());
 		scene.idle(22);
 
@@ -328,7 +329,7 @@ public class CrafterScenes {
 		BlockPos[] positions = new BlockPos[] { util.grid().at(2, 3, 2), util.grid().at(1, 3, 2), util.grid().at(1, 2, 2),
 			util.grid().at(2, 1, 2), util.grid().at(1, 1, 2) };
 
-		scene.world().setCraftingResult(util.grid().at(1, 1, 2), new ItemStack(Items.OAK_DOOR, 3));
+		scene.world().setCraftingResult(util.grid().at(1, 1, 2), ItemStacks.of(Items.OAK_DOOR, 3));
 		for (BlockPos pos : positions) {
 			scene.world().modifyBlockEntity(pos, type, mct -> mct.getInventory()
 				.insertItem(0, planks.copy(), false));
@@ -355,7 +356,7 @@ public class CrafterScenes {
 		scene.world().showSection(util.select().position(1, 2, 2), Direction.WEST);
 		scene.idle(5);
 
-		ItemStack iron = new ItemStack(Items.IRON_INGOT);
+		ItemStack iron = ItemStacks.of(Items.IRON_INGOT);
 
 		Class<MechanicalCrafterBlockEntity> type = MechanicalCrafterBlockEntity.class;
 		scene.world().modifyBlockEntity(util.grid().at(3, 2, 2), type, mct -> mct.getInventory()
@@ -376,7 +377,7 @@ public class CrafterScenes {
 			.placeNearTarget();
 		scene.idle(70);
 		scene.world().restoreBlocks(emptyCrafter);
-		scene.world().setCraftingResult(util.grid().at(2, 2, 2), new ItemStack(Items.BUCKET));
+		scene.world().setCraftingResult(util.grid().at(2, 2, 2), ItemStacks.of(Items.BUCKET));
 		scene.world().showSection(emptyCrafter, Direction.DOWN);
 		scene.idle(10);
 		scene.world().showSection(util.select().position(2, 3, 2), Direction.DOWN);
@@ -402,7 +403,7 @@ public class CrafterScenes {
 		scene.idle(130);
 
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 3, 2), Direction.WEST), Pointing.LEFT, 40)
-				.withItem(new ItemStack(Items.BUCKET));
+				.withItem(ItemStacks.of(Items.BUCKET));
 		scene.idle(50);
 		scene.world().showSection(util.select().position(4, 2, 2), Direction.DOWN);
 

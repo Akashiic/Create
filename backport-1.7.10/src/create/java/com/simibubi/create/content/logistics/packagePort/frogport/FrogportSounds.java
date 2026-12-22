@@ -33,7 +33,7 @@ public class FrogportSounds {
 	}
 
 	private boolean isPlayerNear(BlockPos pos) {
-		return pos.closerThan(Minecraft.getInstance().player.blockPosition(), 20);
+		return pos.closerThan(Minecraft.getMinecraft().thePlayer.blockPosition(), 20);
 	}
 
 }

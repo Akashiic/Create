@@ -109,7 +109,7 @@ public abstract class DisplaySource {
 			.toList();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(DisplayLinkContext context, ModularGuiLineBuilder builder,
 										 boolean isFirstLine) {
 	}

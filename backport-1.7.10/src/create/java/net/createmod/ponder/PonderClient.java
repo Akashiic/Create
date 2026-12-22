@@ -61,7 +61,7 @@ public class PonderClient {
 	}
 
 	public static void onRenderWorld(PoseStack ms) {
-		Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+		Vec3 cameraPos = Minecraft.getMinecraft().getGameRenderer().getMainCamera().getPosition();
 		float partialTicks = AnimationTickHolder.getPartialTicks();
 
 		ms.pushPose();
@@ -79,7 +79,7 @@ public class PonderClient {
 	}
 
 	public static boolean isGameActive() {
-		return Minecraft.getInstance().level != null && Minecraft.getInstance().player != null;
+		return Minecraft.getMinecraft().theWorld != null && Minecraft.getMinecraft().thePlayer != null;
 	}
 
 }

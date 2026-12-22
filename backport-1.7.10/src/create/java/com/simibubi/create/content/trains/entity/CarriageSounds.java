@@ -56,8 +56,8 @@ public class CarriageSounds {
 	}
 
 	public void tick(DimensionalCarriageEntity dce) {
-		Minecraft mc = Minecraft.getInstance();
-		Entity camEntity = mc.cameraEntity;
+		Minecraft mc = Minecraft.getMinecraft();
+		Entity camEntity = mc.renderViewEntity;
 		if (camEntity == null)
 			return;
 
@@ -201,9 +201,9 @@ public class CarriageSounds {
 			!low ? AllSoundEvents.WHISTLE_TRAIN_MANUAL : AllSoundEvents.WHISTLE_TRAIN_MANUAL_LOW;
 
 		if (train.honkTicks == 5)
-			endSound.playAt(mc.level, soundLocation, 1, honkPitch, false);
+			endSound.playAt(mc.theWorld, soundLocation, 1, honkPitch, false);
 		if (train.honkTicks == 19)
-			endSound.playAt(mc.level, soundLocation, .5f, honkPitch, false);
+			endSound.playAt(mc.theWorld, soundLocation, .5f, honkPitch, false);
 
 		sharedHonkSound = playIfMissing(mc, sharedHonkSound, continuousSound.getMainEvent(), true);
 		sharedHonkSound.setLocation(soundLocation);
@@ -228,7 +228,7 @@ public class CarriageSounds {
 	}
 
 	public void submitSharedSoundVolume(Vec3 location, float volume) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		minecartEsqueSound = playIfMissing(mc, minecartEsqueSound, AllSoundEvents.TRAIN.getMainEvent());
 		sharedWheelSound = playIfMissing(mc, sharedWheelSound, closestBogeySound);
 		sharedWheelSoundSeated = playIfMissing(mc, sharedWheelSoundSeated, AllSoundEvents.TRAIN3.getMainEvent());
@@ -271,10 +271,10 @@ public class CarriageSounds {
 	}
 
 	static class LoopingSound extends AbstractTickableSoundInstance {
-		private static final SubtitleOverlay OVERLAY = ((GuiAccessor) Minecraft.getInstance().gui).create$getSubtitleOverlay();
+		private static final SubtitleOverlay OVERLAY = ((GuiAccessor) Minecraft.getMinecraft().gui).create$getSubtitleOverlay();
 
 		private final boolean repeatSubtitle;
-		private final WeighedSoundEvents weighedSoundEvents = this.resolve(Minecraft.getInstance().getSoundManager());
+		private final WeighedSoundEvents weighedSoundEvents = this.resolve(Minecraft.getMinecraft().getSoundManager());
 		private byte subtitleTimer = 0;
 
 		protected LoopingSound(SoundEvent soundEvent, SoundSource source) {
@@ -327,7 +327,7 @@ public class CarriageSounds {
 		}
 
 		public void stopSound() {
-			Minecraft.getInstance()
+			Minecraft.getMinecraft()
 				.getSoundManager()
 				.stop(this);
 		}

@@ -55,7 +55,7 @@ public class SchematicTableMenu extends MenuBase<SchematicTableBlockEntity> {
 
 	@Override
 	protected SchematicTableBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		TileEntity blockEntity = world.getBlockEntity(extraData.readBlockPos());
 		if (blockEntity instanceof SchematicTableBlockEntity schematicTable) {
 			schematicTable.readClient(extraData.readNbt());

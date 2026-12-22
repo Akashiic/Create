@@ -27,8 +27,8 @@ public class CouplingHandlerClient {
 	public static void tick() {
 		if (selectedCart == null)
 			return;
-		spawnSelectionParticles(selectedCart.getBoundingBox(), false);
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		spawnSelectionParticles(selectedCart.getBoundingBoxAABB(), false);
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		ItemStack heldItemMainhand = player.getMainHandItem();
 		ItemStack heldItemOffhand = player.getOffhandItem();
 		if (AllItems.MINECART_COUPLING.isIn(heldItemMainhand) || AllItems.MINECART_COUPLING.isIn(heldItemOffhand))
@@ -37,14 +37,14 @@ public class CouplingHandlerClient {
 	}
 
 	static void onCartClicked(EntityPlayer player, AbstractMinecart entity) {
-		if (Minecraft.getInstance().player != player)
+		if (Minecraft.getMinecraft().thePlayer != player)
 			return;
 		if (selectedCart == null || selectedCart == entity) {
 			selectedCart = entity;
-			spawnSelectionParticles(selectedCart.getBoundingBox(), true);
+			spawnSelectionParticles(selectedCart.getBoundingBoxAABB(), true);
 			return;
 		}
-		spawnSelectionParticles(entity.getBoundingBox(), true);
+		spawnSelectionParticles(entity.getBoundingBoxAABB(), true);
 		CatnipServices.NETWORK.sendToServer(new CouplingCreationPacket(selectedCart, entity));
 		selectedCart = null;
 	}
@@ -54,7 +54,7 @@ public class CouplingHandlerClient {
 	}
 
 	private static void spawnSelectionParticles(AABB AABB, boolean highlight) {
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		Vec3 center = AABB.getCenter();
 		int amount = highlight ? 100 : 2;
 		ParticleOptions particleData =

@@ -23,7 +23,7 @@ import com.akashic.modern.neoforge.client.extensions.common.IClientFluidTypeExte
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.FluidType;
 
-@OnlyIn(Side.CLIENT)
+@SideOnly(Side.CLIENT)
 public class FluidRenderer {
 	public static void renderFluidStream(FluidStack fluidStack, Direction direction, float radius, float progress,
 		boolean inbound, MultiBufferSource buffer, PoseStack ms, int light) {
@@ -35,7 +35,7 @@ public class FluidRenderer {
 		Fluid fluid = fluidStack.getFluid();
 		IClientFluidTypeExtensions clientFluid = IClientFluidTypeExtensions.of(fluid);
 		FluidType fluidAttributes = fluid.getFluidType();
-		Function<ResourceLocation, TextureAtlasSprite> spriteAtlas = Minecraft.getInstance()
+		Function<ResourceLocation, TextureAtlasSprite> spriteAtlas = Minecraft.getMinecraft()
 			.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
 		TextureAtlasSprite flowTexture = spriteAtlas.apply(clientFluid.getFlowingTexture(fluidStack));
 		TextureAtlasSprite stillTexture = spriteAtlas.apply(clientFluid.getStillTexture(fluidStack));

@@ -39,7 +39,7 @@ public class NixieTubeDisplayTarget extends SingleLineDisplayTarget {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getMultiblockBounds(World level, BlockPos pos) {
 		MutableObject<BlockPos> start = new MutableObject<>(null);
 		MutableObject<BlockPos> end = new MutableObject<>(null);

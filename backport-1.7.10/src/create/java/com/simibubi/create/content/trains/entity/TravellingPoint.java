@@ -389,17 +389,17 @@ public class TravellingPoint {
 			.get(node2);
 	}
 
-	public Vec3 getPosition(@Nullable TrackGraph trackGraph) {
-		return getPosition(trackGraph, false);
+	public Vec3 getPositionAt(@Nullable TrackGraph trackGraph) {
+		return getPositionAt(trackGraph, false);
 	}
 
-	public Vec3 getPosition(@Nullable TrackGraph trackGraph, boolean flipUpsideDown) {
+	public Vec3 getPositionAt(@Nullable TrackGraph trackGraph, boolean flipUpsideDown) {
 		return getPositionWithOffset(trackGraph, 0, flipUpsideDown);
 	}
 
 	public Vec3 getPositionWithOffset(@Nullable TrackGraph trackGraph, double offset, boolean flipUpsideDown) {
 		double t = (position + offset) / edge.getLength();
-		return edge.getPosition(trackGraph, t)
+		return edge.getPositionAt(trackGraph, t)
 			.add(edge.getNormal(trackGraph, t)
 				.scale(upsideDown ^ flipUpsideDown ? -1 : 1));
 	}

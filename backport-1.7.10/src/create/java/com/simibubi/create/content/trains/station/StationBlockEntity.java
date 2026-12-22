@@ -919,7 +919,7 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getRenderBoundingBox() {
 		if (isAssembling())
 			return AABB.INFINITE;

@@ -158,7 +158,7 @@ public class DefaultSuperByteBuffer implements SuperByteBuffer {
 					lightPos.mul(lightTransform);
 				}
 
-				light = getLight(Minecraft.getInstance().level, lightPos);
+				light = getLight(Minecraft.getMinecraft().theWorld, lightPos);
 				if (hasCustomLight) {
 					light = SuperByteBuffer.maxLight(light, packedLightCoordinates);
 				}

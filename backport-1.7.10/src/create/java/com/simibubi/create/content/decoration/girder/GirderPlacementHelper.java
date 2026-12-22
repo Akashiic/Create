@@ -23,6 +23,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 
 import com.akashic.modern.neoforge.common.NeoForgeMod;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class GirderPlacementHelper implements IPlacementHelper {
 
@@ -98,7 +99,7 @@ public class GirderPlacementHelper implements IPlacementHelper {
 				continue;
 
 			return PlacementOffset.success(newPos,
-				bState -> Block.updateFromNeighbourShapes(withAxis(bState, dir.getAxis()), world, newPos));
+				bState -> BlockLogic.updateFromNeighbourShapes(withAxis(bState, dir.getAxis()), world, newPos));
 		}
 
 		return PlacementOffset.fail();

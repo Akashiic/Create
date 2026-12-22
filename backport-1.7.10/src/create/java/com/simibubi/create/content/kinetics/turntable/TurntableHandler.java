@@ -13,37 +13,37 @@ import com.akashic.modern.world.phys.Vec3;
 public class TurntableHandler {
 
 	public static void gameRenderFrame(DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		BlockPos pos = mc.player.getOnPos();
+		Minecraft mc = Minecraft.getMinecraft();
+		BlockPos pos = mc.thePlayer.getOnPos();
 
-		if (mc.gameMode == null)
+		if (mc.playerController == null)
 			return;
-		if (!AllBlocks.TURNTABLE.has(mc.level.getBlockState(pos)))
+		if (!AllBlocks.TURNTABLE.has(mc.theWorld.getBlockState(pos)))
 			return;
-		if (!mc.player.onGround())
+		if (!mc.thePlayer.onGround())
 			return;
 		if (mc.isPaused())
 			return;
 
-		TileEntity blockEntity = mc.level.getBlockEntity(pos);
+		TileEntity blockEntity = mc.theWorld.getBlockEntity(pos);
 		if (!(blockEntity instanceof TurntableBlockEntity turnTable))
 			return;
 
-		float tickSpeed = mc.level.tickRateManager().tickrate() / 20;
+		float tickSpeed = mc.theWorld.tickRateManager().tickrate() / 20;
 		float speed = turnTable.getSpeed() * (2/3f) * tickSpeed * deltaTracker.getRealtimeDeltaTicks();
 
 		if (speed == 0)
 			return;
 
 		Vec3 origin = VecHelper.getCenterOf(pos);
-		Vec3 offset = mc.player.position().subtract(origin);
+		Vec3 offset = mc.thePlayer.position().subtract(origin);
 
 		if (offset.length() > 1 / 4f)
 			speed *= (float)Mth.clamp((1 / 2f - offset.length()) * 2, 0, 1);
 
 		float yRotOffset = speed * deltaTracker.getGameTimeDeltaPartialTick(false);
-		mc.player.setYRot(mc.player.getYRot() - yRotOffset);
-		mc.player.yBodyRot -= yRotOffset;
+		mc.thePlayer.setYRot(mc.thePlayer.getYRot() - yRotOffset);
+		mc.thePlayer.yBodyRot -= yRotOffset;
 	}
 
 }

@@ -25,6 +25,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class SpoutScenes {
 
@@ -99,7 +100,7 @@ public class SpoutScenes {
 			.placeNearTarget()
 			.text("The Input items can be placed on a Depot under the Spout");
 		scene.idle(50);
-		ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+		ItemStack bottle = ItemStacks.of(Items.GLASS_BOTTLE);
 		scene.world().createItemOnBeltLike(depotPos, Direction.NORTH, bottle);
 		Vec3 depotCenter = util.vector().centerOf(depotPos.south());
 		scene.overlay().showControls(depotCenter, Pointing.UP, 30).withItem(bottle);
@@ -109,7 +110,7 @@ public class SpoutScenes {
 		scene.world().modifyBlockEntityNBT(spoutS, SpoutBlockEntity.class, nbt -> nbt.putInt("ProcessingTicks", 20));
 		scene.idle(20);
 		scene.world().removeItemsFromBelt(depotPos);
-		ItemStack potion = new ItemStack(Items.HONEY_BOTTLE);
+		ItemStack potion = ItemStacks.of(Items.HONEY_BOTTLE);
 		scene.world().createItemOnBeltLike(depotPos, Direction.UP, potion);
 		ParticleOptions fluidParticle = FluidFX.getFluidParticle(new FluidStack(AllFluids.HONEY.get(), 1000));
 		for (int i = 0; i < 10; i++) {

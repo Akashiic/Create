@@ -174,10 +174,10 @@ public class PonderLevel extends SchematicLevel {
 		double d2 = Vector3d.z();
 
 		for (Entity entity : entities) {
-			if (entity.tickCount == 0) {
-				entity.xOld = entity.getX();
-				entity.yOld = entity.getY();
-				entity.zOld = entity.getZ();
+			if (entity.ticksExisted == 0) {
+				entity.lastTickPosX = entity.getX();
+				entity.lastTickPosY = entity.getY();
+				entity.lastTickPosZ = entity.getZ();
 			}
 			renderEntity(entity, d0, d1, d2, pt, ms, buffer);
 		}
@@ -190,11 +190,11 @@ public class PonderLevel extends SchematicLevel {
 
 	private void renderEntity(Entity entity, double x, double y, double z, float pt, PoseStack ms,
 							  MultiBufferSource buffer) {
-		double d0 = Mth.lerp(pt, entity.xOld, entity.getX());
-		double d1 = Mth.lerp(pt, entity.yOld, entity.getY());
-		double d2 = Mth.lerp(pt, entity.zOld, entity.getZ());
-		float f = Mth.lerp(pt, entity.yRotO, entity.getYRot());
-		EntityRenderDispatcher renderManager = Minecraft.getInstance()
+		double d0 = Mth.lerp(pt, entity.lastTickPosX, entity.getX());
+		double d1 = Mth.lerp(pt, entity.lastTickPosY, entity.getY());
+		double d2 = Mth.lerp(pt, entity.lastTickPosZ, entity.getZ());
+		float f = Mth.lerp(pt, entity.prevRotationYaw, entity.getYRot());
+		EntityRenderDispatcher renderManager = Minecraft.getMinecraft()
 			.getEntityRenderDispatcher();
 		int light = renderManager.getRenderer(entity)
 			.getPackedLightCoords(entity, pt);
@@ -213,10 +213,10 @@ public class PonderLevel extends SchematicLevel {
 		for (Iterator<Entity> iterator = entities.iterator(); iterator.hasNext(); ) {
 			Entity entity = iterator.next();
 
-			entity.tickCount++;
-			entity.xOld = entity.getX();
-			entity.yOld = entity.getY();
-			entity.zOld = entity.getZ();
+			entity.ticksExisted++;
+			entity.lastTickPosX = entity.getX();
+			entity.lastTickPosY = entity.getY();
+			entity.lastTickPosZ = entity.getZ();
 			entity.tick();
 
 			if (entity.getY() <= -.5f)

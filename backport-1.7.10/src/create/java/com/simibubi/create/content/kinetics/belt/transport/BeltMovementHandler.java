@@ -155,7 +155,7 @@ public class BeltMovementHandler {
 		if (Math.abs(movementSpeed) < .5f) {
 			Vec3 checkDistance = movement.normalize()
 				.scale(0.5);
-			AABB bb = entityIn.getBoundingBox();
+			AABB bb = entityIn.getBoundingBoxAABB();
 			AABB checkBB = new AABB(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ);
 			checkBB = checkBB.move(checkDistance)
 				.inflate(-Math.abs(checkDistance.x), -Math.abs(checkDistance.y), -Math.abs(checkDistance.z));
@@ -196,7 +196,7 @@ public class BeltMovementHandler {
 			entityIn.setPos(entityIn.getX(), entityIn.getY() + movement.y, entityIn.getZ());
 		if (movedPastEndingSlope) {
 			entityIn.setDeltaMovement(movement);
-			entityIn.hurtMarked = true;
+			entityIn.velocityChanged = true;
 		}
 
 	}

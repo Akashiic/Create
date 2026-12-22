@@ -31,7 +31,7 @@ public class StickerRenderer extends SafeBlockEntityRenderer<StickerBlockEntity>
 		SuperByteBuffer head = CachedBuffers.partial(AllPartialModels.STICKER_HEAD, state);
 		float offset = be.piston.getValue(AnimationTickHolder.getPartialTicks(be.getLevel()));
 
-		if (be.getLevel() != Minecraft.getInstance().level && !be.isVirtual())
+		if (be.getLevel() != Minecraft.getMinecraft().theWorld && !be.isVirtual())
 			offset = state.getValue(StickerBlock.EXTENDED) ? 1 : 0;
 
 		Direction facing = state.getValue(StickerBlock.FACING);

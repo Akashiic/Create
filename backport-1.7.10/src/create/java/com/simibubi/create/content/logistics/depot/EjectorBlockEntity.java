@@ -119,7 +119,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 
 		maxStackSize =
 			new ScrollValueBehaviour(CreateLang.translateDirect("weighted_ejector.stack_size"), this, new EjectorSlot())
-				.between(0, Item.ABSOLUTE_MAX_STACK_SIZE)
+				.between(0, ItemStacks.ABSOLUTE_MAX_STACK_SIZE)
 				.withFormatter(i -> i == 0 ? "*" : String.valueOf(i));
 		behaviours.add(maxStackSize);
 
@@ -272,7 +272,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 
 		ItemStackHandler outputs = depotBehaviour.processingOutputBuffer;
 		for (int i = 0; i < outputs.getSlots(); i++) {
-			ItemStack extractItem = outputs.extractItem(i, Item.ABSOLUTE_MAX_STACK_SIZE, false);
+			ItemStack extractItem = outputs.extractItem(i, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, false);
 			if (!extractItem.isEmpty())
 				addToLaunchedItems(extractItem);
 		}
@@ -560,7 +560,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 		state = NBTHelper.readEnum(compound, "State", State.class);
 		lidProgress.readNBT(compound.getCompound("Lid"), false);
 		launchedItems = NBTHelper.readCompoundList(compound.getList("LaunchedItems", NBTBase.TAG_COMPOUND),
-			nbt -> IntAttached.read(nbt, t -> ItemStack.parseOptional(t)));
+			nbt -> IntAttached.read(nbt, t -> ItemStacks.parseOptional(t)));
 
 		earlyTarget = null;
 		earlyTargetTime = 0;
@@ -605,7 +605,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getRenderBoundingBox() {
 		return AABB.INFINITE;
 	}

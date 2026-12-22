@@ -22,6 +22,7 @@ import com.akashic.modern.world.level.block.DoublePlantBlock;
 import com.akashic.modern.world.level.block.state.properties.DoubleBlockHalf;
 import com.akashic.modern.world.level.block.state.properties.PistonType;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PistonScenes {
 
@@ -80,7 +81,7 @@ public class PistonScenes {
 		scene.idle(60);
 
 		scene.overlay().showControls(util.vector().blockSurface(piston, Direction.WEST), Pointing.DOWN, 30).rightClick()
-				.withItem(new ItemStack(Items.SLIME_BALL));
+				.withItem(ItemStacks.of(Items.SLIME_BALL));
 		scene.idle(7);
 		scene.world().modifyBlock(piston.north(), s -> s.setValue(MechanicalPistonHeadBlock.TYPE, PistonType.STICKY),
 								  false);

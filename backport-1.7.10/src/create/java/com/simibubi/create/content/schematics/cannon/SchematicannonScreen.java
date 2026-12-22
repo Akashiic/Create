@@ -111,7 +111,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 
 		confirmButton = new IconButton(x + 180, y + 111, AllIcons.I_CONFIRM);
 		confirmButton.withCallback(() -> {
-			minecraft.player.closeContainer();
+			minecraft.thePlayer.closeContainer();
 		});
 		addRenderableWidget(confirmButton);
 		showSettingsButton = new IconButton(x + 8, y + 111, AllIcons.I_PLACEMENT_SETTINGS);

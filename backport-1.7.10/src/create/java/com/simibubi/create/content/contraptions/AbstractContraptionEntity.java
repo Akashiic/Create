@@ -231,7 +231,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 					.subtract(.5f, 1, .5f);
 		}
 
-		AABB bb = passenger.getBoundingBox();
+		AABB bb = passenger.getBoundingBoxAABB();
 		double ySize = bb.getYsize();
 		BlockPos seat = contraption.getSeatOf(id);
 		if (seat == null)
@@ -316,7 +316,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			Vec3 transformedVector = getPassengerPosition(toDismount, 1);
 			toDismount.stopRiding();
 			if (transformedVector != null)
-				toDismount.teleportTo(transformedVector.x, transformedVector.y, transformedVector.z);
+				toDismount.moveAndSync(transformedVector.x, transformedVector.y, transformedVector.z);
 		}
 
 		if (level().isRemote)
@@ -374,9 +374,9 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			.removeIf(e -> e.getValue()
 				.incrementAndGet() > 3);
 
-		xo = getX();
-		yo = getY();
-		zo = getZ();
+		prevPosX = getX();
+		prevPosY = getY();
+		prevPosZ = getZ();
 		prevPosInvalid = false;
 
 		if (!initialized)
@@ -693,7 +693,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 			if (level().isRemote)
 				entity.setPos(transformed.x, transformed.y + 1 / 16f, transformed.z);
 			else
-				entity.teleportTo(transformed.x, transformed.y + 1 / 16f, transformed.z);
+				entity.moveAndSync(transformed.x, transformed.y + 1 / 16f, transformed.z);
 		}
 	}
 
@@ -707,9 +707,9 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 	protected abstract StructureTransform makeStructureTransform();
 
 	@Override
-	public void kill() {
+	public void killEntity() {
 		ejectPassengers();
-		super.kill();
+		super.killEntity();
 	}
 
 	@Override
@@ -735,21 +735,21 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 		return entityData.get(STALLED);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	static void handleStallPacket(ContraptionStallPacket packet) {
-		if (Minecraft.getInstance().level.getEntity(packet.entityId()) instanceof AbstractContraptionEntity ce)
+		if (Minecraft.getMinecraft().theWorld.getEntity(packet.entityId()) instanceof AbstractContraptionEntity ce)
 			ce.handleStallInformation(packet.x(), packet.y(), packet.z(), packet.angle());
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	static void handleBlockChangedPacket(ContraptionBlockChangedPacket packet) {
-		if (Minecraft.getInstance().level.getEntity(packet.entityId()) instanceof AbstractContraptionEntity ce)
+		if (Minecraft.getMinecraft().theWorld.getEntity(packet.entityId()) instanceof AbstractContraptionEntity ce)
 			ce.handleBlockChange(packet.localPos(), packet.newState());
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	static void handleDisassemblyPacket(ContraptionDisassemblyPacket packet) {
-		if (Minecraft.getInstance().level.getEntity(packet.entityId()) instanceof AbstractContraptionEntity ce)
+		if (Minecraft.getMinecraft().theWorld.getEntity(packet.entityId()) instanceof AbstractContraptionEntity ce)
 			ce.moveCollidedEntitiesOnDisassembly(packet.transform());
 	}
 
@@ -757,7 +757,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 
 	protected abstract void handleStallInformation(double x, double y, double z, float angle);
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void handleBlockChange(BlockPos localPos, BlockState newState) {
 		if (contraption == null || !contraption.blocks.containsKey(localPos))
 			return;
@@ -815,7 +815,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 	}
 
 	public Vec3 getPrevPositionVec() {
-		return prevPosInvalid ? position() : new Vec3(xo, yo, zo);
+		return prevPosInvalid ? position() : new Vec3(prevPosX, prevPosY, prevPosZ);
 	}
 
 	public abstract ContraptionRotationState getRotationState();
@@ -833,7 +833,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 	public boolean canCollideWith(Entity e) {
 		if (e instanceof EntityPlayer && e.isSpectator())
 			return false;
-		if (e.noPhysics)
+		if (e.noClip)
 			return false;
 		if (e instanceof HangingEntity)
 			return false;
@@ -863,7 +863,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 		return false;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public abstract void applyLocalTransforms(PoseStack matrixStack, float partialTicks);
 
 	public static class ContraptionRotationState {

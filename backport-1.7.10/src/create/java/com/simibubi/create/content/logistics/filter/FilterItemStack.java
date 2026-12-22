@@ -33,7 +33,7 @@ public class FilterItemStack {
 	}
 
 	public static FilterItemStack of(NBTTagCompound tag) {
-		return of(ItemStack.parseOptional(tag));
+		return of(ItemStacks.parseOptional(tag));
 	}
 
 	public static FilterItemStack empty() {

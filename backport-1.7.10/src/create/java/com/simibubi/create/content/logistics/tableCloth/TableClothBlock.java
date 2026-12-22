@@ -40,6 +40,7 @@ import com.akashic.modern.world.level.storage.loot.parameters.LootContextParams;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public class TableClothBlock extends ModernBlock implements IHaveBigOutline, IWrenchable, IBE<TableClothBlockEntity> {
@@ -86,7 +87,7 @@ public class TableClothBlock extends ModernBlock implements IHaveBigOutline, IWr
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (hitResult.getDirection() == Direction.DOWN)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (level.isRemote)
@@ -127,7 +128,7 @@ public class TableClothBlock extends ModernBlock implements IHaveBigOutline, IWr
 
 		for (ItemStack stack : drops) {
 			if (AllItemTags.TABLE_CLOTHS.matches(stack)) {
-				ItemStack drop = new ItemStack(this);
+				ItemStack drop = ItemStacks.of(this);
 				dcbe.requestData.writeToItem(dcbe.getBlockPos(), drop);
 				return List.of(drop);
 			}

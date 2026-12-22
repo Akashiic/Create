@@ -81,9 +81,9 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 
 	private Vec3 serverPrevPos;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public CarriageSounds sounds;
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public CarriageParticles particles;
 
 	public CarriageContraptionEntity(EntityType<?> type, World world) {
@@ -267,7 +267,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		}
 
 		DimensionalCarriageEntity dce = carriage.getDimensional(level());
-		if (tickCount % 10 == 0)
+		if (ticksExisted % 10 == 0)
 			updateTrackGraph();
 
 		if (!dce.pointsInitialised)
@@ -278,9 +278,9 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		if (!carriage.train.derailed)
 			carriage.updateContraptionAnchors();
 
-		xo = getX();
-		yo = getY();
-		zo = getZ();
+		prevPosX = getX();
+		prevPosY = getY();
+		prevPosZ = getZ();
 
 		dce.alignEntity(this);
 
@@ -294,7 +294,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 
 		double distanceTo = 0;
 		if (!firstPositionUpdate) {
-			Vec3 diff = position().subtract(xo, yo, zo);
+			Vec3 diff = position().subtract(prevPosX, prevPosY, prevPosZ);
 			Vec3 relativeDiff = VecHelper.rotate(diff, yaw, Axis.Y);
 			double signum = Math.signum(-relativeDiff.x);
 			distanceTo = diff.length() * signum;
@@ -359,7 +359,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 			arrivalSoundTicks = tick;
 		}
 
-		if (tickCount % 2 == 0)
+		if (ticksExisted % 2 == 0)
 			return;
 
 		boolean keepTicking = false;
@@ -478,9 +478,9 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		trainId = compound.getUUID("TrainId");
 		carriageIndex = compound.getInt("CarriageIndex");
 		if (spawnPacket) {
-			xOld = getX();
-			yOld = getY();
-			zOld = getZ();
+			lastTickPosX = getX();
+			lastTickPosY = getY();
+			lastTickPosZ = getZ();
 		}
 	}
 
@@ -741,7 +741,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		dimensional.updateRenderedCutoff();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void updateRenderedPortalCutoff() {
 		if (carriage == null)
 			return;

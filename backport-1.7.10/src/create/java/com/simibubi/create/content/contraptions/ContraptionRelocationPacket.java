@@ -16,7 +16,7 @@ public record ContraptionRelocationPacket(int entityId) implements ClientboundPa
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		OrientedContraptionEntity.handleRelocationPacket(this);
 	}

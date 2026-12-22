@@ -85,7 +85,7 @@ public class PlaneMirror extends SymmetryMirror {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public PartialModel getModel() {
 		return AllPartialModels.SYMMETRY_PLANE;
 	}

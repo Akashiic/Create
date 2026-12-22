@@ -48,23 +48,23 @@ public class TrackBlockOutline {
 	public static BezierPointSelection result;
 
 	public static void pickCurves() {
-		Minecraft mc = Minecraft.getInstance();
-		if (!(mc.cameraEntity instanceof EntityClientPlayerMP player))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (!(mc.renderViewEntity instanceof EntityClientPlayerMP player))
 			return;
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return;
 
-		Vec3 origin = player.getEyePosition(AnimationTickHolder.getPartialTicks(mc.level));
+		Vec3 origin = player.getEyePosition(AnimationTickHolder.getPartialTicks(mc.theWorld));
 
-		double maxRange = mc.hitResult == null ? Double.MAX_VALUE
-			: mc.hitResult.getLocation()
+		double maxRange = mc.getHitResult() == null ? Double.MAX_VALUE
+			: mc.getHitResult().getLocation()
 				.distanceToSqr(origin);
 
 		result = null;
 
 		double range = player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE);
 		Vec3 target = RaycastHelper.getTraceTarget(player, Math.min(maxRange, range) + 1, origin);
-		Map<BlockPos, TrackBlockEntity> turns = TRACKS_WITH_TURNS.get(mc.level);
+		Map<BlockPos, TrackBlockEntity> turns = TRACKS_WITH_TURNS.get(mc.theWorld);
 
 		for (TrackBlockEntity be : turns.values()) {
 			for (BezierConnection bc : be.connections.values()) {
@@ -91,8 +91,8 @@ public class TrackBlockOutline {
 					float t1 = stepLUT[i + 1] * (i + 1) / segments;
 					float t2 = stepLUT[i + 2] * (i + 2) / segments;
 
-					Vec3 v1 = bc.getPosition(t);
-					Vec3 v2 = bc.getPosition(t2);
+					Vec3 v1 = bc.getPositionAt(t);
+					Vec3 v2 = bc.getPositionAt(t2);
 					Vec3 diff = v2.subtract(v1);
 					Vec3 angles = TrackRenderer.getModelAngles(bc.getNormal(t1), diff);
 
@@ -134,15 +134,15 @@ public class TrackBlockOutline {
 		if (result == null)
 			return;
 
-		if (mc.hitResult != null && mc.hitResult.getType() != Type.MISS) {
-			Vec3 priorLoc = mc.hitResult.getLocation();
-			mc.hitResult = BlockHitResult.miss(priorLoc, Direction.UP, BlockPos.containing(priorLoc));
+		if (mc.getHitResult() != null && mc.getHitResult().getType() != Type.MISS) {
+			Vec3 priorLoc = mc.getHitResult().getLocation();
+			mc.getHitResult() = BlockHitResult.miss(priorLoc, Direction.UP, BlockPos.containing(priorLoc));
 		}
 	}
 
 	public static void drawCurveSelection(PoseStack ms, MultiBufferSource buffer, Vec3 camera) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		BezierPointSelection result = TrackBlockOutline.result;
@@ -160,21 +160,21 @@ public class TrackBlockOutline {
 			.rotateX((float) angles.x)
 			.translate(-.5, -.125f, -.5);
 
-		boolean holdingTrack = AllTags.AllBlockTags.TRACKS.matches(Minecraft.getInstance().player.getMainHandItem());
+		boolean holdingTrack = AllTags.AllBlockTags.TRACKS.matches(Minecraft.getMinecraft().thePlayer.getMainHandItem());
 		renderShape(AllShapes.TRACK_ORTHO.get(Direction.SOUTH), ms, vb, holdingTrack ? false : null);
 		ms.popPose();
 	}
 
 	@SubscribeEvent
 	public static void drawCustomBlockSelection(RenderHighlightEvent.Block event) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		BlockHitResult target = event.getTarget();
 		BlockPos pos = target.getBlockPos();
-		BlockState blockstate = mc.level.getBlockState(pos);
+		BlockState blockstate = mc.theWorld.getBlockState(pos);
 
 		if (!(blockstate.getBlock() instanceof TrackBlock))
 			return;
-		if (!mc.level.getWorldBorder()
+		if (!mc.theWorld.getWorldBorder()
 			.isWithinBounds(pos))
 			return;
 
@@ -188,10 +188,10 @@ public class TrackBlockOutline {
 		ms.pushPose();
 		ms.translate(pos.getX() - camPos.x, pos.getY() - camPos.y, pos.getZ() - camPos.z);
 
-		boolean holdingTrack = AllTags.AllBlockTags.TRACKS.matches(Minecraft.getInstance().player.getMainHandItem());
+		boolean holdingTrack = AllTags.AllBlockTags.TRACKS.matches(Minecraft.getMinecraft().thePlayer.getMainHandItem());
 		TrackShape shape = blockstate.getValue(TrackBlock.SHAPE);
 		boolean canConnectFrom = !shape.isJunction()
-			&& !(mc.level.getBlockEntity(pos)instanceof TrackBlockEntity tbe && tbe.isTilted());
+			&& !(mc.theWorld.getBlockEntity(pos)instanceof TrackBlockEntity tbe && tbe.isTilted());
 
 		walkShapes(shape, TransformStack.of(ms), s -> {
 			renderShape(s, ms, vb, holdingTrack ? canConnectFrom : null);

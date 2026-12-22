@@ -44,20 +44,20 @@ public class ChainConveyorConnectionHandler {
 	private static ResourceKey<World> firstDim;
 
 	public static boolean onRightClick() {
-		Minecraft mc = Minecraft.getInstance();
-		if (!isChain(mc.player.getMainHandItem()))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (!isChain(mc.thePlayer.getMainHandItem()))
 			return false;
 		if (firstPos == null)
 			return false;
 		boolean missed = false;
-		if (mc.hitResult instanceof BlockHitResult bhr && bhr.getType() != Type.MISS)
-			if (!(mc.level.getBlockEntity(bhr.getBlockPos()) instanceof ChainConveyorBlockEntity))
+		if (mc.getHitResult() instanceof BlockHitResult bhr && bhr.getType() != Type.MISS)
+			if (!(mc.theWorld.getBlockEntity(bhr.getBlockPos()) instanceof ChainConveyorBlockEntity))
 				missed = true;
-		if (!mc.player.isShiftKeyDown() && !missed)
+		if (!mc.thePlayer.isShiftKeyDown() && !missed)
 			return false;
 		firstPos = null;
 		CreateLang.translate("chain_conveyor.selection_cleared")
-			.sendStatus(mc.player);
+			.sendStatus(mc.thePlayer);
 		return true;
 	}
 
@@ -119,7 +119,7 @@ public class ChainConveyorConnectionHandler {
 		if (firstPos == null)
 			return;
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		TileEntity sourceLift = player.level()
 			.getBlockEntity(firstPos);
 
@@ -132,7 +132,7 @@ public class ChainConveyorConnectionHandler {
 		}
 
 		ItemStack stack = player.getMainHandItem();
-		HitResult hitResult = Minecraft.getInstance().hitResult;
+		HitResult hitResult = Minecraft.getMinecraft().getHitResult();
 
 		if (!isChain(stack)) {
 			stack = player.getOffhandItem();
@@ -273,7 +273,7 @@ public class ChainConveyorConnectionHandler {
 	private static boolean fail(String message) {
 		CreateLang.translate(message)
 			.style(EnumChatFormatting.RED)
-			.sendStatus(Minecraft.getInstance().player);
+			.sendStatus(Minecraft.getMinecraft().thePlayer);
 		return false;
 	}
 

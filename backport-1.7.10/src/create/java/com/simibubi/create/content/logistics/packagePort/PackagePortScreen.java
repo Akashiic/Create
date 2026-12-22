@@ -24,6 +24,7 @@ import com.akashic.modern.client.renderer.Rect2i;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMenu> {
 
@@ -43,7 +44,7 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 		super(container, inv, title);
 		background = AllGuiTextures.FROGPORT_BG;
 		frogMode = container.contentHolder instanceof FrogportBlockEntity;
-		icon = new ItemStack(container.contentHolder.getBlockState()
+		icon = ItemStacks.of(container.contentHolder.getBlockState()
 			.getBlock()
 			.asItem());
 	}
@@ -73,7 +74,7 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 
 		confirmButton =
 			new IconButton(x + background.getWidth() - 33, y + background.getHeight() - 24, AllIcons.I_CONFIRM);
-		confirmButton.withCallback(() -> minecraft.player.closeContainer());
+		confirmButton.withCallback(() -> minecraft.thePlayer.closeContainer());
 		addRenderableWidget(confirmButton);
 
 		acceptPackages = new IconButton(x + 37, y + background.getHeight() - 24, AllIcons.I_SEND_AND_RECEIVE);

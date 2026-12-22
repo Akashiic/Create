@@ -61,25 +61,25 @@ public class PlacementClient {
 	}
 
 	private static void checkHelpers() {
-		Minecraft mc = Minecraft.getInstance();
-		WorldClient world = mc.level;
+		Minecraft mc = Minecraft.getMinecraft();
+		WorldClient world = mc.theWorld;
 
 		if (world == null)
 			return;
 
-		if (!(mc.hitResult instanceof BlockHitResult ray))
+		if (!(mc.getHitResult() instanceof BlockHitResult ray))
 			return;
 
-		if (mc.player == null)
+		if (mc.thePlayer == null)
 			return;
 
-		if (mc.player.isShiftKeyDown())// for now, disable all helpers when sneaking TODO add helpers that respect
+		if (mc.thePlayer.isShiftKeyDown())// for now, disable all helpers when sneaking TODO add helpers that respect
 			// sneaking but still show position
 			return;
 
 		for (InteractionHand hand : InteractionHand.values()) {
 
-			ItemStack heldItem = mc.player.getItemInHand(hand);
+			ItemStack heldItem = mc.thePlayer.getItemInHand(hand);
 
 			List<IPlacementHelper> filteredForHeldItem = new ArrayList<>();
 			for (IPlacementHelper helper : PlacementHelpers.getHelpersView()) {
@@ -104,7 +104,7 @@ public class PlacementClient {
 
 			boolean atLeastOneMatch = false;
 			for (IPlacementHelper h : filteredForState) {
-				PlacementOffset offset = h.getOffset(mc.player, world, state, pos, ray, heldItem);
+				PlacementOffset offset = h.getOffset(mc.thePlayer, world, state, pos, ray, heldItem);
 
 				if (offset.isSuccessful()) {
 					h.renderAt(pos, state, ray, offset);
@@ -139,8 +139,8 @@ public class PlacementClient {
 	}
 
 	public static void onRenderCrosshairOverlay(GuiGraphics graphics, float partialTicks) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityPlayer player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityPlayer player = mc.thePlayer;
 
 		if (player != null && animationTick > 0) {
 			float screenY = graphics.guiHeight() / 2f;

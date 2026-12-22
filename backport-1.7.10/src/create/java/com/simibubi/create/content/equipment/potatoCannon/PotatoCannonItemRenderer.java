@@ -24,7 +24,7 @@ import com.akashic.modern.neoforge.client.IItemDecorator;
 
 public class PotatoCannonItemRenderer extends CustomRenderedItemModelRenderer {
 	public static final IItemDecorator DECORATOR = (guiGraphics, font, stack, xOffset, yOffset) -> {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (player == null) {
 			return false;
 		}
@@ -49,8 +49,8 @@ public class PotatoCannonItemRenderer extends CustomRenderedItemModelRenderer {
 	protected void render(ItemStack stack, CustomRenderedItemModel model, PartialItemModelRenderer renderer,
 						  ItemDisplayContext transformType, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
 		renderer.render(model.getOriginalModel(), light);
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 
 		float angle = AnimationTickHolder.getRenderTime() * -2.5f;
 

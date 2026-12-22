@@ -32,7 +32,7 @@ public class InputEvents {
 
 	@SubscribeEvent
 	public static void onKeyInput(InputEvent.Key event) {
-		if (Minecraft.getInstance().screen != null)
+		if (Minecraft.getMinecraft().currentScreen != null)
 			return;
 
 		int key = event.getKey();
@@ -45,7 +45,7 @@ public class InputEvents {
 
 	@SubscribeEvent
 	public static void onMouseScrolled(InputEvent.MouseScrollingEvent event) {
-		if (Minecraft.getInstance().screen != null)
+		if (Minecraft.getMinecraft().currentScreen != null)
 			return;
 
 		double delta = event.getScrollDeltaY();
@@ -58,7 +58,7 @@ public class InputEvents {
 
 	@SubscribeEvent
 	public static void onMouseInput(InputEvent.MouseButton.Pre event) {
-		if (Minecraft.getInstance().screen != null)
+		if (Minecraft.getMinecraft().currentScreen != null)
 			return;
 
 		int button = event.getButton();
@@ -73,8 +73,8 @@ public class InputEvents {
 
 	@SubscribeEvent
 	public static void onClickInput(InputEvent.InteractionKeyMappingTriggered event) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.screen != null)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.currentScreen != null)
 			return;
 
 		if (CurvedTrackInteraction.onClickInput(event)) {
@@ -84,18 +84,18 @@ public class InputEvents {
 
 		KeyBinding key = event.getKeyMapping();
 
-		if (key == mc.options.keyUse || key == mc.options.keyAttack) {
-			if (CreateClient.GLUE_HANDLER.onMouseInput(key == mc.options.keyAttack))
+		if (key == mc.gameSettings.keyUse || key == mc.gameSettings.keyAttack) {
+			if (CreateClient.GLUE_HANDLER.onMouseInput(key == mc.gameSettings.keyAttack))
 				event.setCanceled(true);
 		}
 
-		if (key == mc.options.keyUse
+		if (key == mc.gameSettings.keyUse
 			&& (FactoryPanelConnectionHandler.onRightClick() || ChainConveyorConnectionHandler.onRightClick())) {
 			event.setCanceled(true);
 			return;
 		}
 
-		if (key == mc.options.keyPickItem) {
+		if (key == mc.gameSettings.keyPickItem) {
 			if (ToolboxHandlerClient.onPickItem())
 				event.setCanceled(true);
 			return;
@@ -115,8 +115,8 @@ public class InputEvents {
 			return;
 		}
 
-		if (mc.player != null) {
-			ItemStack itemInHand = mc.player.getItemInHand(event.getHand());
+		if (mc.thePlayer != null) {
+			ItemStack itemInHand = mc.thePlayer.getItemInHand(event.getHand());
 			if (itemInHand.is(Tags.Items.TOOLS_WRENCH))
 				return;
 			if (itemInHand.is(Items.CHAIN) || AllBlocks.PACKAGE_FROGPORT.isIn(itemInHand))

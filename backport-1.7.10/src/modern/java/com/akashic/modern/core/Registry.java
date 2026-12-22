@@ -119,4 +119,25 @@ public interface Registry<T> extends IdMap<T> {
     static <T, V extends T> V register(Registry<T> registry, String name, V value) {
         return register(registry, new ResourceLocation(name), value);
     }
+
+    default HolderLookup.RegistryLookup<T> asLookup() {
+        Registry<T> self = this;
+        return new HolderLookup.RegistryLookup<>() {
+
+            @Override
+            public ResourceKey<? extends Registry<? extends T>> key() {
+                return self.key();
+            }
+
+            @Override
+            public Optional<Holder.Reference<T>> get(ResourceKey<T> key) {
+                return self.getHolder(key);
+            }
+
+            @Override
+            public Stream<Holder.Reference<T>> listElements() {
+                return self.holders();
+            }
+        };
+    }
 }

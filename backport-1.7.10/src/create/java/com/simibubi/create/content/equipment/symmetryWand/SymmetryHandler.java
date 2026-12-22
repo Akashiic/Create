@@ -72,14 +72,14 @@ public class SymmetryHandler {
 				SymmetryWandItem.remove(player.level(), inv.getItem(i), player, event.getPos());
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@SubscribeEvent
 	public static void onRenderWorld(RenderLevelStageEvent event) {
 		if (event.getStage() != Stage.AFTER_PARTICLES)
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		Random random = new Random();
 
 		for (int i = 0; i < InventoryPlayer.getSelectionSize(); i++) {
@@ -101,7 +101,7 @@ public class SymmetryHandler {
 
 			MultiBufferSource.BufferSource buffer = mc.renderBuffers()
 				.bufferSource();
-			Camera info = mc.gameRenderer.getMainCamera();
+			Camera info = mc.getGameRenderer().getMainCamera();
 			Vec3 view = info.getPosition();
 
 			PoseStack ms = event.getPoseStack();
@@ -123,13 +123,13 @@ public class SymmetryHandler {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@SubscribeEvent
 	public static void onClientTick(ClientTickEvent.Post event) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return;
 		if (mc.isPaused())
 			return;
@@ -148,14 +148,14 @@ public class SymmetryHandler {
 					if (mirror instanceof EmptyMirror)
 						continue;
 
-					Random random = mc.level.rand;
+					Random random = mc.theWorld.rand;
 					double offsetX = (random.nextDouble() - 0.5) * 0.3;
 					double offsetZ = (random.nextDouble() - 0.5) * 0.3;
 
 					Vec3 pos = mirror.getPosition()
 						.add(0.5 + offsetX, 1 / 4d, 0.5 + offsetZ);
 					Vec3 speed = new Vec3(0, random.nextDouble() * 1 / 8f, 0);
-					mc.level.addParticle(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, speed.x, speed.y, speed.z);
+					mc.theWorld.addParticle(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, speed.x, speed.y, speed.z);
 				}
 			}
 		}
@@ -163,7 +163,7 @@ public class SymmetryHandler {
 	}
 
 	public static void drawEffect(BlockPos from, BlockPos to) {
-		WorldClient level = Minecraft.getInstance().level;
+		WorldClient level = Minecraft.getMinecraft().theWorld;
 		Random random = level.rand;
 
 		double density = 0.8f;

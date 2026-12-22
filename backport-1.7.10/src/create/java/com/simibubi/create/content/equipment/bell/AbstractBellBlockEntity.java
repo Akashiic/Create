@@ -73,7 +73,7 @@ public abstract class AbstractBellBlockEntity extends SmartBlockEntity {
 		isRinging = true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public abstract PartialModel getBellModel();
 
 }

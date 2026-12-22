@@ -17,7 +17,7 @@ public class SimpleCatnipActions {
 			return;
 		}
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 
 		if (player == null)
 			return;

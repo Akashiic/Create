@@ -50,6 +50,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.common.world.AuxiliaryLightManager;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 import com.akashic.modern.world.level.block.ModernBlock;
 
 public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlockEntity>, IWrenchable {
@@ -82,7 +83,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 				player.getInventory()
 					.placeItemBackInInventory(consumedItem);
 			context.getLevel()
-				.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), Block.getId(ufte.getBlockState()));
+				.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), BlockLogic.getId(ufte.getBlockState()));
 			ufte.setMaterial(AllBlocks.COPYCAT_BASE.getDefaultState());
 			ufte.setConsumedItem(ItemStacks.EMPTY);
 			return InteractionResult.SUCCESS;
@@ -90,7 +91,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 								 if (player == null)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
@@ -223,7 +224,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 		if (!pState.hasBlockEntity() || pState.getBlock() == pNewState.getBlock())
 			return;
 		if (!pIsMoving)
-			withBlockEntityDo(pLevel, pPos, ufte -> Block.popResource(pLevel, pPos, ufte.getConsumedItem()));
+			withBlockEntityDo(pLevel, pPos, ufte -> BlockLogic.popResource(pLevel, pPos, ufte.getConsumedItem()));
 		pLevel.removeBlockEntity(pPos);
 	}
 
@@ -248,7 +249,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 	// Connected Textures
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public BlockState getAppearance(BlockState state, IBlockAccess level, BlockPos pos, Direction side,
 									@Nullable BlockState queryState, @Nullable BlockPos queryPos) {
 
@@ -326,7 +327,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 									   EntityPlayer player) {
 		BlockState material = getMaterial(level, pos);
 		if (AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-			return new ItemStack(this);
+			return ItemStacks.of(this);
 		return material.getCloneItemStack(target, level, pos, player);
 	}
 
@@ -365,12 +366,12 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 
 	//
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static BlockColor wrappedColor() {
 		return new WrappedBlockColor();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static class WrappedBlockColor implements BlockColor {
 
 		@Override
@@ -378,7 +379,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 							int pTintIndex) {
 			if (pLevel == null || pPos == null)
 				return GrassColor.get(0.5D, 1.0D);
-			return Minecraft.getInstance()
+			return Minecraft.getMinecraft()
 				.getBlockColors()
 				.getColor(getMaterial(pLevel, pPos), pLevel, pPos, pTintIndex);
 		}

@@ -32,7 +32,7 @@ public class PlacardRenderer extends SafeBlockEntityRenderer<PlacardBlockEntity>
 		Direction facing = blockState.getValue(PlacardBlock.FACING);
 		AttachFace face = blockState.getValue(PlacardBlock.FACE);
 
-		ItemRenderer itemRenderer = Minecraft.getInstance()
+		ItemRenderer itemRenderer = Minecraft.getMinecraft()
 			.getItemRenderer();
 		BakedModel bakedModel = itemRenderer.getModel(heldItem, null, null, 0);
 		boolean blockItem = bakedModel.isGui3d();

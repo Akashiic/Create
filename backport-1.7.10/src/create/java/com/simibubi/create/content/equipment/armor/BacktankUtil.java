@@ -143,7 +143,7 @@ public class BacktankUtil {
 	public static boolean isBarVisible(ItemStack stack, int usesPerTank) {
 		if (usesPerTank == 0)
 			return false;
-		EntityPlayer player = DistExecutor.unsafeCallWhenOn(Side.CLIENT, () -> () -> Minecraft.getInstance().player);
+		EntityPlayer player = DistExecutor.unsafeCallWhenOn(Side.CLIENT, () -> () -> Minecraft.getMinecraft().thePlayer);
 		if (player == null)
 			return false;
 		List<ItemStack> backtanks = getAllWithAir(player);
@@ -155,7 +155,7 @@ public class BacktankUtil {
 	public static int getBarWidth(ItemStack stack, int usesPerTank) {
 		if (usesPerTank == 0)
 			return 13;
-		EntityPlayer player = DistExecutor.unsafeCallWhenOn(Side.CLIENT, () -> () -> Minecraft.getInstance().player);
+		EntityPlayer player = DistExecutor.unsafeCallWhenOn(Side.CLIENT, () -> () -> Minecraft.getMinecraft().thePlayer);
 		if (player == null)
 			return 13;
 
@@ -181,7 +181,7 @@ public class BacktankUtil {
 	public static int getBarColor(ItemStack stack, int usesPerTank) {
 		if (usesPerTank == 0)
 			return 0;
-		EntityPlayer player = DistExecutor.unsafeCallWhenOn(Side.CLIENT, () -> () -> Minecraft.getInstance().player);
+		EntityPlayer player = DistExecutor.unsafeCallWhenOn(Side.CLIENT, () -> () -> Minecraft.getMinecraft().thePlayer);
 		if (player == null)
 			return 0;
 		List<ItemStack> backtanks = getAllWithAir(player);

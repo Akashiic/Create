@@ -52,14 +52,14 @@ public class ChainConveyorInteractionHandler {
 			return;
 		}
 
-		Minecraft mc = Minecraft.getInstance();
-		boolean isWrench = mc.player.isHolding(i -> i.is(Tags.Items.TOOLS_WRENCH));
-		boolean dismantling = isWrench && mc.player.isShiftKeyDown();
-		double range = mc.player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 1;
+		Minecraft mc = Minecraft.getMinecraft();
+		boolean isWrench = mc.thePlayer.isHolding(i -> i.is(Tags.Items.TOOLS_WRENCH));
+		boolean dismantling = isWrench && mc.thePlayer.isShiftKeyDown();
+		double range = mc.thePlayer.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 1;
 
-		Vec3 from = mc.player.getEyePosition();
-		Vec3 to = RaycastHelper.getTraceTarget(mc.player, range, from);
-		HitResult hitResult = mc.hitResult;
+		Vec3 from = mc.thePlayer.getEyePosition();
+		Vec3 to = RaycastHelper.getTraceTarget(mc.thePlayer, range, from);
+		HitResult hitResult = mc.getHitResult();
 
 		double bestDiff = Float.MAX_VALUE;
 		if (hitResult != null)
@@ -70,7 +70,7 @@ public class ChainConveyorInteractionHandler {
 		ChainConveyorShape bestShape = null;
 		selectedConnection = null;
 
-		for (Entry<BlockPos, List<ChainConveyorShape>> entry : loadedChains.get(Minecraft.getInstance().level)
+		for (Entry<BlockPos, List<ChainConveyorShape>> entry : loadedChains.get(Minecraft.getMinecraft().theWorld)
 			.asMap()
 			.entrySet()) {
 			BlockPos liftPos = entry.getKey();
@@ -112,9 +112,9 @@ public class ChainConveyorInteractionHandler {
 	}
 
 	private static boolean isActive() {
-		Minecraft mc = Minecraft.getInstance();
-		ItemStack mainHandItem = mc.player.getMainHandItem();
-		return mc.player.isHolding(AllItemTags.CHAIN_RIDEABLE::matches) || AllBlocks.PACKAGE_FROGPORT.isIn(mainHandItem)
+		Minecraft mc = Minecraft.getMinecraft();
+		ItemStack mainHandItem = mc.thePlayer.getMainHandItem();
+		return mc.thePlayer.isHolding(AllItemTags.CHAIN_RIDEABLE::matches) || AllBlocks.PACKAGE_FROGPORT.isIn(mainHandItem)
 			|| PackageItem.isPackage(mainHandItem);
 	}
 
@@ -122,14 +122,14 @@ public class ChainConveyorInteractionHandler {
 		if (selectedLift == null)
 			return false;
 
-		Minecraft mc = Minecraft.getInstance();
-		ItemStack mainHandItem = mc.player.getMainHandItem();
+		Minecraft mc = Minecraft.getMinecraft();
+		ItemStack mainHandItem = mc.thePlayer.getMainHandItem();
 
-		if (mc.player.isHolding(AllItemTags.CHAIN_RIDEABLE::matches)) {
-			ItemStack offHandItem = mc.player.getOffhandItem();
+		if (mc.thePlayer.isHolding(AllItemTags.CHAIN_RIDEABLE::matches)) {
+			ItemStack offHandItem = mc.thePlayer.getOffhandItem();
 			ItemStack usedItem = AllItemTags.CHAIN_RIDEABLE.matches(mainHandItem) ? mainHandItem : offHandItem;
 
-			if (!mc.player.isShiftKeyDown()) {
+			if (!mc.thePlayer.isShiftKeyDown()) {
 				ChainConveyorRidingHandler.embark(selectedLift, selectedChainPosition, selectedConnection);
 				return true;
 			}

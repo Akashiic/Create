@@ -41,7 +41,7 @@ public class BlockEntityRenderHelper {
 			if (VisualizationManager.supportsVisualization(realLevel) && VisualizationHelper.skipVanillaRender(blockEntity))
 				continue;
 
-			BlockEntityRenderer<TileEntity> renderer = Minecraft.getInstance()
+			BlockEntityRenderer<TileEntity> renderer = Minecraft.getMinecraft()
 				.getBlockEntityRenderDispatcher()
 				.getRenderer(blockEntity);
 			if (renderer == null) {

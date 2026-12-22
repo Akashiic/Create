@@ -59,7 +59,7 @@ public class ElevatorContraption extends PulleyContraption {
 	public void tickStorage(AbstractContraptionEntity entity) {
 		super.tickStorage(entity);
 
-		if (entity.tickCount % 10 != 0)
+		if (entity.ticksExisted % 10 != 0)
 			return;
 
 		ColumnCoords coords = getGlobalColumn();

@@ -69,7 +69,7 @@ public class SchematicItem extends ModernItem {
 	}
 
 	@Override
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
 		if (stack.has(AllDataComponents.SCHEMATIC_FILE)) {
 			tooltip.add(Component.literal(EnumChatFormatting.GOLD + stack.get(AllDataComponents.SCHEMATIC_FILE)));
@@ -157,7 +157,7 @@ public class SchematicItem extends ModernItem {
 		return true;
 	}
 
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void displayBlueprintScreen() {
 		ScreenOpener.open(new SchematicEditScreen());
 	}

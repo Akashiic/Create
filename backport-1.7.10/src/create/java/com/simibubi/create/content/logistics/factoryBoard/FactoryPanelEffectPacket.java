@@ -30,9 +30,9 @@ public record FactoryPanelEffectPacket(FactoryPanelPosition fromPos, FactoryPane
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		WorldClient level = Minecraft.getInstance().level;
+		WorldClient level = Minecraft.getMinecraft().theWorld;
 		BlockState blockState = level.getBlockState(fromPos.pos());
 		if (!AllBlocks.FACTORY_GAUGE.has(blockState))
 			return;

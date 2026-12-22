@@ -42,7 +42,7 @@ public record ContraptionInteractionPacket(InteractionHand hand, int target, Blo
 		Entity entityByID = sender.level().getEntity(target);
 		if (!(entityByID instanceof AbstractContraptionEntity contraptionEntity))
 			return;
-		AABB bb = contraptionEntity.getBoundingBox();
+		AABB bb = contraptionEntity.getBoundingBoxAABB();
 		double boundsExtra = Math.max(bb.getXsize(), bb.getYsize());
 		double d = sender.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 10 + boundsExtra;
 		if (!sender.hasLineOfSight(entityByID))

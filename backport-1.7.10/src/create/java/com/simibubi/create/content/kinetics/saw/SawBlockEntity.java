@@ -129,7 +129,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
 		inventory.deserializeNBT(compound.getCompound("Inventory"));
 		recipeIndex = compound.getInt("RecipeIndex");
 		if (compound.contains("PlayEvent"))
-			playEvent = ItemStack.parseOptional(compound.getCompound("PlayEvent"));
+			playEvent = ItemStacks.parseOptional(compound.getCompound("PlayEvent"));
 	}
 
 	@Override
@@ -138,7 +138,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void tickAudio() {
 		super.tickAudio();
 		if (getSpeed() == 0)

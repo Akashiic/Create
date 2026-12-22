@@ -88,7 +88,7 @@ public class SequencedGearshiftBlock extends HorizontalAxisKineticBlock implemen
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (AllItems.WRENCH.isIn(stack))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (stack.getItem() instanceof BlockItem blockItem) {
@@ -100,7 +100,7 @@ public class SequencedGearshiftBlock extends HorizontalAxisKineticBlock implemen
 		return ItemInteractionResult.SUCCESS;
 	}
 
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void displayScreen(SequencedGearshiftBlockEntity be, EntityPlayer player) {
 		if (player instanceof EntityClientPlayerMP)
 			ScreenOpener.open(new SequencedGearshiftScreen(be));

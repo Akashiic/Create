@@ -1,6 +1,8 @@
 package com.akashic.modern.ext;
 
 import java.util.List;
+import java.util.Random;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 import net.minecraft.block.Block;
@@ -9,17 +11,37 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.chunk.Chunk;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.RegistryAccess;
+import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticleSpawner;
+import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundSource;
+import com.akashic.modern.world.TickRateManager;
+import com.akashic.modern.world.level.ClipContext;
+import com.akashic.modern.world.level.Dimensions;
+import com.akashic.modern.world.level.RayCast;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.dimension.DimensionType;
 import com.akashic.modern.world.level.material.WaterBridge;
 import com.akashic.modern.world.phys.AABB;
+import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.ticks.LevelTicks;
+import com.akashic.modern.world.ticks.TickPriority;
 
 /** Métodos do jogo moderno acrescentados a {@link World}. */
 public interface LevelExt {
@@ -236,4 +258,192 @@ public interface LevelExt {
         entity.delayBeforeCanPickup = 10;
         world.spawnEntityInWorld(entity);
     }
+
+    default Random getRandom() {
+        return self().rand;
+    }
+
+    default ResourceKey<World> dimension() {
+        return Dimensions.key(self().provider.dimensionId);
+    }
+
+    default DimensionType dimensionType() {
+        return DimensionType.of(self().provider);
+    }
+
+    default RegistryAccess registryAccess() {
+        return RegistryAccess.GLOBAL;
+    }
+
+    default <T> HolderLookup<T> holderLookup(ResourceKey<? extends Registry<? extends T>> key) {
+        return RegistryAccess.GLOBAL.lookupOrThrow(key);
+    }
+
+    default MinecraftServer getServer() {
+        return self() instanceof WorldServer ? MinecraftServer.getServer() : null;
+    }
+
+    default TickRateManager tickRateManager() {
+        return TickRateManager.NORMAL;
+    }
+
+    default LevelTicks<Block> getBlockTicks() {
+        return LevelTicks.blocks(self());
+    }
+
+    default void scheduleTick(BlockPos pos, Block block, int delay, TickPriority priority) {
+        self().scheduleBlockUpdateWithPriority(pos.getX(), pos.getY(), pos.getZ(), block, delay, priority.getValue());
+    }
+
+    default BlockHitResult clip(ClipContext context) {
+        return RayCast.clip(self(), context);
+    }
+
+    default Entity getEntity(int id) {
+        return self().getEntityByID(id);
+    }
+
+    default EntityPlayer getPlayerByUUID(UUID id) {
+        return self().func_152378_a(id);
+    }
+
+    @SuppressWarnings("unchecked")
+    default List<EntityPlayer> players() {
+        return self().playerEntities;
+    }
+
+    default Chunk getChunkAt(BlockPos pos) {
+        return self().getChunkFromBlockCoords(pos.getX(), pos.getZ());
+    }
+
+    default Chunk getChunk(int x, int z) {
+        return self().getChunkFromChunkCoords(x, z);
+    }
+
+    default boolean hasChunk(int x, int z) {
+        return self().getChunkProvider()
+            .chunkExists(x, z);
+    }
+
+    default boolean hasChunkAt(BlockPos pos) {
+        return hasChunk(pos.getX() >> 4, pos.getZ() >> 4);
+    }
+
+    default boolean isInWorldBounds(BlockPos pos) {
+        return isInSpawnableBounds(pos);
+    }
+
+    static boolean isInSpawnableBounds(BlockPos pos) {
+        return pos.getY() >= 0 && pos.getY() < 256
+            && pos.getX() >= -30000000
+            && pos.getZ() >= -30000000
+            && pos.getX() < 30000000
+            && pos.getZ() < 30000000;
+    }
+
+    default int getSeaLevel() {
+        return 63;
+    }
+
+    default int getRawBrightness(BlockPos pos, int darken) {
+        return self().getBlockLightValue_do(pos.getX(), pos.getY(), pos.getZ(), true);
+    }
+
+    default int getMaxLocalRawBrightness(BlockPos pos) {
+        return self().getBlockLightValue(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    default void destroyBlockProgress(int breaker, BlockPos pos, int progress) {
+        self().destroyBlockInWorldPartially(breaker, pos.getX(), pos.getY(), pos.getZ(), progress);
+    }
+
+    default boolean destroyBlock(BlockPos pos, boolean drop, Entity entity) {
+        return destroyBlock(pos, drop);
+    }
+
+    default void addParticle(ParticleOptions particle, double x, double y, double z, double vx, double vy, double vz) {
+        ParticleSpawner.get().add(self(), particle, false, x, y, z, vx, vy, vz);
+    }
+
+    default void addParticle(ParticleOptions particle, boolean force, double x, double y, double z, double vx,
+        double vy, double vz) {
+        ParticleSpawner.get().add(self(), particle, force, x, y, z, vx, vy, vz);
+    }
+
+    default void addAlwaysVisibleParticle(ParticleOptions particle, double x, double y, double z, double vx, double vy,
+        double vz) {
+        ParticleSpawner.get().add(self(), particle, true, x, y, z, vx, vy, vz);
+    }
+
+    default void addAlwaysVisibleParticle(ParticleOptions particle, boolean force, double x, double y, double z,
+        double vx, double vy, double vz) {
+        ParticleSpawner.get().add(self(), particle, true, x, y, z, vx, vy, vz);
+    }
+
+    /** Manda as partículas do servidor para quem está por perto. */
+    default int sendParticles(ParticleOptions particle, double x, double y, double z, int count, double dx, double dy,
+        double dz, double speed) {
+        return ParticleSpawner.get().send((WorldServer) self(), particle, x, y, z, count, dx, dy, dz, speed);
+    }
+
+    default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,
+        float pitch) {
+        playSound(except, pos, sound.id(), volume, pitch);
+    }
+
+    default void playSound(EntityPlayer except, double x, double y, double z, SoundEvent sound, SoundSource source,
+        float volume, float pitch) {
+        playSound(except, x, y, z, sound.id(), volume, pitch);
+    }
+
+    default void playSound(EntityPlayer except, Entity entity, SoundEvent sound, SoundSource source, float volume,
+        float pitch) {
+        playSound(except, entity.getX(), entity.getY(), entity.getZ(), sound.id(), volume, pitch);
+    }
+
+    default void playLocalSound(double x, double y, double z, SoundEvent sound, SoundSource source, float volume,
+        float pitch, boolean distanceDelay) {
+        playLocalSound(x, y, z, sound.id(), volume, pitch, distanceDelay);
+    }
+
+    default void playLocalSound(BlockPos pos, SoundEvent sound, SoundSource source, float volume, float pitch,
+        boolean distanceDelay) {
+        playLocalSound(
+            pos.getX() + 0.5,
+            pos.getY() + 0.5,
+            pos.getZ() + 0.5,
+            sound.id(),
+            volume,
+            pitch,
+            distanceDelay);
+    }
+
+    default void levelEvent(int event, BlockPos pos, int data) {
+        levelEvent(null, event, pos, data);
+    }
+
+    default boolean noCollision(Entity entity) {
+        return noCollision(entity, AABB.of(entity.boundingBox));
+    }
+
+    default boolean isStateAtPosition(BlockPos pos, Predicate<BlockState> test) {
+        return test.test(self().getBlockState(pos));
+    }
+
+    default BlockPos getSharedSpawnPos() {
+        return new BlockPos(
+            self().getWorldInfo()
+                .getSpawnX(),
+            self().getWorldInfo()
+                .getSpawnY(),
+            self().getWorldInfo()
+                .getSpawnZ());
+    }
+
+    default Vec3 getBlockCenter(BlockPos pos) {
+        return Vec3.atCenterOf(pos);
+    }
+
+    /** O jogo moderno guarda as capacidades dos blocos; o port pergunta de novo a cada vez. */
+    default void invalidateCapabilities(BlockPos pos) {}
 }

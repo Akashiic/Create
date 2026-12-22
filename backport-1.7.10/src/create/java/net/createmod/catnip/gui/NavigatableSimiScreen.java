@@ -47,7 +47,7 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 	protected BoxWidget backTrack;
 
 	public NavigatableSimiScreen() {
-		Window window = Minecraft.getInstance().getWindow();
+		Window window = Minecraft.getMinecraft().getWindow();
 		depthPointX = window.getGuiScaledWidth() / 2;
 		depthPointY = window.getGuiScaledHeight() / 2;
 	}
@@ -252,7 +252,7 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 		if (history.isEmpty())
 			return;
 
-		history.add(0, minecraft.screen);
+		history.add(0, minecraft.currentScreen);
 		int spacing = 20;
 
 		List<String> names = new ArrayList<>();

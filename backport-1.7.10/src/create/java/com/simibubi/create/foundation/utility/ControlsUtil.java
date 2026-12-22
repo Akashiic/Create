@@ -16,7 +16,7 @@ public class ControlsUtil {
 
 	public static List<KeyBinding> getControls() {
 		if (standardControls == null) {
-			Options gameSettings = Minecraft.getInstance().options;
+			Options gameSettings = Minecraft.getMinecraft().gameSettings;
 			standardControls = new ArrayList<>(6);
 			standardControls.add(gameSettings.keyUp);
 			standardControls.add(gameSettings.keyDown);

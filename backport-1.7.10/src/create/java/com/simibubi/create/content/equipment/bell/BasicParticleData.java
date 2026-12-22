@@ -39,11 +39,11 @@ public abstract class BasicParticleData<T extends EntityFX> implements ParticleO
 		U makeParticle(WorldClient worldIn, double x, double y, double z, double vx, double vy, double vz, SpriteSet sprite);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public abstract IBasicParticleFactory<T> getBasicFactory();
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public ParticleEngine.SpriteParticleRegistration<BasicParticleData<T>> getMetaFactory() {
 		return animatedSprite -> (data, worldIn, x, y, z, vx, vy, vz) ->
 			getBasicFactory().makeParticle(worldIn, x, y, z, vx, vy, vz, animatedSprite);

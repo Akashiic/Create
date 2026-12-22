@@ -268,7 +268,7 @@ public class ChassisBlockEntity extends SmartBlockEntity {
 		}
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void newSettingHovered(ValueSettings valueSetting) {
 			if (!level.isRemote)
 				return;

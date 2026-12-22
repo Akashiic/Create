@@ -110,8 +110,8 @@ public class LinkedControllerClientHandler {
 		if (packetCooldown > 0)
 			packetCooldown--;
 
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		ItemStack heldItem = player.getMainHandItem();
 
 		if (player.isSpectator()) {
@@ -130,14 +130,14 @@ public class LinkedControllerClientHandler {
 		}
 
 		if (inLectern() && AllBlocks.LECTERN_CONTROLLER.get()
-			.getBlockEntityOptional(mc.level, lecternPos)
-			.map(be -> !be.isUsedBy(mc.player))
+			.getBlockEntityOptional(mc.theWorld, lecternPos)
+			.map(be -> !be.isUsedBy(mc.thePlayer))
 			.orElse(true)) {
 			deactivateInLectern();
 			return;
 		}
 
-		if (mc.screen != null) {
+		if (mc.currentScreen != null) {
 			MODE = Mode.IDLE;
 			onReset();
 			return;
@@ -186,8 +186,8 @@ public class LinkedControllerClientHandler {
 		}
 
 		if (MODE == Mode.BIND) {
-			VoxelShape shape = mc.level.getBlockState(selectedLocation)
-				.getShape(mc.level, selectedLocation);
+			VoxelShape shape = mc.theWorld.getBlockState(selectedLocation)
+				.getShape(mc.theWorld, selectedLocation);
 			if (!shape.isEmpty())
 				Outliner.getInstance().showAABB("controller", shape.bounds()
 						.move(selectedLocation))
@@ -195,13 +195,13 @@ public class LinkedControllerClientHandler {
 					.lineWidth(1 / 16f);
 
 			for (Integer integer : newKeys) {
-				LinkBehaviour linkBehaviour = BlockEntityBehaviour.get(mc.level, selectedLocation, LinkBehaviour.TYPE);
+				LinkBehaviour linkBehaviour = BlockEntityBehaviour.get(mc.theWorld, selectedLocation, LinkBehaviour.TYPE);
 				if (linkBehaviour != null) {
 					CatnipServices.NETWORK.sendToServer(new LinkedControllerBindPacket(integer, selectedLocation));
 					CreateLang.translate("linked_controller.key_bound", controls.get(integer)
 							.getTranslatedKeyMessage()
 							.getString())
-						.sendStatus(mc.player);
+						.sendStatus(mc.thePlayer);
 				}
 				MODE = Mode.IDLE;
 				break;
@@ -215,8 +215,8 @@ public class LinkedControllerClientHandler {
 	public static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		int width1 = guiGraphics.guiWidth();
 									 int height1 = guiGraphics.guiHeight();
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui)
 			return;
 
 		if (MODE != Mode.BIND)
@@ -243,14 +243,14 @@ public class LinkedControllerClientHandler {
 			Palette.ALL_GRAY));
 
 		int width = 0;
-		int height = list.size() * mc.font.lineHeight;
+		int height = list.size() * mc.fontRenderer.lineHeight;
 		for (Component iTextComponent : list)
-			width = Math.max(width, mc.font.width(iTextComponent));
+			width = Math.max(width, mc.fontRenderer.width(iTextComponent));
 		int x = (width1 / 3) - width / 2;
 		int y = height1 - height - 24;
 
 		// TODO
-		guiGraphics.renderComponentTooltip(Minecraft.getInstance().font, list, x, y);
+		guiGraphics.renderComponentTooltip(Minecraft.getMinecraft().fontRenderer, list, x, y);
 
 		poseStack.popPose();
 	}

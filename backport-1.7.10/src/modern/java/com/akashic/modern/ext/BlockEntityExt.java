@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
@@ -41,5 +42,41 @@ public interface BlockEntityExt {
 
     default void setChanged() {
         be().markDirty();
+    }
+
+    default void setLevel(World level) {
+        be().setWorldObj(level);
+    }
+
+    /** Os blocos que não são do port leem o estado do mundo, então não há o que guardar. */
+    default void setBlockState(BlockState state) {}
+
+    default NBTTagCompound saveWithFullMetadata() {
+        NBTTagCompound tag = new NBTTagCompound();
+        be().writeToNBT(tag);
+        return tag;
+    }
+
+    default NBTTagCompound saveWithId() {
+        return saveWithFullMetadata();
+    }
+
+    default NBTTagCompound saveWithoutMetadata() {
+        NBTTagCompound tag = saveWithFullMetadata();
+        for (String key : new String[] { "id", "x", "y", "z" }) tag.removeTag(key);
+        return tag;
+    }
+
+    default void loadWithComponents(NBTTagCompound tag) {
+        // A leitura do 1.7.10 também traz a posição, e aqui ela não deve mudar.
+        NBTTagCompound copy = (NBTTagCompound) tag.copy();
+        copy.setInteger("x", be().xCoord);
+        copy.setInteger("y", be().yCoord);
+        copy.setInteger("z", be().zCoord);
+        be().readFromNBT(copy);
+    }
+
+    default void setRemoved() {
+        be().invalidate();
     }
 }

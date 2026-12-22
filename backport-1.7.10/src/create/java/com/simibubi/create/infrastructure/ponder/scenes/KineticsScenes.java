@@ -35,6 +35,7 @@ import com.akashic.modern.world.level.block.RedStoneWireBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class KineticsScenes {
 
@@ -701,7 +702,7 @@ public class KineticsScenes {
 		scene.world().setKineticSpeed(util.select().everywhere(), 0);
 
 		scene.idle(5);
-		ItemStack crimsonPlanks = new ItemStack(Items.CRIMSON_PLANKS);
+		ItemStack crimsonPlanks = ItemStacks.of(Items.CRIMSON_PLANKS);
 		scene.overlay().showControls(util.vector().topOf(wheel), Pointing.DOWN, 20).rightClick()
 			.withItem(crimsonPlanks);
 		scene.idle(7);
@@ -713,14 +714,14 @@ public class KineticsScenes {
 			.pointAt(util.vector().blockSurface(wheel, Direction.WEST));
 		scene.idle(40);
 
-		ItemStack birchPlanks = new ItemStack(Items.BIRCH_PLANKS);
+		ItemStack birchPlanks = ItemStacks.of(Items.BIRCH_PLANKS);
 		scene.overlay().showControls(util.vector().topOf(wheel), Pointing.DOWN, 20).rightClick()
 			.withItem(birchPlanks);
 		scene.idle(7);
 		scene.world().modifyBlockEntity(wheel, WaterWheelBlockEntity.class, be -> be.applyMaterialIfValid(birchPlanks));
 		scene.idle(40);
 
-		ItemStack junglePlanks = new ItemStack(Items.JUNGLE_PLANKS);
+		ItemStack junglePlanks = ItemStacks.of(Items.JUNGLE_PLANKS);
 		scene.overlay().showControls(util.vector().topOf(wheel), Pointing.DOWN, 20).rightClick()
 			.withItem(junglePlanks);
 		scene.idle(7);
@@ -832,7 +833,7 @@ public class KineticsScenes {
 			.above();
 
 		scene.idle(5);
-		ItemStack crimsonPlanks = new ItemStack(Items.CRIMSON_PLANKS);
+		ItemStack crimsonPlanks = ItemStacks.of(Items.CRIMSON_PLANKS);
 		scene.overlay().showControls(util.vector().topOf(target), Pointing.DOWN, 20).rightClick()
 			.withItem(crimsonPlanks);
 		scene.idle(7);
@@ -844,14 +845,14 @@ public class KineticsScenes {
 			.pointAt(util.vector().blockSurface(target, Direction.WEST));
 		scene.idle(40);
 
-		ItemStack birchPlanks = new ItemStack(Items.BIRCH_PLANKS);
+		ItemStack birchPlanks = ItemStacks.of(Items.BIRCH_PLANKS);
 		scene.overlay().showControls(util.vector().topOf(target), Pointing.DOWN, 20).rightClick()
 			.withItem(birchPlanks);
 		scene.idle(7);
 		scene.world().modifyBlockEntity(wheel, WaterWheelBlockEntity.class, be -> be.applyMaterialIfValid(birchPlanks));
 		scene.idle(40);
 
-		ItemStack junglePlanks = new ItemStack(Items.JUNGLE_PLANKS);
+		ItemStack junglePlanks = ItemStacks.of(Items.JUNGLE_PLANKS);
 		scene.overlay().showControls(util.vector().topOf(target), Pointing.DOWN, 20).rightClick()
 			.withItem(junglePlanks);
 		scene.idle(7);
@@ -1035,7 +1036,7 @@ public class KineticsScenes {
 
 		scene.addKeyframe();
 		scene.overlay().showControls(topOf, Pointing.DOWN, 40).rightClick()
-			.withItem(new ItemStack(Items.BLUE_DYE));
+			.withItem(ItemStacks.of(Items.BLUE_DYE));
 		scene.idle(7);
 		scene.world().modifyBlock(valvePos, s -> AllBlocks.DYED_VALVE_HANDLES.get(DyeColor.BLUE)
 			.getDefaultState()

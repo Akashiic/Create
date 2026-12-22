@@ -39,6 +39,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PotionFluidHandler {
 	private static final Component NO_EFFECT = Component.translatable("effect.none").withStyle(EnumChatFormatting.GRAY);
@@ -53,7 +54,7 @@ public class PotionFluidHandler {
 		FluidStack fluid = getFluidFromPotionItem(stack);
 		if (!simulate)
 			stack.shrink(1);
-		return Pair.of(fluid, new ItemStack(Items.GLASS_BOTTLE));
+		return Pair.of(fluid, ItemStacks.of(Items.GLASS_BOTTLE));
 	}
 
 	public static SizedFluidIngredient potionIngredient(Holder<Potion> potion, int amount) {
@@ -99,13 +100,13 @@ public class PotionFluidHandler {
 	}
 
 	public static ItemStack fillBottle(ItemStack stack, FluidStack availableFluid) {
-		ItemStack potionStack = new ItemStack(itemFromBottleType(availableFluid.getOrDefault(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, BottleType.REGULAR)));
+		ItemStack potionStack = ItemStacks.of(itemFromBottleType(availableFluid.getOrDefault(AllDataComponents.POTION_FLUID_BOTTLE_TYPE, BottleType.REGULAR)));
 		potionStack.set(DataComponents.POTION_CONTENTS, availableFluid.get(DataComponents.POTION_CONTENTS));
 		return potionStack;
 	}
 
 	// Modified version of PotionContents#addPotionTooltip
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void addPotionTooltip(FluidStack fs, Consumer<Component> tooltipAdder, float durationFactor) {
 		PotionContents contents = fs.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
 		Iterable<MobEffectInstance> effects = contents.getAllEffects();
@@ -126,7 +127,7 @@ public class PotionFluidHandler {
 
 			if (!mobeffectinstance.endsWithin(20)) {
 				mutablecomponent.append(" (")
-					.append(MobEffectUtil.formatDuration(mobeffectinstance, durationFactor, Minecraft.getInstance().level.tickRateManager().tickrate()))
+					.append(MobEffectUtil.formatDuration(mobeffectinstance, durationFactor, Minecraft.getMinecraft().theWorld.tickRateManager().tickrate()))
 					.append(")");
 			}
 

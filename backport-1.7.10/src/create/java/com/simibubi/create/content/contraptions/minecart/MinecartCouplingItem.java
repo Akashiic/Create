@@ -21,6 +21,7 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
+import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 @EventBusSubscriber
@@ -87,11 +88,11 @@ public class MinecartCouplingItem extends ModernItem {
 		controller.decouple();
 		if (!player.isCreative())
 			player.getInventory()
-				.placeItemBackInInventory(new ItemStack(AllItems.MINECART_COUPLING.get(), couplings));
+				.placeItemBackInInventory(ItemStacks.of(AllItems.MINECART_COUPLING.get(), couplings));
 		return true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static void cartClicked(EntityPlayer player, AbstractMinecart interacted) {
 		CouplingHandlerClient.onCartClicked(player, interacted);
 	}

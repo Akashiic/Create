@@ -118,7 +118,7 @@ public class ArmScenes {
 		scene.effects().indicateSuccess(armPos);
 		scene.world().showSection(util.select().fromTo(2, 1, 5, 2, 1, 3)
 			.add(util.select().position(2, 0, 5)), Direction.DOWN);
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copper = ItemStacks.of(Items.COPPER_INGOT);
 		scene.world().createItemOnBeltLike(inputDepot, Direction.SOUTH, copper);
 		scene.idle(10);
 
@@ -159,7 +159,7 @@ public class ArmScenes {
 
 		inputDepot = util.grid().at(1, 3, 4);
 		outputDepot = util.grid().at(1, 1, 0);
-		copper = new ItemStack(Items.COPPER_BLOCK);
+		copper = ItemStacks.of(Items.COPPER_BLOCK);
 		scene.world().createItemOnBeltLike(inputDepot, Direction.SOUTH, copper);
 		scene.idle(20);
 		scene.world().instructArm(armPos, Phase.MOVE_TO_INPUT, ItemStacks.EMPTY, 2);
@@ -220,7 +220,7 @@ public class ArmScenes {
 			.pointAt(util.vector().topOf(util.grid().at(0, 2, 2))
 				.add(0, 0, 0.25));
 		scene.idle(70);
-		ItemStack sword = new ItemStack(Items.GOLDEN_SWORD);
+		ItemStack sword = ItemStacks.of(Items.GOLDEN_SWORD);
 		inputDepot = util.grid().at(4, 1, 2);
 		scene.overlay().showControls(util.vector().topOf(inputDepot), Pointing.RIGHT, 30).withItem(sword);
 		scene.world().createItemOnBeltLike(inputDepot, Direction.SOUTH, sword);
@@ -267,8 +267,8 @@ public class ArmScenes {
 		scene.world().showSection(util.select().position(6, 1, 1), Direction.WEST);
 		scene.world().showSection(util.select().position(2, 1, 1), Direction.EAST);
 
-		ItemStack sand = new ItemStack(Items.SAND, 64);
-		ItemStack sulphur = new ItemStack(Items.GUNPOWDER, 64);
+		ItemStack sand = ItemStacks.of(Items.SAND, 64);
+		ItemStack sulphur = ItemStacks.of(Items.GUNPOWDER, 64);
 		scene.world().createItemOnBeltLike(util.grid().at(2, 1, 4), Direction.SOUTH, sand);
 		scene.world().createItemOnBeltLike(util.grid().at(1, 1, 4), Direction.SOUTH, sulphur);
 
@@ -362,7 +362,7 @@ public class ArmScenes {
 		scene.idle(20);
 
 		scene.rotateCameraY(120);
-		scene.world().setCraftingResult(util.grid().at(3, 1, 1), new ItemStack(Blocks.TNT));
+		scene.world().setCraftingResult(util.grid().at(3, 1, 1), ItemStacks.of(Blocks.TNT));
 
 		for (int i = 0; i < 5; i++) {
 			int index = i * 2;
@@ -416,7 +416,7 @@ public class ArmScenes {
 			.colored(PonderPalette.OUTPUT);
 		scene.idle(50);
 
-		ItemStack item = new ItemStack(Items.SNOWBALL);
+		ItemStack item = ItemStacks.of(Items.SNOWBALL);
 
 		scene.world().createItemOnBeltLike(depotPos, Direction.SOUTH, item);
 		scene.overlay().showText(60)
@@ -545,7 +545,7 @@ public class ArmScenes {
 
 		BlockPos armPos = util.grid().at(1, 1, 3);
 		BlockPos leverPos = util.grid().at(1, 1, 0);
-		ItemStack item = new ItemStack(Items.REDSTONE_ORE);
+		ItemStack item = ItemStacks.of(Items.REDSTONE_ORE);
 
 		scene.world().createItemOnBeltLike(util.grid().at(4, 1, 1), Direction.SOUTH, item);
 

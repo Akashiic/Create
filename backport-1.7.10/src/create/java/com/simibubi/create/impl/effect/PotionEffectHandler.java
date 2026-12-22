@@ -16,6 +16,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 
 import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class PotionEffectHandler implements OpenPipeEffectHandler {
 	@Override
@@ -40,7 +41,7 @@ public class PotionEffectHandler implements OpenPipeEffectHandler {
 	private static PotionContents getContents(FluidStack fluid) {
 		FluidStack copy = fluid.copy();
 		copy.setAmount(250);
-		ItemStack bottle = PotionFluidHandler.fillBottle(new ItemStack(Items.GLASS_BOTTLE), copy);
+		ItemStack bottle = PotionFluidHandler.fillBottle(ItemStacks.of(Items.GLASS_BOTTLE), copy);
 		return bottle.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
 	}
 }

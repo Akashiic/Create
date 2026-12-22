@@ -49,8 +49,8 @@ public class SuperGlueSelectionHandler {
 	private BlockPos soundSourceForRemoval;
 
 	public void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		BlockPos hovered = null;
 		ItemStack stack = player.getMainHandItem();
 
@@ -67,10 +67,10 @@ public class SuperGlueSelectionHandler {
 			clusterCooldown--;
 		}
 
-		AABB scanArea = player.getBoundingBox()
+		AABB scanArea = player.getBoundingBoxAABB()
 			.inflate(32, 16, 32);
 
-		List<SuperGlueEntity> glueNearby = mc.level.getEntitiesOfClass(SuperGlueEntity.class, scanArea);
+		List<SuperGlueEntity> glueNearby = mc.theWorld.getEntitiesOfClass(SuperGlueEntity.class, scanArea);
 
 		selected = null;
 		if (firstPos == null) {
@@ -80,7 +80,7 @@ public class SuperGlueSelectionHandler {
 
 			double bestDistance = Double.MAX_VALUE;
 			for (SuperGlueEntity glueEntity : glueNearby) {
-				Optional<Vec3> clip = glueEntity.getBoundingBox()
+				Optional<Vec3> clip = glueEntity.getBoundingBoxAABB()
 					.clip(traceOrigin, traceTarget);
 				if (clip.isEmpty())
 					continue;
@@ -96,7 +96,7 @@ public class SuperGlueSelectionHandler {
 			for (SuperGlueEntity glueEntity : glueNearby) {
 				boolean h = clusterCooldown == 0 && glueEntity == selected;
 				AllSpecialTextures faceTex = h ? AllSpecialTextures.GLUE : null;
-				Outliner.getInstance().showAABB(glueEntity, glueEntity.getBoundingBox())
+				Outliner.getInstance().showAABB(glueEntity, glueEntity.getBoundingBoxAABB())
 					.colored(h ? HIGHLIGHT : PASSIVE)
 					.withFaceTextures(faceTex, faceTex)
 					.disableLineNormals()
@@ -104,7 +104,7 @@ public class SuperGlueSelectionHandler {
 			}
 		}
 
-		HitResult hitResult = mc.hitResult;
+		HitResult hitResult = mc.getHitResult();
 		if (hitResult != null && hitResult.getType() == Type.BLOCK)
 			hovered = ((BlockHitResult) hitResult).getBlockPos();
 
@@ -168,7 +168,7 @@ public class SuperGlueSelectionHandler {
 
 		hoveredPos = hovered;
 
-		Set<BlockPos> cluster = SuperGlueSelectionHelper.searchGlueGroup(mc.level, firstPos, hoveredPos, true);
+		Set<BlockPos> cluster = SuperGlueSelectionHelper.searchGlueGroup(mc.theWorld, firstPos, hoveredPos, true);
 		currentCluster = cluster;
 		glueRequired = 1;
 	}
@@ -182,9 +182,9 @@ public class SuperGlueSelectionHandler {
 	}
 
 	public boolean onMouseInput(boolean attack) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
-		WorldClient level = mc.level;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
+		WorldClient level = mc.theWorld;
 
 		if (!isGlue(player.getMainHandItem()))
 			return false;
@@ -212,7 +212,7 @@ public class SuperGlueSelectionHandler {
 			return false;
 
 		Direction face = null;
-		if (mc.hitResult instanceof BlockHitResult bhr) {
+		if (mc.getHitResult() instanceof BlockHitResult bhr) {
 			face = bhr.getDirection();
 			BlockState blockState = level.getBlockState(hoveredPos);
 			if (blockState.getBlock() instanceof AbstractChassisBlock cb)
@@ -242,7 +242,7 @@ public class SuperGlueSelectionHandler {
 	}
 
 	public void discard() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		currentCluster = null;
 		firstPos = null;
 		CreateLang.translate("super_glue.abort")
@@ -251,7 +251,7 @@ public class SuperGlueSelectionHandler {
 	}
 
 	public void confirm() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		CatnipServices.NETWORK.sendToServer(new SuperGlueSelectionPacket(firstPos, hoveredPos));
 		AllSoundEvents.SLIME_ADDED.playAt(player.level(), hoveredPos, 0.5F, 0.95F, false);
 		player.level().playSound(player, hoveredPos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.75f, 1);

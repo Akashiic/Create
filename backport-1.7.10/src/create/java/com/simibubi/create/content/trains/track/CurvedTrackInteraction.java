@@ -35,14 +35,14 @@ public class CurvedTrackInteraction {
 
 	public static void clientTick() {
 		BezierPointSelection result = TrackBlockOutline.result;
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
-		WorldClient level = mc.level;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
+		WorldClient level = mc.theWorld;
 
 		if (!player.getAbilities().mayBuild)
 			return;
 
-		if (mc.options.keyAttack.isDown() && result != null) {
+		if (mc.gameSettings.keyAttack.isDown() && result != null) {
 			breakPos = result.blockEntity()
 				.getBlockPos();
 			BlockState blockState = level.getBlockState(breakPos);
@@ -90,11 +90,11 @@ public class CurvedTrackInteraction {
 	}
 
 	private static void resetBreakProgress() {
-		Minecraft mc = Minecraft.getInstance();
-		WorldClient level = mc.level;
+		Minecraft mc = Minecraft.getMinecraft();
+		WorldClient level = mc.theWorld;
 
 		if (breakPos != null && level != null)
-			level.destroyBlockProgress(mc.player.getId(), breakPos, -1);
+			level.destroyBlockProgress(mc.thePlayer.getId(), breakPos, -1);
 
 		breakProgress = 0;
 		breakTicks = 0;
@@ -106,9 +106,9 @@ public class CurvedTrackInteraction {
 		if (result == null)
 			return false;
 
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
-		WorldClient level = mc.level;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
+		WorldClient level = mc.theWorld;
 
 		if (player == null || level == null)
 			return false;

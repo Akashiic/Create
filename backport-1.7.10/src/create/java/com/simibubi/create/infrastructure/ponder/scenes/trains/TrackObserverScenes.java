@@ -18,6 +18,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TrackObserverScenes {
 
@@ -117,7 +118,7 @@ public class TrackObserverScenes {
 			.text("Observers can be filtered to activate for matching cargo");
 		scene.idle(40);
 
-		ItemStack waterBucket = new ItemStack(Items.WATER_BUCKET);
+		ItemStack waterBucket = ItemStacks.of(Items.WATER_BUCKET);
 		scene.overlay().showControls(target, Pointing.DOWN, 30).withItem(waterBucket);
 		scene.idle(6);
 		scene.world().setFilterData(observer, TrackObserverBlockEntity.class, waterBucket);

@@ -38,6 +38,7 @@ import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedBlock {
 
@@ -92,7 +93,7 @@ public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedB
 		if (shape == Shape.ENCASED) {
 			level.setBlockAndUpdate(context.getClickedPos(), state.setValue(SHAPE, Shape.NORMAL));
 			level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(),
-				Block.getId(AllBlocks.INDUSTRIAL_IRON_BLOCK.getDefaultState()));
+				BlockLogic.getId(AllBlocks.INDUSTRIAL_IRON_BLOCK.getDefaultState()));
 			return InteractionResult.SUCCESS;
 		}
 		if (down)
@@ -102,7 +103,7 @@ public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedB
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		Shape shape = state.getValue(SHAPE);
 		if (!AllBlocks.INDUSTRIAL_IRON_BLOCK.isIn(stack))
 			return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
@@ -204,7 +205,7 @@ public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedB
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

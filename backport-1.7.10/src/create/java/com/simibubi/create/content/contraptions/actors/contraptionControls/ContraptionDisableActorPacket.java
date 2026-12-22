@@ -26,7 +26,7 @@ public record ContraptionDisableActorPacket(int entityId, ItemStack filter, bool
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		Entity entityByID = player.clientLevel.getEntity(entityId);
 		if (!(entityByID instanceof AbstractContraptionEntity ace))

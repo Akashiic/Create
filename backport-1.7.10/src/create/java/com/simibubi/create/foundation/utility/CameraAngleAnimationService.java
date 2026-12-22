@@ -18,12 +18,12 @@ public class CameraAngleAnimationService {
 		yRotation.tickChaser();
 		xRotation.tickChaser();
 
-		if (Minecraft.getInstance().player != null) {
+		if (Minecraft.getMinecraft().thePlayer != null) {
 			if (!yRotation.settled())
-				Minecraft.getInstance().player.setYRot(yRotation.getValue(1));
+				Minecraft.getMinecraft().thePlayer.setYRot(yRotation.getValue(1));
 
 			if (!xRotation.settled())
-				Minecraft.getInstance().player.setXRot(xRotation.getValue(1));
+				Minecraft.getMinecraft().thePlayer.setXRot(xRotation.getValue(1));
 		}
 	}
 
@@ -64,16 +64,16 @@ public class CameraAngleAnimationService {
 	}
 
 	private static float getCurrentYaw() {
-		if (Minecraft.getInstance().player == null)
+		if (Minecraft.getMinecraft().thePlayer == null)
 			return 0;
-		return Mth.wrapDegrees(Minecraft.getInstance().player.getYRot());
+		return Mth.wrapDegrees(Minecraft.getMinecraft().thePlayer.getYRot());
 	}
 
 	private static float getCurrentPitch() {
-		if (Minecraft.getInstance().player == null)
+		if (Minecraft.getMinecraft().thePlayer == null)
 			return 0;
 
-		return Mth.wrapDegrees(Minecraft.getInstance().player.getXRot());
+		return Mth.wrapDegrees(Minecraft.getMinecraft().thePlayer.getXRot());
 	}
 
 	private static void setupChaser(LerpedFloat rotation, float target) {

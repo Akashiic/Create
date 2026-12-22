@@ -37,6 +37,8 @@ import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.world.ticks.TickPriority;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class AxisPipeBlock extends RotatedPillarBlock implements IWrenchableWithBracket, IAxisPipe {
 
@@ -50,13 +52,13 @@ public class AxisPipeBlock extends RotatedPillarBlock implements IWrenchableWith
 		if (blockTypeChanged && !world.isRemote)
 			FluidPropagator.propagateChangedPipe(world, pos, state);
 		if (state != newState && !isMoving)
-			removeBracket(world, pos, true).ifPresent(stack -> Block.popResource(world, pos, stack));
+			removeBracket(world, pos, true).ifPresent(stack -> BlockLogic.popResource(world, pos, stack));
 		if (state.hasBlockEntity() && (blockTypeChanged || !newState.hasBlockEntity()))
 			world.removeBlockEntity(pos);
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (!AllBlocks.COPPER_CASING.isIn(stack))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (level.isRemote)
@@ -139,7 +141,7 @@ public class AxisPipeBlock extends RotatedPillarBlock implements IWrenchableWith
 		BlockState bracket = behaviour.removeBracket(inOnReplacedContext);
 		if (bracket == null)
 			return Optional.empty();
-		return Optional.of(new ItemStack(bracket.getBlock()));
+		return Optional.of(ItemStacks.of(bracket.getBlock()));
 	}
 
 }

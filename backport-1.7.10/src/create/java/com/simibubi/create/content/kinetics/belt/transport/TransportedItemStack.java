@@ -13,6 +13,7 @@ import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TransportedItemStack implements Comparable<TransportedItemStack> {
 
@@ -99,7 +100,7 @@ public class TransportedItemStack implements Comparable<TransportedItemStack> {
 	}
 
 	public static TransportedItemStack read(NBTTagCompound nbt) {
-		TransportedItemStack stack = new TransportedItemStack(ItemStack.parseOptional(nbt.getCompound("Item")));
+		TransportedItemStack stack = new TransportedItemStack(ItemStacks.parseOptional(nbt.getCompound("Item")));
 		stack.beltPosition = nbt.getFloat("Pos");
 		stack.prevBeltPosition = nbt.getFloat("PrevPos");
 		stack.sideOffset = nbt.getFloat("Offset");

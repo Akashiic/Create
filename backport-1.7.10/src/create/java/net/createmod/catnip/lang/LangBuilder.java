@@ -176,7 +176,7 @@ public class LangBuilder {
 
 	public void forGoggles(List<? super MutableComponent> tooltip, int indents) {
 		tooltip.add(new LangBuilder(namespace)
-			.text(Strings.repeat(' ', getIndents(Minecraft.getInstance().font, 4 + indents)))
+			.text(Strings.repeat(' ', getIndents(Minecraft.getMinecraft().fontRenderer, 4 + indents)))
 			.add(this)
 			.component());
 	}

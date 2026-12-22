@@ -30,7 +30,7 @@ public record MinecartControllerUpdatePacket(int entityId, @Nullable NBTTagCompo
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		Entity entityByID = player.clientLevel.getEntity(entityId);
 		if (entityByID == null)

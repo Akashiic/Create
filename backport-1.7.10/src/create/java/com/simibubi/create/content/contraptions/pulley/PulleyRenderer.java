@@ -65,7 +65,7 @@ public class PulleyRenderer extends AbstractPulleyRenderer<PulleyBlockEntity> {
 		AbstractContraptionEntity attachedContraption = blockEntity.getAttachedContraption();
 		if (attachedContraption != null) {
 			PulleyContraption c = (PulleyContraption) attachedContraption.getContraption();
-			double entityPos = Mth.lerp(partialTicks, attachedContraption.yOld, attachedContraption.getY());
+			double entityPos = Mth.lerp(partialTicks, attachedContraption.lastTickPosY, attachedContraption.getY());
 			offset = (float) -(entityPos - c.anchor.getY() - c.getInitialOffset());
 		}
 

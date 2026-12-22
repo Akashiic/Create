@@ -151,7 +151,7 @@ public class FactoryGaugeScenes {
 				.fromTo(3, 1, 1, 2, 1, 1), 70);
 		scene.idle(80);
 
-		ItemStack monitorItem = new ItemStack(Items.CHARCOAL);
+		ItemStack monitorItem = ItemStacks.of(Items.CHARCOAL);
 		scene.overlay()
 			.showControls(gaugeMiddle, Pointing.DOWN, 50)
 			.withItem(monitorItem)
@@ -666,8 +666,8 @@ public class FactoryGaugeScenes {
 
 		scene.idle(90);
 		PonderHilo.linkEffect(scene, link);
-		ItemStack andesiteItem = new ItemStack(Items.ANDESITE);
-		ItemStack nuggetItem = new ItemStack(Items.IRON_NUGGET);
+		ItemStack andesiteItem = ItemStacks.of(Items.ANDESITE);
+		ItemStack nuggetItem = ItemStacks.of(Items.IRON_NUGGET);
 		ItemStack box = PackageItem.containing(List.of(andesiteItem, nuggetItem));
 		PonderHilo.packagerCreate(scene, pack, box);
 		flash(builder, alloyG, PanelSlot.BOTTOM_LEFT);
@@ -1215,18 +1215,18 @@ public class FactoryGaugeScenes {
 		scene.idle(15);
 
 		insertItemsIntoCrafter(scene, util.grid()
-			.at(6, 4, 2), new ItemStack(Items.DIAMOND));
+			.at(6, 4, 2), ItemStacks.of(Items.DIAMOND));
 		insertItemsIntoCrafter(scene, util.grid()
-			.at(6, 4, 3), new ItemStack(Items.DIAMOND));
+			.at(6, 4, 3), ItemStacks.of(Items.DIAMOND));
 		insertItemsIntoCrafter(scene, util.grid()
-			.at(6, 4, 4), new ItemStack(Items.DIAMOND));
+			.at(6, 4, 4), ItemStacks.of(Items.DIAMOND));
 		insertItemsIntoCrafter(scene, util.grid()
-			.at(6, 3, 3), new ItemStack(Items.STICK));
+			.at(6, 3, 3), ItemStacks.of(Items.STICK));
 		insertItemsIntoCrafter(scene, util.grid()
-			.at(6, 2, 3), new ItemStack(Items.STICK));
+			.at(6, 2, 3), ItemStacks.of(Items.STICK));
 		scene.world()
 			.setCraftingResult(util.grid()
-				.at(6, 2, 4), new ItemStack(Items.DIAMOND_PICKAXE));
+				.at(6, 2, 4), ItemStacks.of(Items.DIAMOND_PICKAXE));
 		scene.world()
 			.modifyBlockEntity(util.grid()
 				.at(6, 3, 2), MechanicalCrafterBlockEntity.class, be -> be.checkCompletedRecipe(true));

@@ -78,12 +78,12 @@ public class PonderTagScreen extends AbstractPonderScreen {
 
 		for (ItemEntry entry : items) {
 			PonderButton b = new PonderButton(itemCenterX + layout.getX() + 4, itemCenterY + layout.getY() + 4)
-				.showing(new ItemStack(entry.item));
+				.showing(ItemStacks.of(entry.item));
 
 			if (PonderIndex.getSceneAccess().doScenesExistForId(entry.key)) {
 				b.withCallback((mouseX, mouseY) -> {
 					centerScalingOn(mouseX, mouseY);
-					ScreenOpener.transitionTo(PonderUI.of(new ItemStack(entry.item), tag));
+					ScreenOpener.transitionTo(PonderUI.of(ItemStacks.of(entry.item), tag));
 				});
 			} else {
 				b.withBorderColors(

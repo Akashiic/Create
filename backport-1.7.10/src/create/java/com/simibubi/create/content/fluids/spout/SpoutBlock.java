@@ -49,7 +49,7 @@ public class SpoutBlock extends ModernBlock implements IWrenchable, IBE<SpoutBlo
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

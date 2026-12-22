@@ -35,7 +35,7 @@ public interface ISyncPersistentData {
 		}
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
 			Entity entityByID = player.clientLevel.getEntity(entityId);
 			NBTTagCompound data = entityByID.getPersistentData();

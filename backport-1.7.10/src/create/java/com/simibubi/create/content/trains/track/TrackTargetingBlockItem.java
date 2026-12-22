@@ -176,10 +176,10 @@ public class TrackTargetingBlockItem extends BlockItem {
 		return type;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public boolean useOnCurve(BezierPointSelection selection, ItemStack stack) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		TrackBlockEntity be = selection.blockEntity();
 		BezierTrackPointLocation loc = selection.loc();
 		boolean front = player.getLookAngle()

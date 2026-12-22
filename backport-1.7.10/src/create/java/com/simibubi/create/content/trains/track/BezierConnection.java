@@ -35,6 +35,7 @@ import com.akashic.modern.world.level.GameRules;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class BezierConnection implements Iterable<BezierConnection.Segment> {
 
@@ -189,7 +190,7 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 		return resolve().segments;
 	}
 
-	public Vec3 getPosition(double t) {
+	public Vec3 getPositionAt(double t) {
 		var runtime = resolve();
 		return VecHelper.bezier(starts.getFirst(), starts.getSecond(), runtime.finish1, runtime.finish2, (float) t);
 	}
@@ -259,7 +260,7 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 		InventoryPlayer inv = player.getInventory();
 		int tracks = getTrackItemCost();
 		while (tracks > 0) {
-			inv.placeItemBackInInventory(new ItemStack(getMaterial().getBlock(), Math.min(64, tracks)));
+			inv.placeItemBackInInventory(ItemStacks.of(getMaterial().getBlock(), Math.min(64, tracks)));
 			tracks -= 64;
 		}
 		int girders = getGirderItemCost();

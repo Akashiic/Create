@@ -74,14 +74,14 @@ public class SchematicAndQuillItem extends ModernItem {
 	private static NBTTagList newIntegerList(int... pValues) {
 		NBTTagList listtag = new NBTTagList();
 		for (int i : pValues)
-			listtag.add(NBTTagInt.valueOf(i));
+			listtag.add(new NBTTagInt(i));
 		return listtag;
 	}
 
 	private static NBTTagList newDoubleList(double... pValues) {
 		NBTTagList listtag = new NBTTagList();
 		for (double d0 : pValues)
-			listtag.add(NBTTagDouble.valueOf(d0));
+			listtag.add(new NBTTagDouble(d0));
 		return listtag;
 	}
 

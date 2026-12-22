@@ -76,6 +76,7 @@ import com.akashic.modern.neoforge.event.level.BlockDropsEvent;
 import com.akashic.modern.neoforge.event.level.BlockEvent;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BlockHelper {
 	private static final List<IntegerProperty> COUNT_STATES = List.of(
@@ -162,7 +163,7 @@ public class BlockHelper {
 			if (itemstack.getItem() == required && count > 0) {
 				int taken = Math.min(count, amount - amountFound);
 				player.getInventory()
-					.setItem(preferredSlot, new ItemStack(itemstack.getItem(), count - taken));
+					.setItem(preferredSlot, ItemStacks.of(itemstack.getItem(), count - taken));
 				amountFound += taken;
 			}
 		}
@@ -179,7 +180,7 @@ public class BlockHelper {
 			if (itemstack.getItem() == required && count > 0) {
 				int taken = Math.min(count, amount - amountFound);
 				player.getInventory()
-					.setItem(i, new ItemStack(itemstack.getItem(), count - taken));
+					.setItem(i, ItemStacks.of(itemstack.getItem(), count - taken));
 				amountFound += taken;
 			}
 		}
@@ -188,7 +189,7 @@ public class BlockHelper {
 			// Give back 1 if uneven amount was removed
 			if (amountFound % 2 != 0)
 				player.getInventory()
-					.add(new ItemStack(required));
+					.add(ItemStacks.of(required));
 			amountFound /= 2;
 		}
 
@@ -196,15 +197,15 @@ public class BlockHelper {
 	}
 
 	public static ItemStack getRequiredItem(BlockState state) {
-		ItemStack itemStack = new ItemStack(state.getBlock());
+		ItemStack itemStack = ItemStacks.of(state.getBlock());
 		Item item = itemStack.getItem();
 		if (item == Items.FARMLAND || item == Items.DIRT_PATH)
-			itemStack = new ItemStack(Items.DIRT);
+			itemStack = ItemStacks.of(Items.DIRT);
 		return itemStack;
 	}
 
 	public static void destroyBlock(World world, BlockPos pos, float effectChance) {
-		destroyBlock(world, pos, effectChance, stack -> Block.popResource(world, pos, stack));
+		destroyBlock(world, pos, effectChance, stack -> BlockLogic.popResource(world, pos, stack));
 	}
 
 	public static void destroyBlock(World world, BlockPos pos, float effectChance,
@@ -218,7 +219,7 @@ public class BlockHelper {
 		BlockState state = level.getBlockState(pos);
 
 		if (level.rand.nextFloat() < effectChance)
-			level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+			level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, BlockLogic.getId(state));
 		TileEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
 
 		if (player != null) {
@@ -234,7 +235,7 @@ public class BlockHelper {
 		if (level instanceof WorldServer serverLevel && level.getGameRules()
 			.getBoolean(GameRules.RULE_DOBLOCKDROPS) && !level.restoringBlockSnapshots
 			&& (player == null || !player.isCreative())) {
-			List<ItemStack> drops = Block.getDrops(state, serverLevel, pos, blockEntity, player, usedTool);
+			List<ItemStack> drops = BlockLogic.getDrops(state, serverLevel, pos, blockEntity, player, usedTool);
 
 			BlockDropsEvent event = new BlockDropsEvent(serverLevel, pos, state, blockEntity, new ArrayList<>(), player, usedTool);
 			NeoForge.EVENT_BUS.post(event);
@@ -357,7 +358,7 @@ public class BlockHelper {
 				world.addParticle(ParticleTypes.LARGE_SMOKE, i + Math.random(), j + Math.random(), k + Math.random(),
 					0.0D, 0.0D, 0.0D);
 			}
-			Block.dropResources(state, world, target);
+			BlockLogic.dropResources(state, world, target);
 			return;
 		}
 
@@ -414,7 +415,7 @@ public class BlockHelper {
 
 	public static boolean hasBlockSolidSide(BlockState state, IBlockAccess blockGetter, BlockPos pos, Direction dir) {
 		return !state.is(BlockTags.LEAVES)
-			&& Block.isFaceFull(state.getCollisionShape(blockGetter, pos), dir);
+			&& BlockLogic.isFaceFull(state.getCollisionShape(blockGetter, pos), dir);
 	}
 
 	public static boolean extinguishFire(World world, @Nullable EntityPlayer player, BlockPos pos, Direction dir) {

@@ -12,6 +12,8 @@ public interface Hands {
 
     void setOffhand(EntityPlayer player, ItemStack stack);
 
+    default void swingOffhand(EntityPlayer player) {}
+
     /** Mão que está usando {@code stack}. O Backhand chama os métodos do item com a pilha da segunda mão. */
     static InteractionHand using(EntityPlayer player, ItemStack stack) {
         return stack != null && stack != player.getCurrentEquippedItem() && stack == get().getOffhand(player)

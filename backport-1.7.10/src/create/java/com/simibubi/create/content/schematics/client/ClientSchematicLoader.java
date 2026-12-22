@@ -31,7 +31,7 @@ import com.akashic.modern.network.chat.Component;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-@OnlyIn(Side.CLIENT)
+@SideOnly(Side.CLIENT)
 public class ClientSchematicLoader {
 
 	public static final int PACKET_DELAY = 10;
@@ -76,7 +76,7 @@ public class ClientSchematicLoader {
 
 			// Validate if the file is encoded in a GZIP compatible format
 			if (!isGZIPEncoded(path.toFile())) {
-				EntityClientPlayerMP player = Minecraft.getInstance().player;
+				EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 				if (player != null)
 					player.displayClientMessage(CreateLang.translateDirect("schematics.wrongFormat"), false);
 				return;
@@ -91,11 +91,11 @@ public class ClientSchematicLoader {
 	}
 
 	public static boolean validateSizeLimitation(long size) {
-		if (Minecraft.getInstance().hasSingleplayerServer())
+		if (Minecraft.getMinecraft().hasSingleplayerServer())
 			return true;
 		long maxSize = AllConfigs.server().schematics.maxTotalSchematicSize.get();
 		if (size > maxSize * 1000) {
-			EntityClientPlayerMP player = Minecraft.getInstance().player;
+			EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 			if (player != null) {
 				player.displayClientMessage(CreateLang.translateDirect("schematics.uploadTooLarge").append(" (" + size / 1000 + " KB)."), false);
 				player.displayClientMessage(CreateLang.translateDirect("schematics.maxAllowedSize").append(" " + maxSize + " KB"), false);
@@ -134,7 +134,7 @@ public class ClientSchematicLoader {
 				if (status != -1) {
 					if (status < maxPacketSize)
 						data = Arrays.copyOf(data, status);
-					if (Minecraft.getInstance().level != null)
+					if (Minecraft.getMinecraft().theWorld != null)
 						CatnipServices.NETWORK.sendToServer(SchematicUploadPacket.write(schematic, data));
 					else {
 						//noinspection resource

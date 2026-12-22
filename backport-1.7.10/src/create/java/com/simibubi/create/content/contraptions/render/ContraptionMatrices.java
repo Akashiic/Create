@@ -81,9 +81,9 @@ public class ContraptionMatrices {
 	}
 
 	public static void translateToEntity(Matrix4f matrix, Entity entity, float partialTicks) {
-		double x = Mth.lerp(partialTicks, entity.xOld, entity.getX());
-		double y = Mth.lerp(partialTicks, entity.yOld, entity.getY());
-		double z = Mth.lerp(partialTicks, entity.zOld, entity.getZ());
+		double x = Mth.lerp(partialTicks, entity.lastTickPosX, entity.getX());
+		double y = Mth.lerp(partialTicks, entity.lastTickPosY, entity.getY());
+		double z = Mth.lerp(partialTicks, entity.lastTickPosZ, entity.getZ());
 		matrix.setTranslation((float) x, (float) y, (float) z);
 	}
 

@@ -42,7 +42,7 @@ public class LinkedControllerItemRenderer extends CustomRenderedItemModelRendere
 	}
 
 	static void tick() {
-		if (Minecraft.getInstance()
+		if (Minecraft.getMinecraft()
 			.isPaused())
 			return;
 
@@ -94,15 +94,15 @@ public class LinkedControllerItemRenderer extends CustomRenderedItemModelRendere
 		ms.pushPose();
 
 		if (renderType == RenderType.NORMAL) {
-			Minecraft mc = Minecraft.getInstance();
-			boolean rightHanded = mc.options.mainHand().get() == HumanoidArm.RIGHT;
+			Minecraft mc = Minecraft.getMinecraft();
+			boolean rightHanded = mc.gameSettings.mainHand().get() == HumanoidArm.RIGHT;
 			ItemDisplayContext mainHand =
 				rightHanded ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND : ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 			ItemDisplayContext offHand =
 				rightHanded ? ItemDisplayContext.FIRST_PERSON_LEFT_HAND : ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
 
 			active = false;
-			boolean noControllerInMain = !AllItems.LINKED_CONTROLLER.isIn(mc.player.getMainHandItem());
+			boolean noControllerInMain = !AllItems.LINKED_CONTROLLER.isIn(mc.thePlayer.getMainHandItem());
 
 			if (transformType == mainHand || (transformType == offHand && noControllerInMain)) {
 				float equip = equipProgress.getValue(pt);
@@ -114,9 +114,9 @@ public class LinkedControllerItemRenderer extends CustomRenderedItemModelRendere
 			}
 
 			if (transformType == ItemDisplayContext.GUI) {
-				if (stack == mc.player.getMainHandItem())
+				if (stack == mc.thePlayer.getMainHandItem())
 					active = true;
-				if (stack == mc.player.getOffhandItem() && noControllerInMain)
+				if (stack == mc.thePlayer.getOffhandItem() && noControllerInMain)
 					active = true;
 			}
 

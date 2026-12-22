@@ -69,7 +69,7 @@ public class ItemHandlerBeltSegment implements IItemHandler {
 
 	@Override
 	public int getSlotLimit(int slot) {
-		return Item.ABSOLUTE_MAX_STACK_SIZE;
+		return ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 	}
 
 	@Override

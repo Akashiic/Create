@@ -14,7 +14,7 @@ public record AddTrainPacket(Train train) implements ClientboundPacketPayload {
 	public static final StreamCodec<RegistryFriendlyByteBuf, AddTrainPacket> STREAM_CODEC = Train.STREAM_CODEC.map(AddTrainPacket::new, AddTrainPacket::train);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		CreateClient.RAILWAYS.trains.put(train.id, train);
 	}

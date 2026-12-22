@@ -78,7 +78,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	public static List<SuperGlueEntity> collectCropped(World level, AABB bb) {
 		List<SuperGlueEntity> glue = new ArrayList<>();
 		for (SuperGlueEntity glueEntity : level.getEntitiesOfClass(SuperGlueEntity.class, bb)) {
-			AABB glueBox = glueEntity.getBoundingBox();
+			AABB glueBox = glueEntity.getBoundingBoxAABB();
 			AABB intersect = bb.intersect(glueBox);
 			if (intersect.getXsize() * intersect.getYsize() * intersect.getZsize() == 0)
 				continue;
@@ -100,7 +100,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	public void resetPositionToBB() {
-		AABB bb = getBoundingBox();
+		AABB bb = getBoundingBoxAABB();
 		setPosRaw(bb.getCenter().x, bb.minY, bb.getCenter().z);
 	}
 
@@ -163,20 +163,20 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 
 	@Override
 	public void tick() {
-		xRotO = getXRot();
-		yRotO = getYRot();
+		prevRotationPitch = getXRot();
+		prevRotationYaw = getYRot();
 		walkDistO = walkDist;
-		xo = getX();
-		yo = getY();
-		zo = getZ();
+		prevPosX = getX();
+		prevPosY = getY();
+		prevPosZ = getZ();
 
-		if (getBoundingBox().getXsize() == 0)
+		if (getBoundingBoxAABB().getXsize() == 0)
 			discard();
 	}
 
 	@Override
 	public void setPos(double x, double y, double z) {
-		AABB bb = getBoundingBox();
+		AABB bb = getBoundingBoxAABB();
 		setPosRaw(x, y, z);
 		Vec3 center = bb.getCenter();
 		setBoundingBox(bb.move(-center.x, -bb.minY, -center.z)
@@ -212,7 +212,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	@Override
 	public void addAdditionalSaveData(NBTTagCompound compound) {
 		Vec3 position = position();
-		writeBoundingBox(compound, getBoundingBox().move(position.scale(-1)));
+		writeBoundingBox(compound, getBoundingBoxAABB().move(position.scale(-1)));
 	}
 
 	@Override
@@ -239,7 +239,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 
 	@Override
 	public float rotate(Rotation transformRotation) {
-		AABB bb = getBoundingBox().move(position().scale(-1));
+		AABB bb = getBoundingBoxAABB().move(position().scale(-1));
 		if (transformRotation == Rotation.CLOCKWISE_90 || transformRotation == Rotation.COUNTERCLOCKWISE_90)
 			setBoundingBox(new AABB(bb.minZ, bb.minY, bb.minX, bb.maxZ, bb.maxY, bb.maxX).move(position()));
 		return super.rotate(transformRotation);
@@ -280,7 +280,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	public boolean contains(BlockPos pos) {
-		return getBoundingBox().contains(Vec3.atCenterOf(pos));
+		return getBoundingBoxAABB().contains(Vec3.atCenterOf(pos));
 	}
 
 	@Override
@@ -289,7 +289,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	public void spawnParticles() {
-		AABB bb = getBoundingBox();
+		AABB bb = getBoundingBoxAABB();
 		Vec3 origin = new Vec3(bb.minX, bb.minY, bb.minZ);
 		Vec3 extents = new Vec3(bb.getXsize(), bb.getYsize(), bb.getZsize());
 

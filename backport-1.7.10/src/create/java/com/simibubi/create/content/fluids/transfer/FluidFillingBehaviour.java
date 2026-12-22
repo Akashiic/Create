@@ -38,6 +38,7 @@ import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.ticks.LevelTickAccess;
 import com.akashic.modern.world.ticks.LevelTicks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 
@@ -275,7 +276,7 @@ public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 
 	protected void replaceBlock(World world, BlockPos pos, BlockState state) {
 		TileEntity blockEntity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
-		Block.dropResources(state, world, pos, blockEntity);
+		BlockLogic.dropResources(state, world, pos, blockEntity);
 	}
 
 	// From FlowingFluidBlock#isBlocked

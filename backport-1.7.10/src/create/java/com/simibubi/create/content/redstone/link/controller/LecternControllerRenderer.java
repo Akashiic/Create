@@ -26,12 +26,12 @@ public class LecternControllerRenderer extends SafeBlockEntityRenderer<LecternCo
 
 		ItemStack stack = AllItems.LINKED_CONTROLLER.asStack();
 		ItemDisplayContext transformType = ItemDisplayContext.NONE;
-		CustomRenderedItemModel mainModel = (CustomRenderedItemModel) Minecraft.getInstance()
+		CustomRenderedItemModel mainModel = (CustomRenderedItemModel) Minecraft.getMinecraft()
 			.getItemRenderer()
 			.getModel(stack, be.getLevel(), null, 0);
 		PartialItemModelRenderer renderer = PartialItemModelRenderer.of(stack, transformType, ms, buffer, overlay);
 		boolean active = be.hasUser();
-		boolean renderDepression = be.isUsedBy(Minecraft.getInstance().player);
+		boolean renderDepression = be.isUsedBy(Minecraft.getMinecraft().thePlayer);
 
 		Direction facing = be.getBlockState().getValue(LecternControllerBlock.FACING);
 		var msr = TransformStack.of(ms);

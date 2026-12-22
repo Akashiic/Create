@@ -44,7 +44,7 @@ public class ToolboxHandler {
 			return;
 		if (!(entity instanceof EntityPlayerMP player))
 			return;
-		if (entity.tickCount % validationTimer != 0)
+		if (entity.ticksExisted % validationTimer != 0)
 			return;
 
 		if (!player.getPersistentData()

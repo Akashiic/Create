@@ -22,6 +22,7 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 @EventBusSubscriber
@@ -52,7 +53,7 @@ public class SuperGlueItem extends ModernItem {
 		return false;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void spawnParticles(World world, BlockPos pos, Direction direction, boolean fullBlock) {
 		Vec3 vec = Vec3.atLowerCornerOf(direction.getNormal());
 		Vec3 plane = VecHelper.axisAlingedPlaneOf(vec);
@@ -61,7 +62,7 @@ public class SuperGlueItem extends ModernItem {
 
 		float distance = fullBlock ? 1f : .25f + .25f * (world.rand.nextFloat() - .5f);
 		plane = plane.scale(distance);
-		ItemStack stack = new ItemStack(Items.SLIME_BALL);
+		ItemStack stack = ItemStacks.of(Items.SLIME_BALL);
 
 		for (int i = fullBlock ? 40 : 15; i > 0; i--) {
 			Vec3 offset = VecHelper.rotate(plane, 360 * world.rand.nextFloat(), direction.getAxis());

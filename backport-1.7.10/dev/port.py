@@ -128,6 +128,8 @@ SKIPPED = re.compile(r"""
   | net/createmod/catnip/(?:levelWrappers|impl)/
   | net/createmod/ponder/mixin/
 """, re.X)
+# Expressões que o código original usa para o Minecraft do cliente.
+MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
@@ -142,7 +144,7 @@ CODE = [
     (r'\bItemStack\.EMPTY\b', 'ItemStacks.EMPTY'),
     (r'\bItemStack\.(isSameItemSameComponents|isSameItem|matches)\(', r'ItemStacks.\1('),
     (r'\bBlock\.box\(', 'Shapes.box16('),
-    (r'\bWorld\.isInSpawnableBounds\(', 'LevelExt.isInWorldBounds('),
+    (r'\bWorld\.isInSpawnableBounds\(', 'LevelExt.isInSpawnableBounds('),
     (r'\bBlock\.(UPDATE_\w+)', r'LevelExt.\1'),
     # Registros: o 1.7.10 não precisa deles para ler ou gravar NBT.
     (r',\s*(?:final\s+)?HolderLookup\.Provider\s+\w+', ''),
@@ -152,7 +154,48 @@ CODE = [
     (r'\((?:registries|(?:\w+\.)?registryAccess\(\)),\s*', '('),
     (r'\((?:registries|(?:\w+\.)?registryAccess\(\))\)', '()'),
     (r'\b(\w+)\s*->\s*null\b', r'\1 -> null'),
-    (r'@OnlyIn\(Dist\.CLIENT\)', '@SideOnly(Side.CLIENT)'),
+    (r'@OnlyIn\((?:value\s*=\s*)?(?:Dist|Side)\.CLIENT\)', '@SideOnly(Side.CLIENT)'),
+    # Cliente: o 1.7.10 guarda as mesmas coisas em campos com outro nome.
+    (r'\bMinecraft\.getInstance\(\)', 'Minecraft.getMinecraft()'),
+    (r'\bMinecraft::getInstance\b', 'Minecraft::getMinecraft'),
+    (rf'{MC}level\b(?!\()', r'\1theWorld'),
+    (rf'{MC}player\b(?!\()', r'\1thePlayer'),
+    (rf'{MC}font\b(?!\()', r'\1fontRenderer'),
+    (rf'{MC}options\b(?!\()', r'\1gameSettings'),
+    (rf'{MC}screen\b(?!\()', r'\1currentScreen'),
+    (rf'{MC}gameMode\b(?!\()', r'\1playerController'),
+    (rf'{MC}cameraEntity\b(?!\()', r'\1renderViewEntity'),
+    (rf'{MC}hitResult\b(?!\()', r'\1getHitResult()'),
+    (rf'{MC}gameRenderer\b(?!\()', r'\1getGameRenderer()'),
+    (rf'{MC}particleEngine\b(?!\()', r'\1effectRenderer'),
+    (rf'{MC}setScreen\(', r'\1displayGuiScreen('),
+    # NBT: valueOf virou construtor.
+    (r'\b(NBTTag(?:String|Int|Float|Double|Byte|Long|Short))\.valueOf\(', r'new \1('),
+    # Campos de entidade com outro nome.
+    (r'\btickCount\b', 'ticksExisted'),
+    (r'\bhurtMarked\b', 'velocityChanged'),
+    (r'\bxo\b', 'prevPosX'), (r'\byo\b', 'prevPosY'), (r'\bzo\b', 'prevPosZ'),
+    (r'\bxOld\b', 'lastTickPosX'), (r'\byOld\b', 'lastTickPosY'), (r'\bzOld\b', 'lastTickPosZ'),
+    (r'\byRotO\b', 'prevRotationYaw'), (r'\bxRotO\b', 'prevRotationPitch'),
+    (r'\bnoPhysics\b', 'noClip'),
+    (r'\binvulnerableTime\b', 'hurtResistantTime'),
+    (r'\bhorizontalCollision\b', 'isCollidedHorizontally'),
+    (r'\bgetBoundingBox\(\)', 'getBoundingBoxAABB()'),
+    # Nomes que o 1.7.10 já usa para outra coisa.
+    (r'\bkill\(\)', 'killEntity()'),
+    (r'\bteleportTo\(', 'moveAndSync('),
+    (r'\bgetPosition\((?=[^)])', 'getPositionAt('),
+    (r'(?<=\w)\.random\b(?!\()', '.rand'),
+    (r'\bItem\.(ABSOLUTE_MAX_STACK_SIZE|DEFAULT_MAX_STACK_SIZE)\b', r'ItemStacks.\1'),
+    (r'\bItemStack\.(parseOptional|parse|hashItemAndComponents)\(', r'ItemStacks.\1('),
+    (r'\bnew ItemStack\(', 'ItemStacks.of('),
+    (r'\bBlock\.(popResource|popResourceFromFace|dropResources|getDrops|getId|isShapeFullBlock|isFaceFull'
+     r'|canSupportCenter|canSupportRigidBlock|updateFromNeighbourShapes|shouldRenderFace|byItem|stateById|pushEntitiesUp)\(',
+     r'BlockLogic.\1('),
+    (r'\bStateDefinition\.Builder<[^<>]*>', 'StateDefinition.Builder'),
+    (r'\bStateDefinition<[^<>]*>', 'StateDefinition'),
+    (r'\bprotected ((?:ItemInteractionResult useItemOn|boolean isPathfindable|InteractionResult useWithoutItem)\()',
+     r'public \1'),
     (r'\bSide\.DEDICATED_SERVER\b', 'Side.SERVER'),
     (r'^\s*@(?:MethodsReturnNonnullByDefault|ParametersAreNonnullByDefault|FieldsAreNonnullByDefault)\s*\n', ''),
     (r'@NotNull\s+', ''),
@@ -288,6 +331,7 @@ def port(source):
     needs = {
         'ItemStacks': 'com.akashic.modern.world.item.ItemStacks',
         'LevelExt': 'com.akashic.modern.ext.LevelExt',
+        'BlockLogic': 'com.akashic.modern.world.level.block.BlockLogic',
         'Shapes': 'com.akashic.modern.world.phys.shapes.Shapes',
     }
     for name, fqn in needs.items():

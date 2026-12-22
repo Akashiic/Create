@@ -77,7 +77,7 @@ public class ContraptionCollider {
 	static void collideEntities(AbstractContraptionEntity contraptionEntity) {
 		World world = contraptionEntity.getCommandSenderWorld();
 		Contraption contraption = contraptionEntity.getContraption();
-		AABB bounds = contraptionEntity.getBoundingBox();
+		AABB bounds = contraptionEntity.getBoundingBoxAABB();
 
 		if (contraption == null)
 			return;
@@ -134,7 +134,7 @@ public class ContraptionCollider {
 
 			// Transform entity position and motion to local space
 			Vec3 entityPosition = entity.position();
-			AABB entityBounds = entity.getBoundingBox();
+			AABB entityBounds = entity.getBoundingBoxAABB();
 			Vec3 motion = entity.getDeltaMovement();
 			float yawOffset = rotation.getYawOffset();
 			Vec3 position = getWorldToLocalTranslation(entity, anchorVec, rotationMatrix, yawOffset);
@@ -193,7 +193,7 @@ public class ContraptionCollider {
 
 			if (!collisionLocation.equals(Vec3.ZERO)) {
 				collisionLocation = collisionLocation.add(entity.position()
-					.add(entity.getBoundingBox()
+					.add(entity.getBoundingBoxAABB()
 						.getCenter())
 					.scale(.5f));
 				if (temporalCollision)
@@ -288,7 +288,7 @@ public class ContraptionCollider {
 			entityMotion =
 				handleDamageFromTrain(world, contraptionEntity, contraptionMotion, entity, entityMotion, playerType);
 
-			entity.hurtMarked = true;
+			entity.velocityChanged = true;
 			Vec3 contactPointMotion = Vec3.ZERO;
 
 			if (surfaceCollision) {
@@ -315,8 +315,8 @@ public class ContraptionCollider {
 			if (playerType != PlayerType.CLIENT)
 				continue;
 
-			double d0 = entity.getX() - entity.xo - contactPointMotion.x;
-			double d1 = entity.getZ() - entity.zo - contactPointMotion.z;
+			double d0 = entity.getX() - entity.prevPosX - contactPointMotion.x;
+			double d1 = entity.getZ() - entity.prevPosZ - contactPointMotion.z;
 			float limbSwing = Mth.sqrt((float) (d0 * d0 + d1 * d1)) * 4.0F;
 			if (limbSwing > 1.0F)
 				limbSwing = 1.0F;
@@ -332,10 +332,10 @@ public class ContraptionCollider {
 
 	private static int packetCooldown = 0;
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static void saveClientPlayerFromClipping(AbstractContraptionEntity contraptionEntity,
 		Vec3 contraptionMotion) {
-		EntityClientPlayerMP entity = Minecraft.getInstance().player;
+		EntityClientPlayerMP entity = Minecraft.getMinecraft().thePlayer;
 		if (entity.isPassenger())
 			return;
 
@@ -371,9 +371,9 @@ public class ContraptionCollider {
 			safetyLock.setLeft(null);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void lockPacketReceived(int contraptionId, int remotePlayerId, double suggestedOffset) {
-		WorldClient level = Minecraft.getInstance().level;
+		WorldClient level = Minecraft.getMinecraft().theWorld;
 		if (!(level.getEntity(contraptionId) instanceof ControlledContraptionEntity contraptionEntity))
 			return;
 		if (!(level.getEntity(remotePlayerId) instanceof RemotePlayer player))
@@ -382,7 +382,7 @@ public class ContraptionCollider {
 			.put(player, suggestedOffset);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static void saveRemotePlayerFromClipping(EntityPlayer entity, AbstractContraptionEntity contraptionEntity,
 		Vec3 contraptionMotion) {
 		if (entity.isPassenger())
@@ -396,10 +396,10 @@ public class ContraptionCollider {
 				locksOnThisContraption.remove(entity);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static boolean savePlayerFromClipping(EntityPlayer entity, AbstractContraptionEntity contraptionEntity,
 		Vec3 contraptionMotion, double yStartOffset) {
-		AABB bb = entity.getBoundingBox()
+		AABB bb = entity.getBoundingBoxAABB()
 			.deflate(1 / 4f, 0, 1 / 4f);
 		double shortestDistance = Double.MAX_VALUE;
 		double yStart = entity.maxUpStep() + contraptionEntity.getY() + yStartOffset;
@@ -503,7 +503,7 @@ public class ContraptionCollider {
 	public static Vec3 getWorldToLocalTranslation(Entity entity, Vec3 anchorVec, Matrix3d rotationMatrix,
 		float yawOffset) {
 		Vec3 entityPosition = entity.position();
-		Vec3 centerY = new Vec3(0, entity.getBoundingBox()
+		Vec3 centerY = new Vec3(0, entity.getBoundingBoxAABB()
 			.getYsize() / 2, 0);
 		Vec3 position = entityPosition;
 		position = position.add(centerY);
@@ -534,7 +534,7 @@ public class ContraptionCollider {
 
 	/** From Entity#collide **/
 	static Vec3 collide(Vec3 p_20273_, Entity e) {
-		AABB aabb = e.getBoundingBox();
+		AABB aabb = e.getBoundingBoxAABB();
 		List<VoxelShape> list = e.level().getEntityCollisions(e, aabb.expandTowards(p_20273_));
 		Vec3 vec3 = p_20273_.lengthSqr() == 0.0D ? p_20273_ : collideBoundingBox(e, p_20273_, aabb, e.level(), list);
 		boolean flag = p_20273_.x != vec3.x;
@@ -574,7 +574,7 @@ public class ContraptionCollider {
 		return isClient.booleanValue() ? PlayerType.CLIENT : PlayerType.REMOTE;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static boolean isClientPlayerEntity(Entity entity) {
 		return entity instanceof EntityClientPlayerMP;
 	}
@@ -614,7 +614,7 @@ public class ContraptionCollider {
 		World world = contraptionEntity.getCommandSenderWorld();
 		Vec3 motion = contraptionEntity.getDeltaMovement();
 		TranslatingContraption contraption = (TranslatingContraption) contraptionEntity.getContraption();
-		AABB bounds = contraptionEntity.getBoundingBox();
+		AABB bounds = contraptionEntity.getBoundingBoxAABB();
 		Vec3 position = contraptionEntity.position();
 		BlockPos gridPos = BlockPos.containing(position);
 
@@ -642,7 +642,7 @@ public class ContraptionCollider {
 
 			Vec3 otherMotion = otherContraptionEntity.getDeltaMovement();
 			TranslatingContraption otherContraption = (TranslatingContraption) otherContraptionEntity.getContraption();
-			AABB otherBounds = otherContraptionEntity.getBoundingBox();
+			AABB otherBounds = otherContraptionEntity.getBoundingBoxAABB();
 			Vec3 otherPosition = otherContraptionEntity.position();
 
 			if (otherContraption == null)

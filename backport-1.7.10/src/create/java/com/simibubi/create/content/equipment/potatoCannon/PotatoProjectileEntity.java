@@ -91,7 +91,7 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 
 	@Override
 	public void readAdditionalSaveData(NBTTagCompound nbt) {
-		setItem(ItemStack.parseOptional(nbt.getCompound("Item")));
+		setItem(ItemStacks.parseOptional(nbt.getCompound("Item")));
 		additionalDamageMult = nbt.getFloat("AdditionalDamage");
 		additionalKnockback = nbt.getFloat("AdditionalKnockback");
 		recoveryChance = nbt.getFloat("Recovery");
@@ -137,7 +137,7 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 		if (stuckEntity != null) {
 			if (getY() < stuckEntity.getY() - 0.1) {
 				pop(position());
-				kill();
+				killEntity();
 			} else {
 				stuckFallSpeed += 0.007 * type.gravityMultiplier();
 				stuckOffset = stuckOffset.add(0, -stuckFallSpeed, 0);
@@ -187,7 +187,7 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 			livingEntity.setLastHurtMob(target);
 
 		if (target instanceof PotatoProjectileEntity ppe) {
-			if (tickCount < 10 && target.tickCount < 10)
+			if (ticksExisted < 10 && target.ticksExisted < 10)
 				return;
 			if (ppe.getProjectileType() != getProjectileType()) {
 				if (owner instanceof EntityPlayer p)
@@ -213,7 +213,7 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 		DamageSource damageSource = causePotatoDamage();
 		if (onServer && !target.hurt(damageSource, damage)) {
 			target.setRemainingFireTicks(k);
-			kill();
+			killEntity();
 			return;
 		}
 
@@ -230,12 +230,12 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 
 		if (!(target instanceof EntityLivingBase livingentity)) {
 			playHitSound(level(), position());
-			kill();
+			killEntity();
 			return;
 		}
 
 		if (type.reloadTicks() < 10)
-			livingentity.invulnerableTime = type.reloadTicks() + 10;
+			livingentity.hurtResistantTime = type.reloadTicks() + 10;
 
 		if (onServer && knockback > 0) {
 			Vec3 appliedMotion = this.getDeltaMovement()
@@ -264,7 +264,7 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 		if (type.sticky() && target.isAlive()) {
 			setStuckEntity(target);
 		} else {
-			kill();
+			killEntity();
 		}
 
 	}
@@ -295,7 +295,7 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 		}
 
 		super.onHitBlock(ray);
-		kill();
+		killEntity();
 	}
 
 	@Override
@@ -305,14 +305,14 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile implements
 		if (this.isInvulnerableTo(source))
 			return false;
 		pop(position());
-		kill();
+		killEntity();
 		return true;
 	}
 
 	private void pop(Vec3 hit) {
 		if (!stack.isEmpty()) {
 			for (int i = 0; i < 7; i++) {
-				Vec3 m = VecHelper.offsetRandomly(Vec3.ZERO, this.random, .25f);
+				Vec3 m = VecHelper.offsetRandomly(Vec3.ZERO, this.rand, .25f);
 				level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, stack), hit.x, hit.y, hit.z, m.x, m.y,
 					m.z);
 			}

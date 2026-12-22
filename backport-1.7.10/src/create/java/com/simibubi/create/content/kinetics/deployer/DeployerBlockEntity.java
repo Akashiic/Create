@@ -383,7 +383,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		deferredInventoryList = compound.getList("InventoryPlayer", NBTBase.TAG_COMPOUND);
 		overflowItems = NBTHelper.readItemList(compound.getList("Overflow", NBTBase.TAG_COMPOUND));
 		if (compound.contains("HeldItem")) {
-			heldItem = ItemStack.parseOptional(compound.getCompound("HeldItem"));
+			heldItem = ItemStacks.parseOptional(compound.getCompound("HeldItem"));
 		}
 		super.read(compound, clientPacket);
 
@@ -392,7 +392,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		fistBump = compound.getBoolean("Fistbump");
 		reach = compound.getFloat("Reach");
 		if (compound.contains("Particle")) {
-			ItemStack particleStack = ItemStack.parseOptional(compound.getCompound("Particle"));
+			ItemStack particleStack = ItemStacks.parseOptional(compound.getCompound("Particle"));
 			SandPaperItem.spawnParticles(VecHelper.getCenterOf(worldPosition)
 				.add(getMovementVector().scale(reach + 1)), particleStack, this.level);
 		}
@@ -453,7 +453,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		sendData();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public PartialModel getHandPose() {
 		return mode == Mode.PUNCH ? AllPartialModels.DEPLOYER_HAND_PUNCHING
 			: heldItem.isEmpty() ? AllPartialModels.DEPLOYER_HAND_POINTING : AllPartialModels.DEPLOYER_HAND_HOLDING;
@@ -528,7 +528,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		return true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public float getHandOffset(float partialTicks) {
 		if (isVirtual())
 			return animatedOffset.getValue(partialTicks);

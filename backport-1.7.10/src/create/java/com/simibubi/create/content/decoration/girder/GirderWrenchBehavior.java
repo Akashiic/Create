@@ -34,15 +34,15 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class GirderWrenchBehavior {
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || mc.level == null || !(mc.hitResult instanceof BlockHitResult result))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.thePlayer == null || mc.theWorld == null || !(mc.getHitResult() instanceof BlockHitResult result))
 			return;
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
-		EntityPlayer player = mc.player;
+		EntityPlayer player = mc.thePlayer;
 		ItemStack heldItem = player.getMainHandItem();
 
 		if (player.isShiftKeyDown())

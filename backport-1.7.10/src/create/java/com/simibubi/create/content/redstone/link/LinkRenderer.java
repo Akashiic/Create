@@ -33,12 +33,12 @@ import com.akashic.modern.world.phys.Vec3;
 public class LinkRenderer {
 
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult target = mc.hitResult;
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult target = mc.getHitResult();
 		if (target == null || !(target instanceof BlockHitResult result))
 			return;
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
 
 		LinkBehaviour behaviour = BlockEntityBehaviour.get(world, pos, LinkBehaviour.TYPE);
@@ -83,7 +83,7 @@ public class LinkRenderer {
 		if (be == null || be.isRemoved())
 			return;
 
-		Entity cameraEntity = Minecraft.getInstance().cameraEntity;
+		Entity cameraEntity = Minecraft.getMinecraft().renderViewEntity;
 		float max = AllConfigs.client().filterItemRenderDistance.getF();
 		if (!be.isVirtual() && cameraEntity != null && cameraEntity.position()
 			.distanceToSqr(VecHelper.getCenterOf(be.getBlockPos())) > (max * max))

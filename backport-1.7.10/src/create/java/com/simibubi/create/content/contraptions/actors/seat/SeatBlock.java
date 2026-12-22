@@ -123,7 +123,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (player.isShiftKeyDown() || player instanceof FakePlayer)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
@@ -162,7 +162,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	}
 
 	public static Optional<Entity> getLeashed(World level, EntityPlayer player) {
-		List<Entity> entities = player.level().getEntities((Entity) null, player.getBoundingBox()
+		List<Entity> entities = player.level().getEntities((Entity) null, player.getBoundingBoxAABB()
 			.inflate(10), e -> true);
 		for (Entity e : entities)
 			if (e instanceof EntityLiving mob && mob.getLeashHolder() == player && SeatBlock.canBePickedUp(e))
@@ -200,7 +200,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

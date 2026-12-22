@@ -11,7 +11,7 @@ import com.akashic.modern.client.gui.GuiGraphics;
 public class SchematicHotbarSlotOverlay  {
 
 	public void renderOn(GuiGraphics graphics, int slot) {
-		Window mainWindow = Minecraft.getInstance().getWindow();
+		Window mainWindow = Minecraft.getMinecraft().getWindow();
 		int x = mainWindow.getGuiScaledWidth() / 2 - 88;
 		int y = mainWindow.getGuiScaledHeight() - 19;
 		RenderSystem.enableDepthTest();

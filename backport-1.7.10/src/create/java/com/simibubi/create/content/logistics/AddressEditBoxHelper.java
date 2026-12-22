@@ -29,8 +29,8 @@ public class AddressEditBoxHelper {
 	private static final Cache<BlockPos, WeakReference<ClipboardBlockEntity>> NEARBY_CLIPBOARDS = new TickBasedCache<>(20, false);
 
 	public static void advertiseClipboard(ClipboardBlockEntity blockEntity) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityPlayer player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityPlayer player = mc.thePlayer;
 		if (player == null)
 			return;
 		BlockPos blockPos = blockEntity.getBlockPos();
@@ -40,12 +40,12 @@ public class AddressEditBoxHelper {
 	}
 
 	public static DestinationSuggestions createSuggestions(GuiScreen screen, EditBox pInput, boolean anchorToBottom, String localAddress) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityPlayer player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityPlayer player = mc.thePlayer;
 		List<IntAttached<String>> options = new ArrayList<>();
 		Set<String> alreadyAdded = new HashSet<>();
 
-		DestinationSuggestions destinationSuggestions = new DestinationSuggestions(mc, screen, pInput, mc.font, options,
+		DestinationSuggestions destinationSuggestions = new DestinationSuggestions(mc, screen, pInput, mc.fontRenderer, options,
 			anchorToBottom, -72 + pInput.getY() + (anchorToBottom ? 0 : pInput.getHeight()));
 
 		if (player == null)

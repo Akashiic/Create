@@ -17,6 +17,7 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class ToolboxDyeingRecipe extends CustomRecipe {
 
@@ -32,7 +33,7 @@ public class ToolboxDyeingRecipe extends CustomRecipe {
 		for (int i = 0; i < input.size(); ++i) {
 			ItemStack stack = input.getItem(i);
 			if (!stack.isEmpty()) {
-				if (Block.byItem(stack.getItem()) instanceof ToolboxBlock) {
+				if (BlockLogic.byItem(stack.getItem()) instanceof ToolboxBlock) {
 					++toolboxes;
 				} else {
 					if (!stack.is(Tags.Items.DYES))
@@ -57,7 +58,7 @@ public class ToolboxDyeingRecipe extends CustomRecipe {
 		for (int i = 0; i < input.size(); ++i) {
 			ItemStack stack = input.getItem(i);
 			if (!stack.isEmpty()) {
-				if (Block.byItem(stack.getItem()) instanceof ToolboxBlock) {
+				if (BlockLogic.byItem(stack.getItem()) instanceof ToolboxBlock) {
 					toolbox = stack;
 				} else {
 					DyeColor color1 = DyeColor.getColor(stack);

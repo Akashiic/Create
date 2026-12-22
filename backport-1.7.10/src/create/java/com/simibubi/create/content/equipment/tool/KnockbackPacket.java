@@ -24,7 +24,7 @@ public record KnockbackPacket(float yRot, float strength) implements Clientbound
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		if (player != null)
 			CardboardSwordItem.knockback(player, strength, yRot);

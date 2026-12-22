@@ -45,6 +45,6 @@ public record ClientboundSimpleActionPacket(String action, String value) impleme
 			return;
 		}
 
-		Minecraft.getInstance().execute(() -> actions.get(action).get().accept(value));
+		Minecraft.getMinecraft().execute(() -> actions.get(action).get().accept(value));
 	}
 }

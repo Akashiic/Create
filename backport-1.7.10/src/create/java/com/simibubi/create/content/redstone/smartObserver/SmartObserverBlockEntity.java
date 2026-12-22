@@ -85,7 +85,7 @@ public class SmartObserverBlockEntity extends SmartBlockEntity implements Cleara
 
 		if (!filtering.getFilter()
 			.isEmpty() && block.asItem() != null) {
-			ItemStack stack = new ItemStack(block);
+			ItemStack stack = ItemStacks.of(block);
 			if (block instanceof ShulkerBoxBlock
 				&& level.getBlockEntity(targetPos) instanceof ShulkerBoxBlockEntity shulkerBoxBlockEntity
 				&& !shulkerBoxBlockEntity.isEmpty()) {

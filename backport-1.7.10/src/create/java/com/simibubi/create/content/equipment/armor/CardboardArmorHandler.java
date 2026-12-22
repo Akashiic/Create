@@ -78,7 +78,7 @@ public class CardboardArmorHandler {
 		if (!(event.getEntity() instanceof EntityLivingBase entity))
 			return;
 
-		if (entity.tickCount % 16 != 0)
+		if (entity.ticksExisted % 16 != 0)
 			return;
 		if (!(entity instanceof EntityLiving mob))
 			return;

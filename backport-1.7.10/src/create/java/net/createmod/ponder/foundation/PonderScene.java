@@ -211,7 +211,7 @@ public class PonderScene {
 			new BlockHitResult(location, direction, selectedPos, true),
 			world,
 			selectedPos,
-			Minecraft.getInstance().player
+			Minecraft.getMinecraft().thePlayer
 		);
 
 		return Pair.of(pickBlock, selectedPos);
@@ -262,12 +262,12 @@ public class PonderScene {
 	public void renderScene(SuperRenderTypeBuffer buffer, GuiGraphics graphics, float pt) {
 		PoseStack ms = graphics.pose();
 		ms.pushPose();
-		Minecraft mc = Minecraft.getInstance();
-		Entity prevRVE = mc.cameraEntity;
+		Minecraft mc = Minecraft.getMinecraft();
+		Entity prevRVE = mc.renderViewEntity;
 
-		mc.cameraEntity = this.renderViewEntity;
+		mc.renderViewEntity = this.renderViewEntity;
 		forEachVisible(PonderSceneElement.class, e -> e.renderFirst(world, buffer, graphics, pt));
-		mc.cameraEntity = prevRVE;
+		mc.renderViewEntity = prevRVE;
 
 		for (RenderType type : RenderType.chunkBufferLayers())
 			forEachVisible(PonderSceneElement.class, e -> e.renderLayer(world, buffer, type, graphics, pt));

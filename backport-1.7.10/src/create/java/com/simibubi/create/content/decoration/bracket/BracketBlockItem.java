@@ -15,6 +15,8 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BracketBlockItem extends BlockItem {
 
@@ -61,9 +63,9 @@ public class BracketBlockItem extends BlockItem {
 			context.getItemInHand()
 				.shrink(1);
 			if (bracket != null) {
-				ItemStack returnedStack = new ItemStack(bracket.getBlock());
+				ItemStack returnedStack = ItemStacks.of(bracket.getBlock());
 				if (player == null)
-					Block.popResource(world, pos, returnedStack);
+					BlockLogic.popResource(world, pos, returnedStack);
 				else
 					player.getInventory().placeItemBackInInventory(returnedStack);
 			}

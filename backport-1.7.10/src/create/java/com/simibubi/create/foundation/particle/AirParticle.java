@@ -31,9 +31,9 @@ public class AirParticle extends SimpleAnimatedParticle {
 		hasPhysics = false;
 
 		setPos(x, y, z);
-		originX = (float) (xo = x);
-		originY = (float) (yo = y);
-		originZ = (float) (zo = z);
+		originX = (float) (prevPosX = x);
+		originY = (float) (prevPosY = y);
+		originZ = (float) (prevPosZ = z);
 		targetX = (float) (x + dx);
 		targetY = (float) (y + dy);
 		targetZ = (float) (z + dz);
@@ -61,9 +61,9 @@ public class AirParticle extends SimpleAnimatedParticle {
 
 	@Override
 	public void tick() {
-		this.xo = this.x;
-		this.yo = this.y;
-		this.zo = this.z;
+		this.prevPosX = this.x;
+		this.prevPosY = this.y;
+		this.prevPosZ = this.z;
 		if (this.age++ >= this.lifetime) {
 			this.remove();
 			return;

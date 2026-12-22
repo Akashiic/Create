@@ -28,6 +28,7 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.ShulkerBoxBlock;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAttribute {
 
@@ -79,7 +80,7 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 		}
 
 		private static boolean isShulker(ItemStack stack) {
-			return Block.byItem(stack.getItem()) instanceof ShulkerBoxBlock;
+			return BlockLogic.byItem(stack.getItem()) instanceof ShulkerBoxBlock;
 		}
 
 		@Override

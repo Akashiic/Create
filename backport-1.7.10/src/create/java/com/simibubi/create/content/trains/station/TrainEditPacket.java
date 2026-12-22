@@ -88,7 +88,7 @@ public abstract class TrainEditPacket implements CustomPacketPayload {
 		}
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
 			handleSided(null);
 		}

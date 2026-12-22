@@ -129,7 +129,7 @@ public class ArmInteractionPoint {
 	}
 
 	public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, boolean simulate) {
-		return extract(armBlockEntity, slot, Item.ABSOLUTE_MAX_STACK_SIZE, simulate);
+		return extract(armBlockEntity, slot, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, simulate);
 	}
 
 	public int getSlotCount(ArmBlockEntity armBlockEntity) {

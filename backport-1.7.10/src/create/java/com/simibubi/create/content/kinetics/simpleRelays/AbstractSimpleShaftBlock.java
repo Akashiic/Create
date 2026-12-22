@@ -18,6 +18,8 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.PushReaction;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public abstract class AbstractSimpleShaftBlock extends AbstractShaftBlock implements IWrenchableWithBracket {
 
@@ -41,7 +43,7 @@ public abstract class AbstractSimpleShaftBlock extends AbstractShaftBlock implem
 				newState.hasProperty(WATERLOGGED) &&
 				(state.getValue(WATERLOGGED) != newState.getValue(WATERLOGGED));
 		if (state != newState && !isMoving && !wasWaterLogged)
-			removeBracket(world, pos, true).ifPresent(stack -> Block.popResource(world, pos, stack));
+			removeBracket(world, pos, true).ifPresent(stack -> BlockLogic.popResource(world, pos, stack));
 		super.onRemove(state, world, pos, newState, isMoving);
 	}
 
@@ -53,7 +55,7 @@ public abstract class AbstractSimpleShaftBlock extends AbstractShaftBlock implem
 		BlockState bracket = behaviour.removeBracket(inOnReplacedContext);
 		if (bracket == null)
 			return Optional.empty();
-		return Optional.of(new ItemStack(bracket.getBlock()));
+		return Optional.of(ItemStacks.of(bracket.getBlock()));
 	}
 
 	@Override

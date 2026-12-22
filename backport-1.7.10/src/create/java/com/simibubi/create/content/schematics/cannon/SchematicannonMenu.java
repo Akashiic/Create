@@ -32,7 +32,7 @@ public class SchematicannonMenu extends MenuBase<SchematicannonBlockEntity> {
 
 	@Override
 	protected SchematicannonBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		TileEntity blockEntity = world.getBlockEntity(extraData.readBlockPos());
 		if (blockEntity instanceof SchematicannonBlockEntity schematicannon) {
 			schematicannon.readClient(extraData.readNbt());

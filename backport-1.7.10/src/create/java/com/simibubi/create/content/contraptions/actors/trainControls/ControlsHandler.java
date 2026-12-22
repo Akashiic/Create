@@ -40,7 +40,7 @@ public class ControlsHandler {
 		entityRef = new WeakReference<>(entity);
 		controlsPos = controllerLocalPos;
 
-		Minecraft.getInstance().player.displayClientMessage(
+		Minecraft.getMinecraft().thePlayer.displayClientMessage(
 			CreateLang.translateDirect("contraption.controls.start_controlling", entity.getContraptionName()), true);
 	}
 
@@ -58,7 +58,7 @@ public class ControlsHandler {
 		controlsPos = null;
 		currentlyPressed.clear();
 
-		Minecraft.getInstance().player.displayClientMessage(CreateLang.translateDirect("contraption.controls.stop_controlling"),
+		Minecraft.getMinecraft().thePlayer.displayClientMessage(CreateLang.translateDirect("contraption.controls.stop_controlling"),
 			true);
 	}
 
@@ -69,7 +69,7 @@ public class ControlsHandler {
 		if (packetCooldown > 0)
 			packetCooldown--;
 
-		if (entity.isRemoved() || InputConstants.isKeyDown(Minecraft.getInstance()
+		if (entity.isRemoved() || InputConstants.isKeyDown(Minecraft.getMinecraft()
 			.getWindow()
 			.getWindow(), GLFW.GLFW_KEY_ESCAPE)) {
 			BlockPos pos = controlsPos;

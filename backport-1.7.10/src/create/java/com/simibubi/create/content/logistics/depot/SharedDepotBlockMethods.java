@@ -63,7 +63,7 @@ public class SharedDepotBlockMethods {
 		ItemStackHandler outputs = behaviour.processingOutputBuffer;
 		for (int i = 0; i < outputs.getSlots(); i++)
 			player.getInventory()
-				.placeItemBackInInventory(outputs.extractItem(i, Item.ABSOLUTE_MAX_STACK_SIZE, false));
+				.placeItemBackInInventory(outputs.extractItem(i, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, false));
 
 		if (!wasEmptyHanded && !shouldntPlaceItem) {
 			TransportedItemStack transported = new TransportedItemStack(stack);
@@ -108,7 +108,7 @@ public class SharedDepotBlockMethods {
 			return 0;
 		float f = depotBehaviour.getPresentStackSize();
 		int max = depotBehaviour.maxStackSize.get();
-		int limit = max == 0 ? Item.ABSOLUTE_MAX_STACK_SIZE : max;
+		int limit = max == 0 ? ItemStacks.ABSOLUTE_MAX_STACK_SIZE : max;
 		ItemStack held = depotBehaviour.getHeldItemStack();
 		if (!held.isEmpty())
 			limit = Math.min(limit, held.getMaxStackSize());

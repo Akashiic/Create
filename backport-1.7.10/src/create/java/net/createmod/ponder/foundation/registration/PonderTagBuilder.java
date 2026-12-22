@@ -66,9 +66,9 @@ public class PonderTagBuilder implements TagBuilder {
 	@Override
 	public TagBuilder item(ItemLike item, boolean useAsIcon, boolean useAsMainItem) {
 		if (useAsIcon)
-			this.itemIcon = new ItemStack(item);
+			this.itemIcon = ItemStacks.of(item);
 		if (useAsMainItem)
-			this.mainItem = new ItemStack(item);
+			this.mainItem = ItemStacks.of(item);
 		return this;
 	}
 

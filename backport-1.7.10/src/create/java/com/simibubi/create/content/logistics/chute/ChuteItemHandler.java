@@ -6,6 +6,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.akashic.modern.neoforge.items.IItemHandler;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChuteItemHandler implements IItemHandler {
 	private ChuteBlockEntity blockEntity;
@@ -45,7 +46,7 @@ public class ChuteItemHandler implements IItemHandler {
 
 	@Override
 	public int getSlotLimit(int slot) {
-		return Item.ABSOLUTE_MAX_STACK_SIZE;
+		return ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 	}
 
 	@Override

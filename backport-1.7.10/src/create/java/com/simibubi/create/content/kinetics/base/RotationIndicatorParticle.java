@@ -36,7 +36,7 @@ public class RotationIndicatorParticle extends SimpleAnimatedParticle {
 		this.zd = 0;
 		this.origin = new Vec3(x, y, z);
 		this.quadSize *= 0.75F;
-		this.lifetime = lifeSpan + this.random.nextInt(32);
+		this.lifetime = lifeSpan + this.rand.nextInt(32);
 		this.setFadeColor(color);
 		this.setColor(Color.mixColors(color, 0xFFFFFF, .5f));
 		this.setSpriteFromAge(sprite);
@@ -48,9 +48,9 @@ public class RotationIndicatorParticle extends SimpleAnimatedParticle {
 		this.isVisible = isVisible;
 		this.offset = axis.isHorizontal() ? new Vec3(0, 1, 0) : new Vec3(1, 0, 0);
 		move(0, 0, 0);
-		this.xo = this.x;
-		this.yo = this.y;
-		this.zo = this.z;
+		this.prevPosX = this.x;
+		this.prevPosY = this.y;
+		this.prevPosZ = this.z;
 	}
 
 	@Override
@@ -86,9 +86,9 @@ public class RotationIndicatorParticle extends SimpleAnimatedParticle {
 
 		public EntityFX createParticle(RotationIndicatorParticleData data, WorldClient worldIn, double x, double y, double z,
 				double xSpeed, double ySpeed, double zSpeed) {
-			Minecraft mc = Minecraft.getInstance();
-			EntityClientPlayerMP player = mc.player;
-			boolean visible = worldIn != mc.level || player != null && GogglesItem.isWearingGoggles(player);
+			Minecraft mc = Minecraft.getMinecraft();
+			EntityClientPlayerMP player = mc.thePlayer;
+			boolean visible = worldIn != mc.theWorld || player != null && GogglesItem.isWearingGoggles(player);
 			return new RotationIndicatorParticle(worldIn, x, y, z, data.color, data.radius1, data.radius2, data.speed,
 				data.getAxis(), data.lifeSpan, visible, this.spriteSet);
 		}

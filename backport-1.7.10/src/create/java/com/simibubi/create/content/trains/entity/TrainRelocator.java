@@ -70,13 +70,13 @@ public class TrainRelocator {
 		return relocatingTrain != null;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void onClicked(InputEvent.InteractionKeyMappingTriggered event) {
 		if (relocatingTrain == null)
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		if (player == null)
 			return;
 		if (player.isSpectator())
@@ -91,9 +91,9 @@ public class TrainRelocator {
 
 		if (player.isPassenger())
 			return;
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return;
-		Train relocating = getRelocating(mc.level);
+		Train relocating = getRelocating(mc.theWorld);
 		if (relocating != null) {
 			Boolean relocate = relocateClient(relocating, false);
 			if (relocate != null && relocate.booleanValue())
@@ -104,10 +104,10 @@ public class TrainRelocator {
 	}
 
 	@Nullable
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static Boolean relocateClient(Train relocating, boolean simulate) {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult hitResult = mc.hitResult;
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult hitResult = mc.getHitResult();
 		if (!(hitResult instanceof BlockHitResult blockhit))
 			return null;
 
@@ -144,13 +144,13 @@ public class TrainRelocator {
 			toVisualise = null;
 		}
 
-		BlockState blockState = mc.level.getBlockState(blockPos);
+		BlockState blockState = mc.theWorld.getBlockState(blockPos);
 		if (!(blockState.getBlock()instanceof ITrackBlock track))
 			return lastHoveredResult = null;
 
-		Vec3 lookAngle = mc.player.getLookAngle();
+		Vec3 lookAngle = mc.thePlayer.getLookAngle();
 		boolean direction = bezierSelection != null && lookAngle.dot(bezierSelection.direction()) < 0;
-		boolean result = relocate(relocating, mc.level, blockPos, hoveredBezier, direction, lookAngle, true);
+		boolean result = relocate(relocating, mc.theWorld, blockPos, hoveredBezier, direction, lookAngle, true);
 		if (!simulate && result) {
 			relocating.carriages.forEach(c -> c.forEachPresentEntity(e -> e.nonDamageTicks = 10));
 			CatnipServices.NETWORK.sendToServer(new TrainRelocationPacket(relocatingTrain, blockPos, lookAngle,
@@ -191,7 +191,7 @@ public class TrainRelocator {
 		List<Vec3> recordedVecs = new ArrayList<>();
 		Consumer<TravellingPoint> recorder = tp -> {
 			recordedLocations.add(Pair.of(Couple.create(tp.node1, tp.node2), tp.position));
-			recordedVecs.add(tp.getPosition(graph));
+			recordedVecs.add(tp.getPositionAt(graph));
 		};
 		ITrackSelector steer = probe.steer(SteerDirection.NONE, track.getUpNormal(level, pos, blockState));
 		MutableBoolean blocked = new MutableBoolean(false);
@@ -267,7 +267,7 @@ public class TrainRelocator {
 		return true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void visualise(Train train, int i, Vec3 v1, Vec3 v2, boolean valid) {
 		Outliner.getInstance().showLine(Pair.of(train, i), v1.add(0, -.825f, 0), v2.add(0, -.825f, 0))
 			.colored(valid ? 0x95CD41 : 0xEA5C2B)
@@ -275,28 +275,28 @@ public class TrainRelocator {
 			.lineWidth(i % 2 == 1 ? 1 / 6f : 1 / 4f);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void clientTick() {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 
 		if (player == null)
 			return;
 		if (player.isPassenger())
 			return;
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return;
 
 		if (relocatingTrain != null) {
-			Train relocating = getRelocating(mc.level);
+			Train relocating = getRelocating(mc.theWorld);
 			if (relocating == null) {
 				relocatingTrain = null;
 				return;
 			}
 
-			Entity entity = mc.level.getEntity(relocatingEntityId);
-			if (entity instanceof AbstractContraptionEntity ce && Math.abs(ce.getPosition(0)
-				.subtract(ce.getPosition(1))
+			Entity entity = mc.theWorld.getEntity(relocatingEntityId);
+			if (entity instanceof AbstractContraptionEntity ce && Math.abs(ce.getPositionAt(0)
+				.subtract(ce.getPositionAt(1))
 				.lengthSqr()) > 1 / 1024d) {
 				player.displayClientMessage(CreateLang.translateDirect("train.cannot_relocate_moving")
 					.withStyle(EnumChatFormatting.RED), true);
@@ -343,7 +343,7 @@ public class TrainRelocator {
 
 		AABB aabb = new AABB(origin, target);
 		List<CarriageContraptionEntity> intersectingContraptions =
-			mc.level.getEntitiesOfClass(CarriageContraptionEntity.class, aabb);
+			mc.theWorld.getEntitiesOfClass(CarriageContraptionEntity.class, aabb);
 
 		for (CarriageContraptionEntity contraptionEntity : intersectingContraptions) {
 			if (ContraptionHandlerClient.rayTraceContraption(origin, target, contraptionEntity) == null)
@@ -352,7 +352,7 @@ public class TrainRelocator {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static boolean carriageWrenched(Vec3 vec3, CarriageContraptionEntity entity) {
 		Train train = getTrainFromEntity(entity);
 		if (train == null)
@@ -363,7 +363,7 @@ public class TrainRelocator {
 		return true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static boolean addToTooltip(List<Component> tooltip, boolean shiftKeyDown) {
 		Train train = getTrainFromEntity(hoveredEntity.get());
 		if (train != null && train.derailed) {
@@ -373,7 +373,7 @@ public class TrainRelocator {
 		return false;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private static Train getRelocating(World level) {
 		return relocatingTrain == null ? null : Create.RAILWAYS.sided(level).trains.get(relocatingTrain);
 	}

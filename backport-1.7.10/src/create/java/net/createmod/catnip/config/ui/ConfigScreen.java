@@ -61,7 +61,7 @@ public abstract class ConfigScreen extends AbstractSimiScreen {
 
 	@Override
 	protected void renderWindowBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-		if (this.minecraft != null && this.minecraft.level != null) {
+		if (this.minecraft != null && this.minecraft.theWorld != null) {
 			//in game
 			graphics.fill(0, 0, this.width, this.height, 0xb0_282c34);
 		} else {
@@ -130,7 +130,7 @@ public abstract class ConfigScreen extends AbstractSimiScreen {
 	}
 
 	protected static void renderCog(GuiGraphics graphics) {
-		float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+		float partialTicks = Minecraft.getMinecraft().getTimer().getGameTimeDeltaPartialTick(false);
 		PoseStack poseStack = graphics.pose();
 		poseStack.pushPose();
 

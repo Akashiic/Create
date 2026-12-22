@@ -26,11 +26,11 @@ public class RemainingAirOverlay implements LayeredDraw.Layer {
 
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
-		EntityClientPlayerMP player = mc.player;
+		EntityClientPlayerMP player = mc.thePlayer;
 		if (player == null)
 			return;
 		if (player.isCreative())
@@ -53,7 +53,7 @@ public class RemainingAirOverlay implements LayeredDraw.Layer {
 		poseStack.translate(guiGraphics.guiWidth() / 2 + 90, guiGraphics.guiHeight() - 53 + (backtank
 				.has(DataComponents.FIRE_RESISTANT) ? 9 : 0), 0);
 
-		Component text = Component.literal(StringUtil.formatTickDuration(Math.max(0, timeLeft - 1) * 20, mc.level.tickRateManager().tickrate()));
+		Component text = Component.literal(StringUtil.formatTickDuration(Math.max(0, timeLeft - 1) * 20, mc.theWorld.tickRateManager().tickrate()));
 		GuiGameElement.of(backtank)
 			.at(0, 0)
 			.render(guiGraphics);
@@ -61,7 +61,7 @@ public class RemainingAirOverlay implements LayeredDraw.Layer {
 		if (timeLeft < 60 && timeLeft % 2 == 0) {
 			color = Color.mixColors(0xFF_FF0000, color, Math.max(timeLeft / 60f, .25f));
 		}
-		guiGraphics.drawString(mc.font, text, 16, 5, color);
+		guiGraphics.drawString(mc.fontRenderer, text, 16, 5, color);
 
 		poseStack.popPose();
 	}

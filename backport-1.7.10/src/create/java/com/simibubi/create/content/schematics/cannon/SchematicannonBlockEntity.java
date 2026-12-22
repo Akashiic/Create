@@ -178,7 +178,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 
 		missingItem = null;
 		if (compound.contains("MissingItem")) {
-			ItemStack.parse(compound.getCompound("MissingItem")).ifPresent(i -> missingItem = i);
+			ItemStacks.parse(compound.getCompound("MissingItem")).ifPresent(i -> missingItem = i);
 		}
 
 		// Settings
@@ -471,7 +471,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 			state = State.STOPPED;
 			statusMsg = "schematicErrored";
 			inventory.setStackInSlot(0, ItemStacks.EMPTY);
-			inventory.setStackInSlot(1, new ItemStack(AllItems.EMPTY_SCHEMATIC.get()));
+			inventory.setStackInSlot(1, ItemStacks.of(AllItems.EMPTY_SCHEMATIC.get()));
 			printer.resetSchematic();
 			sendUpdate = true;
 			return;
@@ -481,7 +481,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 			state = State.STOPPED;
 			statusMsg = "schematicExpired";
 			inventory.setStackInSlot(0, ItemStacks.EMPTY);
-			inventory.setStackInSlot(1, new ItemStack(AllItems.EMPTY_SCHEMATIC.get()));
+			inventory.setStackInSlot(1, ItemStacks.of(AllItems.EMPTY_SCHEMATIC.get()));
 			printer.resetSchematic();
 			sendUpdate = true;
 			return;
@@ -505,7 +505,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 
 	protected ItemStack getItemForBlock(BlockState blockState) {
 		Item item = BlockItem.BY_BLOCK.getOrDefault(blockState.getBlock(), Items.AIR);
-		return item == Items.AIR ? ItemStacks.EMPTY : new ItemStack(item);
+		return item == Items.AIR ? ItemStacks.EMPTY : ItemStacks.of(item);
 	}
 
 	protected boolean grabItemsFromAttachedInventories(ItemRequirement.StackRequirement required, boolean simulate) {
@@ -587,7 +587,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 		if (replaceMode == ConfigureSchematicannonPacket.Option.REPLACE_EMPTY.ordinal())
 			printer.sendBlockUpdates(level);
 		inventory.setStackInSlot(0, ItemStacks.EMPTY);
-		inventory.setStackInSlot(1, new ItemStack(AllItems.EMPTY_SCHEMATIC.get(), inventory.getStackInSlot(1)
+		inventory.setStackInSlot(1, ItemStacks.of(AllItems.EMPTY_SCHEMATIC.get(), inventory.getStackInSlot(1)
 			.getCount() + 1));
 		state = State.STOPPED;
 		statusMsg = "finished";
@@ -888,7 +888,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public AABB getRenderBoundingBox() {
 		return AABB.INFINITE;
 	}

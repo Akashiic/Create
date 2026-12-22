@@ -41,7 +41,7 @@ public abstract class NumberEntry<T extends Number> extends ValueEntry<T> {
 
 	public NumberEntry(String label, ModConfigSpec.ConfigValue<T> value, ModConfigSpec.ValueSpec spec, ModConfig.Type configType) {
 		super(label, value, spec, configType);
-		textField = new ConfigTextField(Minecraft.getInstance().font, 0, 0, 200, 20);
+		textField = new ConfigTextField(Minecraft.getMinecraft().fontRenderer, 0, 0, 200, 20);
 		if (this instanceof IntegerEntry && annotations.containsKey("IntDisplay")) {
 			String intDisplay = annotations.get("IntDisplay");
 			int intValue = (Integer) getValue();
@@ -66,7 +66,7 @@ public abstract class NumberEntry<T extends Number> extends ValueEntry<T> {
 			T min = (T) minField.get(range);
 			T max = (T) maxField.get(range);
 
-			FontRenderer font = Minecraft.getInstance().font;
+			FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 			if (min.doubleValue() > getTypeMin().doubleValue()) {
 				MutableComponent t = Component.literal(formatBound(min) + " < ");
 				minText = new TextStencilElement(font, t).centered(true, false);

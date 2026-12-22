@@ -30,10 +30,10 @@ public interface ICustomParticleData<T extends ParticleOptions> {
 		};
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public ParticleProvider<T> getFactory();
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public default void register(ParticleType<T> type, RegisterParticleProvidersEvent event) {
 		event.registerSpecial(type, getFactory());
 	}

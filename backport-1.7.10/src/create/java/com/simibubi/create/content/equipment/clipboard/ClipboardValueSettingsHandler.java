@@ -47,30 +47,30 @@ import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.Right
 public class ClipboardValueSettingsHandler {
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void drawCustomBlockSelection(Block event) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		BlockHitResult target = event.getTarget();
 		BlockPos pos = target.getBlockPos();
-		BlockState blockstate = mc.level.getBlockState(pos);
+		BlockState blockstate = mc.theWorld.getBlockState(pos);
 
-		if (mc.player == null || mc.player.isSpectator())
+		if (mc.thePlayer == null || mc.thePlayer.isSpectator())
 			return;
-		if (!mc.level.getWorldBorder()
+		if (!mc.theWorld.getWorldBorder()
 			.isWithinBounds(pos))
 			return;
-		if (!AllBlocks.CLIPBOARD.isIn(mc.player.getMainHandItem()))
+		if (!AllBlocks.CLIPBOARD.isIn(mc.thePlayer.getMainHandItem()))
 			return;
-		if (!(mc.level.getBlockEntity(pos) instanceof SmartBlockEntity smartBE))
+		if (!(mc.theWorld.getBlockEntity(pos) instanceof SmartBlockEntity smartBE))
 			return;
 		if (!(smartBE instanceof ClipboardBlockEntity) && smartBE.getAllBehaviours()
 			.stream()
 			.noneMatch(b -> b instanceof ClipboardCloneable cc
-				&& cc.writeToClipboard(mc.level.registryAccess(), new NBTTagCompound(), target.getDirection()))
+				&& cc.writeToClipboard(mc.theWorld.registryAccess(), new NBTTagCompound(), target.getDirection()))
 			&& !(smartBE instanceof ClipboardCloneable))
 			return;
 
-		VoxelShape shape = blockstate.getShape(mc.level, pos);
+		VoxelShape shape = blockstate.getShape(mc.theWorld, pos);
 		if (shape.isEmpty())
 			return;
 
@@ -89,15 +89,15 @@ public class ClipboardValueSettingsHandler {
 		ms.popPose();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void clientTick() {
-		Minecraft mc = Minecraft.getInstance();
-		if (!(mc.hitResult instanceof BlockHitResult target))
+		Minecraft mc = Minecraft.getMinecraft();
+		if (!(mc.getHitResult() instanceof BlockHitResult target))
 			return;
-		if (!AllBlocks.CLIPBOARD.isIn(mc.player.getMainHandItem()))
+		if (!AllBlocks.CLIPBOARD.isIn(mc.thePlayer.getMainHandItem()))
 			return;
 		BlockPos pos = target.getBlockPos();
-		if (!(mc.level.getBlockEntity(pos) instanceof SmartBlockEntity smartBE))
+		if (!(mc.theWorld.getBlockEntity(pos) instanceof SmartBlockEntity smartBE))
 			return;
 
 		if (smartBE instanceof ClipboardBlockEntity) {
@@ -108,7 +108,7 @@ public class ClipboardValueSettingsHandler {
 			return;
 		}
 
-		ClipboardContent content = mc.player.getMainHandItem()
+		ClipboardContent content = mc.thePlayer.getMainHandItem()
 			.get(AllDataComponents.CLIPBOARD_CONTENT);
 		if (content == null)
 			return;
@@ -118,16 +118,16 @@ public class ClipboardValueSettingsHandler {
 		boolean canCopy = smartBE.getAllBehaviours()
 			.stream()
 			.anyMatch(b -> b instanceof ClipboardCloneable cc
-				&& cc.writeToClipboard(mc.level.registryAccess(), new NBTTagCompound(), target.getDirection()))
+				&& cc.writeToClipboard(mc.theWorld.registryAccess(), new NBTTagCompound(), target.getDirection()))
 			|| smartBE instanceof ClipboardCloneable ccbe
-				&& ccbe.writeToClipboard(mc.level.registryAccess(), new NBTTagCompound(), target.getDirection());
+				&& ccbe.writeToClipboard(mc.theWorld.registryAccess(), new NBTTagCompound(), target.getDirection());
 
 		boolean canPaste = tagElement != null && (smartBE.getAllBehaviours()
 			.stream()
-			.anyMatch(b -> b instanceof ClipboardCloneable cc && cc.readFromClipboard(mc.level.registryAccess(),
-				tagElement.getCompound(cc.getClipboardKey()), mc.player, target.getDirection(), true))
-			|| smartBE instanceof ClipboardCloneable ccbe && ccbe.readFromClipboard(mc.level.registryAccess(),
-				tagElement.getCompound(ccbe.getClipboardKey()), mc.player, target.getDirection(), true));
+			.anyMatch(b -> b instanceof ClipboardCloneable cc && cc.readFromClipboard(mc.theWorld.registryAccess(),
+				tagElement.getCompound(cc.getClipboardKey()), mc.thePlayer, target.getDirection(), true))
+			|| smartBE instanceof ClipboardCloneable ccbe && ccbe.readFromClipboard(mc.theWorld.registryAccess(),
+				tagElement.getCompound(ccbe.getClipboardKey()), mc.thePlayer, target.getDirection(), true));
 
 		if (!canCopy && !canPaste)
 			return;

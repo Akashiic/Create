@@ -159,12 +159,12 @@ public interface ITrackBlock {
 			list.add(secondLocation);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public <Self extends Affine<Self>> PartialModel prepareTrackOverlay(Affine<Self> affine, IBlockAccess world, BlockPos pos, BlockState state,
 																		BezierTrackPointLocation bezierPoint, AxisDirection direction,
 																		RenderedTrackOverlayType type);
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public PartialModel prepareAssemblyOverlay(IBlockAccess world, BlockPos pos, BlockState state, Direction direction,
 											   PoseStack ms);
 

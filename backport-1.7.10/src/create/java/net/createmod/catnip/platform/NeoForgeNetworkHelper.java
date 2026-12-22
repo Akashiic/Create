@@ -51,7 +51,7 @@ public class NeoForgeNetworkHelper implements NetworkHelper {
 		});
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	@Override
 	public void sendToServer(CustomPacketPayload payload) {
 		PacketDistributor.sendToServer(payload);

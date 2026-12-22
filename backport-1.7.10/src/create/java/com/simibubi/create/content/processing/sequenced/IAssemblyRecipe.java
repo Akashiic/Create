@@ -19,7 +19,7 @@ public interface IAssemblyRecipe {
 		return true;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	Component getDescriptionForAssembly();
 
 	void addRequiredMachines(Set<ItemLike> list);

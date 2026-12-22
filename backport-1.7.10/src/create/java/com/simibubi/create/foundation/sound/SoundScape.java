@@ -51,7 +51,7 @@ class SoundScape {
 	}
 
 	public void play() {
-		continuous.forEach(Minecraft.getInstance()
+		continuous.forEach(Minecraft.getMinecraft()
 			.getSoundManager()::play);
 	}
 
@@ -82,7 +82,7 @@ class SoundScape {
 	}
 
 	public float getVolume() {
-		Entity renderViewEntity = Minecraft.getInstance().cameraEntity;
+		Entity renderViewEntity = Minecraft.getMinecraft().renderViewEntity;
 		float distanceMultiplier = 0;
 		if (renderViewEntity != null) {
 			double distanceTo = renderViewEntity.position()

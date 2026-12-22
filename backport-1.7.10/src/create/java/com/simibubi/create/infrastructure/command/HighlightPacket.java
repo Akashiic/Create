@@ -18,7 +18,7 @@ public record HighlightPacket(BlockPos pos) implements ClientboundPacketPayload 
 	public static final StreamCodec<ByteBuf, HighlightPacket> STREAM_CODEC = BlockPos.STREAM_CODEC.map(HighlightPacket::new, p -> p.pos);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		if (!player.clientLevel.isLoaded(pos)) {
 			return;

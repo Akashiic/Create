@@ -25,12 +25,12 @@ import com.akashic.modern.world.phys.Vec3;
 public class TrackGraphVisualizer {
 
 	public static void visualiseSignalEdgeGroups(TrackGraph graph) {
-		Minecraft mc = Minecraft.getInstance();
-		Entity cameraEntity = mc.cameraEntity;
+		Minecraft mc = Minecraft.getMinecraft();
+		Entity cameraEntity = mc.renderViewEntity;
 		if (cameraEntity == null)
 			return;
-		AABB box = graph.getBounds(mc.level).box;
-		if (box == null || !box.intersects(cameraEntity.getBoundingBox()
+		AABB box = graph.getBounds(mc.theWorld).box;
+		if (box == null || !box.intersects(cameraEntity.getBoundingBoxAABB()
 			.inflate(50)))
 			return;
 
@@ -48,7 +48,7 @@ public class TrackGraphVisualizer {
 			Vec3 location = nodeLocation.getLocation();
 			if (location.distanceTo(camera) > 50)
 				continue;
-			if (!mc.level.dimension()
+			if (!mc.theWorld.dimension()
 				.equals(nodeLocation.dimension))
 				continue;
 
@@ -69,8 +69,8 @@ public class TrackGraphVisualizer {
 					continue;
 
 				Vec3 yOffset = new Vec3(0, (other.hashCode() > hashCode ? 6 : 5) / 64f, 0);
-				Vec3 startPoint = edge.getPosition(graph, 0);
-				Vec3 endPoint = edge.getPosition(graph, 1);
+				Vec3 startPoint = edge.getPositionAt(graph, 0);
+				Vec3 endPoint = edge.getPositionAt(graph, 1);
 
 				if (!edge.isTurn()) {
 
@@ -91,9 +91,9 @@ public class TrackGraphVisualizer {
 							if (group != null)
 								outliner
 									.showLine(Pair.of(boundary, edge),
-										edge.getPosition(graph, prev + (prev == 0 ? 0 : 1 / 16f / length))
+										edge.getPositionAt(graph, prev + (prev == 0 ? 0 : 1 / 16f / length))
 											.add(yOffset),
-										edge.getPosition(graph,
+										edge.getPositionAt(graph,
 											(prev = boundary.getLocationOn(edge) / length) - 1 / 16f / length)
 											.add(yOffset))
 									.colored(group.color.get())
@@ -104,7 +104,7 @@ public class TrackGraphVisualizer {
 						if (prevBoundary != null) {
 							group = allGroups.get(prevBoundary.getGroup(other));
 							if (group != null)
-								outliner.showLine(edge, edge.getPosition(graph, prev + 1 / 16f / length)
+								outliner.showLine(edge, edge.getPositionAt(graph, prev + 1 / 16f / length)
 									.add(yOffset), endPoint.add(yOffset))
 									.colored(group.color.get())
 									.lineWidth(width);
@@ -154,18 +154,18 @@ public class TrackGraphVisualizer {
 						for (int i = 0; i <= turn.getSegmentCount(); i++) {
 							double f = i * 1f / turn.getSegmentCount();
 							double position = f * turn.getLength();
-							Vec3 current = edge.getPosition(graph, f);
+							Vec3 current = edge.getPositionAt(graph, f);
 
 							if (previous != null) {
 								if (currentBoundary != null && position > currentBoundaryPosition) {
 									current =
-										edge.getPosition(graph, (currentBoundaryPosition - width) / turn.getLength());
+										edge.getPositionAt(graph, (currentBoundaryPosition - width) / turn.getLength());
 									outliner
 										.showLine(Pair.of(edge, previous), previous.add(yOffset), current.add(yOffset))
 										.colored(currentColour)
 										.lineWidth(width);
 									current =
-										edge.getPosition(graph, (currentBoundaryPosition + width) / turn.getLength());
+										edge.getPositionAt(graph, (currentBoundaryPosition + width) / turn.getLength());
 									previous = current;
 									UUID newId = currentBoundary.getGroup(other);
 									if (newId != null && allGroups.containsKey(newId))
@@ -199,7 +199,7 @@ public class TrackGraphVisualizer {
 					Vec3 previous = null;
 					BezierConnection turn = edge.getTurn();
 					for (int i = 0; i <= turn.getSegmentCount(); i++) {
-						Vec3 current = edge.getPosition(graph, i * 1f / turn.getSegmentCount());
+						Vec3 current = edge.getPositionAt(graph, i * 1f / turn.getSegmentCount());
 						if (previous != null)
 							outliner.showLine(Pair.of(edge, previous), previous.add(yOffset), current.add(yOffset))
 								.colored(singleEdgeGroup.color.get())
@@ -212,12 +212,12 @@ public class TrackGraphVisualizer {
 	}
 
 	public static void debugViewGraph(TrackGraph graph, boolean extended) {
-		Minecraft mc = Minecraft.getInstance();
-		Entity cameraEntity = mc.cameraEntity;
+		Minecraft mc = Minecraft.getMinecraft();
+		Entity cameraEntity = mc.renderViewEntity;
 		if (cameraEntity == null)
 			return;
-		AABB box = graph.getBounds(mc.level).box;
-		if (box == null || !box.intersects(cameraEntity.getBoundingBox()
+		AABB box = graph.getBounds(mc.theWorld).box;
+		if (box == null || !box.intersects(cameraEntity.getBoundingBoxAABB()
 			.inflate(50)))
 			return;
 
@@ -231,7 +231,7 @@ public class TrackGraphVisualizer {
 			Vec3 location = nodeLocation.getLocation();
 			if (location.distanceTo(camera) > 50)
 				continue;
-			if (!mc.level.dimension()
+			if (!mc.theWorld.dimension()
 				.equals(nodeLocation.dimension))
 				continue;
 
@@ -265,7 +265,7 @@ public class TrackGraphVisualizer {
 				yOffset = new Vec3(0, (other.hashCode() > hashCode ? 6 : 4) / 16f, 0);
 				if (!edge.isTurn()) {
 					if (extended) {
-						Vec3 materialPos = edge.getPosition(graph, 0.5)
+						Vec3 materialPos = edge.getPositionAt(graph, 0.5)
 							.add(0, 1, 0);
 						Outliner.getInstance().showItem(Pair.of(edge, edge.edgeData), materialPos,
 							edge.getTrackMaterial()
@@ -275,9 +275,9 @@ public class TrackGraphVisualizer {
 							.lineWidth(1 / 16f)
 							.colored(graph.color);
 					}
-					Outliner.getInstance().showLine(edge, edge.getPosition(graph, 0)
+					Outliner.getInstance().showLine(edge, edge.getPositionAt(graph, 0)
 						.add(yOffset),
-						edge.getPosition(graph, 1)
+						edge.getPositionAt(graph, 1)
 							.add(yOffset))
 						.colored(graph.color)
 						.lineWidth(1 / 16f);
@@ -287,7 +287,7 @@ public class TrackGraphVisualizer {
 				Vec3 previous = null;
 				BezierConnection turn = edge.getTurn();
 				if (extended) {
-					Vec3 materialPos = edge.getPosition(graph, 0.5)
+					Vec3 materialPos = edge.getPositionAt(graph, 0.5)
 						.add(0, 1, 0);
 					Outliner.getInstance().showItem(Pair.of(edge, edge.edgeData), materialPos, edge.getTrackMaterial()
 						.asStack());
@@ -297,7 +297,7 @@ public class TrackGraphVisualizer {
 						.colored(graph.color);
 				}
 				for (int i = 0; i <= turn.getSegmentCount(); i++) {
-					Vec3 current = edge.getPosition(graph, i * 1f / turn.getSegmentCount());
+					Vec3 current = edge.getPositionAt(graph, i * 1f / turn.getSegmentCount());
 					if (previous != null)
 						Outliner.getInstance()
 							.showLine(Pair.of(edge, previous), previous.add(yOffset), current.add(yOffset))

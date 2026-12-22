@@ -32,7 +32,7 @@ import com.akashic.modern.world.phys.Vec3;
 public class CouplingRenderer {
 
 	public static void renderAll(PoseStack ms, MultiBufferSource buffer, Vec3 camera) {
-		CouplingHandler.forEachLoadedCoupling(Minecraft.getInstance().level, c -> {
+		CouplingHandler.forEachLoadedCoupling(Minecraft.getMinecraft().theWorld, c -> {
 			if (c.getFirst()
 				.hasContraptionCoupling(true))
 				return;
@@ -42,17 +42,17 @@ public class CouplingRenderer {
 
 	public static void tickDebugModeRenders() {
 		if (KineticDebugger.isActive())
-			CouplingHandler.forEachLoadedCoupling(Minecraft.getInstance().level, CouplingRenderer::doDebugRender);
+			CouplingHandler.forEachLoadedCoupling(Minecraft.getMinecraft().theWorld, CouplingRenderer::doDebugRender);
 	}
 
 	public static void renderCoupling(PoseStack ms, MultiBufferSource buffer, Vec3 camera, Couple<AbstractMinecart> carts) {
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 
 		if (carts.getFirst() == null || carts.getSecond() == null)
 			return;
 
 		Couple<Integer> lightValues =
-			carts.map(c -> LevelRenderer.getLightColor(world, BlockPos.containing(c.getBoundingBox()
+			carts.map(c -> LevelRenderer.getLightColor(world, BlockPos.containing(c.getBoundingBoxAABB()
 				.getCenter())));
 
 		Vec3 center = carts.getFirst()
@@ -118,12 +118,12 @@ public class CouplingRenderer {
 
 		float pt = AnimationTickHolder.getPartialTicks();
 
-		double xIn = lerp(pt, cart.xOld, cart.getX());
-		double yIn = lerp(pt, cart.yOld, cart.getY());
-		double zIn = lerp(pt, cart.zOld, cart.getZ());
+		double xIn = lerp(pt, cart.lastTickPosX, cart.getX());
+		double yIn = lerp(pt, cart.lastTickPosY, cart.getY());
+		double zIn = lerp(pt, cart.lastTickPosZ, cart.getZ());
 
-		float yaw = lerp(pt, cart.yRotO, cart.getYRot());
-		float pitch = lerp(pt, cart.xRotO, cart.getXRot());
+		float yaw = lerp(pt, cart.prevRotationYaw, cart.getYRot());
+		float pitch = lerp(pt, cart.prevRotationPitch, cart.getXRot());
 		float roll = cart.getHurtTime() - pt;
 
 		float rollAmplifier = cart.getDamage() - pt;

@@ -153,7 +153,7 @@ public class CopycatBlockEntity extends SmartBlockEntity
 	protected void read(NBTTagCompound tag, boolean clientPacket) {
 		super.read(tag, clientPacket);
 
-		consumedItem = ItemStack.parseOptional(tag.getCompound("Item"));
+		consumedItem = ItemStacks.parseOptional(tag.getCompound("Item"));
 
 		BlockState prevMaterial = material;
 		if (!tag.contains("Material")) {
@@ -185,7 +185,7 @@ public class CopycatBlockEntity extends SmartBlockEntity
 	public void writeSafe(NBTTagCompound tag) {
 		super.writeSafe(tag);
 
-		ItemStack stackWithoutComponents = new ItemStack(consumedItem.getItemHolder(), consumedItem.getCount(), DataComponentPatch.EMPTY);
+		ItemStack stackWithoutComponents = ItemStacks.of(consumedItem.getItemHolder(), consumedItem.getCount(), DataComponentPatch.EMPTY);
 
 		write(tag, stackWithoutComponents, material);
 	}

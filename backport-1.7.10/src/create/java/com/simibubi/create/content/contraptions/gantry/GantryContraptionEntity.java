@@ -75,7 +75,7 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 			return;
 		}
 
-		if (!isStalled() && tickCount > 2) {
+		if (!isStalled() && ticksExisted > 2) {
 			if (sequencedOffsetLimit >= 0)
 				movementVec = VecHelper.clampComponentWise(movementVec, (float) sequencedOffsetLimit);
 			move(movementVec.x, movementVec.y, movementVec.z);
@@ -85,7 +85,7 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 
 		if (Math.signum(prevAxisMotion) != Math.signum(axisMotion) && prevAxisMotion != 0)
 			contraption.stop(level());
-		if (!level().isRemote && (prevAxisMotion != axisMotion || tickCount % 3 == 0))
+		if (!level().isRemote && (prevAxisMotion != axisMotion || ticksExisted % 3 == 0))
 			sendPacket();
 	}
 
@@ -185,11 +185,11 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 	}
 
 	@Override
-	public void teleportTo(double p_70634_1_, double p_70634_3_, double p_70634_5_) {
+	public void moveAndSync(double p_70634_1_, double p_70634_3_, double p_70634_5_) {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void lerpTo(double pX, double pY, double pZ, float pYRot, float pXRot, int pSteps) {
 	}
 
@@ -205,7 +205,7 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void applyLocalTransforms(PoseStack matrixStack, float partialTicks) {
 	}
 
@@ -230,9 +230,9 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 				new GantryContraptionUpdatePacket(getId(), getAxisCoord(), axisMotion, sequencedOffsetLimit));
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void handlePacket(GantryContraptionUpdatePacket packet) {
-		Entity entity = Minecraft.getInstance().level.getEntity(packet.entityID());
+		Entity entity = Minecraft.getMinecraft().theWorld.getEntity(packet.entityID());
 		if (!(entity instanceof GantryContraptionEntity ce))
 			return;
 		ce.axisMotion = packet.motion();

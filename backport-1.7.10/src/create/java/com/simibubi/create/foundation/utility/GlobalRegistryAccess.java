@@ -17,7 +17,7 @@ public final class GlobalRegistryAccess {
 
 	static {
 		CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> supplier = () -> {
-			ClientPacketListener packetListener = Minecraft.getInstance().getConnection();
+			ClientPacketListener packetListener = Minecraft.getMinecraft().getConnection();
 			if (packetListener == null) {
 				return null;
 			}

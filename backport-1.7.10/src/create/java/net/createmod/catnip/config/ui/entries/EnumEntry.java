@@ -25,7 +25,7 @@ public class EnumEntry extends ValueEntry<Enum<?>> {
 	public EnumEntry(String label, ModConfigSpec.ConfigValue<Enum<?>> value, ModConfigSpec.ValueSpec spec, ModConfig.Type configType) {
 		super(label, value, spec, configType);
 
-		valueText = new TextStencilElement(Minecraft.getInstance().font, "YEP").centered(true, true);
+		valueText = new TextStencilElement(Minecraft.getMinecraft().fontRenderer, "YEP").centered(true, true);
 		valueText.withElementRenderer((ms, width, height, alpha) -> UIRenderHelper.angledGradient(ms, 0, 0, height / 2,
 			height, width, UIRenderHelper.COLOR_TEXT));
 

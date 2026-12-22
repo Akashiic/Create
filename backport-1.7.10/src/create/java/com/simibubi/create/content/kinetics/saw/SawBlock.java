@@ -114,7 +114,7 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
 		if (!player.isShiftKeyDown() && player.mayBuild()) {
 			if (placementHelper.matchesItem(stack) && placementHelper.getOffset(player, level, state, pos, hitResult)
@@ -147,7 +147,7 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 		if (entityIn instanceof EntityItem)
 			return;
 		if (!new AABB(pos).deflate(.1f)
-			.intersects(entityIn.getBoundingBox()))
+			.intersects(entityIn.getBoundingBoxAABB()))
 			return;
 		withBlockEntityDo(worldIn, pos, be -> {
 			if (be.getSpeed() == 0)
@@ -206,7 +206,7 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 	private static class PlacementHelper implements IPlacementHelper {

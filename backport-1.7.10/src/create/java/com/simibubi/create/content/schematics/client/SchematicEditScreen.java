@@ -71,7 +71,7 @@ public class SchematicEditScreen extends AbstractSimiScreen {
 			yInput.setValue("" + anchor.getY());
 			zInput.setValue("" + anchor.getZ());
 		} else {
-			BlockPos alt = minecraft.player.blockPosition();
+			BlockPos alt = minecraft.thePlayer.blockPosition();
 			xInput.setValue("" + alt.getX());
 			yInput.setValue("" + alt.getY());
 			zInput.setValue("" + alt.getZ());

@@ -123,11 +123,11 @@ public class BlueprintMenu extends GhostItemMenu<BlueprintSection> {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected BlueprintSection createOnClient(RegistryFriendlyByteBuf extraData) {
 		int entityID = extraData.readVarInt();
 		int section = extraData.readVarInt();
-		Entity entityByID = Minecraft.getInstance().level.getEntity(entityID);
+		Entity entityByID = Minecraft.getMinecraft().theWorld.getEntity(entityID);
 		if (!(entityByID instanceof BlueprintEntity blueprintEntity))
 			return null;
 		BlueprintSection blueprintSection = blueprintEntity.getSection(section);

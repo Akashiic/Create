@@ -12,7 +12,7 @@ public class BasinInventory extends SmartInventory {
 	public boolean packagerMode;
 
 	public BasinInventory(int slots, BasinBlockEntity be) {
-		super(slots, be, Item.ABSOLUTE_MAX_STACK_SIZE, true);
+		super(slots, be, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, true);
 		this.blockEntity = be;
 	}
 

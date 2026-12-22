@@ -200,7 +200,7 @@ public class CrushingWheelControllerBlockEntity extends SmartBlockEntity impleme
 			return;
 		}
 
-		if (!processingEntity.isAlive() || !processingEntity.getBoundingBox()
+		if (!processingEntity.isAlive() || !processingEntity.getBoundingBoxAABB()
 			.intersects(new AABB(worldPosition).inflate(.5f))) {
 			clear();
 			return;
@@ -265,7 +265,7 @@ public class CrushingWheelControllerBlockEntity extends SmartBlockEntity impleme
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void tickAudio() {
 		float pitch = Mth.clamp((crushingspeed / 256f) + .45f, .85f, 1f);
 		if (entityUUID == null && inventory.getStackInSlot(0)

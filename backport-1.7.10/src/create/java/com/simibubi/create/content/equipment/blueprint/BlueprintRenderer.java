@@ -104,7 +104,7 @@ public class BlueprintRenderer extends EntityRenderer<BlueprintEntity> {
 						.normal()
 						.set(copy);
 
-					Minecraft.getInstance()
+					Minecraft.getMinecraft()
 						.getItemRenderer()
 						.renderStatic(stack, ItemDisplayContext.GUI, itemLight, OverlayTexture.NO_OVERLAY, squashedMS,
 							buffer, entity.level(), 0);

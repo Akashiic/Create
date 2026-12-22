@@ -367,13 +367,13 @@ public class Carriage {
 
 			} else {
 				if (dimension.equals(otherDimension)) {
-					dce.rotationAnchors = leadingBogey.points.map(tp -> tp.getPosition(train.graph));
+					dce.rotationAnchors = leadingBogey.points.map(tp -> tp.getPositionAt(train.graph));
 				} else {
 					dce.rotationAnchors.setFirst(leadingBogey.points.getFirst() == point
-						? point.getPosition(train.graph)
+						? point.getPositionAt(train.graph)
 						: pivoted(dce, dimension, point, leadingWheelSpacing, leadingUpsideDown, trailingUpsideDown));
 					dce.rotationAnchors.setSecond(leadingBogey.points.getSecond() == point
-						? point.getPosition(train.graph)
+						? point.getPositionAt(train.graph)
 						: pivoted(dce, dimension, point, leadingWheelSpacing, leadingUpsideDown, trailingUpsideDown));
 				}
 			}
@@ -399,7 +399,7 @@ public class Carriage {
 		if (pivot == null)
 			return null;
 		boolean flipped = start != getLeadingPoint() && (leadingUpsideDown != trailingUpsideDown);
-		Vec3 startVec = start.getPosition(train.graph, flipped);
+		Vec3 startVec = start.getPositionAt(train.graph, flipped);
 		Vec3 portalVec = pivot.getLocation()
 			.add(0, leadingUpsideDown ? -1.0 : 1.0, 0);
 		return VecHelper.lerp((float) (offset / startVec.distanceTo(portalVec)), startVec, portalVec);
@@ -798,7 +798,7 @@ public class Carriage {
 					continue;
 				WorldServer level = sLevel.getServer()
 					.getLevel(other.getKey());
-				sp.teleportTo(level, loc.x, loc.y, loc.z, sp.getYRot(), sp.getXRot());
+				sp.moveAndSync(level, loc.x, loc.y, loc.z, sp.getYRot(), sp.getXRot());
 				sp.setPortalCooldown();
 				AllAdvancements.TRAIN_PORTAL.awardTo(sp);
 			}
@@ -818,7 +818,7 @@ public class Carriage {
 			CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> invalidate(cce));
 		}
 
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		private void invalidate(CarriageContraptionEntity entity) {
 			// Update the portal cutoff first to ensure it's reflected in the updated mesh.
 			entity.updateRenderedPortalCutoff();
@@ -930,9 +930,9 @@ public class Carriage {
 			if (!entity.firstPositionUpdate)
 				return;
 
-			entity.xo = entity.getX();
-			entity.yo = entity.getY();
-			entity.zo = entity.getZ();
+			entity.prevPosX = entity.getX();
+			entity.prevPosY = entity.getY();
+			entity.prevPosZ = entity.getZ();
 			entity.prevYaw = entity.yaw;
 			entity.prevPitch = entity.pitch;
 		}

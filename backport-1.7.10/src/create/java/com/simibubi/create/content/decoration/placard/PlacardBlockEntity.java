@@ -69,7 +69,7 @@ public class PlacardBlockEntity extends SmartBlockEntity {
 	protected void read(NBTTagCompound tag, boolean clientPacket) {
 		int prevTicks = poweredTicks;
 		poweredTicks = tag.getInt("PoweredTicks");
-		heldItem = ItemStack.parseOptional(tag.getCompound("Item"));
+		heldItem = ItemStacks.parseOptional(tag.getCompound("Item"));
 		super.read(tag, clientPacket);
 
 		if (clientPacket && prevTicks < poweredTicks)

@@ -57,8 +57,8 @@ public class SchematicRenderer {
 	}
 
 	public void render(PoseStack ms, SuperRenderTypeBuffer buffers) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null || mc.player == null)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.theWorld == null || mc.thePlayer == null)
 			return;
 		if (changed)
 			redraw();
@@ -85,12 +85,12 @@ public class SchematicRenderer {
 	}
 
 	protected SuperByteBuffer drawLayer(RenderType layer) {
-		BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
+		BlockRenderDispatcher dispatcher = Minecraft.getMinecraft().getBlockRenderer();
 		ModelBlockRenderer renderer = dispatcher.getModelRenderer();
 		ThreadLocalObjects objects = THREAD_LOCAL_OBJECTS.get();
 
 		PoseStack poseStack = objects.poseStack;
-		Random random = objects.random;
+		Random random = objects.rand;
 		BlockPos.MutableBlockPos mutableBlockPos = objects.mutableBlockPos;
 		SchematicLevel renderWorld = schematic;
 		BoundingBox bounds = renderWorld.getBounds();

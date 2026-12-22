@@ -53,7 +53,7 @@ public class AirParticleData implements ParticleOptions, ICustomParticleDataWith
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public SpriteParticleRegistration<AirParticleData> getMetaFactory() {
 		return AirParticle.Factory::new;
 	}

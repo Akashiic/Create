@@ -23,6 +23,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.level.BlockEvent;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public interface IWrenchable {
 
@@ -43,7 +44,7 @@ public interface IWrenchable {
 
 	default BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
 //		return newState;
-		return Block.updateFromNeighbourShapes(newState, context.getLevel(), context.getClickedPos());
+		return BlockLogic.updateFromNeighbourShapes(newState, context.getLevel(), context.getClickedPos());
 	}
 
 	default InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
@@ -60,7 +61,7 @@ public interface IWrenchable {
 			return InteractionResult.SUCCESS;
 
 		if (player != null && !player.isCreative()) {
-			Block.getDrops(state, serverLevel, pos, world.getBlockEntity(pos), player, context.getItemInHand())
+			BlockLogic.getDrops(state, serverLevel, pos, world.getBlockEntity(pos), player, context.getItemInHand())
 				.forEach(itemStack -> {
 					player.getInventory()
 						.placeItemBackInInventory(itemStack);

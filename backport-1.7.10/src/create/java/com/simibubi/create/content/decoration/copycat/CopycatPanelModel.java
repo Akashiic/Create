@@ -36,7 +36,7 @@ public class CopycatPanelModel extends CopycatModel {
 		ModelData wrappedData, RenderType renderType) {
 		Direction facing = state.getOptionalValue(CopycatPanelBlock.FACING)
 			.orElse(Direction.UP);
-		BlockRenderDispatcher blockRenderer = Minecraft.getInstance()
+		BlockRenderDispatcher blockRenderer = Minecraft.getMinecraft()
 			.getBlockRenderer();
 
 		BlockState specialCopycatModelState = null;

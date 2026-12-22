@@ -34,7 +34,7 @@ public class ToolSelectionScreen extends GuiScreen {
 
 	public ToolSelectionScreen(List<ToolType> tools, Consumer<ToolType> callback) {
 		super(Component.literal("Tool Selection"));
-		this.minecraft = Minecraft.getInstance();
+		this.minecraft = Minecraft.getMinecraft();
 		this.tools = tools;
 		this.callback = callback;
 		focused = false;
@@ -103,10 +103,10 @@ public class ToolSelectionScreen extends GuiScreen {
 			int width = minecraft.getWindow()
 				.getGuiScaledWidth();
 			if (!focused)
-				graphics.drawCenteredString(minecraft.font, CreateLang.translateDirect(holdToFocus, keyName), width / 2,
+				graphics.drawCenteredString(minecraft.fontRenderer, CreateLang.translateDirect(holdToFocus, keyName), width / 2,
 					y - 10, 0xCCDDFF);
 			else
-				graphics.drawCenteredString(minecraft.font, scrollToCycle, width / 2, y - 10, 0xCCDDFF);
+				graphics.drawCenteredString(minecraft.fontRenderer, scrollToCycle, width / 2, y - 10, 0xCCDDFF);
 		} else {
 			x += 65;
 		}
@@ -120,7 +120,7 @@ public class ToolSelectionScreen extends GuiScreen {
 			if (i == selection) {
 				matrixStack.translate(0, -10, 0);
 				RenderSystem.setShaderColor(1, 1, 1, 1);
-				graphics.drawCenteredString(minecraft.font, tools.get(i)
+				graphics.drawCenteredString(minecraft.fontRenderer, tools.get(i)
 					.getDisplayName()
 					.getString(), x + i * 50 + 24, y + 28, 0xCCDDFF);
 				alpha = 1;

@@ -38,7 +38,7 @@ public class FactoryPanelSetItemScreen extends AbstractSimiContainerScreen<Facto
 
 
 		confirmButton = new IconButton(x + bgWidth - 40, y + bgHeight - 25, AllIcons.I_CONFIRM);
-		confirmButton.withCallback(() -> minecraft.player.closeContainer());
+		confirmButton.withCallback(() -> minecraft.thePlayer.closeContainer());
 		addRenderableWidget(confirmButton);
 		
 		extraAreas = List.of(new Rect2i(x + bgWidth, y + bgHeight - 30, 40, 20));

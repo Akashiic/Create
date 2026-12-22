@@ -17,7 +17,7 @@ public abstract class TrackGraphPacket implements ClientboundPacketPayload {
 	public boolean packetDeletesGraph;
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		this.handle(CreateClient.RAILWAYS, CreateClient.RAILWAYS.getOrCreateGraph(graphId, netId));
 	}

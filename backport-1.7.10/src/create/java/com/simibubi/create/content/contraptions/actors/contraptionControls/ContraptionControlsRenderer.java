@@ -73,17 +73,17 @@ public class ContraptionControlsRenderer extends SmartBlockEntityRenderer<Contra
 		if (!AllBlocks.CONTRAPTION_CONTROLS.has(ctx.state))
 			return;
 
-		Entity cameraEntity = Minecraft.getInstance()
+		Entity cameraEntity = Minecraft.getMinecraft()
 			.getCameraEntity();
 		float playerDistance = (float) (ctx.position == null || cameraEntity == null ? 0
 			: ctx.position.distanceToSqr(cameraEntity.getEyePosition()));
 
-		float flicker = renderWorld.random.nextFloat();
+		float flicker = renderWorld.rand.nextFloat();
 		Couple<Integer> couple = DyeHelper.getDyeColors(efs.targetYEqualsSelection ? DyeColor.WHITE : DyeColor.ORANGE);
 		int brightColor = couple.getFirst();
 		int darkColor = couple.getSecond();
 		int flickeringBrightColor = Color.mixColors(brightColor, darkColor, flicker / 4);
-		FontRenderer fontRenderer = Minecraft.getInstance().font;
+		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
 		float shadowOffset = .5f;
 
 		String text = efs.currentShortName;

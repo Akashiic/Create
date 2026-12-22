@@ -24,7 +24,7 @@ public class ContraptionPlayerPassengerRotation {
 	}
 
 	public static void frame() {
-		EntityPlayer player = Minecraft.getInstance().player;
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 		if (!active)
 			return;
 		if (player == null || !player.isPassenger()) {

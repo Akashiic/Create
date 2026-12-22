@@ -39,7 +39,7 @@ public class StockKeeperRequestMenu extends MenuBase<StockTickerBlockEntity> {
 	protected StockTickerBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
 		isAdmin = extraData.readBoolean();
 		isLocked = extraData.readBoolean();
-		if (Minecraft.getInstance().level
+		if (Minecraft.getMinecraft().theWorld
 			.getBlockEntity(extraData.readBlockPos()) instanceof StockTickerBlockEntity stbe)
 			return stbe;
 		return null;

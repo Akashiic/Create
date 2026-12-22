@@ -43,11 +43,12 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemStacks;
 
 
 public class DisplayLinkScreen extends AbstractSimiScreen {
 
-	private static final ItemStack FALLBACK = new ItemStack(Items.BARRIER);
+	private static final ItemStack FALLBACK = ItemStacks.of(Items.BARRIER);
 
 	private AllGuiTextures background;
 	private DisplayLinkBlockEntity blockEntity;
@@ -95,16 +96,16 @@ public class DisplayLinkScreen extends AbstractSimiScreen {
 	@Override
 	public void tick() {
 		super.tick();
-		if (sourceState != null && sourceState.getBlock() != minecraft.level.getBlockState(blockEntity.getSourcePosition())
+		if (sourceState != null && sourceState.getBlock() != minecraft.theWorld.getBlockState(blockEntity.getSourcePosition())
 			.getBlock()
-			|| targetState != null && targetState.getBlock() != minecraft.level.getBlockState(blockEntity.getTargetPosition())
+			|| targetState != null && targetState.getBlock() != minecraft.theWorld.getBlockState(blockEntity.getTargetPosition())
 			.getBlock())
 			initGathererOptions();
 	}
 
 	@SuppressWarnings("deprecation")
 	private void initGathererOptions() {
-		WorldClient level = minecraft.level;
+		WorldClient level = minecraft.theWorld;
 		sourceState = level.getBlockState(blockEntity.getSourcePosition());
 		targetState = level.getBlockState(blockEntity.getTargetPosition());
 
@@ -229,7 +230,7 @@ public class DisplayLinkScreen extends AbstractSimiScreen {
 			s.clear();
 		});
 
-		DisplayLinkContext context = new DisplayLinkContext(minecraft.level, blockEntity);
+		DisplayLinkContext context = new DisplayLinkContext(minecraft.theWorld, blockEntity);
 		configWidgets.forEachWithContext((s, first) -> source.initConfigurationWidgets(context,
 			new ModularGuiLineBuilder(font, s, guiLeft + 60, guiTop + (first ? 51 : 72)), first));
 		configWidgets

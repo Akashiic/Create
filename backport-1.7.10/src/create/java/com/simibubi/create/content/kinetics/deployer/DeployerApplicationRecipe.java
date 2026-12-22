@@ -42,7 +42,7 @@ public class DeployerApplicationRecipe extends ItemApplicationRecipe implements 
 				.require(sandpaperRecipe.value().getIngredients()
 						.get(0))
 						.require(AllItemTags.SANDPAPER.tag)
-						.output(sandpaperRecipe.value().getResultItem(Minecraft.getInstance().level.registryAccess()))
+						.output(sandpaperRecipe.value().getResultItem(Minecraft.getMinecraft().theWorld.registryAccess()))
 						.build();
 
 		return new RecipeHolder<>(id, recipe);
@@ -54,7 +54,7 @@ public class DeployerApplicationRecipe extends ItemApplicationRecipe implements 
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public Component getDescriptionForAssembly() {
 		ItemStack[] matchingStacks = ingredients.get(1)
 			.getItems();

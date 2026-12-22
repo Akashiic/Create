@@ -126,7 +126,7 @@ public abstract class AbstractSimiScreen extends GuiScreen {
 		if (keyPressed || getFocused() != null)
 			return keyPressed;
 
-		if (this.minecraft.options.keyInventory.matches(keyCode, scanCode)) {
+		if (this.minecraft.gameSettings.keyInventory.matches(keyCode, scanCode)) {
 			this.onClose();
 			return true;
 		}

@@ -102,7 +102,7 @@ public class ArmInteractionPointHandler {
 			removed++;
 		}
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (removed > 0) {
 			CreateLang.builder()
 				.translate("mechanical_arm.points_outside_range", removed)
@@ -130,7 +130,7 @@ public class ArmInteractionPointHandler {
 	}
 
 	public static void tick() {
-		EntityPlayer player = Minecraft.getInstance().player;
+		EntityPlayer player = Minecraft.getMinecraft().thePlayer;
 
 		if (player == null)
 			return;
@@ -155,14 +155,14 @@ public class ArmInteractionPointHandler {
 			return;
 		}
 
-		HitResult objectMouseOver = Minecraft.getInstance().hitResult;
+		HitResult objectMouseOver = Minecraft.getMinecraft().getHitResult();
 		if (!(objectMouseOver instanceof BlockHitResult result)) {
 			return;
 		}
 
 		BlockPos pos = result.getBlockPos();
 
-		TileEntity be = Minecraft.getInstance().level.getBlockEntity(pos);
+		TileEntity be = Minecraft.getMinecraft().theWorld.getBlockEntity(pos);
 		if (!(be instanceof ArmBlockEntity)) {
 			lastBlockPos = -1;
 			currentSelection.clear();

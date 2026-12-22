@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.LevelEvent;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class BracketedBlockEntityBehaviour extends BlockEntityBehaviour {
 
@@ -69,7 +70,7 @@ public class BracketedBlockEntityBehaviour extends BlockEntityBehaviour {
 		BlockState removed = this.bracket;
 		World world = getWorld();
 		if (!world.isRemote)
-			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, getPos(), Block.getId(bracket));
+			world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, getPos(), BlockLogic.getId(bracket));
 		this.bracket = null;
 		reRender = true;
 		if (inOnReplacedContext) {

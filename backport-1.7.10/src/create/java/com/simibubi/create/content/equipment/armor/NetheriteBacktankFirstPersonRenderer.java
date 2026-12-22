@@ -31,9 +31,9 @@ public class NetheriteBacktankFirstPersonRenderer {
 	private static boolean rendererActive = false;
 
 	public static void clientTick() {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		rendererActive =
-			mc.player != null && AllItems.NETHERITE_BACKTANK.isIn(mc.player.getItemBySlot(EquipmentSlot.CHEST));
+			mc.thePlayer != null && AllItems.NETHERITE_BACKTANK.isIn(mc.thePlayer.getItemBySlot(EquipmentSlot.CHEST));
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -41,8 +41,8 @@ public class NetheriteBacktankFirstPersonRenderer {
 		if (!rendererActive)
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		MultiBufferSource buffer = event.getMultiBufferSource();
 		if (!(mc.getEntityRenderDispatcher()
 			.getRenderer(player) instanceof PlayerRenderer pr))

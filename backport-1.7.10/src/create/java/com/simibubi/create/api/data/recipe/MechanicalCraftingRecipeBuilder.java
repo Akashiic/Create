@@ -24,6 +24,7 @@ import com.akashic.modern.world.level.ItemLike;
 import com.akashic.modern.neoforge.common.conditions.ICondition;
 import com.akashic.modern.neoforge.common.conditions.ModLoadedCondition;
 import com.akashic.modern.neoforge.common.conditions.NotCondition;
+import com.akashic.modern.world.item.ItemStacks;
 
 /**
  * The builder for building Mechanical Crafting recipes.
@@ -140,7 +141,7 @@ public class MechanicalCraftingRecipeBuilder {
 			"",
 			CraftingBookCategory.MISC,
 			ShapedRecipePattern.of(key, pattern),
-			new ItemStack(result, count),
+			ItemStacks.of(result, count),
 			acceptMirrored
 		);
 		output.accept(id, recipe, null, recipeConditions.toArray(ICondition[]::new));

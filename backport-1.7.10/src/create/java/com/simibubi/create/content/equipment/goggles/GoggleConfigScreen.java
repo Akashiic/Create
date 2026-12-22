@@ -89,7 +89,7 @@ public class GoggleConfigScreen extends AbstractSimiScreen {
 		int titleLinesCount = 1;
 		int tooltipTextWidth = 0;
 		for (FormattedText textLine : tooltip) {
-			int textLineWidth = minecraft.font.width(textLine);
+			int textLineWidth = minecraft.fontRenderer.width(textLine);
 			if (textLineWidth > tooltipTextWidth)
 				tooltipTextWidth = textLineWidth;
 		}

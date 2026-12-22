@@ -48,6 +48,7 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import com.akashic.modern.neoforge.common.util.FakePlayer;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class BacktankBlock extends HorizontalKineticBlock implements IBE<BacktankBlockEntity>, SimpleWaterloggedBlock, SpecialBlockItemRequirement {
 
@@ -144,7 +145,7 @@ public class BacktankBlock extends HorizontalKineticBlock implements IBE<Backtan
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (player == null)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (player instanceof FakePlayer)
@@ -178,7 +179,7 @@ public class BacktankBlock extends HorizontalKineticBlock implements IBE<Backtan
 		int air = blockEntityOptional.map(BacktankBlockEntity::getAirLevel)
 			.orElse(0);
 
-		ItemStack stack = new ItemStack(item.builtInRegistryHolder(), 1, components);
+		ItemStack stack = ItemStacks.of(item.builtInRegistryHolder(), 1, components);
 		stack.set(AllDataComponents.BACKTANK_AIR, air);
 		return stack;
 	}
@@ -200,7 +201,7 @@ public class BacktankBlock extends HorizontalKineticBlock implements IBE<Backtan
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

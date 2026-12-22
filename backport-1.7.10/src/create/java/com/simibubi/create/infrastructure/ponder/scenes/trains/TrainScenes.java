@@ -20,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TrainScenes {
 
@@ -240,11 +241,11 @@ public class TrainScenes {
 		scene.idle(80);
 
 		scene.overlay().showControls(util.vector().centerOf(util.grid().at(3, 1, 7)), Pointing.DOWN, 30)
-			.withItem(new ItemStack(Items.LEAD));
+			.withItem(ItemStacks.of(Items.LEAD));
 		scene.idle(40);
 		target = util.vector().centerOf(util.grid().at(3, 3, 4));
 		scene.overlay().showControls(target.add(0.5, 0, 0), Pointing.RIGHT, 30).rightClick()
-			.withItem(new ItemStack(Items.LEAD));
+			.withItem(ItemStacks.of(Items.LEAD));
 		scene.idle(6);
 		scene.special().moveParrot(birb, target.subtract(birbVec), 5);
 		scene.effects().indicateSuccess(util.grid().at(3, 3, 4));

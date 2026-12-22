@@ -34,6 +34,7 @@ import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class FluidTankScenes {
 
@@ -155,7 +156,7 @@ public class FluidTankScenes {
 		scene.world().hideSection(comparatorStuff, Direction.EAST);
 		scene.idle(20);
 
-		ItemStack bucket = new ItemStack(Items.BUCKET, 1);
+		ItemStack bucket = ItemStacks.of(Items.BUCKET, 1);
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 2, 2), Direction.NORTH), Pointing.RIGHT, 40)
 				.showing(AllIcons.I_MTD_CLOSE)
 				.withItem(bucket);
@@ -372,7 +373,7 @@ public class FluidTankScenes {
 			.pointAt(util.vector().blockSurface(util.grid().at(2, 2, 2), Direction.WEST));
 		scene.idle(80);
 
-		ItemStack bucket = new ItemStack(Items.LAVA_BUCKET);
+		ItemStack bucket = ItemStacks.of(Items.LAVA_BUCKET);
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 2, 2), Direction.NORTH), Pointing.RIGHT, 40)
 				.rightClick()
 				.withItem(bucket);

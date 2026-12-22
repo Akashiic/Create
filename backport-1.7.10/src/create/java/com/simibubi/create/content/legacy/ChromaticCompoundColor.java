@@ -12,9 +12,9 @@ public class ChromaticCompoundColor implements ItemColor {
 
 	@Override
 	public int getColor(ItemStack stack, int layer) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		float pt = AnimationTickHolder.getPartialTicks();
-		float progress = (float) ((mc.player.getViewYRot(pt)) / 180 * Math.PI) + (AnimationTickHolder.getRenderTime() / 10f);
+		float progress = (float) ((mc.thePlayer.getViewYRot(pt)) / 180 * Math.PI) + (AnimationTickHolder.getRenderTime() / 10f);
 		if (layer == 0)
 			return Color.mixColors(
 				ARGB32.color(110, 87, 115),

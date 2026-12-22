@@ -16,6 +16,7 @@ import com.akashic.modern.world.item.Items;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemStacks;
 
 public abstract class TimedWaitCondition extends ScheduleWaitCondition {
 
@@ -73,7 +74,7 @@ public abstract class TimedWaitCondition extends ScheduleWaitCondition {
 
 	@Override
 	public ItemStack getSecondLineIcon() {
-		return new ItemStack(Items.REPEATER);
+		return ItemStacks.of(Items.REPEATER);
 	}
 
 	@Override
@@ -90,7 +91,7 @@ public abstract class TimedWaitCondition extends ScheduleWaitCondition {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(ModularGuiLineBuilder builder) {
 		builder.addScrollInput(0, 31, (i, l) -> {
 			i.titled(CreateLang.translateDirect("generic.duration"))

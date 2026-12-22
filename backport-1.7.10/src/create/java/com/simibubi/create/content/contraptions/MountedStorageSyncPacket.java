@@ -31,7 +31,7 @@ public record MountedStorageSyncPacket(int contraptionId, Map<BlockPos, MountedI
 
 	@Override
 	public void handle(EntityClientPlayerMP player) {
-		Entity entity = Minecraft.getInstance().level.getEntity(this.contraptionId);
+		Entity entity = Minecraft.getMinecraft().theWorld.getEntity(this.contraptionId);
 		if (!(entity instanceof AbstractContraptionEntity contraption))
 			return;
 

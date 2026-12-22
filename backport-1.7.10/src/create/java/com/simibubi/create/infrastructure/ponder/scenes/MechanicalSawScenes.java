@@ -22,6 +22,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class MechanicalSawScenes {
 
@@ -52,9 +53,9 @@ public class MechanicalSawScenes {
 			.placeNearTarget();
 		scene.idle(45);
 
-		ItemStack log = new ItemStack(Items.OAK_LOG);
-		ItemStack strippedLog = new ItemStack(Items.STRIPPED_OAK_LOG);
-		ItemStack planks = new ItemStack(Items.OAK_PLANKS);
+		ItemStack log = ItemStacks.of(Items.OAK_LOG);
+		ItemStack strippedLog = ItemStacks.of(Items.STRIPPED_OAK_LOG);
+		ItemStack planks = ItemStacks.of(Items.OAK_PLANKS);
 
 		Vec3 itemSpawn = util.vector().centerOf(sawPos.above()
 			.west());
@@ -132,7 +133,7 @@ public class MechanicalSawScenes {
 		scene.world().moveSection(otherBeltSection, util.vector().of(0, -100, 0), 0);
 		scene.idle(3);
 
-		ItemStack stone = new ItemStack(Blocks.STONE);
+		ItemStack stone = ItemStacks.of(Blocks.STONE);
 		BlockPos firstBelt = util.grid().at(0, 1, 2);
 		scene.overlay().showText(60)
 			.text("Saws can work in-line with Mechanical Belts")
@@ -151,7 +152,7 @@ public class MechanicalSawScenes {
 			.placeNearTarget();
 		scene.idle(90);
 
-		ItemStack bricks = new ItemStack(Blocks.STONE_BRICKS);
+		ItemStack bricks = ItemStacks.of(Blocks.STONE_BRICKS);
 		scene.overlay().showControls(filter, Pointing.DOWN, 30).withItem(bricks);
 		scene.world().modifyEntities(EntityItem.class, Entity::discard);
 		scene.idle(7);
@@ -221,7 +222,7 @@ public class MechanicalSawScenes {
 		for (int i = 0; i < 5; i++) {
 			Vec3 dropPos = util.vector().centerOf(breakingPos.above(i));
 			float distance = (float) dropPos.distanceTo(util.vector().centerOf(breakingPos));
-			scene.world().createItemEntity(dropPos, util.vector().of(-distance / 20, 0, 0), new ItemStack(Items.OAK_LOG));
+			scene.world().createItemEntity(dropPos, util.vector().of(-distance / 20, 0, 0), ItemStacks.of(Items.OAK_LOG));
 		}
 
 		scene.idle(35);
@@ -258,7 +259,7 @@ public class MechanicalSawScenes {
 					Vec3 dropPos = util.vector().centerOf(x, i + 1, z);
 					float distance = (float) dropPos.distanceTo(util.vector().centerOf(breakingPos));
 					scene.world().createItemEntity(dropPos, util.vector().of(-distance / 20, 0, 0),
-												   new ItemStack(Items.JUNGLE_LOG));
+												   ItemStacks.of(Items.JUNGLE_LOG));
 				}
 			}
 			scene.idle(1);
@@ -337,7 +338,7 @@ public class MechanicalSawScenes {
 		for (int i = 0; i < 5; i++) {
 			Vec3 dropPos = util.vector().centerOf(breakingPos.above(i));
 			float distance = (float) dropPos.distanceTo(util.vector().centerOf(breakingPos));
-			scene.world().createItemEntity(dropPos, util.vector().of(-distance / 20, 0, 0), new ItemStack(Items.OAK_LOG));
+			scene.world().createItemEntity(dropPos, util.vector().of(-distance / 20, 0, 0), ItemStacks.of(Items.OAK_LOG));
 		}
 
 		scene.world().moveSection(pistonHead, util.vector().of(-1, 0, 0), 20);
@@ -390,7 +391,7 @@ public class MechanicalSawScenes {
 		scene.idle(20);
 		scene.world().setKineticSpeed(saws, 0);
 		scene.idle(10);
-		scene.overlay().showControls(util.vector().topOf(3, 2, 2), Pointing.DOWN, 60).withItem(new ItemStack(Blocks.OAK_LOG));
+		scene.overlay().showControls(util.vector().topOf(3, 2, 2), Pointing.DOWN, 60).withItem(ItemStacks.of(Blocks.OAK_LOG));
 		scene.idle(20);
 	}
 

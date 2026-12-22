@@ -61,7 +61,7 @@ public class CubeParticleData implements ParticleOptions, ICustomParticleData<Cu
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public ParticleProvider<CubeParticleData> getFactory() {
 		return new CubeParticle.Factory();
 	}

@@ -28,6 +28,7 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.CropBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class MovementActorScenes {
 
@@ -117,7 +118,7 @@ public class MovementActorScenes {
 			.attachKeyFrame()
 			.text("Items can now be inserted...");
 
-		ItemStack itemStack = new ItemStack(Items.COPPER_INGOT);
+		ItemStack itemStack = ItemStacks.of(Items.COPPER_INGOT);
 		Vec3 entitySpawn = util.vector().topOf(hopper.above(3));
 
 		ElementLink<EntityElement> entity1 =
@@ -251,7 +252,7 @@ public class MovementActorScenes {
 		scene.world().rotateSection(contraption, 0, -360, 0, 140);
 
 		BlockState harvested = Blocks.WHEAT.defaultBlockState();
-		ItemStack wheatItem = new ItemStack(Items.WHEAT);
+		ItemStack wheatItem = ItemStacks.of(Items.WHEAT);
 
 		scene.idle(5);
 		BlockPos current = util.grid().at(2, 1, 3);
@@ -380,16 +381,16 @@ public class MovementActorScenes {
 
 		Vec3 m = util.vector().of(-0.1, .2, 0);
 		scene.world().destroyBlock(util.grid().at(2, 1, 3));
-		scene.world().createItemEntity(util.vector().centerOf(2, 1, 3), m, new ItemStack(Items.LEVER));
+		scene.world().createItemEntity(util.vector().centerOf(2, 1, 3), m, ItemStacks.of(Items.LEVER));
 		scene.world().destroyBlock(util.grid().at(2, 1, 2));
-		scene.world().createItemEntity(util.vector().centerOf(2, 1, 2), m, new ItemStack(Items.TORCH));
+		scene.world().createItemEntity(util.vector().centerOf(2, 1, 2), m, ItemStacks.of(Items.TORCH));
 
 		scene.idle(30);
 
 		scene.world().destroyBlock(util.grid().at(1, 1, 3));
-		scene.world().createItemEntity(util.vector().centerOf(1, 1, 3), m, new ItemStack(Items.RAIL));
+		scene.world().createItemEntity(util.vector().centerOf(1, 1, 3), m, ItemStacks.of(Items.RAIL));
 		scene.world().destroyBlock(util.grid().at(1, 1, 2));
-		scene.world().createItemEntity(util.vector().centerOf(1, 1, 2), m, new ItemStack(Items.REDSTONE));
+		scene.world().createItemEntity(util.vector().centerOf(1, 1, 2), m, ItemStacks.of(Items.REDSTONE));
 
 		scene.overlay().showText(60)
 			.placeNearTarget()
@@ -430,7 +431,7 @@ public class MovementActorScenes {
 		scene.world().destroyBlock(util.grid().at(1, 1, 2));
 		scene.idle(15);
 
-		scene.overlay().showControls(util.vector().topOf(2, 2, 2), Pointing.DOWN, 40).withItem(new ItemStack(Items.SNOWBALL));
+		scene.overlay().showControls(util.vector().topOf(2, 2, 2), Pointing.DOWN, 40).withItem(ItemStacks.of(Items.SNOWBALL));
 		scene.idle(40);
 		scene.world().hideIndependentSection(chest, Direction.UP);
 		scene.world().modifyKineticSpeed(util.select().everywhere(), f -> -f);
@@ -564,8 +565,8 @@ public class MovementActorScenes {
 		}
 
 		Vec3 m = util.vector().of(.1, 0, -.1);
-		ItemStack cobbleItem = new ItemStack(Items.COBBLESTONE);
-		ItemStack wheatItem = new ItemStack(Items.WHEAT);
+		ItemStack cobbleItem = ItemStacks.of(Items.COBBLESTONE);
+		ItemStack wheatItem = ItemStacks.of(Items.WHEAT);
 		ElementLink<EntityElement> item1 = scene.world().createItemEntity(util.vector().centerOf(cobblePos), m, cobbleItem);
 
 		scene.idle(5);

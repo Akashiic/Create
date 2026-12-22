@@ -23,6 +23,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class RedstoneLinkCondition extends ScheduleWaitCondition {
 
@@ -107,11 +108,11 @@ public class RedstoneLinkCondition extends ScheduleWaitCondition {
 	@Override
 	protected void readAdditional(NBTTagCompound tag) {
 		if (tag.contains("Frequency"))
-			freq = Couple.deserializeEach(tag.getList("Frequency", NBTBase.TAG_COMPOUND), c -> Frequency.of(ItemStack.parseOptional(c)));
+			freq = Couple.deserializeEach(tag.getList("Frequency", NBTBase.TAG_COMPOUND), c -> Frequency.of(ItemStacks.parseOptional(c)));
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(ModularGuiLineBuilder builder) {
 		builder.addSelectionScrollInput(20, 101,
 			(i, l) -> i.forOptions(CreateLang.translatedOptions("schedule.condition.redstone_link", "powered", "unpowered"))

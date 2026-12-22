@@ -20,7 +20,7 @@ public abstract class BlockEntityDataPacket<BE extends SyncedBlockEntity> implem
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		TileEntity blockEntity = player.clientLevel.getBlockEntity(pos);
 

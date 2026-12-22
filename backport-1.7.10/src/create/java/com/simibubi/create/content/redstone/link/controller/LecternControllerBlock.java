@@ -24,6 +24,7 @@ import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class LecternControllerBlock extends LecternBlock
 	implements IBE<LecternControllerBlockEntity>, SpecialBlockItemRequirement {
@@ -49,7 +50,7 @@ public class LecternControllerBlock extends LecternBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (!player.isShiftKeyDown() && LecternControllerBlockEntity.playerInRange(player, level, pos)) {
 			if (!level.isRemote)
 				withBlockEntityDo(level, pos, be -> be.tryStartUsing(player));
@@ -101,8 +102,8 @@ public class LecternControllerBlock extends LecternBlock
 	@Override
 	public ItemRequirement getRequiredItems(BlockState state, TileEntity be) {
 		ArrayList<ItemStack> requiredItems = new ArrayList<>();
-		requiredItems.add(new ItemStack(Blocks.LECTERN));
-		requiredItems.add(new ItemStack(AllItems.LINKED_CONTROLLER.get()));
+		requiredItems.add(ItemStacks.of(Blocks.LECTERN));
+		requiredItems.add(ItemStacks.of(AllItems.LINKED_CONTROLLER.get()));
 		return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, requiredItems);
 	}
 }

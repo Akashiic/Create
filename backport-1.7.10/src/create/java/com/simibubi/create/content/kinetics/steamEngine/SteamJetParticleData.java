@@ -44,7 +44,7 @@ public class SteamJetParticleData implements ParticleOptions, ICustomParticleDat
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public SpriteParticleRegistration<SteamJetParticleData> getMetaFactory() {
 		return SteamJetParticle.Factory::new;
 	}

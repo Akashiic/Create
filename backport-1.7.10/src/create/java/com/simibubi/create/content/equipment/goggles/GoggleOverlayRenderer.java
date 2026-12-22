@@ -61,11 +61,11 @@ public class GoggleOverlayRenderer {
 	public static BlockPos lastHovered = null;
 
 	public static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
-		HitResult objectMouseOver = mc.hitResult;
+		HitResult objectMouseOver = mc.getHitResult();
 		if (!(objectMouseOver instanceof BlockHitResult result)) {
 			lastHovered = null;
 			hoverTicks = 0;
@@ -80,7 +80,7 @@ public class GoggleOverlayRenderer {
 				return;
 		}
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
 
 		int prevHoverTicks = hoverTicks;
@@ -90,9 +90,9 @@ public class GoggleOverlayRenderer {
 		pos = proxiedOverlayPosition(world, pos);
 
 		TileEntity be = world.getBlockEntity(pos);
-		boolean wearingGoggles = GogglesItem.isWearingGoggles(mc.player);
+		boolean wearingGoggles = GogglesItem.isWearingGoggles(mc.thePlayer);
 
-		boolean isShifting = mc.player.isShiftKeyDown();
+		boolean isShifting = mc.thePlayer.isShiftKeyDown();
 
 		boolean hasGoggleInformation = be instanceof IHaveGoggleInformation;
 		boolean hasHoveringInformation = be instanceof IHaveHoveringInformation;
@@ -177,7 +177,7 @@ public class GoggleOverlayRenderer {
 
 		int tooltipTextWidth = 0;
 		for (FormattedText textLine : tooltip) {
-			int textLineWidth = mc.font.width(textLine);
+			int textLineWidth = mc.fontRenderer.width(textLine);
 			if (textLineWidth > tooltipTextWidth)
 				tooltipTextWidth = textLineWidth;
 		}
@@ -221,7 +221,7 @@ public class GoggleOverlayRenderer {
 		if (!Mods.MODERNUI.isLoaded()) {
 			// default tooltip rendering when modernUI is not loaded
 			RemovedGuiUtils.drawHoveringText(guiGraphics, tooltip, posX, posY, width, height, -1, colorBackground.getRGB(),
-				colorBorderTop.getRGB(), colorBorderBot.getRGB(), mc.font);
+				colorBorderTop.getRGB(), colorBorderBot.getRGB(), mc.fontRenderer);
 
 			poseStack.popPose();
 
@@ -236,8 +236,8 @@ public class GoggleOverlayRenderer {
 		 *
 		 * this is a workaround to fix this behavior
 		 */
-		MouseHandler mouseHandler = Minecraft.getInstance().mouseHandler;
-		Window window = Minecraft.getInstance().getWindow();
+		MouseHandler mouseHandler = Minecraft.getMinecraft().mouseHandler;
+		Window window = Minecraft.getMinecraft().getWindow();
 		double guiScale = window.getGuiScale();
 		double cursorX = mouseHandler.xpos();
 		double cursorY = mouseHandler.ypos();
@@ -245,7 +245,7 @@ public class GoggleOverlayRenderer {
 		((MouseHandlerAccessor) mouseHandler).create$setYPos(Math.round(cursorY / guiScale) * guiScale);
 
 		RemovedGuiUtils.drawHoveringText(guiGraphics, tooltip, posX, posY, width, height, -1, colorBackground.getRGB(),
-			colorBorderTop.getRGB(), colorBorderBot.getRGB(), mc.font);
+			colorBorderTop.getRGB(), colorBorderBot.getRGB(), mc.fontRenderer);
 
 		((MouseHandlerAccessor) mouseHandler).create$setXPos(cursorX);
 		((MouseHandlerAccessor) mouseHandler).create$setYPos(cursorY);

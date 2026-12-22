@@ -75,7 +75,7 @@ public class AirCurrent {
 	protected void tickAffectedEntities(World world) {
 		for (Iterator<Entity> iterator = caughtEntities.iterator(); iterator.hasNext(); ) {
 			Entity entity = iterator.next();
-			if (!entity.isAlive() || !entity.getBoundingBox()
+			if (!entity.isAlive() || !entity.getBoundingBoxAABB()
 				.intersects(bounds) || isPlayerCreativeFlying(entity)) {
 				iterator.remove();
 				continue;
@@ -371,7 +371,7 @@ public class AirCurrent {
 		private static AirCurrentSound flyingSound;
 
 		private static void enableClientPlayerSound(Entity e, float maxVolume) {
-			if (e != Minecraft.getInstance()
+			if (e != Minecraft.getMinecraft()
 					.getCameraEntity())
 				return;
 
@@ -382,7 +382,7 @@ public class AirCurrent {
 
 			if (flyingSound == null || flyingSound.isStopped()) {
 				flyingSound = new AirCurrentSound(SoundEvents.ELYTRA_FLYING, pitch);
-				Minecraft.getInstance()
+				Minecraft.getMinecraft()
 						.getSoundManager()
 						.play(flyingSound);
 			}

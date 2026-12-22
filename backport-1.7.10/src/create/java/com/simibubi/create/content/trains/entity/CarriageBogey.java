@@ -110,8 +110,8 @@ public class CarriageBogey {
 			yRot = -90 + entity.yaw;
 			xRot = 0;
 		} else {
-			Vec3 positionVec = leading().getPosition(carriage.train.graph);
-			Vec3 coupledVec = trailing().getPosition(carriage.train.graph);
+			Vec3 positionVec = leading().getPositionAt(carriage.train.graph);
+			Vec3 coupledVec = trailing().getPositionAt(carriage.train.graph);
 			double diffX = positionVec.x - coupledVec.x;
 			double diffY = positionVec.y - coupledVec.y;
 			double diffZ = positionVec.z - coupledVec.z;
@@ -147,8 +147,8 @@ public class CarriageBogey {
 			return 0;
 		if (carriage.train.derailed)
 			return 0;
-		return type.getWheelPointSpacing() - leading().getPosition(carriage.train.graph)
-			.distanceTo(trailing().getPosition(carriage.train.graph));
+		return type.getWheelPointSpacing() - leading().getPositionAt(carriage.train.graph)
+			.distanceTo(trailing().getPositionAt(carriage.train.graph));
 	}
 
 	@Nullable
@@ -161,9 +161,9 @@ public class CarriageBogey {
 		if (leading().edge == null)
 			return null;
 		return points.getFirst()
-			.getPosition(carriage.train.graph, flipUpsideDown)
+			.getPositionAt(carriage.train.graph, flipUpsideDown)
 			.add(points.getSecond()
-				.getPosition(carriage.train.graph, flipUpsideDown))
+				.getPositionAt(carriage.train.graph, flipUpsideDown))
 			.scale(.5);
 	}
 

@@ -77,9 +77,9 @@ public class FluidThresholdCondition extends CargoThresholdCondition {
 		return super.tickCompletion(level, train, context);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private FluidStack loadFluid() {
-		return compareStack.fluid(Minecraft.getInstance().level);
+		return compareStack.fluid(Minecraft.getMinecraft().theWorld);
 	}
 
 	@Override
@@ -112,7 +112,7 @@ public class FluidThresholdCondition extends CargoThresholdCondition {
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void initConfigurationWidgets(ModularGuiLineBuilder builder) {
 		super.initConfigurationWidgets(builder);
 		builder.addSelectionScrollInput(71, 50, (i, l) -> {

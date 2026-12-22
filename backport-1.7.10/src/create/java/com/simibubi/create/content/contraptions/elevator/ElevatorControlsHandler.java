@@ -48,16 +48,16 @@ public class ElevatorControlsHandler {
 
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static boolean onScroll(double delta) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 
 		if (player == null)
 			return false;
 		if (player.isSpectator())
 			return false;
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return false;
 
 		Couple<Vec3> rayInputs = ContraptionHandlerClient.getRayInputs(player);
@@ -66,7 +66,7 @@ public class ElevatorControlsHandler {
 		AABB aabb = new AABB(origin, target).inflate(16);
 
 		Collection<WeakReference<AbstractContraptionEntity>> contraptions =
-			ContraptionHandler.loadedContraptions.get(mc.level)
+			ContraptionHandler.loadedContraptions.get(mc.theWorld)
 				.values();
 
 		for (WeakReference<AbstractContraptionEntity> ref : contraptions) {
@@ -78,7 +78,7 @@ public class ElevatorControlsHandler {
 			if (!(contraption instanceof ElevatorContraption ec))
 				continue;
 
-			if (!contraptionEntity.getBoundingBox()
+			if (!contraptionEntity.getBoundingBoxAABB()
 				.intersects(aabb))
 				continue;
 
@@ -96,7 +96,7 @@ public class ElevatorControlsHandler {
 			if (!AllBlocks.CONTRAPTION_CONTROLS.has(info.state()))
 				continue;
 
-			if (!slot.testHit(mc.level, pos, info.state(), rayTraceResult.getLocation()
+			if (!slot.testHit(mc.theWorld, pos, info.state(), rayTraceResult.getLocation()
 				.subtract(Vec3.atLowerCornerOf(pos))))
 				continue;
 
@@ -120,7 +120,7 @@ public class ElevatorControlsHandler {
 			if (prev != efs.currentIndex && !ec.namesList.isEmpty()) {
 				float pitch = (efs.currentIndex) / (float) (ec.namesList.size());
 				pitch = Mth.lerp(pitch, 1f, 1.5f);
-				AllSoundEvents.SCROLL_VALUE.play(mc.player.level(), mc.player,
+				AllSoundEvents.SCROLL_VALUE.play(mc.thePlayer.level(), mc.thePlayer,
 					BlockPos.containing(contraptionEntity.toGlobalVector(rayTraceResult.getLocation(), 1)), 1, pitch);
 			}
 

@@ -69,7 +69,7 @@ public class ProcessingOutput {
 	private ItemStack getStack(int count) {
 		// Should only be used outside datagen,
 		// no need to check datagenOutput here
-		var stack = new ItemStack(item, count);
+		var stack = ItemStacks.of(item, count);
 		if (!patch.isEmpty())
 			stack.applyComponents(patch);
 		return stack;

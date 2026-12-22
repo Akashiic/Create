@@ -89,9 +89,9 @@ public class TunnelScenes {
 		scene.idle(70);
 
 		scene.overlay().showControls(util.vector().topOf(util.grid().at(4, 1, 2)), Pointing.DOWN, 20)
-			.withItem(new ItemStack(Items.COPPER_INGOT));
+			.withItem(ItemStacks.of(Items.COPPER_INGOT));
 		scene.idle(7);
-		scene.world().createItemOnBelt(util.grid().at(4, 1, 2), Direction.UP, new ItemStack(Items.COPPER_INGOT, 64));
+		scene.world().createItemOnBelt(util.grid().at(4, 1, 2), Direction.UP, ItemStacks.of(Items.COPPER_INGOT, 64));
 		scene.idle(40);
 		scene.world().multiplyKineticSpeed(util.select().everywhere(), 1 / 16f);
 		scene.overlay().showText(80)
@@ -181,7 +181,7 @@ public class TunnelScenes {
 			.pointAt(tunnelFilterVec)
 			.placeNearTarget()
 			.text("Filters on inbound connections simply block non-matching items");
-		ItemStack copper = new ItemStack(Items.COPPER_INGOT);
+		ItemStack copper = ItemStacks.of(Items.COPPER_INGOT);
 		Class<BrassTunnelBlockEntity> tunnelClass = BrassTunnelBlockEntity.class;
 		scene.world().modifyBlockEntity(tunnelPos, tunnelClass, be -> be.getBehaviour(SidedFilteringBehaviour.TYPE)
 			.setFilter(Direction.EAST, copper));
@@ -265,9 +265,9 @@ public class TunnelScenes {
 			.text("Brass Tunnels on parallel belts will form a group");
 		scene.idle(90);
 
-		ItemStack item1 = new ItemStack(Items.CARROT);
-		ItemStack item2 = new ItemStack(Items.HONEY_BOTTLE);
-		ItemStack item3 = new ItemStack(Items.SWEET_BERRIES);
+		ItemStack item1 = ItemStacks.of(Items.CARROT);
+		ItemStack item2 = ItemStacks.of(Items.HONEY_BOTTLE);
+		ItemStack item3 = ItemStacks.of(Items.SWEET_BERRIES);
 
 		tunnelFilterVec = getTunnelFilterVec(tunnelPos, Direction.WEST);
 		BlockPos newTunnelPos = tunnelPos.above(2)
@@ -383,7 +383,7 @@ public class TunnelScenes {
 
 		for (int i = 0; i < 32; i++) {
 			if (i < 30)
-				scene.world().createItemOnBelt(util.grid().at(1, 1, 5), Direction.EAST, new ItemStack(Items.SNOWBALL, 12));
+				scene.world().createItemOnBelt(util.grid().at(1, 1, 5), Direction.EAST, ItemStacks.of(Items.SNOWBALL, 12));
 			scene.idle(i > 8 ? 30 : 40);
 
 			if (i == 0) {
@@ -523,8 +523,8 @@ public class TunnelScenes {
 			.pointAt(tunnelTop)
 			.placeNearTarget();
 
-		ItemStack item1 = new ItemStack(Items.CARROT);
-		ItemStack item2 = new ItemStack(Items.HONEY_BOTTLE);
+		ItemStack item1 = ItemStacks.of(Items.CARROT);
+		ItemStack item2 = ItemStacks.of(Items.HONEY_BOTTLE);
 		ItemStack item3 = AllItems.POLISHED_ROSE_QUARTZ.asStack();
 
 		scene.world().createItemOnBelt(util.grid().at(3, 1, 4), Direction.UP, item1);

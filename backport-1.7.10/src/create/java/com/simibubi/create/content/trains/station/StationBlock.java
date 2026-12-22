@@ -103,7 +103,7 @@ public class StationBlock extends ModernBlock implements IBE<StationBlockEntity>
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
+	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, World level, BlockPos pos, EntityPlayer player, InteractionHand hand, BlockHitResult hitResult) {
 		if (player == null || player.isShiftKeyDown())
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (AllItems.WRENCH.isIn(stack))
@@ -147,7 +147,7 @@ public class StationBlock extends ModernBlock implements IBE<StationBlockEntity>
 		return ItemInteractionResult.SUCCESS;
 	}
 
-	@OnlyIn(value = Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected void displayScreen(StationBlockEntity be, EntityPlayer player) {
 		if (!(player instanceof EntityClientPlayerMP))
 			return;
@@ -175,7 +175,7 @@ public class StationBlock extends ModernBlock implements IBE<StationBlockEntity>
 	}
 
 	@Override
-	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+	public boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 

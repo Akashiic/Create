@@ -20,7 +20,7 @@ public class PotatoCannonRenderHandler extends ShootableGadgetRenderHandler {
 
 	@Override
 	protected void playSound(InteractionHand hand, Vec3 position) {
-		PotatoProjectileEntity.playLaunchSound(Minecraft.getInstance().level, position, nextPitch);
+		PotatoProjectileEntity.playLaunchSound(Minecraft.getMinecraft().theWorld, position, nextPitch);
 	}
 
 	@Override
@@ -32,7 +32,7 @@ public class PotatoCannonRenderHandler extends ShootableGadgetRenderHandler {
 		this.nextPitch = nextPitch;
 		if (stack.isEmpty())
 			return;
-		WorldClient world = Minecraft.getInstance().level;
+		WorldClient world = Minecraft.getMinecraft().theWorld;
 		for (int i = 0; i < 2; i++) {
 			Vec3 m = VecHelper.offsetRandomly(motion.scale(0.1f), world.rand, .025f);
 			world.addParticle(new ItemParticleOption(ParticleTypes.ITEM, stack), location.x, location.y, location.z, m.x,

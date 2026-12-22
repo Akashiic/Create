@@ -30,6 +30,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.RedstoneTorchBlock;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ThresholdSwitchScreen extends AbstractSimiScreen {
 
@@ -41,7 +42,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 	private IconButton flipSignals;
 
 	private final Component invertSignal = CreateLang.translateDirect("gui.threshold_switch.invert_signal");
-	private final ItemStack renderedItem = new ItemStack(AllBlocks.THRESHOLD_SWITCH.get());
+	private final ItemStack renderedItem = ItemStacks.of(AllBlocks.THRESHOLD_SWITCH.get());
 
 	private AllGuiTextures background;
 	private ThresholdSwitchBlockEntity blockEntity;
@@ -189,7 +190,7 @@ public class ThresholdSwitchScreen extends AbstractSimiScreen {
 		int itemY = y + 80;
 
 		ItemStack displayItem = blockEntity.getDisplayItemForScreen();
-		GuiGameElement.of(displayItem.isEmpty() ? new ItemStack(Items.BARRIER) : displayItem).<GuiGameElement
+		GuiGameElement.of(displayItem.isEmpty() ? ItemStacks.of(Items.BARRIER) : displayItem).<GuiGameElement
 				.GuiRenderBuilder>at(itemX, itemY, 0)
 			.render(graphics);
 

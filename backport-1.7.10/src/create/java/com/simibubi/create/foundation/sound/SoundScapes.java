@@ -131,7 +131,7 @@ public class SoundScapes {
 	}
 
 	protected static BlockPos getCameraPos() {
-		Entity renderViewEntity = Minecraft.getInstance().cameraEntity;
+		Entity renderViewEntity = Minecraft.getMinecraft().renderViewEntity;
 		if (renderViewEntity == null)
 			return BlockPos.ZERO;
 		return renderViewEntity.blockPosition();

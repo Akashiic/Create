@@ -13,6 +13,7 @@ import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class ChainConveyorConnectionPacket extends BlockEntityConfigurationPacket<ChainConveyorBlockEntity> {
 	public static final StreamCodec<RegistryFriendlyByteBuf, ChainConveyorConnectionPacket> STREAM_CODEC = StreamCodec.composite(
@@ -66,7 +67,7 @@ public class ChainConveyorConnectionPacket extends BlockEntityConfigurationPacke
 				int chainCost = ChainConveyorBlockEntity.getChainCost(targetPos.subtract(pos));
 				while (chainCost > 0) {
 					player.getInventory()
-						.placeItemBackInInventory(new ItemStack(Items.CHAIN, Math.min(chainCost, 64)));
+						.placeItemBackInInventory(ItemStacks.of(Items.CHAIN, Math.min(chainCost, 64)));
 					chainCost -= 64;
 				}
 			}

@@ -633,8 +633,8 @@ public class Train {
 		if (!dimension.equals(trailingPoint.node1.getLocation().dimension))
 			return;
 
-		Vec3 start = (speed < 0 ? trailingPoint : leadingPoint).getPosition(graph);
-		Vec3 end = (speed < 0 ? leadingPoint : trailingPoint).getPosition(graph);
+		Vec3 start = (speed < 0 ? trailingPoint : leadingPoint).getPositionAt(graph);
+		Vec3 end = (speed < 0 ? leadingPoint : trailingPoint).getPositionAt(graph);
 
 		Pair<Train, Vec3> collision = findCollidingTrain(level, start, end, dimension);
 		if (collision == null)
@@ -679,8 +679,8 @@ public class Train {
 					if (!otherDimension.equals(dimension))
 						continue;
 
-					Vec3 start2 = otherLeading.getPosition(train.graph);
-					Vec3 end2 = otherTrailing.getPosition(train.graph);
+					Vec3 start2 = otherLeading.getPositionAt(train.graph);
+					Vec3 end2 = otherTrailing.getPositionAt(train.graph);
 
 					if (Math.min(start2.distanceToSqr(start), end2.distanceToSqr(start)) > maxDistanceSqr)
 						continue Trains;

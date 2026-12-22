@@ -50,7 +50,7 @@ public enum AllParticleTypes {
 		ParticleEntry.REGISTER.register(modEventBus);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void registerFactories(RegisterParticleProvidersEvent event) {
 		for (AllParticleTypes particle : values())
 			particle.entry.registerFactory(event);
@@ -78,7 +78,7 @@ public enum AllParticleTypes {
 			object = REGISTER.register(name, () -> this.typeFactory.get().createType());
 		}
 
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void registerFactory(RegisterParticleProvidersEvent event) {
 			typeFactory.get()
 				.register(object.get(), event);

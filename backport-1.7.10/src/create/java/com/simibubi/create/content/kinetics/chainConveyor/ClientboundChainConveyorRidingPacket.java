@@ -29,7 +29,7 @@ public record ClientboundChainConveyorRidingPacket(Collection<UUID> uuids) imple
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		PlayerSkyhookRenderer.updatePlayerList(this.uuids);
 	}

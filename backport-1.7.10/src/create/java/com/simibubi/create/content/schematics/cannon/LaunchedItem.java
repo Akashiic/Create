@@ -28,6 +28,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemStacks;
 
 public abstract class LaunchedItem {
 
@@ -87,7 +88,7 @@ public abstract class LaunchedItem {
 		target = NBTHelper.readBlockPos(c, "Target");
 		ticksRemaining = c.getInt("TicksLeft");
 		totalTicks = c.getInt("TotalTicks");
-		stack = ItemStack.parseOptional(c.getCompound("Stack"));
+		stack = ItemStacks.parseOptional(c.getCompound("Stack"));
 	}
 
 	public static class ForBlockState extends LaunchedItem {

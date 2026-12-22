@@ -29,6 +29,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.neoforge.client.model.data.ModelData.Builder;
 import com.akashic.modern.neoforge.client.model.data.ModelProperty;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class TableClothModel extends BakedModelWrapperWithData {
 
@@ -92,7 +93,7 @@ public class TableClothModel extends BakedModelWrapperWithData {
 									  ModelData blockEntityData) {
 		List<Direction> culledSides = new ArrayList<>();
 		for (Direction side : Iterate.horizontalDirections)
-			if (!Block.shouldRenderFace(state, world, pos, side, pos.relative(side)))
+			if (!BlockLogic.shouldRenderFace(state, world, pos, side, pos.relative(side)))
 				culledSides.add(side);
 		if (culledSides.isEmpty())
 			return builder;

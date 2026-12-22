@@ -43,7 +43,7 @@ import com.akashic.modern.neoforge.event.tick.PlayerTickEvent;
 public class ContraptionHandlerClient {
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void preventRemotePlayersWalkingAnimations(PlayerTickEvent.Post event) {
 		if (!(event.getEntity() instanceof RemotePlayer remotePlayer))
 			return;
@@ -61,21 +61,21 @@ public class ContraptionHandlerClient {
 		}
 
 		float limbSwing = data.getFloat("OverrideLimbSwing");
-		remotePlayer.xo = remotePlayer.getX() - (limbSwing / 4);
-		remotePlayer.zo = remotePlayer.getZ();
+		remotePlayer.prevPosX = remotePlayer.getX() - (limbSwing / 4);
+		remotePlayer.prevPosZ = remotePlayer.getZ();
 	}
 
 	@SubscribeEvent
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void rightClickingOnContraptionsGetsHandledLocally(InputEvent.InteractionKeyMappingTriggered event) {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 
 		if (player == null)
 			return;
 		if (player.isSpectator())
 			return;
-		if (mc.level == null)
+		if (mc.theWorld == null)
 			return;
 		if (!event.isUseItem())
 			return;
@@ -86,7 +86,7 @@ public class ContraptionHandlerClient {
 		AABB aabb = new AABB(origin, target).inflate(16);
 
 		Collection<WeakReference<AbstractContraptionEntity>> contraptions =
-			ContraptionHandler.loadedContraptions.get(mc.level)
+			ContraptionHandler.loadedContraptions.get(mc.theWorld)
 				.values();
 
 		double bestDistance = Double.MAX_VALUE;
@@ -97,7 +97,7 @@ public class ContraptionHandlerClient {
 			AbstractContraptionEntity contraptionEntity = ref.get();
 			if (contraptionEntity == null)
 				continue;
-			if (!contraptionEntity.getBoundingBox()
+			if (!contraptionEntity.getBoundingBoxAABB()
 				.intersects(aabb))
 				continue;
 
@@ -138,13 +138,13 @@ public class ContraptionHandlerClient {
 		return false;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static Couple<Vec3> getRayInputs(EntityClientPlayerMP player) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		Vec3 origin = player.getEyePosition();
 		double reach = player.blockInteractionRange();
-		if (mc.hitResult != null && mc.hitResult.getLocation() != null)
-			reach = Math.min(mc.hitResult.getLocation()
+		if (mc.getHitResult() != null && mc.getHitResult().getLocation() != null)
+			reach = Math.min(mc.getHitResult().getLocation()
 				.distanceTo(origin), reach);
 		Vec3 target = RaycastHelper.getTraceTarget(player, reach, origin);
 		return Couple.create(origin, target);

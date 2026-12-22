@@ -36,8 +36,8 @@ public class TrackTargetingClient {
 	static TrackGraphLocation lastLocation;
 
 	public static void clientTick() {
-		Minecraft mc = Minecraft.getInstance();
-		EntityClientPlayerMP player = mc.player;
+		Minecraft mc = Minecraft.getMinecraft();
+		EntityClientPlayerMP player = mc.thePlayer;
 		Vec3 lookAngle = player.getLookAngle();
 
 		BlockPos hovered = null;
@@ -72,13 +72,13 @@ public class TrackTargetingClient {
 				direction = lookAngle.dot(bezierSelection.direction()) < 0;
 
 			} else {
-				HitResult hitResult = mc.hitResult;
+				HitResult hitResult = mc.getHitResult();
 				if (hitResult != null && hitResult.getType() == Type.BLOCK) {
 					BlockHitResult blockHitResult = (BlockHitResult) hitResult;
 					BlockPos pos = blockHitResult.getBlockPos();
-					BlockState blockState = mc.level.getBlockState(pos);
+					BlockState blockState = mc.theWorld.getBlockState(pos);
 					if (blockState.getBlock() instanceof ITrackBlock track) {
-						direction = track.getNearestTrackAxis(mc.level, pos, blockState, lookAngle)
+						direction = track.getNearestTrackAxis(mc.theWorld, pos, blockState, lookAngle)
 							.getSecond() == AxisDirection.POSITIVE;
 						hovered = pos;
 					}
@@ -103,7 +103,7 @@ public class TrackTargetingClient {
 		lastDirection = direction;
 		lastHoveredBezierSegment = hoveredBezier;
 
-		TrackTargetingBlockItem.withGraphLocation(mc.level, hovered, direction, hoveredBezier, type,
+		TrackTargetingBlockItem.withGraphLocation(mc.theWorld, hovered, direction, hoveredBezier, type,
 			(result, location) -> {
 				lastResult = result;
 				lastLocation = location;
@@ -114,9 +114,9 @@ public class TrackTargetingClient {
 		if (lastLocation == null || lastResult.feedback != null)
 			return;
 
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		BlockPos pos = lastHovered;
-		int light = LevelRenderer.getLightColor(mc.level, pos);
+		int light = LevelRenderer.getLightColor(mc.theWorld, pos);
 		AxisDirection direction = lastDirection ? AxisDirection.POSITIVE : AxisDirection.NEGATIVE;
 
 		RenderedTrackOverlayType type = lastType == EdgePointType.SIGNAL ? RenderedTrackOverlayType.SIGNAL
@@ -126,7 +126,7 @@ public class TrackTargetingClient {
 		TransformStack.of(ms)
 			.translate(Vec3.atLowerCornerOf(pos)
 				.subtract(camera));
-		TrackTargetingBehaviour.render(mc.level, pos, direction, lastHoveredBezierSegment, ms, buffer, light,
+		TrackTargetingBehaviour.render(mc.theWorld, pos, direction, lastHoveredBezierSegment, ms, buffer, light,
 			OverlayTexture.NO_OVERLAY, type, 1 + 1 / 16f);
 		ms.popPose();
 	}

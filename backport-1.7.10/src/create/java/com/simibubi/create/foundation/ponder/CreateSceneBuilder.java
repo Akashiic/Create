@@ -368,7 +368,7 @@ public class CreateSceneBuilder extends PonderSceneBuilder {
 				if (!(blockEntity instanceof KineticBlockEntity))
 					return;
 				float rpm = ((KineticBlockEntity) blockEntity).getSpeed();
-				entity.yRotO = entity.getYRot();
+				entity.prevRotationYaw = entity.getYRot();
 				entity.setYRot(entity.getYRot() + (rpm * .3f));
 			}
 		}

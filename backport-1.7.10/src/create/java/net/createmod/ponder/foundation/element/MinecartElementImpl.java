@@ -38,12 +38,12 @@ public class MinecartElementImpl extends AnimatedSceneElementBase implements Min
 	public void reset(PonderScene scene) {
 		super.reset(scene);
 		entity.setPosRaw(0, 0, 0);
-		entity.xo = 0;
-		entity.yo = 0;
-		entity.zo = 0;
-		entity.xOld = 0;
-		entity.yOld = 0;
-		entity.zOld = 0;
+		entity.prevPosX = 0;
+		entity.prevPosY = 0;
+		entity.prevPosZ = 0;
+		entity.lastTickPosX = 0;
+		entity.lastTickPosY = 0;
+		entity.lastTickPosZ = 0;
 		rotation.startWithValue(initialRotation);
 	}
 
@@ -53,14 +53,14 @@ public class MinecartElementImpl extends AnimatedSceneElementBase implements Min
 		if (entity == null)
 			entity = constructor.create(scene.getWorld(), 0, 0, 0);
 
-		entity.tickCount++;
+		entity.ticksExisted++;
 		entity.setOnGround(true);
-		entity.xo = entity.getX();
-		entity.yo = entity.getY();
-		entity.zo = entity.getZ();
-		entity.xOld = entity.getX();
-		entity.yOld = entity.getY();
-		entity.zOld = entity.getZ();
+		entity.prevPosX = entity.getX();
+		entity.prevPosY = entity.getY();
+		entity.prevPosZ = entity.getZ();
+		entity.lastTickPosX = entity.getX();
+		entity.lastTickPosY = entity.getY();
+		entity.lastTickPosZ = entity.getZ();
 	}
 
 	@Override
@@ -70,9 +70,9 @@ public class MinecartElementImpl extends AnimatedSceneElementBase implements Min
 		entity.setPos(position.x, position.y, position.z);
 		if (!immediate)
 			return;
-		entity.xo = position.x;
-		entity.yo = position.y;
-		entity.zo = position.z;
+		entity.prevPosX = position.x;
+		entity.prevPosY = position.y;
+		entity.prevPosZ = position.z;
 	}
 
 	@Override
@@ -98,15 +98,15 @@ public class MinecartElementImpl extends AnimatedSceneElementBase implements Min
 	@Override
 	public void renderLast(PonderLevel world, MultiBufferSource buffer, GuiGraphics graphics, float fade, float pt) {
 		PoseStack poseStack = graphics.pose();
-		EntityRenderDispatcher entityrenderermanager = Minecraft.getInstance()
+		EntityRenderDispatcher entityrenderermanager = Minecraft.getMinecraft()
 			.getEntityRenderDispatcher();
 		if (entity == null)
 			entity = constructor.create(world, 0, 0, 0);
 
 		poseStack.pushPose();
 		poseStack.translate(location.x, location.y, location.z);
-		poseStack.translate(Mth.lerp(pt, entity.xo, entity.getX()),
-			Mth.lerp(pt, entity.yo, entity.getY()), Mth.lerp(pt, entity.zo, entity.getZ()));
+		poseStack.translate(Mth.lerp(pt, entity.prevPosX, entity.getX()),
+			Mth.lerp(pt, entity.prevPosY, entity.getY()), Mth.lerp(pt, entity.prevPosZ, entity.getZ()));
 
 		poseStack.mulPose(Axis.YP.rotationDegrees(rotation.getValue(pt)));
 

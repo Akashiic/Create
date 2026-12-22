@@ -66,8 +66,8 @@ public class PonderWorldParticles {
 	}
 
 	public void renderParticles(PoseStack ms, MultiBufferSource buffer, Camera renderInfo, float pt) {
-		Minecraft mc = Minecraft.getInstance();
-		LightTexture lightTexture = mc.gameRenderer.lightTexture();
+		Minecraft mc = Minecraft.getMinecraft();
+		LightTexture lightTexture = mc.getGameRenderer().lightTexture();
 
 		lightTexture.turnOnLightLayer();
 		RenderSystem.enableDepthTest();

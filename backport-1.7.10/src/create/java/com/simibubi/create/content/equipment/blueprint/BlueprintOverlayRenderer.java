@@ -70,7 +70,7 @@ public class BlueprintOverlayRenderer {
 	static boolean resultCraftable = false;
 
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 
 		BlueprintSection last = lastTargetedSection;
 		lastTargetedSection = null;
@@ -78,10 +78,10 @@ public class BlueprintOverlayRenderer {
 		noOutput = false;
 		shopContext = null;
 
-		if (mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		if (mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
-		HitResult mouseOver = mc.hitResult;
+		HitResult mouseOver = mc.getHitResult();
 		if (mouseOver == null)
 			return;
 		if (mouseOver.getType() != Type.ENTITY)
@@ -97,7 +97,7 @@ public class BlueprintOverlayRenderer {
 		lastTargetedSection = last;
 		active = true;
 
-		boolean sneak = mc.player.isShiftKeyDown();
+		boolean sneak = mc.thePlayer.isShiftKeyDown();
 		if (sectionAt != lastTargetedSection || AnimationTickHolder.getTicks() % 10 == 0 || lastSneakState != sneak)
 			rebuild(sectionAt, sneak);
 
@@ -113,7 +113,7 @@ public class BlueprintOverlayRenderer {
 		int tracks = info.requiredTracks;
 		while (tracks > 0) {
 			ingredients.add(
-				Pair.of(new ItemStack(info.trackMaterial.getBlock(), Math.min(64, tracks)), info.hasRequiredTracks));
+				Pair.of(ItemStacks.of(info.trackMaterial.getBlock(), Math.min(64, tracks)), info.hasRequiredTracks));
 			tracks -= 64;
 		}
 
@@ -132,7 +132,7 @@ public class BlueprintOverlayRenderer {
 
 		int chains = count;
 		while (chains > 0) {
-			ingredients.add(Pair.of(new ItemStack(chainItem, Math.min(64, chains)), fulfilled));
+			ingredients.add(Pair.of(ItemStacks.of(chainItem, Math.min(64, chains)), fulfilled));
 			chains -= 64;
 		}
 	}
@@ -156,7 +156,7 @@ public class BlueprintOverlayRenderer {
 	public static void displayShoppingList(Couple<InventorySummary> bakedList) {
 		if (active || bakedList == null)
 			return;
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		prepareCustomOverlay();
 		noOutput = false;
 
@@ -164,7 +164,7 @@ public class BlueprintOverlayRenderer {
 
 		for (BigItemStack entry : bakedList.getSecond()
 			.getStacksByCount()) {
-			ingredients.add(Pair.of(entry.stack.copyWithCount(entry.count), canAfford(mc.player, entry)));
+			ingredients.add(Pair.of(entry.stack.copyWithCount(entry.count), canAfford(mc.thePlayer, entry)));
 		}
 
 		for (BigItemStack entry : bakedList.getFirst()
@@ -213,11 +213,11 @@ public class BlueprintOverlayRenderer {
 
 		boolean firstPass = true;
 		boolean success = true;
-		Minecraft mc = Minecraft.getInstance();
-		ItemStackHandler playerInv = new ItemStackHandler(mc.player.getInventory()
+		Minecraft mc = Minecraft.getMinecraft();
+		ItemStackHandler playerInv = new ItemStackHandler(mc.thePlayer.getInventory()
 			.getContainerSize());
 		for (int i = 0; i < playerInv.getSlots(); i++)
-			playerInv.setStackInSlot(i, mc.player.getInventory()
+			playerInv.setStackInSlot(i, mc.thePlayer.getInventory()
 				.getItem(i)
 				.copy());
 
@@ -245,7 +245,7 @@ public class BlueprintOverlayRenderer {
 				}
 
 				for (int slot = 0; slot < playerInv.getSlots(); slot++) {
-					if (!requestedItem.test(mc.level, playerInv.getStackInSlot(slot)))
+					if (!requestedItem.test(mc.theWorld, playerInv.getStackInSlot(slot)))
 						continue;
 					ItemStack currentItem = playerInv.extractItem(slot, 1, false);
 					craftingGrid.put(i, currentItem);
@@ -260,10 +260,10 @@ public class BlueprintOverlayRenderer {
 			if (success) {
 				CraftingContainer craftingInventory = new BlueprintCraftingInventory(craftingGrid);
 				if (!recipe.isPresent())
-					recipe = mc.level.getRecipeManager()
-						.getRecipeFor(RecipeType.CRAFTING, craftingInventory.asCraftInput(), mc.level);
-				ItemStack resultFromRecipe = recipe.filter(r -> r.value().matches(craftingInventory.asCraftInput(), mc.level))
-					.map(r -> r.value().assemble(craftingInventory.asCraftInput(), mc.level.registryAccess()))
+					recipe = mc.theWorld.getRecipeManager()
+						.getRecipeFor(RecipeType.CRAFTING, craftingInventory.asCraftInput(), mc.theWorld);
+				ItemStack resultFromRecipe = recipe.filter(r -> r.value().matches(craftingInventory.asCraftInput(), mc.theWorld))
+					.map(r -> r.value().assemble(craftingInventory.asCraftInput(), mc.theWorld.registryAccess()))
 					.orElse(ItemStacks.EMPTY);
 
 				if (resultFromRecipe.isEmpty()) {
@@ -319,8 +319,8 @@ public class BlueprintOverlayRenderer {
 	}
 
 	public static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui || mc.screen != null)
+		Minecraft mc = Minecraft.getMinecraft();
+		if (mc.gameSettings.hideGui || mc.currentScreen != null)
 			return;
 
 		if (!active || empty)
@@ -347,7 +347,7 @@ public class BlueprintOverlayRenderer {
 			AllGuiTextures.TRADE_OVERLAY.render(guiGraphics, guiGraphics.guiWidth() / 2 - 48, y - 19);
 			if (shopContext.purchases() > 0) {
 				guiGraphics.renderItem(AllItems.SHOPPING_LIST.asStack(), guiGraphics.guiWidth() / 2 + 20, y - 20);
-				guiGraphics.drawString(mc.font, Component.literal("x" + shopContext.purchases()), guiGraphics.guiWidth() / 2 + 20 + 16,
+				guiGraphics.drawString(mc.fontRenderer, Component.literal("x" + shopContext.purchases()), guiGraphics.guiWidth() / 2 + 20 + 16,
 					y - 20 + 4, 0xff_eeeeee, true);
 			}
 		}
@@ -397,7 +397,7 @@ public class BlueprintOverlayRenderer {
 			for (boolean count : Iterate.trueAndFalse)
 				for (int i = 0; i < results.size(); i++) {
 					ItemStack result = results.get(i);
-					List<Component> tooltipLines = result.getTooltipLines(TooltipContext.of(mc.level), mc.player, TooltipFlag.NORMAL);
+					List<Component> tooltipLines = result.getTooltipLines(TooltipContext.of(mc.theWorld), mc.thePlayer, TooltipFlag.NORMAL);
 					if (tooltipLines.size() <= 1)
 						continue;
 					if (count) {
@@ -419,7 +419,7 @@ public class BlueprintOverlayRenderer {
 	public static void drawItemStack(GuiGraphics graphics, Minecraft mc, int x, int y, ItemStack itemStack,
 									 String count) {
 		if (itemStack.getItem() instanceof FilterItem) {
-			int step = AnimationTickHolder.getTicks(mc.level) / 10;
+			int step = AnimationTickHolder.getTicks(mc.theWorld) / 10;
 			ItemStack[] itemsMatchingFilter = getItemsMatchingFilter(itemStack);
 			if (itemsMatchingFilter.length > 0)
 				itemStack = itemsMatchingFilter[step % itemsMatchingFilter.length];
@@ -428,7 +428,7 @@ public class BlueprintOverlayRenderer {
 		GuiGameElement.of(itemStack)
 			.at(x + 3, y + 3)
 			.render(graphics);
-		graphics.renderItemDecorations(mc.font, itemStack, x + 3, y + 3, count);
+		graphics.renderItemDecorations(mc.fontRenderer, itemStack, x + 3, y + 3, count);
 	}
 
 	private static ItemStack[] getItemsMatchingFilter(ItemStack filter) {

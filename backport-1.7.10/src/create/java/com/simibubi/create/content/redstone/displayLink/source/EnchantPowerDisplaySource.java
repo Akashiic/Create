@@ -13,11 +13,12 @@ import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.EnchantingTableBlock;
 import com.akashic.modern.world.level.block.entity.EnchantingTableBlockEntity;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class EnchantPowerDisplaySource extends NumericSingleLineDisplaySource {
 
 	protected static final Random random = new Random();
-	protected static final ItemStack stack = new ItemStack(Items.DIAMOND_PICKAXE);
+	protected static final ItemStack stack = ItemStacks.of(Items.DIAMOND_PICKAXE);
 
 	@Override
 	protected MutableComponent provideLine(DisplayLinkContext context, DisplayTargetStats stats) {

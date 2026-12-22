@@ -40,7 +40,7 @@ public class WorldshaperRenderHandler {
 	}
 
 	protected static void gatherSelectedBlocks() {
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		ItemStack heldMain = player.getMainHandItem();
 		ItemStack heldOff = player.getOffhandItem();
 		boolean zapperInMain = AllItems.WORLDSHAPER.isIn(heldMain);

@@ -52,7 +52,7 @@ public abstract class ZapperItem extends ModernItem implements CustomArmPoseItem
 	}
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
 		if (stack.has(AllDataComponents.SHAPER_BLOCK_USED)) {
 			MutableComponent usedBlock = stack.get(AllDataComponents.SHAPER_BLOCK_USED).getBlock().getName();
@@ -174,7 +174,7 @@ public abstract class ZapperItem extends ModernItem implements CustomArmPoseItem
 	protected abstract boolean activate(World world, EntityPlayer player, ItemStack item, BlockState stateToUse,
 		BlockHitResult raytrace, NBTTagCompound data);
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected abstract void openHandgunGUI(ItemStack item, InteractionHand hand);
 
 	protected abstract int getCooldownDelay(ItemStack item);

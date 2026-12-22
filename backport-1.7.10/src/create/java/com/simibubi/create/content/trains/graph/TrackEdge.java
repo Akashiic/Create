@@ -57,7 +57,7 @@ public class TrackEdge {
 	}
 
 	public Vec3 getDirection(boolean fromFirst) {
-		return getPosition(null, fromFirst ? 0.25f : 1).subtract(getPosition(null, fromFirst ? 0 : 0.75f))
+		return getPositionAt(null, fromFirst ? 0.25f : 1).subtract(getPositionAt(null, fromFirst ? 0 : 0.75f))
 			.normalize();
 	}
 
@@ -65,8 +65,8 @@ public class TrackEdge {
 		double length = getLength();
 		double step = .5f / length;
 		t /= length;
-		Vec3 ahead = getPosition(null, Math.min(1, t + step));
-		Vec3 behind = getPosition(null, Math.max(0, t - step));
+		Vec3 ahead = getPositionAt(null, Math.min(1, t + step));
+		Vec3 behind = getPositionAt(null, Math.max(0, t - step));
 		return ahead.subtract(behind)
 			.normalize();
 	}
@@ -92,9 +92,9 @@ public class TrackEdge {
 		return !tooFar && isTurn() ? turn.incrementT(currentT, distance) : currentT + distance;
 	}
 
-	public Vec3 getPosition(@Nullable TrackGraph trackGraph, double t) {
+	public Vec3 getPositionAt(@Nullable TrackGraph trackGraph, double t) {
 		if (isTurn())
-			return turn.getPosition(Mth.clamp(t, 0, 1));
+			return turn.getPositionAt(Mth.clamp(t, 0, 1));
 		if (trackGraph != null && (node1.location.yOffsetPixels != 0 || node2.location.yOffsetPixels != 0)) {
 			Vec3 positionSmoothed = getPositionSmoothed(trackGraph, t);
 			if (positionSmoothed != null)
@@ -121,11 +121,11 @@ public class TrackEdge {
 		for (TrackEdge trackEdge : trackGraph.getConnectionsFrom(node1)
 			.values())
 			if (trackEdge.isTurn())
-				node1Location = trackEdge.getPosition(trackGraph, 0);
+				node1Location = trackEdge.getPositionAt(trackGraph, 0);
 		for (TrackEdge trackEdge : trackGraph.getConnectionsFrom(node2)
 			.values())
 			if (trackEdge.isTurn())
-				node2Location = trackEdge.getPosition(trackGraph, 0);
+				node2Location = trackEdge.getPositionAt(trackGraph, 0);
 		if (node1Location == null || node2Location == null)
 			return null;
 		return VecHelper.lerp((float) t, node1Location, node2Location);
@@ -183,7 +183,7 @@ public class TrackEdge {
 			for (int i = 0; i < turn.getSegmentCount(); i++) {
 				double tOffset = t;
 				t += .5;
-				seg2 = getPosition(null, t / getLength());
+				seg2 = getPositionAt(null, t / getLength());
 				double[] intersection = VecHelper.intersectRanged(seg1, w1, seg2, w2, Axis.Y);
 				seg1 = seg2;
 				if (intersection == null)
@@ -206,7 +206,7 @@ public class TrackEdge {
 		for (int i = 0; i < turn.getSegmentCount(); i++) {
 			double tOffset = t;
 			t += .5;
-			seg2 = getPosition(null, t / getLength());
+			seg2 = getPositionAt(null, t / getLength());
 
 			Vec3 otherSeg1 = w1;
 			Vec3 otherSeg2 = null;
@@ -215,7 +215,7 @@ public class TrackEdge {
 			for (int j = 0; j < other.turn.getSegmentCount(); j++) {
 				double uOffset = u;
 				u += .5;
-				otherSeg2 = other.getPosition(null, u / other.getLength());
+				otherSeg2 = other.getPositionAt(null, u / other.getLength());
 
 				double[] intersection = VecHelper.intersectRanged(seg1, otherSeg1, seg2, otherSeg2, Axis.Y);
 				otherSeg1 = otherSeg2;

@@ -56,7 +56,7 @@ public record EjectorPlacementPacket(int h, int v, BlockPos pos, Direction facin
 		}
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
 			EjectorTargetHandler.flushSettings(pos);
 		}

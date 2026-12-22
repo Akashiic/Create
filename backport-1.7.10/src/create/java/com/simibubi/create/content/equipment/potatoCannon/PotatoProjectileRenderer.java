@@ -24,12 +24,12 @@ public class PotatoProjectileRenderer extends EntityRenderer<PotatoProjectileEnt
 		if (item.isEmpty())
 			return;
 		ms.pushPose();
-		ms.translate(0, entity.getBoundingBox()
+		ms.translate(0, entity.getBoundingBoxAABB()
 			.getYsize() / 2 - 1 / 8f, 0);
 		entity.getRenderMode()
 			.transform(ms, entity, pt);
 
-		Minecraft.getInstance()
+		Minecraft.getMinecraft()
 			.getItemRenderer()
 			.renderStatic(item, ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, ms, buffer, entity.level(),
 				0);

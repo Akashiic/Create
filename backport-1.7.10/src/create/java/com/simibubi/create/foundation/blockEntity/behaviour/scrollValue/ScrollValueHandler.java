@@ -18,9 +18,9 @@ public class ScrollValueHandler {
 		return wrenchCog.getValue(partialTicks) + Mth.lerp(partialTicks, lastPassiveScroll, passiveScroll);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void tick() {
-		if (!Minecraft.getInstance()
+		if (!Minecraft.getMinecraft()
 			.isPaused()) {
 			lastPassiveScroll = passiveScroll;
 			wrenchCog.tick();

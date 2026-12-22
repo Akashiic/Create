@@ -18,8 +18,8 @@ public class Label extends AbstractSimiWidget {
 	protected FontRenderer font;
 
 	public Label(int x, int y, Component text) {
-		super(x, y, Minecraft.getInstance().font.width(text), 10);
-		font = Minecraft.getInstance().font;
+		super(x, y, Minecraft.getMinecraft().fontRenderer.width(text), 10);
+		font = Minecraft.getMinecraft().fontRenderer;
 		this.text = Component.literal("Label");
 		color = 0xFFFFFF;
 		hasShadow = false;
@@ -42,7 +42,7 @@ public class Label extends AbstractSimiWidget {
 	}
 
 	public void setTextAndTrim(Component newText, boolean trimFront, int maxWidthPx) {
-		FontRenderer fontRenderer = Minecraft.getInstance().font;
+		FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
 
 		if (fontRenderer.width(newText) <= maxWidthPx) {
 			text = newText;

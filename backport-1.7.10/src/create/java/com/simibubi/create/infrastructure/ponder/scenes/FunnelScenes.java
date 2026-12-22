@@ -28,6 +28,7 @@ import com.akashic.modern.world.level.block.state.properties.BlockStatePropertie
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class FunnelScenes {
 
@@ -280,7 +281,7 @@ public class FunnelScenes {
 			.placeNearTarget()
 			.pointAt(util.vector().centerOf(sawFunnel.below()));
 		scene.idle(8);
-		scene.world().createItemOnBeltLike(sawFunnel.below(), Direction.SOUTH, new ItemStack(Blocks.OAK_LOG));
+		scene.world().createItemOnBeltLike(sawFunnel.below(), Direction.SOUTH, ItemStacks.of(Blocks.OAK_LOG));
 		scene.idle(40);
 
 		scene.world().showSection(util.select().position(depotFunnel), Direction.DOWN);
@@ -290,7 +291,7 @@ public class FunnelScenes {
 			.placeNearTarget()
 			.pointAt(util.vector().centerOf(depotFunnel.below()));
 		scene.idle(8);
-		scene.world().createItemOnBeltLike(depotFunnel.below(), Direction.SOUTH, new ItemStack(Items.GOLDEN_PICKAXE));
+		scene.world().createItemOnBeltLike(depotFunnel.below(), Direction.SOUTH, ItemStacks.of(Items.GOLDEN_PICKAXE));
 		scene.idle(40);
 
 		scene.world().showSection(util.select().position(drainFunnel), Direction.DOWN);
@@ -300,7 +301,7 @@ public class FunnelScenes {
 			.placeNearTarget()
 			.pointAt(util.vector().centerOf(drainFunnel.below()));
 		scene.idle(8);
-		scene.world().createItemOnBeltLike(drainFunnel.below(), Direction.SOUTH, new ItemStack(Items.WATER_BUCKET));
+		scene.world().createItemOnBeltLike(drainFunnel.below(), Direction.SOUTH, ItemStacks.of(Items.WATER_BUCKET));
 		scene.idle(40);
 
 		scene.markAsFinished();
@@ -420,9 +421,9 @@ public class FunnelScenes {
 		scene.world().showSection(beltAndStuff, Direction.SOUTH);
 		scene.idle(10);
 
-		ItemStack dirt = new ItemStack(Items.DIRT);
-		ItemStack gravel = new ItemStack(Items.GRAVEL);
-		ItemStack emerald = new ItemStack(Items.EMERALD);
+		ItemStack dirt = ItemStacks.of(Items.DIRT);
+		ItemStack gravel = ItemStacks.of(Items.GRAVEL);
+		ItemStack emerald = ItemStacks.of(Items.EMERALD);
 
 		for (int i = 0; i < 14; i++) {
 

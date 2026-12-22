@@ -22,7 +22,7 @@ public class ItemOutline extends Outline {
 
 	@Override
 	public void render(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, float pt) {
-		Minecraft mc = Minecraft.getInstance();
+		Minecraft mc = Minecraft.getMinecraft();
 		ms.pushPose();
 
 		ms.translate(pos.x - camera.x, pos.y - camera.y, pos.z - camera.z);

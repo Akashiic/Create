@@ -29,11 +29,11 @@ public class ServerSpeedProvider {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static void clientTick() {
-		if (Minecraft.getInstance()
+		if (Minecraft.getMinecraft()
 			.hasSingleplayerServer()
-			&& Minecraft.getInstance()
+			&& Minecraft.getMinecraft()
 				.isPaused())
 			return;
 		modifier.tickChaser();
@@ -54,7 +54,7 @@ public class ServerSpeedProvider {
 		public static final StreamCodec<ByteBuf, Packet> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
 			if (!initialized) {
 				initialized = true;

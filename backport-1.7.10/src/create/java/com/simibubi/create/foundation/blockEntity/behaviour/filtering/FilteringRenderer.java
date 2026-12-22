@@ -39,21 +39,21 @@ import com.akashic.modern.world.phys.Vec3;
 
 public class FilteringRenderer {
 	public static void tick() {
-		Minecraft mc = Minecraft.getInstance();
-		HitResult target = mc.hitResult;
+		Minecraft mc = Minecraft.getMinecraft();
+		HitResult target = mc.getHitResult();
 		if (!(target instanceof BlockHitResult result))
 			return;
 
-		WorldClient world = mc.level;
+		WorldClient world = mc.theWorld;
 		BlockPos pos = result.getBlockPos();
 		BlockState state = world.getBlockState(pos);
 
-		if (mc.player.isShiftKeyDown())
+		if (mc.thePlayer.isShiftKeyDown())
 			return;
 		if (!(world.getBlockEntity(pos) instanceof SmartBlockEntity sbe))
 			return;
 
-		ItemStack mainhandItem = mc.player.getItemInHand(InteractionHand.MAIN_HAND);
+		ItemStack mainhandItem = mc.thePlayer.getItemInHand(InteractionHand.MAIN_HAND);
 
 		for (BlockEntityBehaviour b : sbe.getAllBehaviours()) {
 			if (!(b instanceof FilteringBehaviour behaviour))
@@ -71,7 +71,7 @@ public class FilteringRenderer {
 				((Sided) behaviour.slotPositioning).fromSide(result.getDirection());
 			if (!behaviour.slotPositioning.shouldRender(world, pos, state))
 				continue;
-			if (!behaviour.mayInteract(mc.player))
+			if (!behaviour.mayInteract(mc.thePlayer))
 				continue;
 
 			ItemStack filter = behaviour.getFilter();
@@ -120,7 +120,7 @@ public class FilteringRenderer {
 				continue;
 
 			if (!be.isVirtual()) {
-				Entity cameraEntity = Minecraft.getInstance().cameraEntity;
+				Entity cameraEntity = Minecraft.getMinecraft().renderViewEntity;
 				if (cameraEntity != null && level == cameraEntity.level()) {
 					float max = behaviour.getRenderDistance();
 					if (cameraEntity.position()

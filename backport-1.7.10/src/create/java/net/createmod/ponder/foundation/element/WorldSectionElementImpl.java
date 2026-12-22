@@ -351,7 +351,7 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 
 			poseStack.pushPose();
 			poseStack.translate(pos.getX(), pos.getY(), pos.getZ());
-			Minecraft.getInstance().getBlockRenderer().renderBreakingTexture(world.getBlockState(pos), pos, world, poseStack, builder);
+			Minecraft.getMinecraft().getBlockRenderer().renderBreakingTexture(world.getBlockState(pos), pos, world, poseStack, builder);
 			poseStack.popPose();
 		}
 
@@ -392,7 +392,7 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 		if (blockState.isAir())
 			return;
 		VoxelShape shape =
-			blockState.getShape(world, selectedBlock, CollisionContext.of(Minecraft.getInstance().player));
+			blockState.getShape(world, selectedBlock, CollisionContext.of(Minecraft.getMinecraft().thePlayer));
 		if (shape.isEmpty())
 			return;
 
@@ -416,7 +416,7 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 		Iterator<TileEntity> iterator = renderedBlockEntities.iterator();
 		while (iterator.hasNext()) {
 			TileEntity tile = iterator.next();
-			BlockEntityRenderer<TileEntity> renderer = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(tile);
+			BlockEntityRenderer<TileEntity> renderer = Minecraft.getMinecraft().getBlockEntityRenderDispatcher().getRenderer(tile);
 			if (renderer == null) {
 				iterator.remove();
 				continue;

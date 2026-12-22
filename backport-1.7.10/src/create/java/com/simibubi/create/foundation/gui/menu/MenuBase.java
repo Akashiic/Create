@@ -36,7 +36,7 @@ public abstract class MenuBase<T> extends Container {
 		broadcastChanges();
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	protected abstract T createOnClient(RegistryFriendlyByteBuf extraData);
 
 	protected abstract void initAndReadInventory(T contentHolder);

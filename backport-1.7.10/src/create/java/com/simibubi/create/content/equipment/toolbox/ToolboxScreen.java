@@ -54,7 +54,7 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
 
 		confirmButton = new IconButton(leftPos + 30 + BG.getWidth() - 33, topPos + BG.getHeight() - 24, AllIcons.I_CONFIRM);
 		confirmButton.withCallback(() -> {
-			minecraft.player.closeContainer();
+			minecraft.thePlayer.closeContainer();
 		});
 		addRenderableWidget(confirmButton);
 
@@ -110,7 +110,7 @@ public class ToolboxScreen extends AbstractSimiContainerScreen<ToolboxMenu> {
 				ms.pushPose();
 				ms.translate(0, 0, 100);
 				RenderSystem.enableDepthTest();
-				graphics.renderItem(minecraft.player, itemstack, i, j, 0);
+				graphics.renderItem(minecraft.thePlayer, itemstack, i, j, 0);
 				graphics.renderItemDecorations(font, itemstack, i, j, s);
 				ms.popPose();
 			}

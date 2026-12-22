@@ -21,7 +21,7 @@ public record GlueEffectPacket(BlockPos pos, Direction direction, boolean fullBl
 	);
 
 	@Override
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
 		if (!player.blockPosition().closerThan(pos, 100))
 			return;

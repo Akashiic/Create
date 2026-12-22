@@ -398,7 +398,7 @@ public class PackageItem extends ModernItem {
 		if (!player.getAbilities().instabuild)
 			stack.shrink(1);
 
-		Vec3 vec = new Vec3(entity.getX(), entity.getY() + entity.getBoundingBox()
+		Vec3 vec = new Vec3(entity.getX(), entity.getY() + entity.getBoundingBoxAABB()
 			.getYsize() / 2f, entity.getZ());
 		Vec3 motion = entity.getLookAngle()
 			.scale(f * 2);

@@ -182,7 +182,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 				(scrollMode ? AllIcons.I_REFRESH : AllIcons.I_FLIP).render(graphics, -9, -9);
 				if (!scrollMode && UNEQUIP == hoveredSlot) {
 					AllGuiTextures.TOOLBELT_SLOT_HIGHLIGHT.render(graphics, -13, -13);
-					tip = CreateLang.translateDirect("toolbox.unequip", minecraft.player.getMainHandItem()
+					tip = CreateLang.translateDirect("toolbox.unequip", minecraft.thePlayer.getMainHandItem()
 						.getHoverName())
 						.withStyle(EnumChatFormatting.GOLD);
 				}
@@ -248,13 +248,13 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 		if (state == State.DETACH) {
 			if (selected == UNEQUIP)
 				CatnipServices.NETWORK.sendToServer(
-					new ToolboxEquipPacket(null, selected, minecraft.player.getInventory().selected));
+					new ToolboxEquipPacket(null, selected, minecraft.thePlayer.getInventory().selected));
 			return;
 		}
 
 		if (selected == UNEQUIP)
 			CatnipServices.NETWORK.sendToServer(new ToolboxEquipPacket(selectedBox.getBlockPos(), selected,
-				minecraft.player.getInventory().selected));
+				minecraft.thePlayer.getInventory().selected));
 
 		if (selected < 0)
 			return;
@@ -267,7 +267,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 			return;
 
 		CatnipServices.NETWORK.sendToServer(new ToolboxEquipPacket(selectedBox.getBlockPos(), selected,
-			minecraft.player.getInventory().selected));
+			minecraft.thePlayer.getInventory().selected));
 	}
 
 	@Override
@@ -340,7 +340,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 			if (state == State.SELECT_ITEM_UNEQUIP && selected == UNEQUIP) {
 				if (toolboxes.size() > 1) {
 					CatnipServices.NETWORK.sendToServer(new ToolboxEquipPacket(selectedBox.getBlockPos(), selected,
-						minecraft.player.getInventory().selected));
+						minecraft.thePlayer.getInventory().selected));
 					state = State.SELECT_BOX;
 					return true;
 				}
@@ -356,7 +356,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 
 	@Override
 	public boolean keyPressed(int code, int scanCode, int modifiers) {
-		KeyBinding[] hotbarBinds = minecraft.options.keyHotbarSlots;
+		KeyBinding[] hotbarBinds = minecraft.gameSettings.keyHotbarSlots;
 		for (int i = 0; i < hotbarBinds.length && i < 8; i++) {
 			if (hotbarBinds[i].matches(code, scanCode)) {
 

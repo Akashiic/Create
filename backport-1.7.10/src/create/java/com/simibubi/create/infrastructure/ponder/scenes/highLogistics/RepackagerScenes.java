@@ -22,6 +22,7 @@ import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class RepackagerScenes {
 
@@ -213,14 +214,14 @@ public class RepackagerScenes {
 				.at(5, 1, 5));
 		PonderHilo.packagerUnpack(scene, pack, box1);
 		scene.idle(15);
-		insertItemsIntoCrafter(util, scene, new ItemStack(Items.IRON_INGOT, 4));
+		insertItemsIntoCrafter(util, scene, ItemStacks.of(Items.IRON_INGOT, 4));
 		scene.idle(15);
 		scene.world()
 			.removeItemsFromBelt(util.grid()
 				.at(5, 1, 5));
 		PonderHilo.packagerUnpack(scene, pack, box2);
 		scene.idle(15);
-		insertItemsIntoCrafter(util, scene, new ItemStack(Items.OAK_PLANKS, 3));
+		insertItemsIntoCrafter(util, scene, ItemStacks.of(Items.OAK_PLANKS, 3));
 		scene.idle(15);
 
 		scene.overlay()
@@ -228,7 +229,7 @@ public class RepackagerScenes {
 				.blockSurface(util.grid()
 					.at(2, 3, 5), Direction.NORTH),
 				Pointing.DOWN, 40)
-			.withItem(new ItemStack(Items.BARRIER));
+			.withItem(ItemStacks.of(Items.BARRIER));
 
 		scene.idle(20);
 		scene.world()
@@ -348,10 +349,10 @@ public class RepackagerScenes {
 				.at(5, 1, 5));
 		PonderHilo.packagerUnpack(scene, pack, box3);
 		scene.idle(15);
-		insertItemsIntoCrafter(util, scene, new ItemStack(Items.IRON_INGOT, 9));
+		insertItemsIntoCrafter(util, scene, ItemStacks.of(Items.IRON_INGOT, 9));
 		scene.world()
 			.setCraftingResult(util.grid()
-				.at(2, 2, 5), new ItemStack(Items.IRON_BLOCK));
+				.at(2, 2, 5), ItemStacks.of(Items.IRON_BLOCK));
 		scene.idle(15);
 
 		scene.overlay()
@@ -370,10 +371,10 @@ public class RepackagerScenes {
 				.at(5, 1, 5));
 		PonderHilo.packagerUnpack(scene, pack, box3);
 		scene.idle(15);
-		insertItemsIntoCrafter(util, scene, new ItemStack(Items.OAK_PLANKS, 3));
+		insertItemsIntoCrafter(util, scene, ItemStacks.of(Items.OAK_PLANKS, 3));
 		scene.world()
 			.setCraftingResult(util.grid()
-				.at(2, 2, 5), new ItemStack(Items.OAK_SLAB));
+				.at(2, 2, 5), ItemStacks.of(Items.OAK_SLAB));
 		scene.idle(20);
 		scene.world()
 			.modifyBlockEntity(util.grid()

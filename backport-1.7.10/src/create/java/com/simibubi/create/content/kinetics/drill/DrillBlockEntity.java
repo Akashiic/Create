@@ -21,6 +21,7 @@ import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public class DrillBlockEntity extends BlockBreakingKineticBlockEntity {
 
@@ -70,21 +71,21 @@ public class DrillBlockEntity extends BlockBreakingKineticBlockEntity {
 			return false;
 
 		if (inv != null)
-			for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null))
+			for (ItemStack stack : BlockLogic.getDrops(stateToBreak, sl, breakingPos, null))
 				inv.handleInsertion(stack, Direction.UP, false);
 		else if (blockEntityBelow instanceof HopperBlockEntity hbe) {
 			IItemHandler handler = level.getCapability(ItemHandler.BLOCK, hbe.getBlockPos(), null);
 			if (handler != null)
-				for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null))
+				for (ItemStack stack : BlockLogic.getDrops(stateToBreak, sl, breakingPos, null))
 					ItemHandlerHelper.insertItemStacked(handler, stack, false);
 		} else if (blockEntityAbove instanceof ChuteBlockEntity chute && chute.getItemMotion() > 0) {
-			for (ItemStack stack : Block.getDrops(stateToBreak, sl, breakingPos, null))
+			for (ItemStack stack : BlockLogic.getDrops(stateToBreak, sl, breakingPos, null))
 				if (chute.getItem()
 					.isEmpty())
 					chute.setItem(stack, 0);
 		}
 
-		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, breakingPos, Block.getId(stateToBreak));
+		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, breakingPos, BlockLogic.getId(stateToBreak));
 		return true;
 	}
 

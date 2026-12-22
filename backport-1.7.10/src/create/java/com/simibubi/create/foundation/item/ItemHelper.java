@@ -176,7 +176,7 @@ public class ItemHelper {
 	}
 
 	public static ItemStack extract(IItemHandler inv, Predicate<ItemStack> test, boolean simulate) {
-		return extract(inv, test, ExtractionCountMode.UPTO, Item.ABSOLUTE_MAX_STACK_SIZE, simulate);
+		return extract(inv, test, ExtractionCountMode.UPTO, ItemStacks.ABSOLUTE_MAX_STACK_SIZE, simulate);
 	}
 
 	public static ItemStack extract(IItemHandler inv, Predicate<ItemStack> test, int exactAmount, boolean simulate) {
@@ -254,7 +254,7 @@ public class ItemHelper {
 	public static ItemStack extract(IItemHandler inv, Predicate<ItemStack> test,
 									Function<ItemStack, Integer> amountFunction, boolean simulate) {
 		ItemStack extracting = ItemStacks.EMPTY;
-		int maxExtractionCount = Item.ABSOLUTE_MAX_STACK_SIZE;
+		int maxExtractionCount = ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 
 		for (int slot = 0; slot < inv.getSlots(); slot++) {
 			if (extracting.isEmpty()) {

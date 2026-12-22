@@ -46,12 +46,12 @@ public enum DoorControl {
 		};
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public static Pair<ScrollInput, Label> createWidget(int x, int y, Consumer<DoorControl> callback,
 		DoorControl initial) {
 
 		DoorControl playerFacing = NONE;
-		Entity cameraEntity = Minecraft.getInstance().cameraEntity;
+		Entity cameraEntity = Minecraft.getMinecraft().renderViewEntity;
 		if (cameraEntity != null) {
 			Direction direction = cameraEntity.getDirection();
 			if (direction == Direction.EAST)

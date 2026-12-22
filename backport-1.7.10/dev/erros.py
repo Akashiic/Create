@@ -16,6 +16,7 @@ import collections
 import pathlib
 import re
 import subprocess
+import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -35,6 +36,9 @@ def compile_all():
         ['java', '-Xmx3g', '-jar', str(ECJ), '--release', '21', '-encoding', 'UTF-8', '-proc:none', '-proceedOnError',
          '-nowarn', '-maxProblems', '100000', '-g', '-cp', cp, '-d', str(OUT), str(SRC)],
         capture_output=True, text=True)
+    # Quando o compilador quebra ele para no meio, e contar os erros até ali daria um número baixo e falso.
+    if crash := re.search(r'^Internal (?:compiler )?[Ee]rror.*', run.stderr, re.M):
+        sys.exit(f'O compilador quebrou antes do fim; a contagem não valeria nada.\n{crash.group(0)}')
     return run.stderr
 
 

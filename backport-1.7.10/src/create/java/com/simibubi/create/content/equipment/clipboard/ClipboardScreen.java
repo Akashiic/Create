@@ -134,7 +134,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		});
 		clearBtn.setToolTip(CreateLang.translateDirect("gui.clipboard.erase_checked"));
 		closeBtn = new IconButton(x + 234, y + 175, AllIcons.I_PRIORITY_VERY_LOW)
-			.withCallback(() -> minecraft.setScreen(null));
+			.withCallback(() -> minecraft.displayGuiScreen(null));
 		closeBtn.setToolTip(CreateLang.translateDirect("station.close"));
 		addRenderableWidget(closeBtn);
 		addRenderableWidget(clearBtn);
@@ -157,12 +157,12 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		frameTick++;
 
 		if (targetedBlock != null) {
-			if (!minecraft.player.canInteractWithBlock(targetedBlock, 10)) {
-				minecraft.setScreen(null);
+			if (!minecraft.thePlayer.canInteractWithBlock(targetedBlock, 10)) {
+				minecraft.displayGuiScreen(null);
 				return;
 			}
-			if (!AllBlocks.CLIPBOARD.has(minecraft.level.getBlockState(targetedBlock))) {
-				minecraft.setScreen(null);
+			if (!AllBlocks.CLIPBOARD.has(minecraft.theWorld.getBlockState(targetedBlock))) {
+				minecraft.displayGuiScreen(null);
 				return;
 			}
 		}
@@ -355,7 +355,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	}
 
 	private void sendIfEditingBlock() {
-		ClientPacketListener handler = minecraft.player.connection;
+		ClientPacketListener handler = minecraft.thePlayer.connection;
 		if (handler.getOnlinePlayers()
 			.size() > 1 && targetedBlock != null)
 			send();
@@ -592,12 +592,12 @@ public class ClipboardScreen extends AbstractSimiScreen {
 				if (hoveredEntry < currentEntries.size()) {
 					currentEntries.get(hoveredEntry).checked ^= true;
 					if (currentEntries.get(hoveredEntry).checked)
-						Minecraft.getInstance()
+						Minecraft.getMinecraft()
 							.getSoundManager()
 							.play(SimpleSoundInstance.forUI(AllSoundEvents.CLIPBOARD_CHECKMARK.getMainEvent(),
 								0.95f + (float) Math.random() * 0.05f));
 					else
-						Minecraft.getInstance()
+						Minecraft.getMinecraft()
 							.getSoundManager()
 							.play(SimpleSoundInstance.forUI(AllSoundEvents.CLIPBOARD_ERASE.getMainEvent(),
 								0.90f + (float) Math.random() * 0.2f));
@@ -789,7 +789,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		return new Rect2i(i, k, j - i, l - k);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	static class DisplayCache {
 		static final DisplayCache EMPTY = new DisplayCache("", new Pos2i(0, 0), true, new int[] { 0 },
 			new LineInfo[] { new LineInfo(Style.EMPTY, "", 0, 0) }, new Rect2i[0]);
@@ -847,7 +847,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	static class LineInfo {
 		final Style style;
 		final String contents;
@@ -865,7 +865,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 		}
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	record Pos2i(int x, int y) {
 	}
 

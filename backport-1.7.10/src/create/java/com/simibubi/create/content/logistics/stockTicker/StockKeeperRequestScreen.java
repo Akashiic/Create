@@ -206,7 +206,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 	@Override
 	protected void init() {
-		int appropriateHeight = Minecraft.getInstance()
+		int appropriateHeight = Minecraft.getMinecraft()
 			.getWindow()
 			.getGuiScaledHeight() - 10;
 		appropriateHeight -=
@@ -253,7 +253,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 		EntityLivingBase keeper = stockKeeper.get();
 		if (keeper != null && keeper.isAlive())
-			leftHeight = (int) (Math.max(0, keeper.getBoundingBox()
+			leftHeight = (int) (Math.max(0, keeper.getBoundingBoxAABB()
 				.getYsize()) * 50);
 
 		extraAreas.add(new Rect2i(0, y + windowHeight - 15 - leftHeight, x, height));
@@ -471,7 +471,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 	@Override
 	protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
-		if (this != minecraft.screen)
+		if (this != minecraft.currentScreen)
 			return; // stencil buffer does not cooperate with ponders gui fade out
 
 		PoseStack ms = graphics.pose();
@@ -494,7 +494,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		// Render text input hints
 		if (addressBox.getValue()
 			.isBlank() && !addressBox.isFocused()) {
-			graphics.drawString(Minecraft.getInstance().font, CreateLang.translate("gui.stock_keeper.package_address")
+			graphics.drawString(Minecraft.getMinecraft().fontRenderer, CreateLang.translate("gui.stock_keeper.package_address")
 				.style(EnumChatFormatting.ITALIC)
 				.component(), addressBox.getX(), addressBox.getY(), 0xff_CDBCA8, false);
 		}
@@ -505,9 +505,9 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		if (keeper != null && keeper.isAlive()) {
 			ms.pushPose();
 			ms.translate(0, 0, 50);
-			entitySizeOffset = (int) (Math.max(0, keeper.getBoundingBox()
+			entitySizeOffset = (int) (Math.max(0, keeper.getBoundingBoxAABB()
 				.getXsize() - 1) * 50);
-			int entitySizeOffsetY = (int) (Math.max(0, keeper.getBoundingBox()
+			int entitySizeOffsetY = (int) (Math.max(0, keeper.getBoundingBoxAABB()
 				.getYsize() - 1) * 25);
 			int entityX = x - 35 - entitySizeOffset;
 			int entityY = y + windowHeight - 47 - entitySizeOffsetY;
@@ -540,7 +540,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 				.light(LightTexture.FULL_BRIGHT)
 				.renderInto(ms, cutout);
 
-			BlazeBurnerRenderer.renderShared(ms, null, graphics.bufferSource(), minecraft.level,
+			BlazeBurnerRenderer.renderShared(ms, null, graphics.bufferSource(), minecraft.theWorld,
 				keeperBE.getBlockState(), heatLevel, animation, horizontalAngle, canDrawFlame, drawGoggles, drawHat,
 				hashCode);
 			Lighting.setupFor3DItems();
@@ -790,7 +790,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 			if (recipeHovered) {
 				ArrayList<Component> lines =
-					new ArrayList<>(entry.stack.getTooltipLines(TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.NORMAL));
+					new ArrayList<>(entry.stack.getTooltipLines(TooltipContext.of(minecraft.theWorld), minecraft.thePlayer, TooltipFlag.NORMAL));
 				if (lines.size() > 0)
 					lines.set(0, CreateLang.translateDirect("gui.stock_keeper.craft", lines.get(0)
 						.copy()));
@@ -1390,7 +1390,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 	@Override
 	public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
 		ignoreTextInput = false;
-		if (!addressBox.isFocused() && !searchBox.isFocused() && minecraft.options.keyChat.matches(pKeyCode, pScanCode)) {
+		if (!addressBox.isFocused() && !searchBox.isFocused() && minecraft.gameSettings.keyChat.matches(pKeyCode, pScanCode)) {
 			ignoreTextInput = true;
 			searchBox.setFocused(true);
 			return true;

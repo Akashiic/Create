@@ -13,6 +13,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.BlockLogic;
 
 public record RadialWrenchMenuSubmitPacket(BlockPos blockPos, BlockState newState) implements ServerboundPacketPayload {
 	public static final StreamCodec<ByteBuf, RadialWrenchMenuSubmitPacket> STREAM_CODEC = StreamCodec.composite(
@@ -33,7 +34,7 @@ public record RadialWrenchMenuSubmitPacket(BlockPos blockPos, BlockState newStat
 		if (!level.getBlockState(blockPos).is(newState.getBlock()))
 			return;
 
-		BlockState updatedState = Block.updateFromNeighbourShapes(newState, level, blockPos);
+		BlockState updatedState = BlockLogic.updateFromNeighbourShapes(newState, level, blockPos);
 		KineticBlockEntity.switchToBlockState(level, blockPos, updatedState);
 
 		IWrenchable.playRotateSound(level, blockPos);

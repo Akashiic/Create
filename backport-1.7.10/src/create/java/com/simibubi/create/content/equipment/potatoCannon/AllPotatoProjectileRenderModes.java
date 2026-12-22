@@ -40,12 +40,12 @@ public class AllPotatoProjectileRenderModes {
 
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void transform(PoseStack ms, PotatoProjectileEntity entity, float pt) {
-			Minecraft mc = Minecraft.getInstance();
+			Minecraft mc = Minecraft.getMinecraft();
 			Vec3 p1 = mc.getCameraEntity()
 				.getEyePosition(pt);
-			Vec3 diff = entity.getBoundingBox()
+			Vec3 diff = entity.getBoundingBoxAABB()
 				.getCenter()
 				.subtract(p1);
 
@@ -61,12 +61,12 @@ public class AllPotatoProjectileRenderModes {
 
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void transform(PoseStack ms, PotatoProjectileEntity entity, float pt) {
 			Billboard.INSTANCE.transform(ms, entity, pt);
 			TransformStack.of(ms)
-				.rotateZDegrees((entity.tickCount + pt) * 2 * entityRandom(entity, 16))
-				.rotateXDegrees((entity.tickCount + pt) * entityRandom(entity, 32));
+				.rotateZDegrees((entity.ticksExisted + pt) * 2 * entityRandom(entity, 16))
+				.rotateXDegrees((entity.ticksExisted + pt) * entityRandom(entity, 32));
 		}
 
 	}
@@ -74,7 +74,7 @@ public class AllPotatoProjectileRenderModes {
 	public record TowardMotion(int spriteAngleOffset, float spin) implements PotatoProjectileRenderMode {
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void transform(PoseStack ms, PotatoProjectileEntity entity, float pt) {
 			Vec3 diff = entity.getDeltaMovement();
 			TransformStack.of(ms)
@@ -82,7 +82,7 @@ public class AllPotatoProjectileRenderModes {
 				.rotateXDegrees(270
 					+ AngleHelper.deg(Mth.atan2(diff.y, -Mth.sqrt((float) (diff.x * diff.x + diff.z * diff.z)))));
 			TransformStack.of(ms)
-				.rotateYDegrees((entity.tickCount + pt) * 20 * spin + entityRandom(entity, 360))
+				.rotateYDegrees((entity.ticksExisted + pt) * 20 * spin + entityRandom(entity, 360))
 				.rotateZDegrees(-spriteAngleOffset);
 		}
 
@@ -91,7 +91,7 @@ public class AllPotatoProjectileRenderModes {
 	public record StuckToEntity(Vec3 offset) implements PotatoProjectileRenderMode {
 
 		@Override
-		@OnlyIn(Side.CLIENT)
+		@SideOnly(Side.CLIENT)
 		public void transform(PoseStack ms, PotatoProjectileEntity entity, float pt) {
 			TransformStack.of(ms).rotateYDegrees(AngleHelper.deg(Mth.atan2(offset.x, offset.z)));
 		}

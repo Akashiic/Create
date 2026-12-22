@@ -52,7 +52,7 @@ public class LinkedControllerScreen extends AbstractSimiContainerScreen<LinkedCo
 		});
 		confirmButton = new IconButton(x + background.getWidth() - 33, y + background.getHeight() - 24, AllIcons.I_CONFIRM);
 		confirmButton.withCallback(() -> {
-			minecraft.player.closeContainer();
+			minecraft.thePlayer.closeContainer();
 		});
 
 		addRenderableWidget(resetButton);

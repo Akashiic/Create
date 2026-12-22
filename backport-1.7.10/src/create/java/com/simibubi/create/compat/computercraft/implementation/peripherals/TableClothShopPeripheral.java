@@ -20,6 +20,7 @@ import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.ItemLike;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class TableClothShopPeripheral extends SyncedPeripheral<TableClothBlockEntity> {
 
@@ -64,7 +65,7 @@ public class TableClothShopPeripheral extends SyncedPeripheral<TableClothBlockEn
 		if (itemName.isPresent())
 			resourceLocation = new ResourceLocation(itemName.get());
 		ItemLike item = BuiltInRegistries.ITEM.get(resourceLocation);
-		blockEntity.priceTag.setFilter(new ItemStack(item));
+		blockEntity.priceTag.setFilter(ItemStacks.of(item));
 	}
 
 	@LuaFunction(mainThread = true)
@@ -131,7 +132,7 @@ public class TableClothShopPeripheral extends SyncedPeripheral<TableClothBlockEn
 				}
 				ResourceLocation resourceLocation = new ResourceLocation(itemName);
 				ItemLike item = BuiltInRegistries.ITEM.get(resourceLocation);
-				ItemStack itemStack = new ItemStack(item);
+				ItemStack itemStack = ItemStacks.of(item);
 				if (itemStack.isEmpty())
 					throw new LuaException("Invalid item at index: " + (i + 1));
 				list.add(new BigItemStack(itemStack, count));

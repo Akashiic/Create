@@ -53,10 +53,10 @@ public interface IScheduleInput {
 		return null;
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public default void initConfigurationWidgets(ModularGuiLineBuilder builder) {};
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	public default boolean renderSpecialIcon(GuiGraphics graphics, int x, int y) {
 		return false;
 	}

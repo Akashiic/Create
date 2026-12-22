@@ -78,7 +78,7 @@ public class FilteringBehaviour extends BlockEntityBehaviour implements ValueSet
 		};
 		predicate = stack -> true;
 		isActive = () -> true;
-		count = Item.ABSOLUTE_MAX_STACK_SIZE;
+		count = ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 		showCountPredicate = () -> showCount;
 		recipeFilter = false;
 		fluidFilter = false;
@@ -215,7 +215,7 @@ public class FilteringBehaviour extends BlockEntityBehaviour implements ValueSet
 
 	public int getMaxStackSize(ItemStack filter) {
 		if (filter.isEmpty())
-			return Item.ABSOLUTE_MAX_STACK_SIZE;
+			return ItemStacks.ABSOLUTE_MAX_STACK_SIZE;
 		return filter.getMaxStackSize();
 	}
 
@@ -388,7 +388,7 @@ public class FilteringBehaviour extends BlockEntityBehaviour implements ValueSet
 		if (getFilter(side).getItem() instanceof FilterItem && !player.isCreative())
 			refund = getFilter(side).copy();
 
-		ItemStack copied = ItemStack.parseOptional(tag.getCompound("Filter"));
+		ItemStack copied = ItemStacks.parseOptional(tag.getCompound("Filter"));
 
 		if (copied.getItem() instanceof FilterItem filterType && !player.isCreative()) {
 			InvWrapper inv = new InvWrapper(player.getInventory());

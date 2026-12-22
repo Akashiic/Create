@@ -133,7 +133,7 @@ public class ClientEvents {
 		if (!isGameActive())
 			return;
 
-		World world = Minecraft.getInstance().level;
+		World world = Minecraft.getMinecraft().theWorld;
 		if (isPreEvent) {
 			LinkedControllerClientHandler.tick();
 			ControlsHandler.tick();
@@ -239,7 +239,7 @@ public class ClientEvents {
 		PoseStack ms = event.getPoseStack();
 		ms.pushPose();
 		SuperRenderTypeBuffer buffer = DefaultSuperRenderTypeBuffer.getInstance();
-		Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera()
+		Vec3 camera = Minecraft.getMinecraft().getGameRenderer().getMainCamera()
 			.getPosition();
 
 		TrackBlockOutline.drawCurveSelection(ms, buffer, camera);
@@ -292,7 +292,7 @@ public class ClientEvents {
 
 	@SubscribeEvent
 	public static void onMount(EntityMountEvent event) {
-		if (event.getEntityMounting() != Minecraft.getInstance().player)
+		if (event.getEntityMounting() != Minecraft.getMinecraft().thePlayer)
 			return;
 
 		if (event.isDismounting()) {
@@ -313,13 +313,13 @@ public class ClientEvents {
 	}
 
 	protected static boolean isGameActive() {
-		return !(Minecraft.getInstance().level == null || Minecraft.getInstance().player == null);
+		return !(Minecraft.getMinecraft().theWorld == null || Minecraft.getMinecraft().thePlayer == null);
 	}
 
 	@SubscribeEvent
 	public static void getFogDensity(ViewportEvent.RenderFog event) {
 		Camera camera = event.getCamera();
-		World level = Minecraft.getInstance().level;
+		World level = Minecraft.getMinecraft().theWorld;
 		BlockPos blockPos = camera.getBlockPosition();
 		FluidState fluidState = level.getFluidState(blockPos);
 		if (camera.getPosition().y >= blockPos.getY() + fluidState.getHeight(level, blockPos))
@@ -367,7 +367,7 @@ public class ClientEvents {
 
 	@SubscribeEvent
 	public static void addEntityRendererLayers(EntityRenderersEvent.AddLayers event) {
-		EntityRenderDispatcher dispatcher = Minecraft.getInstance()
+		EntityRenderDispatcher dispatcher = Minecraft.getMinecraft()
 			.getEntityRenderDispatcher();
 		BacktankArmorLayer.registerOnAll(dispatcher);
 		CreateHatArmorLayer.registerOnAll(dispatcher);

@@ -39,7 +39,7 @@ public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
 
 	public SeatEntity(World level) {
 		this(AllEntityTypes.SEAT.get(), level);
-		noPhysics = true;
+		noClip = true;
 	}
 
 	public static EntityType.Builder<?> build(EntityType.Builder<?> builder) {
@@ -51,7 +51,7 @@ public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
 	@Override
 	public void setPos(double x, double y, double z) {
 		super.setPos(x, y, z);
-		AABB bb = getBoundingBox();
+		AABB bb = getBoundingBoxAABB();
 		Vec3 diff = new Vec3(x, y, z).subtract(bb.getCenter());
 		setBoundingBox(bb.move(diff));
 	}

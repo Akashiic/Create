@@ -42,6 +42,7 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.Fluid;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class GuiGameElement {
 
@@ -182,7 +183,7 @@ public class GuiGameElement {
 			PoseStack poseStack = graphics.pose();
 			prepareMatrix(poseStack);
 
-			Minecraft mc = Minecraft.getInstance();
+			Minecraft mc = Minecraft.getMinecraft();
 			BlockRenderDispatcher blockRenderer = mc.getBlockRenderer();
 			MultiBufferSource.BufferSource buffer = graphics.bufferSource();
 
@@ -213,7 +214,7 @@ public class GuiGameElement {
 
 		public GuiBlockEntityRenderBuilder(BlockState blockState, @Nullable TileEntity blockEntity) {
 			super(
-				Minecraft.getInstance().getBlockRenderer().getBlockModel(blockState),
+				Minecraft.getMinecraft().getBlockRenderer().getBlockModel(blockState),
 				blockState,
 				blockEntity
 			);
@@ -230,7 +231,7 @@ public class GuiGameElement {
 			if (blockEntity == null)
 				return;
 
-			BlockEntityRenderer<TileEntity> renderer = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(blockEntity);
+			BlockEntityRenderer<TileEntity> renderer = Minecraft.getMinecraft().getBlockEntityRenderDispatcher().getRenderer(blockEntity);
 			if (renderer == null)
 				return;
 
@@ -244,7 +245,7 @@ public class GuiGameElement {
 	public static class GuiBlockStateRenderBuilder extends GuiBlockModelRenderBuilder {
 
 		public GuiBlockStateRenderBuilder(BlockState blockstate) {
-			super(Minecraft.getInstance()
+			super(Minecraft.getMinecraft()
 				.getBlockRenderer()
 				.getBlockModel(blockstate), blockstate, null);
 		}
@@ -278,7 +279,7 @@ public class GuiGameElement {
 		}
 
 		public GuiItemRenderBuilder(ItemLike provider) {
-			this(new ItemStack(provider));
+			this(ItemStacks.of(provider));
 		}
 
 		@Override
@@ -291,7 +292,7 @@ public class GuiGameElement {
 		}
 
 		public static void renderItemIntoGUI(PoseStack poseStack, ItemStack stack, boolean useDefaultLighting) {
-			ItemRenderer renderer = Minecraft.getInstance().getItemRenderer();
+			ItemRenderer renderer = Minecraft.getMinecraft().getItemRenderer();
 			BakedModel bakedModel = renderer.getModel(stack, null, null, 0);
 
 			((ItemRendererAccessor) renderer).catnip$getTextureManager().getTexture(InventoryMenu.BLOCK_ATLAS).setFilter(false, false);
@@ -304,7 +305,7 @@ public class GuiGameElement {
 			poseStack.translate(0, 0, 100.0F);
 			poseStack.translate(8.0F, -8.0F, 0.0F);
 			poseStack.scale(16.0F, 16.0F, 16.0F);
-			MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
+			MultiBufferSource.BufferSource buffer = Minecraft.getMinecraft().renderBuffers().bufferSource();
 			boolean flatLighting = !bakedModel.usesBlockLight();
 			if (useDefaultLighting && flatLighting) {
 				Lighting.setupForFlatItems();

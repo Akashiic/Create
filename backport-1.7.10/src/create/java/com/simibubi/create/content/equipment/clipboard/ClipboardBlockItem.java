@@ -67,9 +67,9 @@ public class ClipboardBlockItem extends BlockItem implements SupportsItemCopying
 		return InteractionResultHolder.success(heldItem);
 	}
 
-	@OnlyIn(Side.CLIENT)
+	@SideOnly(Side.CLIENT)
 	private void openScreen(EntityPlayer player, DataComponentMap components) {
-		if (Minecraft.getInstance().player == player)
+		if (Minecraft.getMinecraft().thePlayer == player)
 			ScreenOpener.open(new ClipboardScreen(player.getInventory().selected, components, null));
 	}
 

@@ -84,12 +84,12 @@ public class BeltTunnelBlockEntity extends SmartBlockEntity {
 	protected void writeFlapsAndSides(NBTTagCompound compound) {
 		NBTTagList flapsNBT = new NBTTagList();
 		for (Direction direction : flaps.keySet())
-			flapsNBT.add(NBTTagInt.valueOf(direction.get3DDataValue()));
+			flapsNBT.add(new NBTTagInt(direction.get3DDataValue()));
 		compound.put("Flaps", flapsNBT);
 
 		NBTTagList sidesNBT = new NBTTagList();
 		for (Direction direction : sides)
-			sidesNBT.add(NBTTagInt.valueOf(direction.get3DDataValue()));
+			sidesNBT.add(new NBTTagInt(direction.get3DDataValue()));
 		compound.put("Sides", sidesNBT);
 	}
 

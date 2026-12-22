@@ -242,7 +242,7 @@ public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Comp
 		}
 
 		protected boolean checkLocale() {
-			String currentLanguage = Minecraft.getInstance()
+			String currentLanguage = Minecraft.getMinecraft()
 				.getLanguageManager()
 				.getSelected();
 			if (!currentLanguage.equals(cachedLanguage)) {

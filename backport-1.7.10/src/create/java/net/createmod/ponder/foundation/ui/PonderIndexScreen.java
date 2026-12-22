@@ -130,13 +130,13 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 		paginationState.iterateForCurrentPage((iPage, iOverall) -> {
 			ItemEntry entry = items.get(iOverall);
 			PonderButton b = new PonderButton(centerX + layoutHelper.getX() + 4, centerY + layoutHelper.getY() + 4)
-				.showing(new ItemStack(entry.item))
+				.showing(ItemStacks.of(entry.item))
 				.withCallback((x, y) -> {
 					if (!PonderIndex.getSceneAccess().doScenesExistForId(entry.key))
 						return;
 
 					centerScalingOn(x, y);
-					ScreenOpener.transitionTo(PonderUI.of(new ItemStack(entry.item)));
+					ScreenOpener.transitionTo(PonderUI.of(ItemStacks.of(entry.item)));
 				});
 			paginatedWidgets.add(b);
 			addRenderableWidget(b);

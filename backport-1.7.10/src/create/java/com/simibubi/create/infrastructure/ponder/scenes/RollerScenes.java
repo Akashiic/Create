@@ -20,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemStacks;
 
 public class RollerScenes {
 
@@ -153,7 +154,7 @@ public class RollerScenes {
 		scene.idle(50);
 
 		Block paveMaterial = Blocks.TUFF;
-		ItemStack paveItem = new ItemStack(paveMaterial);
+		ItemStack paveItem = ItemStacks.of(paveMaterial);
 		scene.overlay().showControls(filterSlot, Pointing.DOWN, 40).withItem(paveItem);
 		scene.idle(7);
 		scene.world().setFilterData(rollers, RollerBlockEntity.class, paveItem);
@@ -267,7 +268,7 @@ public class RollerScenes {
 		scene.idle(15);
 
 		paveMaterial = Blocks.GRASS_BLOCK;
-		paveItem = new ItemStack(paveMaterial);
+		paveItem = ItemStacks.of(paveMaterial);
 		scene.overlay().showControls(filterSlot, Pointing.DOWN, 40).withItem(paveItem);
 		scene.idle(7);
 		scene.world().setFilterData(rollers, RollerBlockEntity.class, paveItem);
@@ -363,7 +364,7 @@ public class RollerScenes {
 		scene.overlay().showControls(filterSlot, Pointing.DOWN, 50).showing(AllIcons.I_ROLLER_FILL);
 		scene.idle(15);
 		Block paveMaterial = Blocks.COARSE_DIRT;
-		ItemStack paveItem = new ItemStack(paveMaterial);
+		ItemStack paveItem = ItemStacks.of(paveMaterial);
 		scene.overlay().showControls(filterSlot.add(0, 0, -6 / 16f), Pointing.UP, 35).withItem(paveItem);
 		scene.idle(7);
 		scene.world().setFilterData(rollers, RollerBlockEntity.class, paveItem);

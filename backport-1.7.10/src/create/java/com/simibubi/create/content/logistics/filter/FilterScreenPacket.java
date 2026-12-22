@@ -13,6 +13,7 @@ import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemStacks;
 
 public record FilterScreenPacket(Option option, @Nullable NBTTagCompound data) implements ServerboundPacketPayload {
 	public static final StreamCodec<ByteBuf, FilterScreenPacket> STREAM_CODEC = StreamCodec.composite(
@@ -46,7 +47,7 @@ public record FilterScreenPacket(Option option, @Nullable NBTTagCompound data) i
 			if (this.option == Option.UPDATE_FILTER_ITEM)
 				c.ghostInventory.setStackInSlot(
 					tag.getInt("Slot"),
-					ItemStack.parseOptional(tag.getCompound("Item"))
+					ItemStacks.parseOptional(tag.getCompound("Item"))
 				);
 		}
 

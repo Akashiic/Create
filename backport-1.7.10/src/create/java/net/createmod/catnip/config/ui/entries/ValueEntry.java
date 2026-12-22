@@ -91,7 +91,7 @@ public class ValueEntry<T> extends ConfigScreenList.LabeledEntry {
 			labelTooltip.addAll(FontHelper.cutTextComponent(Component.translatable("catnip.ui.value_entry.restart_required"), Palette.GRAY_AND_RED));
 
 		String fullPath = ConfigScreen.modID + ":" + type.extension() + "." + String.join(".", path);
-		FontRenderer font = Minecraft.getInstance().font;
+		FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 		if (font.width(fullPath) > FontHelper.MAX_WIDTH_PER_LINE) {
 			int trimPos = 0;
 			while (trimPos < fullPath.length() && font.width("..." + fullPath.substring(trimPos)) > FontHelper.MAX_WIDTH_PER_LINE)
@@ -123,7 +123,7 @@ public class ValueEntry<T> extends ConfigScreenList.LabeledEntry {
 			return false;
 		}
 
-		long handle = Minecraft.getInstance().getWindow().getWindow();
+		long handle = Minecraft.getMinecraft().getWindow().getWindow();
 		if (!InputConstants.isKeyDown(handle, GLFW.GLFW_KEY_LEFT_CONTROL)) {
 			return false;
 		}

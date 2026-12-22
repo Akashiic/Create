@@ -26,7 +26,7 @@ public class LogisticallyLinkedClientHandler {
 	public static void tick() {
 		previouslyHeldFrequency = null;
 
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (player == null)
 			return;
 		ItemStack mainHandItem = player.getMainHandItem();
@@ -69,7 +69,7 @@ public class LogisticallyLinkedClientHandler {
 			return;
 		if (!previouslyHeldFrequency.equals(fpb.network))
 			return;
-		EntityClientPlayerMP player = Minecraft.getInstance().player;
+		EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
 		if (player == null)
 			return;
 		if (!player.blockPosition().closerThan(fpb.getPos(), 64))

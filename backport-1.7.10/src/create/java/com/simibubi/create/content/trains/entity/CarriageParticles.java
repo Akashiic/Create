@@ -31,8 +31,8 @@ public class CarriageParticles {
 	}
 
 	public void tick(DimensionalCarriageEntity dce) {
-		Minecraft mc = Minecraft.getInstance();
-		Entity camEntity = mc.cameraEntity;
+		Minecraft mc = Minecraft.getMinecraft();
+		Entity camEntity = mc.renderViewEntity;
 		if (camEntity == null)
 			return;
 		Vec3 leadingAnchor = dce.leadingAnchor();
@@ -64,7 +64,7 @@ public class CarriageParticles {
 		prevMotion = length;
 
 		World level = entity.level();
-		Vec3 position = entity.getPosition(0);
+		Vec3 position = entity.getPositionAt(0);
 		float viewYRot = entity.getViewYRot(0);
 		float viewXRot = entity.getViewXRot(0);
 		int bogeySpacing = entity.getCarriage().bogeySpacing;
