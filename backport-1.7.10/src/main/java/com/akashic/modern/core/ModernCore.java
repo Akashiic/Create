@@ -93,7 +93,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "event.GameModeMixin",
                 "event.ServerConnectionMixin"));
         if (hasNeoStates())
-            mixins.addAll(List.of("neostates.WaterBucketsMixin", "neostates.WaterTicksMixin"));
+            mixins.addAll(List.of("neostates.WaterBucketsMixin", "neostates.WaterTicksMixin", "neostates.WaterRangeMixin"));
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(List.of("client.SoundManagerMixin", "client.SoundHandlerMixin", "ext.TextureManagerMixin", "client.RenderItemMixin", "client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "ext.GameModeMixin"));
         return mixins;
