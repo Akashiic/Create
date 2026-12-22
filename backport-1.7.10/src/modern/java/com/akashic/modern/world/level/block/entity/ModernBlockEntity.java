@@ -1,0 +1,327 @@
+package com.akashic.modern.world.level.block.entity;
+
+import net.minecraft.block.Block;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
+
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.world.level.block.EntityBlock;
+import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.phys.AABB;
+
+/**
+ * Entidade de bloco com a interface do jogo moderno sobre o {@link TileEntity} do 1.7.10: guarda posição e estado do
+ * bloco, e é criada e lida pelo {@link BlockEntityType}.
+ */
+public abstract class ModernBlockEntity extends TileEntity implements ModernBlock.BlockChangeListener {
+
+    private final BlockEntityType<?> type;
+    protected World level;
+    protected BlockPos worldPosition;
+
+    private BlockState blockState;
+    private boolean stateStale;
+    private NBTTagCompound pending;
+    private BlockEntityTicker<TileEntity> ticker;
+    private Block tickerBlock;
+    private boolean loaded;
+
+    protected ModernBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        this.type = type;
+        blockState = state;
+        moveTo(pos);
+    }
+
+    private void moveTo(BlockPos pos) {
+        worldPosition = pos.immutable();
+        xCoord = pos.getX();
+        yCoord = pos.getY();
+        zCoord = pos.getZ();
+    }
+
+    @Override
+    public BlockEntityType<?> getType() {
+        return type;
+    }
+
+    @Override
+    public World getLevel() {
+        return level;
+    }
+
+    @Override
+    public boolean hasLevel() {
+        return level != null;
+    }
+
+    public void setLevel(World level) {
+        this.level = level;
+        worldObj = level;
+    }
+
+    @Override
+    public BlockPos getBlockPos() {
+        // Outros mods mexem nas coordenadas direto quando movem blocos.
+        if (worldPosition.getX() != xCoord || worldPosition.getY() != yCoord || worldPosition.getZ() != zCoord)
+            worldPosition = new BlockPos(xCoord, yCoord, zCoord);
+        return worldPosition;
+    }
+
+    @Override
+    public BlockState getBlockState() {
+        if (stateStale && level != null && level.isLoaded(getBlockPos())) {
+            BlockState now = level.getBlockState(worldPosition);
+            // Durante a remoção o bloco novo já está no mundo, e quem é removido ainda precisa ver o próprio.
+            if (type.isValid(now)) blockState = now;
+            stateStale = false;
+        }
+        return blockState;
+    }
+
+    public void setBlockState(BlockState state) {
+        blockState = state;
+        stateStale = false;
+    }
+
+    @Override
+    public void beforeBlockRemoved(BlockState oldState) {
+        setBlockState(oldState);
+    }
+
+    // Leitura e gravação
+
+    protected void loadAdditional(NBTTagCompound tag) {}
+
+    protected void saveAdditional(NBTTagCompound tag) {}
+
+    public final void loadWithComponents(NBTTagCompound tag) {
+        loadAdditional(tag);
+    }
+
+    public final void loadCustomOnly(NBTTagCompound tag) {
+        loadAdditional(tag);
+    }
+
+    public final NBTTagCompound saveWithoutMetadata() {
+        NBTTagCompound tag = new NBTTagCompound();
+        saveAdditional(tag);
+        return tag;
+    }
+
+    public final NBTTagCompound saveCustomOnly() {
+        return saveWithoutMetadata();
+    }
+
+    public final NBTTagCompound saveWithId() {
+        NBTTagCompound tag = saveWithoutMetadata();
+        tag.setString("id", String.valueOf(BlockEntityType.getKey(type)));
+        return tag;
+    }
+
+    public final NBTTagCompound saveWithFullMetadata() {
+        NBTTagCompound tag = saveWithId();
+        BlockPos pos = getBlockPos();
+        tag.setInteger("x", pos.getX());
+        tag.setInteger("y", pos.getY());
+        tag.setInteger("z", pos.getZ());
+        return tag;
+    }
+
+    /** Cria uma entidade completa a partir de NBT, para usos fora do mundo como estruturas montadas. */
+    public static TileEntity loadStatic(BlockPos pos, BlockState state, NBTTagCompound tag) {
+        BlockEntityType<?> type = BuiltInRegistries.BLOCK_ENTITY_TYPE
+            .get(new ResourceLocation(tag.getString("id")));
+        if (type == null) {
+            TileEntity be = TileEntity.createAndLoadEntity(tag);
+            if (be != null) {
+                be.xCoord = pos.getX();
+                be.yCoord = pos.getY();
+                be.zCoord = pos.getZ();
+            }
+            return be;
+        }
+        TileEntity be = type.create(pos, state);
+        if (be instanceof ModernBlockEntity modern) modern.loadWithComponents(tag);
+        return be;
+    }
+
+    public static BlockPos getPosFromTag(NBTTagCompound tag) {
+        return new BlockPos(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
+    }
+
+    void deferLoad(NBTTagCompound tag) {
+        pending = tag;
+    }
+
+    /** Chamado pelo mixin de Chunk logo antes de esta entidade entrar nele. */
+    public final void enterChunk(Chunk chunk, int x, int y, int z) {
+        moveTo(new BlockPos(chunk.xPosition * 16 + x, y, chunk.zPosition * 16 + z));
+        BlockState here = BlockState.of(chunk.getBlock(x, y, z), chunk.getBlockMetadata(x, y, z));
+        if (type.isValid(here)) blockState = here;
+        // A água vem do mundo, que durante a carga ainda não tem este chunk.
+        stateStale = true;
+        if (pending == null) return;
+        NBTTagCompound tag = pending;
+        pending = null;
+        loadWithComponents(tag);
+    }
+
+    @Override
+    public final void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        getBlockPos();
+        loadWithComponents(tag);
+    }
+
+    @Override
+    public final void writeToNBT(NBTTagCompound tag) {
+        NBTTagCompound saved = pending != null ? pending : saveWithFullMetadata();
+        for (Object key : saved.func_150296_c()) tag.setTag((String) key, saved.getTag((String) key));
+    }
+
+    // Sincronização
+
+    /** Dados que o cliente recebe quando o chunk chega e a cada atualização. */
+    public NBTTagCompound getUpdateTag() {
+        return new NBTTagCompound();
+    }
+
+    /** Lê o que {@link #getUpdateTag} mandou. */
+    public void handleUpdateTag(NBTTagCompound tag) {
+        loadWithComponents(tag);
+    }
+
+    /** Falso para entidades que só mandam dados junto com o chunk. */
+    protected boolean sendsUpdates() {
+        return true;
+    }
+
+    @Override
+    public final Packet getDescriptionPacket() {
+        NBTTagCompound tag = getUpdateTag();
+        if (tag == null || tag.hasNoTags()) return null;
+        BlockPos pos = getBlockPos();
+        return new S35PacketUpdateTileEntity(pos.getX(), pos.getY(), pos.getZ(), 0, tag);
+    }
+
+    @Override
+    public final void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity packet) {
+        handleUpdateTag(packet.func_148857_g());
+    }
+
+    @Override
+    public void setChanged() {
+        if (level != null) level.markTileEntityChunkModified(xCoord, yCoord, zCoord, this);
+        if (level != null && !level.isRemote) level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+    }
+
+    @Override
+    public final void markDirty() {
+        setChanged();
+    }
+
+    public boolean triggerEvent(int id, int param) {
+        return false;
+    }
+
+    @Override
+    public final boolean receiveClientEvent(int id, int param) {
+        return triggerEvent(id, param);
+    }
+
+    // Ciclo de vida
+
+    /** Primeira vez no mundo, com os vizinhos já acessíveis. */
+    public void onLoad() {}
+
+    public void onChunkUnloaded() {}
+
+    public void setRemoved() {
+        super.invalidate();
+    }
+
+    public void clearRemoved() {
+        super.validate();
+    }
+
+    @Override
+    public final void validate() {
+        clearRemoved();
+    }
+
+    @Override
+    public final void invalidate() {
+        setRemoved();
+    }
+
+    @Override
+    public final void onChunkUnload() {
+        // No jogo moderno descarregar também remove; no 1.7.10 são eventos separados.
+        onChunkUnloaded();
+        setRemoved();
+    }
+
+    @SuppressWarnings("unchecked")
+    private BlockEntityTicker<TileEntity> ticker() {
+        Block block = getBlockState().getBlock();
+        if (block != tickerBlock) {
+            tickerBlock = block;
+            ticker = block instanceof EntityBlock e
+                ? (BlockEntityTicker<TileEntity>) e.getTicker(level, blockState, (BlockEntityType<TileEntity>) type)
+                : null;
+        }
+        return ticker;
+    }
+
+    @Override
+    public final boolean canUpdate() {
+        // Sem mundo ainda não dá para saber se há o que rodar.
+        return true;
+    }
+
+    @Override
+    public final void updateEntity() {
+        if (!loaded) {
+            loaded = true;
+            onLoad();
+        }
+        BlockEntityTicker<TileEntity> t = ticker();
+        if (t != null) t.tick(level, getBlockPos(), blockState, this);
+    }
+
+    @Override
+    public final void updateContainingBlockInfo() {
+        super.updateContainingBlockInfo();
+        stateStale = true;
+    }
+
+    @Override
+    public final boolean shouldRefresh(Block oldBlock, Block newBlock, int oldMeta, int newMeta, World world, int x,
+        int y, int z) {
+        return oldBlock != newBlock;
+    }
+
+    @Override
+    public final void setWorldObj(World world) {
+        setLevel(world);
+    }
+
+    /** Caixa em que o desenho precisa caber para não ser cortado. */
+    public AABB getRenderBounds() {
+        return new AABB(getBlockPos());
+    }
+
+    @Override
+    public final AxisAlignedBB getRenderBoundingBox() {
+        return getRenderBounds().toLegacy();
+    }
+}

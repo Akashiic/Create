@@ -17,12 +17,15 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.play.server.S29PacketSoundEffect;
+import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.ForgeEventFactory;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
@@ -33,6 +36,19 @@ import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.StateDefinition;
+import com.akashic.modern.tags.BlockTags;
+import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.level.EmptyBlockGetter;
+import com.akashic.modern.world.level.material.FluidState;
+import com.akashic.modern.world.level.material.Fluids;
+import com.akashic.modern.world.level.material.PushReaction;
+import com.akashic.modern.world.level.pathfinder.PathComputationType;
+import com.akashic.modern.world.level.storage.loot.LootParams;
+import com.akashic.modern.world.level.storage.loot.parameters.LootContextParams;
+import com.akashic.modern.world.phys.HitResult;
+import com.akashic.modern.world.phys.shapes.BooleanOp;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
@@ -44,26 +60,30 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
  * Bloco com a interface do jogo moderno sobre o {@link Block} do 1.7.10. As subclasses sobrescrevem os métodos que
  * recebem {@link BlockState}; os métodos do 1.7.10 estão aqui só para encaminhar as chamadas do jogo a eles.
  */
-public abstract class ModernBlock extends Block {
+public class ModernBlock extends Block {
 
     /** Id do renderizador de modelos, definido pelo cliente. */
     public static int modelRenderId;
 
     private static final ThreadLocal<Integer> FLAGS = ThreadLocal.withInitial(() -> 0);
     private static final ThreadLocal<BlockState> REPLACED = new ThreadLocal<>();
+    /** Entidade do bloco que um jogador acabou de quebrar, que já saiu do mundo quando os itens são pedidos. */
+    private static final ThreadLocal<TileEntity> BROKEN = new ThreadLocal<>();
 
     // Ordem em que o jogo moderno avisa os vizinhos sobre mudança de forma.
     private static final Direction[] SHAPE_ORDER = { Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH,
         Direction.DOWN, Direction.UP };
+    private static final String[] TOOLS = { "pickaxe", "axe", "shovel", "hoe" };
     private static final int MAX_SHAPE_CHAIN = 512;
     private static final ThreadLocal<int[]> SHAPE_DEPTH = ThreadLocal.withInitial(() -> new int[1]);
 
     protected final Properties properties;
     private final StateDefinition stateDefinition;
     private BlockState defaultState;
+    private boolean solid;
 
-    protected ModernBlock(Properties properties) {
-        super(properties.material);
+    public ModernBlock(Properties properties) {
+        super(properties.material());
         this.properties = properties;
         StateDefinition.Builder builder = StateDefinition.builder(this);
         createBlockStateDefinition(builder);
@@ -76,9 +96,24 @@ public abstract class ModernBlock extends Block {
         slipperiness = properties.friction;
         if (properties.sound != null) stepSound = properties.sound;
         if (properties.randomTicks) setTickRandomly(true);
-        opaque = isOpaqueCube();
-        lightOpacity = opaque ? 255 : 0;
-        useNeighborBrightness = !opaque;
+        useNeighborBrightness = false;
+    }
+
+    /**
+     * Calcula o que o 1.7.10 guarda por bloco e o jogo moderno por estado. As formas podem depender de outros blocos,
+     * então isto roda depois que todos foram registrados.
+     */
+    public final void finishRegistration() {
+        solid = properties.canOcclude && defaultState.isSolidRender()
+            && stateDefinition.getPossibleStates()
+                .stream()
+                .allMatch(BlockState::isSolidRender);
+        opaque = solid;
+        lightOpacity = defaultState.getLightBlock() >= 15 ? 255 : defaultState.getLightBlock();
+    }
+
+    public final Properties getProperties() {
+        return properties;
     }
 
     // Estado
@@ -124,6 +159,16 @@ public abstract class ModernBlock extends Block {
         return properties.hasCollision ? getShape(state, level, pos, context) : Shapes.empty();
     }
 
+    /** Parte da forma que esconde as faces dos vizinhos. */
+    public VoxelShape getOcclusionShape(BlockState state, IBlockAccess level, BlockPos pos) {
+        return getShape(state, level, pos, CollisionContext.empty());
+    }
+
+    /** Forma em que outros blocos podem se apoiar. */
+    public VoxelShape getBlockSupportShape(BlockState state, IBlockAccess level, BlockPos pos) {
+        return getCollisionShape(state, level, pos, CollisionContext.empty());
+    }
+
     public VoxelShape getInteractionShape(BlockState state, IBlockAccess level, BlockPos pos) {
         return Shapes.empty();
     }
@@ -140,6 +185,10 @@ public abstract class ModernBlock extends Block {
         if (state.hasBlockEntity() && !state.is(newState.getBlock())) level.removeBlockEntity(pos);
     }
 
+    public FluidState getFluidState(BlockState state) {
+        return FluidState.EMPTY;
+    }
+
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, World level,
         BlockPos pos, BlockPos neighborPos) {
         return state;
@@ -154,9 +203,9 @@ public abstract class ModernBlock extends Block {
         return true;
     }
 
-    public void tick(BlockState state, World level, BlockPos pos, Random random) {}
+    public void tick(BlockState state, WorldServer level, BlockPos pos, Random random) {}
 
-    public void randomTick(BlockState state, World level, BlockPos pos, Random random) {
+    public void randomTick(BlockState state, WorldServer level, BlockPos pos, Random random) {
         tick(state, level, pos, random);
     }
 
@@ -166,6 +215,45 @@ public abstract class ModernBlock extends Block {
 
     public BlockState playerWillDestroy(World level, BlockPos pos, BlockState state, EntityPlayer player) {
         return state;
+    }
+
+    /** Remove o bloco que um jogador quebrou. {@code false} cancela a quebra. */
+    public boolean onDestroyedByPlayer(BlockState state, World level, BlockPos pos, EntityPlayer player,
+        boolean willHarvest, FluidState fluid) {
+        return level.setBlock(pos, BlockState.of(Blocks.air), LevelExt.UPDATE_ALL);
+    }
+
+    /** Dá ao mundo o que um jogador colheu. O bloco já saiu; {@code be} é a entidade que ele tinha. */
+    public void playerDestroy(World level, EntityPlayer player, BlockPos pos, BlockState state, TileEntity be,
+        ItemStack tool) {
+        player.addStat(StatList.mineBlockStatArray[getIdFromBlock(this)], 1);
+        player.addExhaustion(0.005F);
+        dropResources(state, level, pos, be, player, tool);
+    }
+
+    public static void dropResources(BlockState state, World level, BlockPos pos, TileEntity be, Entity entity,
+        ItemStack tool) {
+        if (!(level instanceof WorldServer server) || !(state.getBlock() instanceof ModernBlock block)) return;
+        LootParams.Builder params = BlockLoot.params(server, pos, state)
+            .withParameter(LootContextParams.TOOL, tool)
+            .withOptionalParameter(LootContextParams.THIS_ENTITY, entity)
+            .withOptionalParameter(LootContextParams.BLOCK_ENTITY, be);
+        ArrayList<ItemStack> drops = new ArrayList<>(block.getDrops(state, params));
+        drops.removeIf(ItemStack::isEmpty);
+        EntityPlayer player = entity instanceof EntityPlayer p ? p : null;
+        float chance = ForgeEventFactory.fireBlockHarvesting(
+            drops,
+            level,
+            block,
+            pos.getX(),
+            pos.getY(),
+            pos.getZ(),
+            state.getMeta(),
+            0,
+            1,
+            false,
+            player);
+        for (ItemStack stack : drops) if (level.rand.nextFloat() <= chance) level.popResource(pos, stack);
     }
 
     public boolean triggerEvent(BlockState state, World level, BlockPos pos, int id, int param) {
@@ -219,7 +307,74 @@ public abstract class ModernBlock extends Block {
         return 0;
     }
 
+    /** Diz se quem lê sinal através deste bloco também vê o que o alimenta. */
+    public boolean shouldCheckWeakPower(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
+        return state.isRedstoneConductor(level, pos);
+    }
+
+    public void onNeighborChange(BlockState state, IBlockAccess level, BlockPos pos, BlockPos neighbor) {}
+
     // Aparência e propriedades por estado
+
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    public SoundType getSoundType(BlockState state, World level, BlockPos pos, Entity entity) {
+        return stepSound;
+    }
+
+    public float getFriction(BlockState state, World level, BlockPos pos, Entity entity) {
+        return slipperiness;
+    }
+
+    /** Luz que o bloco deixa passar para o sombreado suave dos vizinhos. */
+    public float getShadeBrightness(BlockState state, IBlockAccess level, BlockPos pos) {
+        return state.isCollisionShapeFullBlock(level, pos) ? 0.2F : 1;
+    }
+
+    public boolean propagatesSkylightDown(BlockState state, IBlockAccess level, BlockPos pos) {
+        return !Shapes.isBlock(getShape(state, level, pos, CollisionContext.empty())) && getFluidState(state).isEmpty();
+    }
+
+    public int getLightBlock(BlockState state, IBlockAccess level, BlockPos pos) {
+        if (state.isSolidRender()) return 15;
+        return propagatesSkylightDown(state, level, pos) ? 0 : 1;
+    }
+
+    public boolean isPathfindable(BlockState state, PathComputationType type) {
+        return switch (type) {
+            case LAND, AIR -> !state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+            case WATER -> getFluidState(state).is(Fluids.WATER);
+        };
+    }
+
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+        ItemStack stack = context.getItemInHand();
+        return state.canBeReplaced() && (stack.isEmpty() || stack.getItem() != asItem());
+    }
+
+    public boolean isFlammable(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
+        return getFlammability(state, level, pos, side) > 0;
+    }
+
+    public int getFlammability(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
+        return Blocks.fire.getFlammability(this);
+    }
+
+    public int getFireSpreadSpeed(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
+        return Blocks.fire.getEncouragement(this);
+    }
+
+    /** Aceita que o vizinho decida esconder faces deste bloco. */
+    public boolean supportsExternalFaceHiding(BlockState state) {
+        return false;
+    }
+
+    public boolean hidesNeighborFace(IBlockAccess level, BlockPos pos, BlockState state, BlockState neighborState,
+        Direction side) {
+        return false;
+    }
 
     public int getLightEmission(BlockState state, IBlockAccess level, BlockPos pos) {
         return properties.lightEmission.applyAsInt(state);
@@ -229,32 +384,24 @@ public abstract class ModernBlock extends Block {
         return false;
     }
 
-    public ItemStack getCloneItemStack(BlockState state, MovingObjectPosition target, World level, BlockPos pos,
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, World level, BlockPos pos,
         EntityPlayer player) {
         return new ItemStack(this);
     }
 
-    public List<ItemStack> getDrops(BlockState state, World level, BlockPos pos, TileEntity be, int fortune) {
-        List<ItemStack> drops = new ArrayList<>();
-        if (!properties.noDrops && Item.getItemFromBlock(this) != null) drops.add(new ItemStack(this));
-        return drops;
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        if (properties.noDrops) return new ArrayList<>();
+        return BlockLoot.get()
+            .roll(this, state, params);
     }
 
     public PushReaction getPistonPushReaction(BlockState state) {
         return properties.pushReaction;
     }
 
-    public TileEntity newBlockEntity(BlockState state) {
-        return null;
-    }
-
-    public boolean hasBlockEntity(BlockState state) {
-        return false;
-    }
-
     /** Falso para blocos desenhados só pelo renderizador da entidade de bloco. */
-    public boolean hasModel(BlockState state) {
-        return true;
+    public final boolean hasModel(BlockState state) {
+        return getRenderShape(state) == RenderShape.MODEL;
     }
 
     // ---- Daqui para baixo, só encaminhamento do 1.7.10 ----
@@ -336,7 +483,8 @@ public abstract class ModernBlock extends Block {
     @Override
     public final void onNeighborBlockChange(World level, int x, int y, int z, Block neighbor) {
         BlockPos pos = new BlockPos(x, y, z);
-        neighborChanged(level.getBlockState(pos), level, pos, neighbor, pos, isMoving());
+        BlockPos source = NeighborUpdates.source();
+        neighborChanged(level.getBlockState(pos), level, pos, neighbor, source != null ? source : pos, isMoving());
     }
 
     @Override
@@ -351,8 +499,9 @@ public abstract class ModernBlock extends Block {
         BlockPos pos = new BlockPos(x, y, z);
         BlockState state = level.getBlockState(pos);
         // O 1.7.10 usa o mesmo método para tique agendado e aleatório; quem distingue é o mixin de WorldServer.
-        if (RandomTicks.active()) randomTick(state, level, pos, random);
-        else tick(state, level, pos, random);
+        if (!(level instanceof WorldServer server)) return;
+        if (RandomTicks.active()) randomTick(state, server, pos, random);
+        else tick(state, server, pos, random);
     }
 
     @Override
@@ -365,6 +514,22 @@ public abstract class ModernBlock extends Block {
     public final void onBlockHarvested(World level, int x, int y, int z, int meta, EntityPlayer player) {
         BlockPos pos = new BlockPos(x, y, z);
         playerWillDestroy(level, pos, level.getBlockState(pos), player);
+    }
+
+    @Override
+    public final boolean removedByPlayer(World level, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
+        BlockPos pos = new BlockPos(x, y, z);
+        BlockState state = level.getBlockState(pos);
+        BROKEN.set(willHarvest ? level.getBlockEntity(pos) : null);
+        return onDestroyedByPlayer(state, level, pos, player, willHarvest, state.getFluidState());
+    }
+
+    @Override
+    public final void harvestBlock(World level, EntityPlayer player, int x, int y, int z, int meta) {
+        TileEntity be = BROKEN.get();
+        BROKEN.remove();
+        ItemStack tool = ItemStacks.wrap(player.getCurrentEquippedItem());
+        playerDestroy(level, player, new BlockPos(x, y, z), stateOf(meta), be, tool);
     }
 
     @Override
@@ -536,9 +701,23 @@ public abstract class ModernBlock extends Block {
         BlockPos neighborPos = new BlockPos(x, y, z);
         BlockPos pos = neighborPos.relative(direction.getOpposite());
         BlockState state = level.getBlockState(pos);
+        return !state.is(this) || shouldRenderFace(state, level, pos, direction, neighborPos);
+    }
+
+    /** Diz se a face {@code face} de {@code state} aparece, dado o que está encostado nela. */
+    public static boolean shouldRenderFace(BlockState state, IBlockAccess level, BlockPos pos, Direction face,
+        BlockPos neighborPos) {
         BlockState neighbor = level.getBlockState(neighborPos);
-        if (state.is(this) && skipRendering(state, neighbor, direction)) return false;
-        return !neighbor.canOcclude();
+        if (state.getBlock() instanceof ModernBlock m) {
+            if (m.skipRendering(state, neighbor, face)) return false;
+            if (m.supportsExternalFaceHiding(state) && neighbor.getBlock() instanceof ModernBlock n
+                && n.hidesNeighborFace(level, neighborPos, neighbor, state, face.getOpposite())) return false;
+        }
+        if (!neighbor.canOcclude()) return true;
+        VoxelShape own = state.getFaceOcclusionShape(level, pos, face);
+        if (own.isEmpty()) return true;
+        VoxelShape other = neighbor.getFaceOcclusionShape(level, neighborPos, face.getOpposite());
+        return Shapes.joinIsNotEmpty(own, other, BooleanOp.ONLY_FIRST);
     }
 
     @Override
@@ -550,7 +729,7 @@ public abstract class ModernBlock extends Block {
     }
 
     public boolean isFaceSturdy(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
-        return getCollisionShape(state, level, pos, CollisionContext.empty()).isFaceFull(side);
+        return getBlockSupportShape(state, level, pos).isFaceFull(side);
     }
 
     @Override
@@ -559,10 +738,9 @@ public abstract class ModernBlock extends Block {
         return properties.redstoneConductor.test(level.getBlockState(pos), level, pos);
     }
 
-    // Chamados pelo construtor de Block, antes de `properties` existir.
     @Override
     public boolean isOpaqueCube() {
-        return properties != null && properties.canOcclude && properties.fullCube;
+        return solid;
     }
 
     @Override
@@ -596,21 +774,117 @@ public abstract class ModernBlock extends Block {
     }
 
     @Override
-    public boolean canHarvestBlock(EntityPlayer player, int meta) {
-        return !properties.requiresCorrectTool || super.canHarvestBlock(player, meta);
+    public final int getLightOpacity(IBlockAccess level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        BlockState state = level.getBlockState(pos);
+        int light = state.is(this) ? getLightBlock(state, level, pos) : defaultState.getLightBlock();
+        return light >= 15 ? 255 : light;
+    }
+
+    @Override
+    public final float getAmbientOcclusionLightValue() {
+        return getShadeBrightness(defaultState, EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+    }
+
+    @Override
+    public final boolean getBlocksMovement(IBlockAccess level, int x, int y, int z) {
+        return isPathfindable(level.getBlockState(new BlockPos(x, y, z)), PathComputationType.LAND);
+    }
+
+    @Override
+    public final boolean isReplaceable(IBlockAccess level, int x, int y, int z) {
+        return properties.replaceable;
+    }
+
+    @Override
+    public final boolean shouldCheckWeakPower(IBlockAccess level, int x, int y, int z, int side) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return shouldCheckWeakPower(level.getBlockState(pos), level, pos, Direction.from3DDataValue(side));
+    }
+
+    @Override
+    public final void onNeighborChange(IBlockAccess level, int x, int y, int z, int nx, int ny, int nz) {
+        BlockPos pos = new BlockPos(x, y, z);
+        onNeighborChange(level.getBlockState(pos), level, pos, new BlockPos(nx, ny, nz));
+    }
+
+    @Override
+    public final boolean isFlammable(IBlockAccess level, int x, int y, int z, ForgeDirection side) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return isFlammable(level.getBlockState(pos), level, pos, Direction.of(side));
+    }
+
+    @Override
+    public final int getFlammability(IBlockAccess level, int x, int y, int z, ForgeDirection side) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return getFlammability(level.getBlockState(pos), level, pos, Direction.of(side));
+    }
+
+    @Override
+    public final int getFireSpreadSpeed(IBlockAccess level, int x, int y, int z, ForgeDirection side) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return getFireSpreadSpeed(level.getBlockState(pos), level, pos, Direction.of(side));
+    }
+
+    // Ferramentas. No jogo moderno são tags, e um bloco pode aceitar mais de uma.
+
+    private static TagKey<Block> toolTag(String tool) {
+        return switch (tool) {
+            case "pickaxe" -> BlockTags.MINEABLE_WITH_PICKAXE;
+            case "axe" -> BlockTags.MINEABLE_WITH_AXE;
+            case "shovel" -> BlockTags.MINEABLE_WITH_SHOVEL;
+            case "hoe" -> BlockTags.MINEABLE_WITH_HOE;
+            default -> null;
+        };
+    }
+
+    @Override
+    public final boolean isToolEffective(String tool, int meta) {
+        TagKey<Block> tag = toolTag(tool);
+        return tag != null && TagManager.contains(tag, this, meta);
+    }
+
+    @Override
+    public final String getHarvestTool(int meta) {
+        for (String tool : TOOLS) if (isToolEffective(tool, meta)) return tool;
+        return null;
+    }
+
+    @Override
+    public final int getHarvestLevel(int meta) {
+        if (TagManager.contains(BlockTags.NEEDS_DIAMOND_TOOL, this, meta)) return 3;
+        if (TagManager.contains(BlockTags.NEEDS_IRON_TOOL, this, meta)) return 2;
+        return TagManager.contains(BlockTags.NEEDS_STONE_TOOL, this, meta) ? 1 : 0;
+    }
+
+    @Override
+    public final boolean canHarvestBlock(EntityPlayer player, int meta) {
+        if (!properties.requiresCorrectTool) return true;
+        ItemStack held = player.getCurrentEquippedItem();
+        if (held == null) return false;
+        for (Object tool : held.getItem().getToolClasses(held)) {
+            if (isToolEffective((String) tool, meta)
+                && held.getItem().getHarvestLevel(held, (String) tool) >= getHarvestLevel(meta)) return true;
+        }
+        return false;
     }
 
     @Override
     public final ItemStack getPickBlock(MovingObjectPosition target, World level, int x, int y, int z,
         EntityPlayer player) {
         BlockPos pos = new BlockPos(x, y, z);
-        return getCloneItemStack(level.getBlockState(pos), target, level, pos, player);
+        BlockState state = level.getBlockState(pos);
+        return ItemStacks.unwrap(getCloneItemStack(state, BlockHitResult.of(target), level, pos, player));
     }
 
     @Override
     public final ArrayList<ItemStack> getDrops(World level, int x, int y, int z, int meta, int fortune) {
-        BlockPos pos = new BlockPos(x, y, z);
-        return new ArrayList<>(getDrops(stateOf(meta), level, pos, level.getBlockEntity(pos), fortune));
+        ArrayList<ItemStack> drops = new ArrayList<>();
+        if (!(level instanceof WorldServer server)) return drops;
+        BlockState state = stateOf(meta);
+        LootParams.Builder params = BlockLoot.params(server, new BlockPos(x, y, z), state);
+        for (ItemStack stack : getDrops(state, params)) if (!stack.isEmpty()) drops.add(stack);
+        return drops;
     }
 
     @Override
@@ -620,26 +894,19 @@ public abstract class ModernBlock extends Block {
 
     @Override
     public final boolean hasTileEntity(int meta) {
-        return stateDefinition != null && hasBlockEntity(stateOf(meta));
+        return this instanceof EntityBlock;
     }
 
     @Override
     public final TileEntity createTileEntity(World level, int meta) {
-        return hasTileEntity(meta) ? newBlockEntity(stateOf(meta)) : null;
+        // A posição certa é dada quando a entidade entra no chunk.
+        return this instanceof EntityBlock e ? e.newBlockEntity(BlockPos.ZERO, stateOf(meta)) : null;
     }
 
     /** Entidade de bloco que precisa do estado antigo quando o bloco dela já saiu do mundo. */
     public interface BlockChangeListener {
 
         void beforeBlockRemoved(BlockState oldState);
-    }
-
-    public enum PushReaction {
-        NORMAL,
-        DESTROY,
-        BLOCK,
-        IGNORE,
-        PUSH_ONLY
     }
 
     @FunctionalInterface
@@ -651,7 +918,7 @@ public abstract class ModernBlock extends Block {
     /** Propriedades fixas do bloco, com os nomes do jogo moderno. */
     public static class Properties {
 
-        Material material = Material.rock;
+        Material material;
         MapColor mapColor;
         Block.SoundType sound = Block.soundTypeStone;
         float destroyTime;
@@ -660,12 +927,14 @@ public abstract class ModernBlock extends Block {
         boolean requiresCorrectTool;
         boolean hasCollision = true;
         boolean canOcclude = true;
-        boolean fullCube = true;
+        boolean replaceable;
+        boolean forceSolidOff;
+        boolean dynamicShape;
         boolean randomTicks;
         boolean noDrops;
         PushReaction pushReaction = PushReaction.NORMAL;
         ToIntFunction<BlockState> lightEmission = s -> 0;
-        StatePredicate redstoneConductor = (s, l, p) -> s.canOcclude();
+        StatePredicate redstoneConductor = (s, l, p) -> s.isCollisionShapeFullBlock(l, p);
 
         public static Properties of() {
             return new Properties();
@@ -674,7 +943,6 @@ public abstract class ModernBlock extends Block {
         /** Copia dureza, resistência, som, material e atrito de um bloco do jogo. */
         public static Properties ofFullCopy(Block block) {
             Properties p = new Properties();
-            p.material = block.getMaterial();
             p.sound = block.stepSound;
             p.destroyTime = block.getBlockHardness(null, 0, 0, 0);
             p.explosionResistance = block.getExplosionResistance(null);
@@ -748,10 +1016,37 @@ public abstract class ModernBlock extends Block {
             return this;
         }
 
-        /** Declara que a forma não é o cubo inteiro. No jogo moderno isso é deduzido; aqui precisa ser dito. */
-        public Properties notFullCube() {
-            fullCube = false;
+        public Properties forceSolidOff() {
+            forceSolidOff = true;
             return this;
+        }
+
+        public Properties replaceable() {
+            replaceable = true;
+            return this;
+        }
+
+        /** A forma depende do mundo e não pode ser guardada por estado. */
+        public Properties dynamicShape() {
+            dynamicShape = true;
+            return this;
+        }
+
+        public Properties ignitedByLava() {
+            return this;
+        }
+
+        public boolean isDynamicShape() {
+            return dynamicShape;
+        }
+
+        public boolean canOcclude() {
+            return canOcclude;
+        }
+
+        Material material() {
+            if (material != null) return material;
+            return hasCollision && !forceSolidOff ? ModernMaterial.SOLID : ModernMaterial.NON_SOLID;
         }
 
         public Properties randomTicks() {

@@ -33,6 +33,10 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.CompoundTagMixin",
                 "ext.BlockMixin",
                 "ext.ResourceLocationMixin",
+                "ext.FluidMixin",
+                "accessor.MapColorAccessor",
+                "TileEntityMixin",
+                "ChunkMixin",
                 "WorldMixin",
                 "WorldServerMixin"));
         if (FMLLaunchHandler.side()

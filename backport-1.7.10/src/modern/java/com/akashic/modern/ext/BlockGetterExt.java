@@ -7,6 +7,7 @@ import net.minecraft.world.IBlockAccess;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.WaterBridge;
 
 /** Métodos do jogo moderno acrescentados a {@link IBlockAccess}. */
@@ -19,6 +20,10 @@ public interface BlockGetterExt {
         if (block instanceof ModernBlock modern && modern.getStateDefinition().isWaterloggable())
             return modern.getStateDefinition().get(meta, WaterBridge.get().isWaterlogged(self, pos));
         return BlockState.of(block, meta);
+    }
+
+    default FluidState getFluidState(BlockPos pos) {
+        return getBlockState(pos).getFluidState();
     }
 
     default TileEntity getBlockEntity(BlockPos pos) {

@@ -233,6 +233,34 @@ public final class VoxelShape {
         return !Shapes.joinIsNotEmpty(slice, this, BooleanOp.ONLY_FIRST);
     }
 
+    /**
+     * Seção da forma no lado {@code side} do cubo, esticada pelo bloco inteiro; vazia se a forma não chega até lá.
+     */
+    public VoxelShape getFaceShape(Direction side) {
+        if (isEmpty() || Shapes.isBlock(this)) return this;
+        Direction.Axis axis = side.getAxis();
+        double[] main = axis == Direction.Axis.X ? xs : axis == Direction.Axis.Y ? ys : zs;
+        boolean positive = side.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+        double reach = positive ? max(axis) : min(axis);
+        if (Math.abs(reach - (positive ? 1 : 0)) > EPSILON) return Shapes.empty();
+        int layer = find(main, positive ? 1 - EPSILON * 10 : EPSILON * 10);
+        double[] whole = { 0, 1 };
+        double[] sx = axis == Direction.Axis.X ? whole : xs;
+        double[] sy = axis == Direction.Axis.Y ? whole : ys;
+        double[] sz = axis == Direction.Axis.Z ? whole : zs;
+        int nx = sx.length - 1;
+        int ny = sy.length - 1;
+        int nz = sz.length - 1;
+        boolean[] slice = new boolean[nx * ny * nz];
+        for (int y = 0; y < ny; y++) for (int z = 0; z < nz; z++) for (int x = 0; x < nx; x++)
+            slice[(y * nz + z) * nx + x] = switch (axis) {
+                case X -> cell(layer, y, z);
+                case Y -> cell(x, layer, z);
+                case Z -> cell(x, y, layer);
+            };
+        return new VoxelShape(sx, sy, sz, slice);
+    }
+
     @FunctionalInterface
     public interface Shapes3D {
 

@@ -4,6 +4,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 /** Métodos do jogo moderno acrescentados a {@link TileEntity}. */
@@ -11,6 +12,11 @@ public interface BlockEntityExt {
 
     private TileEntity be() {
         return (TileEntity) this;
+    }
+
+    /** Tipo no registro moderno, ou {@code null} para entidades que não são do port. */
+    default BlockEntityType<?> getType() {
+        return null;
     }
 
     default World getLevel() {

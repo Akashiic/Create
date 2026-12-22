@@ -8,19 +8,32 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.Block.SoundType;
+import net.minecraft.block.BlockLiquid;
+import net.minecraft.block.BlockSlab;
+import net.minecraft.block.BlockStairs;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.IFluidBlock;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
+import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.RenderShape;
 import com.akashic.modern.world.level.block.Rotation;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.Property;
+import com.akashic.modern.world.level.material.FluidState;
+import com.akashic.modern.world.level.material.Fluids;
+import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -37,6 +50,7 @@ public final class BlockState {
     private final int meta;
     private final boolean waterlogged;
     private final StateDefinition definition;
+    private volatile ShapeCache cache;
 
     BlockState(Block block, int meta, boolean waterlogged, StateDefinition definition) {
         this.block = block;
@@ -76,6 +90,10 @@ public final class BlockState {
 
     public boolean is(Predicate<BlockState> test) {
         return test.test(this);
+    }
+
+    public boolean is(TagKey<Block> tag) {
+        return TagManager.contains(tag, block, meta);
     }
 
     public boolean isAir() {
@@ -166,11 +184,81 @@ public final class BlockState {
     }
 
     public boolean canBeReplaced() {
-        return getMaterial().isReplaceable();
+        return block.isReplaceable(EmptyBlockGetter.INSTANCE, 0, 0, 0);
     }
 
+    public FluidState getFluidState() {
+        if (block instanceof ModernBlock m) return m.getFluidState(this);
+        if (block instanceof BlockLiquid) {
+            Fluid fluid = getMaterial() == Material.water ? Fluids.WATER : Fluids.LAVA;
+            return meta == 0 ? FluidState.source(fluid) : new FluidState(fluid, meta >= 8 ? 8 : 8 - meta, false);
+        }
+        if (block instanceof IFluidBlock f && f.getFluid() != null) return meta == 0 ? FluidState.source(f.getFluid())
+            : new FluidState(f.getFluid(), Math.max(1, 8 - meta), false);
+        return FluidState.EMPTY;
+    }
+
+    public RenderShape getRenderShape() {
+        if (block instanceof ModernBlock m) return m.getRenderShape(this);
+        return block.getRenderType() == -1 ? RenderShape.INVISIBLE : RenderShape.MODEL;
+    }
+
+    public SoundType getSoundType() {
+        return block.stepSound;
+    }
+
+    public PushReaction getPistonPushReaction() {
+        if (block instanceof ModernBlock m) return m.getPistonPushReaction(this);
+        return switch (block.getMobilityFlag()) {
+            case 1 -> PushReaction.DESTROY;
+            case 2 -> PushReaction.BLOCK;
+            default -> PushReaction.NORMAL;
+        };
+    }
+
+    private ShapeCache cache() {
+        ShapeCache c = cache;
+        if (c == null) cache = c = new ShapeCache(this);
+        return c;
+    }
+
+    private boolean isDynamic() {
+        return block instanceof ModernBlock m && m.getProperties()
+            .isDynamicShape();
+    }
+
+    /** Diz se este estado pode esconder faces dos vizinhos. */
     public boolean canOcclude() {
-        return block.isOpaqueCube();
+        if (block instanceof ModernBlock m) return m.getProperties()
+            .canOcclude();
+        // Lajes e escadas também escondem o que está encostado no lado cheio delas.
+        return block.isOpaqueCube() || block instanceof BlockSlab || block instanceof BlockStairs;
+    }
+
+    /** Cubo inteiro e opaco. */
+    public boolean isSolidRender() {
+        return block instanceof ModernBlock ? cache().solidRender : block.isOpaqueCube();
+    }
+
+    public int getLightBlock() {
+        return block instanceof ModernBlock ? cache().lightBlock : Math.min(15, block.getLightOpacity());
+    }
+
+    public boolean isCollisionShapeFullBlock(IBlockAccess level, BlockPos pos) {
+        if (!(block instanceof ModernBlock)) return block.isNormalCube(level, pos.getX(), pos.getY(), pos.getZ());
+        return isDynamic() ? Shapes.isBlock(getCollisionShape(level, pos)) : cache().collisionFull;
+    }
+
+    /** Parte da face {@code side} do cubo que este bloco cobre. */
+    public VoxelShape getFaceOcclusionShape(IBlockAccess level, BlockPos pos, Direction side) {
+        if (block instanceof ModernBlock m) {
+            if (canOcclude() && !isDynamic()) return cache().faces[side.ordinal()];
+            return m.getOcclusionShape(this, level, pos)
+                .getFaceShape(side);
+        }
+        if (block.isOpaqueCube()) return Shapes.block();
+        return VanillaStates.shape(this, level, pos)
+            .getFaceShape(side);
     }
 
     public boolean isFaceSturdy(IBlockAccess level, BlockPos pos, Direction side) {

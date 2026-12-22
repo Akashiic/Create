@@ -8,5 +8,6 @@
   "net.minecraft.nbt.NBTTagCompound": "com.akashic.modern.ext.CompoundTagExt",
   "net.minecraft.block.Block": "com.akashic.modern.ext.BlockExt",
   "net.minecraft.util.ResourceLocation": "com.akashic.modern.ext.ResourceLocationExt",
-  "net.minecraft.client.renderer.texture.TextureAtlasSprite": "com.akashic.modern.ext.TextureAtlasSpriteExt"
+  "net.minecraft.client.renderer.texture.TextureAtlasSprite": "com.akashic.modern.ext.TextureAtlasSpriteExt",
+  "net.minecraftforge.fluids.Fluid": "com.akashic.modern.ext.FluidExt"
 }

@@ -56,4 +56,14 @@ public final class Shapes {
     public static boolean joinIsNotEmpty(VoxelShape a, VoxelShape b, BooleanOp op) {
         return !VoxelShape.join(a, b, op).isEmpty();
     }
+
+    /** Verdadeiro se a forma enche o cubo todo. */
+    public static boolean isBlock(VoxelShape shape) {
+        return shape == BLOCK || !shape.isEmpty() && !joinIsNotEmpty(BLOCK, shape, BooleanOp.NOT_SAME);
+    }
+
+    /** Caixa em pixels, de 0 a 16. */
+    public static VoxelShape box16(double x1, double y1, double z1, double x2, double y2, double z2) {
+        return create(x1 / 16, y1 / 16, z1 / 16, x2 / 16, y2 / 16, z2 / 16);
+    }
 }

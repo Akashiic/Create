@@ -4,6 +4,8 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.item.ItemStacks;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
@@ -49,6 +51,10 @@ public interface ItemStackExt {
 
     default boolean is(Item item) {
         return stack().getItem() == item;
+    }
+
+    default boolean is(TagKey<Item> tag) {
+        return !isEmpty() && TagManager.contains(tag, stack().getItem(), stack().getItemDamage());
     }
 
     default boolean is(Block block) {

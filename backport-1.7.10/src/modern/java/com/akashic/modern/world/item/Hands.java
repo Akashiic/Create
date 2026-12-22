@@ -3,12 +3,21 @@ package com.akashic.modern.world.item;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
+import com.akashic.modern.world.InteractionHand;
+
 /** Acesso à segunda mão. O port instala o Backhand; sem ele, a segunda mão está sempre vazia. */
 public interface Hands {
 
     ItemStack getOffhand(EntityPlayer player);
 
     void setOffhand(EntityPlayer player, ItemStack stack);
+
+    /** Mão que está usando {@code stack}. O Backhand chama os métodos do item com a pilha da segunda mão. */
+    static InteractionHand using(EntityPlayer player, ItemStack stack) {
+        return stack != null && stack != player.getCurrentEquippedItem() && stack == get().getOffhand(player)
+            ? InteractionHand.OFF_HAND
+            : InteractionHand.MAIN_HAND;
+    }
 
     static Hands get() {
         return Holder.instance;
