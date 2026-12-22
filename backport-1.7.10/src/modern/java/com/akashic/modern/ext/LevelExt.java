@@ -9,6 +9,7 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
@@ -26,6 +27,7 @@ import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticlePacket;
 import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
@@ -411,28 +413,48 @@ public interface LevelExt {
     }
 
     default void addParticle(ParticleOptions particle, double x, double y, double z, double vx, double vy, double vz) {
-        ParticleSpawner.get().add(self(), particle, false, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, false, false, x, y, z, vx, vy, vz);
     }
 
     default void addParticle(ParticleOptions particle, boolean force, double x, double y, double z, double vx,
         double vy, double vz) {
-        ParticleSpawner.get().add(self(), particle, force, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, force, false, x, y, z, vx, vy, vz);
     }
 
     default void addAlwaysVisibleParticle(ParticleOptions particle, double x, double y, double z, double vx, double vy,
         double vz) {
-        ParticleSpawner.get().add(self(), particle, true, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, false, true, x, y, z, vx, vy, vz);
     }
 
     default void addAlwaysVisibleParticle(ParticleOptions particle, boolean force, double x, double y, double z,
         double vx, double vy, double vz) {
-        ParticleSpawner.get().add(self(), particle, true, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, force, true, x, y, z, vx, vy, vz);
     }
 
-    /** Manda as partículas do servidor para quem está por perto. */
+    /**
+     * Manda as partículas do servidor para quem está a até 32 blocos.
+     *
+     * @param count quantas, espalhadas ao acaso; zero manda uma só, e então a distância é a velocidade dela
+     * @return quantos jogadores as receberam
+     */
     default int sendParticles(ParticleOptions particle, double x, double y, double z, int count, double dx, double dy,
         double dz, double speed) {
-        return ParticleSpawner.get().send((WorldServer) self(), particle, x, y, z, count, dx, dy, dz, speed);
+        ParticlePacket packet = new ParticlePacket(particle, false, x, y, z, count, dx, dy, dz, speed);
+        int sent = 0;
+        for (EntityPlayer player : players())
+            if (player instanceof EntityPlayerMP receiver && packet.sendTo(receiver)) sent++;
+        return sent;
+    }
+
+    /** Manda as partículas para um jogador só. Forçadas, chegam a até 512 blocos. */
+    default boolean sendParticles(EntityPlayerMP player, ParticleOptions particle, boolean force, double x, double y,
+        double z, int count, double dx, double dy, double dz, double speed) {
+        return player.worldObj == self()
+            && new ParticlePacket(particle, force, x, y, z, count, dx, dy, dz, speed).sendTo(player);
     }
 
     default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,

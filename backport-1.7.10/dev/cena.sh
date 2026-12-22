@@ -1,19 +1,20 @@
 #!/bin/bash
 # Monta uma cena no cliente de teste, fotografa e mostra o que deu errado. Rode antes: ./gradlew assemble reobfDevJar
-# Uso: dev/cena.sh [-Dcreatedev.blocks=shaft,cogwheel...] [outras opções da JVM]
+# CENA escolhe outra cena: particles (painel com todas as partículas).
+# Uso: [CENA=particles] dev/cena.sh [-Dcreatedev.blocks=shaft,cogwheel...] [outras opções da JVM]
 # Fotos: $CREATE_DEV/cliente/game/screenshots; registro: $CREATE_DEV/cliente/run.log
 . "$(dirname "$0")/comum.sh"
 exigir_ambiente
 C=$DEV/cliente
 copiar_mod "$C/game/mods"
 rm -f "$C"/game/screenshots/*.png "$C/run.log"
-"$RAIZ/dev/cliente.sh" 110 -Dcreatedev.scene=true "$@" > "$C/cena.out" 2>&1 &
+"$RAIZ/dev/cliente.sh" 110 "-Dcreatedev.${CENA:-scene}=true" "$@" > "$C/cena.out" 2>&1 &
 for _ in $(seq 110); do
     sleep 1
     grep -q '^rc' "$C/cena.out" && break
     if grep -qaE 'Game crashed|requires mods|ReportedException' "$C/run.log" 2>/dev/null; then
         sleep 4
-        pkill -f -- "-Dcreatedev.scene=true"
+        pkill -f -- "-Dcreatedev.${CENA:-scene}=true"
         break
     fi
 done
