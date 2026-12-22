@@ -15,6 +15,7 @@ import com.akashic.modern.neoforged.fml.ModScanner;
 import com.akashic.modern.network.LayerNetwork;
 import com.akashic.modern.server.ServerData;
 import com.akashic.modern.world.inventory.MenuNetwork;
+import com.akashic.modern.world.item.CopperTools;
 import com.akashic.modern.world.item.LegacyBuckets;
 import com.akashic.modern.world.level.block.ModernBlock;
 
@@ -70,6 +71,7 @@ public class ModernMod {
         if (client) ModernClient.preInit();
         MenuNetwork.init();
         LegacyBuckets.install();
+        CopperTools.install();
         LayerNetwork.init();
 
         ((Runnable) Class.forName(CONTENT)

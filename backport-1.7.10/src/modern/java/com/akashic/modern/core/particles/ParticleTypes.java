@@ -48,6 +48,7 @@ public final class ParticleTypes {
     public static final SimpleParticleType WITCH = simple("witch", false);
     public static final SimpleParticleType BUBBLE_POP = simple("bubble_pop", false);
     public static final SimpleParticleType BUBBLE_COLUMN_UP = simple("bubble_column_up", false);
+    public static final SimpleParticleType WAX_ON = simple("wax_on", true);
     public static final SimpleParticleType WAX_OFF = simple("wax_off", true);
     public static final SimpleParticleType SCRAPE = simple("scrape", true);
     public static final SimpleParticleType CAMPFIRE_COSY_SMOKE = simple("campfire_cosy_smoke", true);

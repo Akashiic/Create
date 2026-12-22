@@ -4,10 +4,12 @@ import java.util.Collection;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -19,6 +21,7 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.TagKey;
@@ -30,6 +33,7 @@ import com.akashic.modern.world.item.CreativeModeTab;
 import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
+import com.akashic.modern.world.item.UseEffects;
 import com.akashic.modern.world.item.SwordItem;
 import com.akashic.modern.world.item.Tier;
 import com.akashic.modern.world.item.component.Unbreakable;
@@ -141,6 +145,17 @@ public final class TestItems {
         registrate.item("extendo_grip", BlueBar::new)
             .properties(p -> p.durability(200))
             .register();
+        for (String name : List.of("sweet_roll", "honeyed_apple")) {
+            names.add(name);
+            registrate.item(name, p -> new Crumbs(p, name.equals("honeyed_apple")))
+                .properties(
+                    p -> p.food(
+                        new FoodProperties.Builder().nutrition(6)
+                            .saturationModifier(0.8F)
+                            .alwaysEdible()
+                            .build()))
+                .register();
+        }
         return names;
     }
 
@@ -172,6 +187,31 @@ public final class TestItems {
                     .equals("create"))
             .map(ItemStacks::of)
             .toList();
+    }
+
+    /** Quantas vezes saíram efeitos de uso. */
+    static int effects;
+
+    /** Conta os efeitos de quem o usa, no ritmo do jogo ou em todo tique, como a lixa. */
+    private static final class Crumbs extends ModernItem implements UseEffects {
+
+        private final boolean always;
+
+        Crumbs(ItemProperties properties, boolean always) {
+            super(properties);
+            this.always = always;
+        }
+
+        @Override
+        public TriState useEffectsNow(ItemStack stack, EntityLivingBase entity) {
+            return always ? TriState.TRUE : TriState.DEFAULT;
+        }
+
+        @Override
+        public boolean triggerUseEffects(ItemStack stack, EntityLivingBase entity, int count, Random random) {
+            effects++;
+            return true;
+        }
     }
 
     /** Barra azul, sempre à vista, como a do que gasta o ar da mochila. */

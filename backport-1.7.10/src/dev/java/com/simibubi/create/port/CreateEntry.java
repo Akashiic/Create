@@ -1,5 +1,6 @@
 package com.simibubi.create.port;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -115,6 +116,14 @@ public class CreateEntry implements Runnable {
         .addLayer(() -> RenderType::cutout)
         .simpleItem()
         .register();
+
+    static {
+        for (String name : List.of("copper_shingles", "exposed_copper_shingles", "waxed_exposed_copper_shingles"))
+            REGISTRATE.block(name, ModernBlock::new)
+                .initialProperties(() -> BlockTemplates.ANDESITE)
+                .simpleItem()
+                .register();
+    }
 
     /** Criar a classe já declara os blocos. */
     @Override

@@ -18,12 +18,18 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.world.item.HoneycombItem;
+import com.akashic.modern.world.level.block.WeatheringCopper;
 import com.mojang.authlib.GameProfile;
 
 /** Confere no servidor o que os itens do port fazem no corpo, na mesa de encantar, no chão e na boca. */
@@ -42,6 +48,8 @@ final class ItemChecks {
         fire(world);
         food(world);
         armor(world);
+        useEffects(world);
+        copper(world);
         Prova.resumo("itens");
     }
 
@@ -200,6 +208,90 @@ final class ItemChecks {
         }
         Prova.igual("pontos de armadura", player.getTotalArmorValue(), 4);
         player.inventory.clearInventory(null, -1);
+    }
+
+    private static int effects(EntityPlayer player, ItemStack stack) {
+        player.inventory.setInventorySlotContents(player.inventory.currentItem, stack);
+        TestItems.effects = 0;
+        player.setItemInUse(stack, stack.getMaxItemUseDuration());
+        for (int i = 0; i < 40 && player.isUsingItem(); i++) player.onUpdate();
+        player.clearItemInUse();
+        return TestItems.effects;
+    }
+
+    private static void useEffects(WorldServer world) {
+        EntityPlayer player = new Ticking(world);
+        // 32 tiques: de quatro em quatro a partir do oitavo, mais os do fim.
+        Prova.igual("efeitos no ritmo do jogo", effects(player, stack("sweet_roll")), 7);
+        Prova.igual("efeitos a cada tique", effects(player, stack("honeyed_apple")), 33);
+        player.inventory.clearInventory(null, -1);
+    }
+
+    private static String click(EntityPlayer player, ItemStack stack) {
+        player.inventory.setInventorySlotContents(player.inventory.currentItem, stack);
+        PlayerInteractEvent event = ForgeEventFactory.onPlayerInteract(
+            player,
+            PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK,
+            0,
+            200,
+            0,
+            1,
+            player.worldObj);
+        ItemStack left = player.inventory.getCurrentItem();
+        String name = Block.blockRegistry.getNameForObject(player.worldObj.getBlock(0, 200, 0));
+        return name.substring(name.indexOf(':') + 1) + (event.isCanceled() ? " usado " : " parado ")
+            + (left == null ? "nada" : left.stackSize + "/" + left.getItemDamage());
+    }
+
+    /** Os degraus da oxidação e a cera vêm dos mapas de dados do Create. */
+    private static void copper(WorldServer world) {
+        Item comb = (Item) Item.itemRegistry.getObject("etfuturum:honeycomb");
+        Block[] chain = List.of("copper_shingles", "exposed_copper_shingles", "waxed_exposed_copper_shingles")
+            .stream()
+            .map(n -> (Block) Block.blockRegistry.getObject("create:" + n))
+            .toArray(Block[]::new);
+        if (comb == null || List.of(chain)
+            .contains(Blocks.air)) {
+            System.out.println("CREATEDEV cobre: não conferido, falta " + (comb == null ? "o favo" : "bloco"));
+            return;
+        }
+        Prova.igual("oxidação lida do jar", WeatheringCopper.NEXT.get(chain[0]), chain[1]);
+        Prova.igual("cera lida do jar", HoneycombItem.WAXED.get(chain[1]), chain[2]);
+        EntityPlayer player = new Tester(world);
+        world.setBlock(0, 200, 0, chain[1], 0, 2);
+        ItemStack axe = new ItemStack(Items.iron_axe);
+        Prova.igual("picareta não raspa", click(player, new ItemStack(Items.iron_pickaxe)),
+            "exposed_copper_shingles parado 1/0");
+        Prova.igual("encerar", click(player, new ItemStack(comb, 3)), "waxed_exposed_copper_shingles usado 2/0");
+        Prova.igual("encerar de novo", click(player, new ItemStack(comb, 3)), "waxed_exposed_copper_shingles parado 3/0");
+        Prova.igual("tirar a cera", click(player, axe), "exposed_copper_shingles usado 1/1");
+        Prova.igual("raspar", click(player, axe), "copper_shingles usado 1/2");
+        Prova.igual("nada a raspar", click(player, axe), "copper_shingles parado 1/2");
+        world.setBlock(0, 200, 0, chain[1], 0, 2);
+        Prova.igual("último favo", click(player, new ItemStack(comb)), "waxed_exposed_copper_shingles usado nada");
+        world.setBlock(0, 200, 0, Blocks.air, 0, 2);
+        player.inventory.clearInventory(null, -1);
+    }
+
+    /** O jogador falso do Forge não passa pelos tiques. */
+    private static final class Ticking extends EntityPlayer {
+
+        Ticking(WorldServer world) {
+            super(world, new GameProfile(new UUID(7, 8), "[Conferencia2]"));
+        }
+
+        @Override
+        public void addChatMessage(IChatComponent message) {}
+
+        @Override
+        public boolean canCommandSenderUseCommand(int level, String command) {
+            return false;
+        }
+
+        @Override
+        public ChunkCoordinates getPlayerCoordinates() {
+            return new ChunkCoordinates(0, 200, 0);
+        }
     }
 
     /** Jogador sem ninguém do outro lado, para quem o jogo não pode avisar dos efeitos. */

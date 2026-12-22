@@ -26,7 +26,19 @@ public final class EtFuturum {
         int.class,
         ItemStack.class);
 
+    private static final MethodHandle IS_WAX = find("blocks.IDegradable", "isWaxableMaterial", boolean.class, ItemStack.class);
+
     private EtFuturum() {}
+
+    /** Se o item encera o cobre: o favo de mel ou o que a configuração do Et Futurum aceita no lugar dele. */
+    public static boolean isWax(ItemStack stack) {
+        if (IS_WAX == null || stack.isEmpty()) return false;
+        try {
+            return (boolean) IS_WAX.invokeExact(stack);
+        } catch (Throwable e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
     private static MethodHandle find(String owner, String name, Class<?> result, Class<?>... args) {
         try {
