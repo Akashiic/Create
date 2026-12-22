@@ -21,6 +21,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.nbt.NbtAccounter;
 import com.akashic.modern.network.codec.StreamDecoder;
 import com.akashic.modern.network.codec.StreamEncoder;
 import com.akashic.modern.resources.ResourceKey;
@@ -185,6 +186,18 @@ public class FriendlyByteBuf extends PacketBuffer {
         return this;
     }
 
+    /** Só grava {@code NBTTagCompound}: o 1.7.10 não tem como gravar os outros soltos. */
+    public FriendlyByteBuf writeNbt(NBTBase tag) {
+        return writeNbt((NBTTagCompound) tag);
+    }
+
+    /** Lê com outro limite, e deixa nele o tamanho do que foi lido. */
+    public NBTTagCompound readNbt(NbtAccounter limit) {
+        NBTTagCompound tag = readNbt(this, limit);
+        if (tag != null) limit.measure(tag);
+        return tag;
+    }
+
     /** Sem compressão e sem o limite de 32 KB do jogo antigo. {@code null} vira um byte zero. */
     public static void writeNbt(ByteBuf buffer, NBTTagCompound tag) {
         if (tag == null) {
@@ -199,13 +212,16 @@ public class FriendlyByteBuf extends PacketBuffer {
     }
 
     public static NBTTagCompound readNbt(ByteBuf buffer) {
+        return readNbt(buffer, new NBTSizeTracker(MAX_NBT_SIZE * 8));
+    }
+
+    private static NBTTagCompound readNbt(ByteBuf buffer, NBTSizeTracker limit) {
         if (buffer.getByte(buffer.readerIndex()) == 0) {
             buffer.readByte();
             return null;
         }
         try {
-            return CompressedStreamTools
-                .func_152456_a((DataInput) new ByteBufInputStream(buffer), new NBTSizeTracker(MAX_NBT_SIZE * 8));
+            return CompressedStreamTools.func_152456_a((DataInput) new ByteBufInputStream(buffer), limit);
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }

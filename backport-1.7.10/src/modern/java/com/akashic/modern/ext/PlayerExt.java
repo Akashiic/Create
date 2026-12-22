@@ -16,11 +16,10 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
 import net.minecraft.stats.StatBase;
 import net.minecraft.util.FoodStats;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.world.CommandPermissions;
-import com.akashic.modern.server.level.ServerPlayerGameMode;
-import com.akashic.modern.server.level.PlayerTeleporter;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
@@ -35,6 +34,7 @@ import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.item.ItemCooldowns;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ProjectileWeapon;
+import com.akashic.modern.world.level.GameType;
 import com.akashic.modern.world.phys.AABB;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityPlayer}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
@@ -219,6 +219,12 @@ public interface PlayerExt extends LivingEntityExt {
         return new ServerPlayerGameMode((EntityPlayerMP) player());
     }
 
+    /** Só no servidor. Se o modo aventura não deixa este jogador mexer no bloco. */
+    default boolean blockActionRestricted(World level, BlockPos pos, GameType type) {
+        return type == GameType.ADVENTURE
+            && !player().isCurrentToolAdventureModeExempt(pos.getX(), pos.getY(), pos.getZ());
+    }
+
     /** O método do 1.7.10 que muda isto só existe no cliente, então a mudança passa pelos dados salvos. */
     default void setFlyingSpeed(float speed) {
         NBTTagCompound tag = new NBTTagCompound();
@@ -267,6 +273,14 @@ public interface PlayerExt extends LivingEntityExt {
     default FoodStats getFoodData() {
         return ((EntityPlayer) this).getFoodStats();
     }
+
+    /** Quanto do golpe já recarregou. No 1.7.10 ele não recarrega: todo golpe sai inteiro. */
+    default float getAttackStrengthScale(float partialTicks) {
+        return 1;
+    }
+
+    /** Não faz nada, pelo mesmo motivo. */
+    default void resetAttackStrengthTicker() {}
 
     default void attack(Entity target) {
         ((EntityPlayer) this).attackTargetEntityWithCurrentItem(target);

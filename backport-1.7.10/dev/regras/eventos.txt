@@ -22,3 +22,16 @@ troca \bif \(be instanceof ISidedInventory container\) => if (be instanceof ISid
 
 # Só os blocos do port têm a lista de estados, e só os modelos deles são trocados.
 troca \bblock\.getStateDefinition\(\) => ((com.akashic.modern.world.level.block.ModernBlock) block).getStateDefinition()
+
+# O mixin do Create que lê o contador não é preciso: o contador é da camada.
+remove com.simibubi.create.foundation.mixin.accessor.NbtAccounterAccessor
+troca \(\(NbtAccounterAccessor\) sizeTracker\)\.create\$getUsage\(\) => sizeTracker.getUsage()
+
+# O aldeão do 1.7.10 chama de freguês quem está negociando com ele.
+troca \bvillager\.getTradingPlayer\(\) => villager.getCustomer()
+troca \bvillager\.setTradingPlayer\(null\) => villager.setCustomer(null)
+
+# O servidor de um jogador tem outro nome no 1.7.10.
+troca \bsender\.server\b => sender.mcServer
+# Só um comentário o cita, e o import que não existe derrubava a classe inteira.
+remove net.minecraft.world.level.chunk.ChunkSource

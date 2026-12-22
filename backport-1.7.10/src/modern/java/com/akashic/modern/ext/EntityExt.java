@@ -28,6 +28,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.neoforge.attachment.AttachmentType;
@@ -100,6 +101,10 @@ public interface EntityExt extends IAttachmentHolder {
 
     private Entity entity() {
         return (Entity) this;
+    }
+
+    default RegistryAccess registryAccess() {
+        return RegistryAccess.GLOBAL;
     }
 
     default World level() {

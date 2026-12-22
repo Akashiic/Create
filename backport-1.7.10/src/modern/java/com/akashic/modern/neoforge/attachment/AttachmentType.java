@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 import net.minecraft.nbt.NBTBase;
 
 import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.nbt.NbtOps;
 import com.akashic.modern.neoforge.common.util.INBTSerializable;
 import com.mojang.serialization.Codec;
@@ -53,15 +54,15 @@ public final class AttachmentType<T> {
         return builder(defaultValue).serialize(new IAttachmentSerializer<S, T>() {
 
             @Override
-            public T read(IAttachmentHolder holder, S tag, HolderLookup.Provider provider) {
+            public T read(IAttachmentHolder holder, S tag) {
                 T value = defaultValue.apply(holder);
-                value.deserializeNBT(provider, tag);
+                value.deserializeNBT(RegistryAccess.GLOBAL, tag);
                 return value;
             }
 
             @Override
-            public S write(T attachment, HolderLookup.Provider provider) {
-                return attachment.serializeNBT(provider);
+            public S write(T attachment) {
+                return attachment.serializeNBT(RegistryAccess.GLOBAL);
             }
         });
     }
@@ -91,13 +92,13 @@ public final class AttachmentType<T> {
             return serialize(new IAttachmentSerializer<NBTBase, T>() {
 
                 @Override
-                public T read(IAttachmentHolder holder, NBTBase tag, HolderLookup.Provider provider) {
+                public T read(IAttachmentHolder holder, NBTBase tag) {
                     return codec.parse(NbtOps.INSTANCE, tag)
                         .getOrThrow();
                 }
 
                 @Override
-                public NBTBase write(T attachment, HolderLookup.Provider provider) {
+                public NBTBase write(T attachment) {
                     return shouldSerialize.test(attachment) ? codec.encodeStart(NbtOps.INSTANCE, attachment)
                         .getOrThrow() : null;
                 }

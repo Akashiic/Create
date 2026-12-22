@@ -54,7 +54,6 @@ troca \bLivingEntity\.Fallsounds\b => com.akashic.modern.ext.LivingEntityExt.Fal
 net.minecraft.client.player.AbstractClientPlayer = net.minecraft.client.entity.AbstractClientPlayer
 net.minecraft.client.player.RemotePlayer = net.minecraft.client.entity.EntityOtherPlayerMP
 net.minecraft.client.multiplayer.ClientPacketListener = net.minecraft.client.network.NetHandlerPlayClient
-net.minecraft.server.level.ServerPlayerGameMode = net.minecraft.server.management.ItemInWorldManager
 
 # As legendas de som não existem no 1.7.10; quem as recebe é um objeto que não mostra nada.
 troca \(\(GuiAccessor\) Minecraft\.getMinecraft\(\)\.gui\)\.create\$getSubtitleOverlay\(\) => com.akashic.modern.client.gui.Gui.INSTANCE.getSubtitleOverlay()

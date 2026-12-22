@@ -74,7 +74,7 @@ public class AttachmentHolder implements IAttachmentHolder {
         for (Map.Entry<AttachmentType<?>, Object> e : attachments.entrySet()) {
             var serializer = (IAttachmentSerializer<?, Object>) e.getKey().serializer;
             if (serializer == null) continue;
-            NBTBase value = serializer.write(e.getValue(), provider);
+            NBTBase value = serializer.write(e.getValue());
             if (value == null) continue;
             if (tag == null) tag = new NBTTagCompound();
             tag.setTag(
@@ -97,7 +97,7 @@ public class AttachmentHolder implements IAttachmentHolder {
             }
             try {
                 Object value = ((IAttachmentSerializer<NBTBase, Object>) type.serializer)
-                    .read(exposedHolder(), tag.getTag(name), provider);
+                    .read(exposedHolder(), tag.getTag(name));
                 if (value != null) setData(type, value);
             } catch (RuntimeException e) {
                 LOGGER.error("Não foi possível ler o dado {}: {}", name, e.toString());
@@ -117,8 +117,8 @@ public class AttachmentHolder implements IAttachmentHolder {
                 copy = type.copyHandler.copy(e.getValue(), to.exposedHolder(), provider);
             } else {
                 var serializer = (IAttachmentSerializer<NBTBase, Object>) type.serializer;
-                NBTBase tag = serializer.write(e.getValue(), provider);
-                copy = tag == null ? null : serializer.read(to.exposedHolder(), tag, provider);
+                NBTBase tag = serializer.write(e.getValue());
+                copy = tag == null ? null : serializer.read(to.exposedHolder(), tag);
             }
             if (copy != null) to.setData(type, copy);
         }

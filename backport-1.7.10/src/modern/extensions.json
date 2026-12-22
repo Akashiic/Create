@@ -51,5 +51,7 @@
   "net.minecraft.entity.item.EntityMinecart": "com.akashic.modern.ext.MinecartExt",
   "net.minecraft.entity.item.EntityMinecartFurnace": "com.akashic.modern.ext.MinecartFurnaceExt",
   "net.minecraft.client.renderer.texture.TextureMap": "com.akashic.modern.ext.TextureMapExt",
-  "net.minecraft.entity.item.EntityFireworkRocket": "com.akashic.modern.ext.FireworkRocketExt"
+  "net.minecraft.entity.item.EntityFireworkRocket": "com.akashic.modern.ext.FireworkRocketExt",
+  "net.minecraft.world.chunk.Chunk": "com.akashic.modern.ext.ChunkExt",
+  "net.minecraft.server.management.ServerConfigurationManager": "com.akashic.modern.ext.PlayerListExt"
 }
