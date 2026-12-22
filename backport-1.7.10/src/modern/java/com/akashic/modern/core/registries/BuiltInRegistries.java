@@ -22,6 +22,7 @@ import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.WritableRegistry;
+import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.item.ArmorMaterial;
@@ -56,6 +57,7 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<MenuType<?>> MENU = new MappedRegistry<>(Registries.MENU);
     public static final Registry<Potion> POTION = new MappedRegistry<>(Registries.POTION);
     public static final Registry<Enchantment> ENCHANTMENT = EnchantmentRegistry.INSTANCE;
     public static final Registry<RecipeType<?>> RECIPE_TYPE = new MappedRegistry<>(Registries.RECIPE_TYPE);
@@ -67,7 +69,7 @@ public final class BuiltInRegistries {
     public static final Registry<Registry<?>> REGISTRY = new Root();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, POTION,
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, MENU, POTION,
             ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
 
