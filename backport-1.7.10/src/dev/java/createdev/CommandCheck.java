@@ -10,6 +10,8 @@ import java.util.regex.Pattern;
 
 import net.minecraft.block.Block;
 import net.minecraft.command.ICommandSender;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.item.EntityMinecartEmpty;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.init.Blocks;
@@ -155,6 +157,11 @@ final class CommandCheck {
         expect(operator, "/create clone -16 0 -16 15 40 15 -16 60 -16", "41984");
         expect(operator, "/create clone 0 5 0 1 5 1 900000 5 900000", ".");
         expect(operator, "/create glue 0 5 0 2 6 2", "^$");
+        expect(operator, "/create clone 0 5 0 2 6 2 0 8 0", "applied glue 1 times");
+        List<String> glue = new ArrayList<>();
+        for (Object o : world.loadedEntityList) if (o instanceof Entity e && "create:super_glue".equals(EntityList.getEntityString(e)))
+            glue.add(e.boundingBox.toString());
+        check(glue.equals(List.of("box[0.0, 5.0, 0.0 -> 3.0, 7.0, 3.0]", "box[0.0, 8.0, 0.0 -> 3.0, 10.0, 3.0]")), "cola posta e clonada: " + glue);
     }
 
     private boolean same(int x, int y, int z, Block block, int meta) {
