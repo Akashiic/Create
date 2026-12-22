@@ -4,22 +4,26 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.ScreenShotHelper;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.WorldSettings;
@@ -30,12 +34,17 @@ import org.lwjgl.opengl.GL12;
 
 import com.akashic.modern.blaze3d.platform.Lighting;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
+import com.akashic.modern.client.gui.Gui;
+import com.akashic.modern.client.gui.GuiGraphics;
+import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.GuiBufferSource;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.world.item.ItemDisplayContext;
-import com.akashic.modern.client.model.ModelManager;
+import com.akashic.modern.world.level.block.LevelEvent;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -85,6 +94,33 @@ public class ItemScene {
             if (tick == 81 + i * 24) mc.gameSettings.thirdPersonView = 0;
         }
         int next = 61 + hands.length * 24;
+        if (tick == next) IClientItemExtensions.register(new Blur(), ItemChecks.stack("cardboard_helmet")
+            .getItem());
+        if (tick == next + 4) shot("capacete");
+        if (tick == next + 5) {
+            IClientItemExtensions.REGISTERED.remove(
+                ItemChecks.stack("cardboard_helmet")
+                    .getItem());
+            server().theItemInWorldManager.setGameType(WorldSettings.GameType.SURVIVAL);
+            mc.playerController.setGameType(WorldSettings.GameType.SURVIVAL);
+            server().getFoodStats()
+                .setFoodLevel(5);
+            hold(ItemChecks.stack("bar_of_chocolate"), false);
+        }
+        if (tick == next + 20) mc.gameSettings.thirdPersonView = 2;
+        if (tick > next + 20 && tick < next + 42)
+            KeyBinding.setKeyBindState(mc.gameSettings.keyBindUseItem.getKeyCode(), true);
+        if (tick == next + 41) shot("migalhas");
+        if (tick == next + 42) {
+            KeyBinding.setKeyBindState(mc.gameSettings.keyBindUseItem.getKeyCode(), false);
+            mc.gameSettings.thirdPersonView = 0;
+            server().theItemInWorldManager.setGameType(WorldSettings.GameType.CREATIVE);
+            mc.playerController.setGameType(WorldSettings.GameType.CREATIVE);
+        }
+        if (tick == next + 50) copper(false);
+        if (tick == next + 60) copper(true);
+        if (tick == next + 64) shot("cera-e-raspagem");
+        next += 66;
         List<ItemStack> all = new ArrayList<>(TestItems.all());
         int pages = (all.size() + Grid.PAGE - 1) / Grid.PAGE;
         for (int page = 0; page < pages; page++) {
@@ -109,6 +145,44 @@ public class ItemScene {
                     .getUnlocalizedName());
             FMLCommonHandler.instance()
                 .exitJava(0, false);
+        }
+    }
+
+    /** Da esquerda para a direita: encerar, tirar a cera e raspar. */
+    private static void copper(boolean effects) {
+        EntityPlayerMP player = server();
+        int[] events = { LevelEvent.PARTICLES_AND_SOUND_WAX_ON, LevelEvent.PARTICLES_WAX_OFF, LevelEvent.PARTICLES_SCRAPE };
+        for (int i = 0; i < events.length; i++) {
+            BlockPos pos = new BlockPos(
+                (int) Math.floor(player.posX) - 2 + i * 2,
+                5,
+                (int) Math.floor(player.posZ) - 3);
+            if (effects) player.worldObj.levelEvent(null, events[i], pos, 0);
+            else player.worldObj.setBlock(
+                pos.getX(),
+                pos.getY(),
+                pos.getZ(),
+                (Block) Block.blockRegistry.getObject("create:copper_shingles"));
+        }
+    }
+
+    /** Cobre a tela com a textura que o capacete de papelão do Create usa. */
+    private static final class Blur extends Gui implements IClientItemExtensions {
+
+        Blur() {
+            super(Minecraft.getMinecraft());
+        }
+
+        @Override
+        public void renderHelmetOverlay(ItemStack stack, EntityPlayer player, int width, int height, float partialTick) {
+            Minecraft mc = Minecraft.getMinecraft();
+            renderTextureOverlay(
+                new GuiGraphics(
+                    mc,
+                    mc.renderBuffers()
+                        .bufferSource()),
+                new ResourceLocation("create", "textures/misc/package_blur.png"),
+                1);
         }
     }
 
