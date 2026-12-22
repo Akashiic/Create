@@ -42,5 +42,6 @@
   "net.minecraft.dispenser.BehaviorProjectileDispense": "com.akashic.modern.ext.ProjectileDispenseExt",
   "net.minecraft.client.multiplayer.PlayerControllerMP": "com.akashic.modern.ext.GameModeExt",
   "net.minecraft.network.NetHandlerPlayServer": "com.akashic.modern.ext.ServerConnectionExt",
-  "net.minecraft.client.renderer.texture.TextureManager": "com.akashic.modern.ext.TextureManagerExt"
+  "net.minecraft.client.renderer.texture.TextureManager": "com.akashic.modern.ext.TextureManagerExt",
+  "net.minecraft.client.renderer.texture.TextureMap": "com.akashic.modern.ext.TextureMapExt"
 }

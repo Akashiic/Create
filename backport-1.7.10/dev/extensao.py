@@ -32,7 +32,7 @@ import com.akashic.modern.ext.{e};
 @Mixin({simple}.class)
 public abstract class {m} implements {e} {{}}
 ''')
-    if CLIENT in t: s=s.replace('List.of("client.TextureAtlasSpriteMixin"',f'List.of("client.TextureAtlasSpriteMixin", "ext.{m}"')
+    if CLIENT in t: s=s.replace('mixins.addAll(List.of(',f'mixins.addAll(List.of("ext.{m}", ')
     else: s=s.replace('                "ext.ItemMixin",\n',f'                "ext.ItemMixin",\n                "ext.{m}",\n')
 json.dump(ext,open('src/modern/extensions.json','w'),indent=2); open('src/modern/extensions.json','a').write('\n')
 core.write_text(s)

@@ -200,6 +200,11 @@ public final class RenderType {
         return new Builder(name);
     }
 
+    /** Tamanho inicial da memória de quem junta vértices deste tipo. Ela cresce quando precisa. */
+    public int bufferSize() {
+        return 1536;
+    }
+
     public boolean isTranslucent() {
         return translucent;
     }

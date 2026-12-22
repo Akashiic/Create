@@ -71,6 +71,11 @@ public interface KeyMappingExt {
         return "key." + self().getKeyCode();
     }
 
+    /** Sem contextos nem combinações no 1.7.10, toda tecla vale em qualquer lugar. */
+    default boolean isConflictContextAndModifierActive() {
+        return true;
+    }
+
     default boolean isActiveAndMatches(InputConstants.Key key) {
         return key != InputConstants.UNKNOWN && getKey() == key;
     }
