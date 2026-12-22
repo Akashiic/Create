@@ -10,7 +10,7 @@ import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.World;
 
 /** Bloco preso ao chão, à parede ou ao teto, como a alavanca e o botão. */
-public abstract class FaceAttachedHorizontalDirectionalBlock extends HorizontalDirectionalBlock {
+public abstract class FaceAttachedHorizontalDirectionalBlock extends HorizontalDirectionalBlock implements com.akashic.modern.world.level.block.kind.FaceAttachedHorizontalDirectionalBlock {
 
     public static final EnumProperty<AttachFace> FACE = BlockStateProperties.ATTACH_FACE;
 

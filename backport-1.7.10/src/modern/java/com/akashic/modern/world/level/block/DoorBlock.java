@@ -32,7 +32,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Porta de dois blocos. */
-public class DoorBlock extends ModernBlock {
+public class DoorBlock extends ModernBlock implements com.akashic.modern.world.level.block.kind.DoorBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;

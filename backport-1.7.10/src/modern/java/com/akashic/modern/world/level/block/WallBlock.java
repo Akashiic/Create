@@ -26,7 +26,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Muro, com braços baixos ou altos e um poste quando preciso. */
-public class WallBlock extends ModernBlock implements SimpleWaterloggedBlock {
+public class WallBlock extends ModernBlock implements com.akashic.modern.world.level.block.kind.WallBlock, SimpleWaterloggedBlock {
 
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final EnumProperty<WallSide> EAST_WALL = BlockStateProperties.EAST_WALL;

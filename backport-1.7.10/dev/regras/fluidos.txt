@@ -21,3 +21,16 @@ importa PotionItems = com.akashic.modern.world.item.alchemy.PotionItems
 
 # Nomes escritos por inteiro no meio do código.
 troca (?<!import )\bnet\.neoforged\.neoforge\.fluids\. => com.akashic.modern.neoforge.fluids.
+
+# Blocos que a camada tem como classe e o 1.7.10 também, sem parentesco entre os dois. O papel comum está em kind.
+troca \binstanceof (BaseRailBlock|CrossCollisionBlock|DiodeBlock|DoorBlock|FaceAttachedHorizontalDirectionalBlock|IronBarsBlock|LadderBlock|SlabBlock|StairBlock|TrapDoorBlock|WallBlock)\b => instanceof com.akashic.modern.world.level.block.kind.\1
+
+# Tochas e placas: no 1.7.10 a do chão e a da parede são a mesma classe, e só a da parede tem direção.
+troca \binstanceof (WallTorchBlock|RedstoneWallTorchBlock|WallSignBlock)\) => instanceof \1 && state.hasProperty(\1.FACING))
+
+com.simibubi.create.foundation.mixin.accessor.CropBlockAccessor = com.akashic.modern.world.level.block.CropBlock
+troca \.create\$callGetAgeProperty\(\) => .getAgeProperty()
+
+# A nota fica na entidade de bloco, e o instrumento é o do bloco de baixo.
+troca \bstate\.getValue\(NoteBlock\.NOTE\) => NoteBlock.note(info.nbt())
+troca \bstate\.getValue\(NoteBlock\.INSTRUMENT\)\s*\.getSoundEvent\(\)\.value\(\) => NoteBlock.instrument(entity.getContraption().getBlocks().containsKey(info.pos().below()) ? entity.getContraption().getBlocks().get(info.pos().below()).state() : null)

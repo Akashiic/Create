@@ -87,6 +87,7 @@ public final class BlockStateProperties {
         .create("mode", ComparatorMode.class);
 
     public static final BooleanProperty DISARMED = BooleanProperty.create("disarmed");
+    public static final BooleanProperty DRAG = BooleanProperty.create("drag");
     public static final BooleanProperty EYE = BooleanProperty.create("eye");
     public static final BooleanProperty HAS_BOOK = BooleanProperty.create("has_book");
     public static final BooleanProperty HAS_BOTTLE_0 = BooleanProperty.create("has_bottle_0");
@@ -111,6 +112,7 @@ public final class BlockStateProperties {
     public static final IntegerProperty LEVEL_COMPOSTER = IntegerProperty.create("level", 0, 8);
     public static final IntegerProperty MOISTURE = IntegerProperty.create("moisture", 0, 7);
     public static final IntegerProperty PICKLES = IntegerProperty.create("pickles", 1, 4);
+    public static final IntegerProperty RESPAWN_ANCHOR_CHARGES = IntegerProperty.create("charges", 0, 4);
     public static final IntegerProperty STABILITY_DISTANCE = IntegerProperty.create("distance", 0, 7);
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 1);
 }
