@@ -444,7 +444,7 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
 			inserted.add(pair);
 		}
 
-		inserted.forEach(groupedItems.grid::remove);
+		inserted.forEach(groupedItems.grid::tileEntityInvalid);
 		if (groupedItems.grid.isEmpty())
 			ejectWholeGrid();
 		else

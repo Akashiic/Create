@@ -8,5 +8,5 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 public interface SpecialBlockItemRequirement {
-	ItemRequirement getRequiredItems(BlockState state, @Nullable TileEntity blockEntity);
+	ItemRequirement getRequiredItems(BlockState state, TileEntity blockEntity);
 }

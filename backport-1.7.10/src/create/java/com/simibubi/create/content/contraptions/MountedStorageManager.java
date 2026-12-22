@@ -149,7 +149,7 @@ public class MountedStorageManager {
 		// interactablePositions intentionally not reset
 	}
 
-	public void addBlock(World level, BlockState state, BlockPos globalPos, BlockPos localPos, @Nullable TileEntity be) {
+	public void addBlock(World level, BlockState state, BlockPos globalPos, BlockPos localPos, TileEntity be) {
 		MountedItemStorageType<?> itemType = MountedItemStorageType.REGISTRY.get(state.getBlock());
 		if (itemType != null) {
 			MountedItemStorage storage = itemType.mount(level, state, globalPos, be);
@@ -167,7 +167,7 @@ public class MountedStorageManager {
 		}
 	}
 
-	public void unmount(World level, StructureBlockInfo info, BlockPos globalPos, @Nullable TileEntity be) {
+	public void unmount(World level, StructureBlockInfo info, BlockPos globalPos, TileEntity be) {
 		BlockPos localPos = info.pos();
 		BlockState state = info.state();
 
@@ -251,7 +251,7 @@ public class MountedStorageManager {
 	}
 
 	// contraption is provided on the client for initial afterSync storage callbacks
-	public void read(NBTTagCompound nbt, boolean clientPacket, @Nullable Contraption contraption) {
+	public void read(NBTTagCompound nbt, boolean clientPacket, Contraption contraption) {
 		final RegistryOps<NBTBase> registryOps = registries.createSerializationContext(NbtOps.INSTANCE);
 		this.reset();
 

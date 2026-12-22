@@ -17,7 +17,7 @@ public class FluidTankMountedStorageType extends MountedFluidStorageType<FluidTa
 
 	@Override
 	@Nullable
-	public FluidTankMountedStorage mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public FluidTankMountedStorage mount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof FluidTankBlockEntity tank && tank.isController()) {
 			return FluidTankMountedStorage.fromTank(tank);
 		}

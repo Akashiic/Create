@@ -113,7 +113,7 @@ public class PackageItem extends ModernItem {
 	}
 
 	public static void setOrder(ItemStack box, int orderId, int linkIndex, boolean isFinalLink, int fragmentIndex,
-								boolean isFinal, @Nullable PackageOrderWithCrafts orderContext) {
+								boolean isFinal, PackageOrderWithCrafts orderContext) {
 		PackageOrderData order = new PackageOrderData(orderId, linkIndex, isFinalLink, fragmentIndex, isFinal, orderContext);
 		box.set(AllDataComponents.PACKAGE_ORDER_DATA, order);
 	}
@@ -421,7 +421,7 @@ public class PackageItem extends ModernItem {
 	}
 
 	public record PackageOrderData(int orderId, int linkIndex, boolean isFinalLink, int fragmentIndex,
-								   boolean isFinal, @Nullable PackageOrderWithCrafts orderContext) {
+								   boolean isFinal, PackageOrderWithCrafts orderContext) {
 		public PackageOrderData(int orderId, int linkIndex, boolean isFinalLink, int fragmentIndex,
 								boolean isFinal, Optional<PackageOrderWithCrafts> orderContext) {
 			this(orderId, linkIndex, isFinalLink, fragmentIndex, isFinal, orderContext.orElse(null));

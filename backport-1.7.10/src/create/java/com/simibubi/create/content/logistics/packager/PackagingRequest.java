@@ -10,10 +10,10 @@ import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 import net.minecraft.item.ItemStack;
 
 public record PackagingRequest(ItemStack item, MutableInt count, String address, int linkIndex,
-	MutableBoolean finalLink, MutableInt packageCounter, int orderId, @Nullable PackageOrderWithCrafts context) {
+	MutableBoolean finalLink, MutableInt packageCounter, int orderId, PackageOrderWithCrafts context) {
 
 	public static PackagingRequest create(ItemStack item, int count, String address, int linkIndex,
-		MutableBoolean finalLink, int packageCount, int orderId, @Nullable PackageOrderWithCrafts context) {
+		MutableBoolean finalLink, int packageCount, int orderId, PackageOrderWithCrafts context) {
 		return new PackagingRequest(item, new MutableInt(count), address, linkIndex, finalLink,
 			new MutableInt(packageCount), orderId, context);
 	}

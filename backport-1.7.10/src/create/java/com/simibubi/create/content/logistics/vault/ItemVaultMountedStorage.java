@@ -34,7 +34,7 @@ public class ItemVaultMountedStorage extends WrapperMountedItemStorage<ItemStack
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof ItemVaultBlockEntity vault) {
 			vault.applyInventoryToBlock(this.wrapped);
 		}

@@ -51,8 +51,9 @@ import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
 
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
+import com.akashic.modern.world.entity.ModernEntity;
 
-public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, SpecialEntityItemRequirement {
+public class SuperGlueEntity extends ModernEntity implements IEntityWithComplexSpawn, SpecialEntityItemRequirement {
 	public static AABB span(BlockPos startPos, BlockPos endPos) {
 		return new AABB(Vec3.atLowerCornerOf(startPos), Vec3.atLowerCornerOf(endPos)).expandTowards(1, 1, 1);
 	}

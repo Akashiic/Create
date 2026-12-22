@@ -48,9 +48,25 @@ import com.akashic.modern.world.ticks.TickPriority;
 import com.akashic.modern.neoforge.capabilities.BlockCapability;
 import com.akashic.modern.neoforge.capabilities.CapabilityListeners;
 import com.akashic.modern.neoforge.capabilities.ICapabilityInvalidationListener;
+import net.minecraft.world.EnumDifficulty;
+import java.util.ArrayList;
+import com.akashic.modern.core.Holder;
+import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.damagesource.DamageSources;
+import com.akashic.modern.world.level.border.WorldBorder;
+import com.akashic.modern.world.level.saveddata.DimensionDataStorage;
+import com.akashic.modern.world.level.levelgen.Heightmap;
+import com.akashic.modern.world.phys.shapes.CollisionContext;
+import com.akashic.modern.world.phys.shapes.Shapes;
+import com.akashic.modern.world.phys.shapes.VoxelShape;
+import com.akashic.modern.world.level.block.LevelEvent;
 
 /** Métodos do jogo moderno acrescentados a {@link World}. */
 public interface LevelExt {
+
+    ResourceKey<World> OVERWORLD = Dimensions.key(0);
+    ResourceKey<World> NETHER = Dimensions.key(-1);
+    ResourceKey<World> END = Dimensions.key(1);
 
     int UPDATE_NEIGHBORS = 1;
     int UPDATE_CLIENTS = 2;
@@ -114,14 +130,6 @@ public interface LevelExt {
 
     default boolean isOutsideBuildHeight(BlockPos pos) {
         return pos.getY() < 0 || pos.getY() >= self().getHeight();
-    }
-
-    default int getMinBuildHeight() {
-        return 0;
-    }
-
-    default int getMaxBuildHeight() {
-        return self().getHeight();
     }
 
     default long getGameTime() {
@@ -265,6 +273,11 @@ public interface LevelExt {
     }
 
     default void levelEvent(EntityPlayer except, int event, BlockPos pos, int data) {
+        event = switch (event) {
+            case LevelEvent.PARTICLES_DESTROY_BLOCK -> LevelEvent.DESTROY_BLOCK_STATE;
+            case LevelEvent.PARTICLES_SHOOT_SMOKE -> LevelEvent.SHOOT_SMOKE_DIRECTION;
+            default -> event;
+        };
         self().playAuxSFXAtEntity(except, event, pos.getX(), pos.getY(), pos.getZ(), data);
     }
 
@@ -519,5 +532,141 @@ public interface LevelExt {
 
     default RecipeManager getRecipeManager() {
         return RecipeManager.get();
+    }
+
+    /** Recalcula a luz do bloco e do céu em volta de {@code pos}. */
+    default void checkLight(BlockPos pos) {
+        self().func_147451_t(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** Diz se todos os chunks até {@code range} blocos de {@code pos} estão carregados. */
+    default boolean isAreaLoaded(BlockPos pos, int range) {
+        return self().doChunksNearChunkExist(pos.getX(), pos.getY(), pos.getZ(), range);
+    }
+
+    /** Diz se as entidades em {@code pos} estão rodando: no 1.7.10, as de todo chunk carregado. */
+    default boolean isPositionEntityTicking(BlockPos pos) {
+        return isLoaded(pos);
+    }
+
+    /** O jogador mais próximo que passa no teste, até {@code distance} blocos; negativa não limita. */
+    default EntityPlayer getNearestPlayer(double x, double y, double z, double distance, Predicate<Entity> test) {
+        EntityPlayer nearest = null;
+        double best = -1;
+        for (Object o : self().playerEntities) {
+            EntityPlayer player = (EntityPlayer) o;
+            if (test != null && !test.test(player)) continue;
+            double d = player.getDistanceSq(x, y, z);
+            if ((distance < 0 || d < distance * distance) && (best < 0 || d < best)) {
+                best = d;
+                nearest = player;
+            }
+        }
+        return nearest;
+    }
+
+    default EntityPlayer getNearestPlayer(Entity entity, double distance) {
+        return self().getClosestPlayerToEntity(entity, distance);
+    }
+
+    default boolean hasNearbyAlivePlayer(double x, double y, double z, double distance) {
+        return getNearestPlayer(x, y, z, distance, e -> !e.isSpectator() && e.isEntityAlive()) != null;
+    }
+
+    default WorldBorder getWorldBorder() {
+        return WorldBorder.INSTANCE;
+    }
+
+    default EnumDifficulty getDifficulty() {
+        return self().difficultySetting;
+    }
+
+    default DamageSources damageSources() {
+        return DamageSources.INSTANCE;
+    }
+
+    default DimensionDataStorage getDataStorage() {
+        return DimensionDataStorage.of((WorldServer) self());
+    }
+
+    default <T> Holder<T> holderOrThrow(ResourceKey<T> key) {
+        return RegistryAccess.GLOBAL.holderOrThrow(key);
+    }
+
+    default int getHeight(Heightmap.Types type, int x, int z) {
+        return Heightmap.height(self(), type, x, z);
+    }
+
+    /** Pede o redesenho de um bloco que mudou de aparência sem mudar no mundo. */
+    default void setBlocksDirty(BlockPos pos, BlockState before, BlockState after) {
+        if (before != after) self().markBlockRangeForRenderUpdate(
+            pos.getX(),
+            pos.getY(),
+            pos.getZ(),
+            pos.getX(),
+            pos.getY(),
+            pos.getZ());
+    }
+
+    /** Avisa de uma troca de bloco que já foi feita. */
+    default void markAndNotifyBlock(BlockPos pos, Chunk chunk, BlockState before, BlockState after, int flags,
+        int limit) {
+        self().markAndNotifyBlock(
+            pos.getX(),
+            pos.getY(),
+            pos.getZ(),
+            chunk,
+            before.getBlock(),
+            after.getBlock(),
+            flags);
+    }
+
+    /** Diz se nenhuma entidade ocupa o lugar que o bloco teria. */
+    default boolean isUnobstructed(BlockState state, BlockPos pos, CollisionContext context) {
+        for (AABB box : state.getCollisionShape(self(), pos, context)
+            .toAabbs()) if (!self().checkNoEntityCollision(
+                box.move(pos)
+                    .toLegacy()))
+                return false;
+        return true;
+    }
+
+    /** Caixas dos blocos que encostam em {@code box}. */
+    @SuppressWarnings("unchecked")
+    default Iterable<VoxelShape> getBlockCollisions(Entity entity, AABB box) {
+        List<AxisAlignedBB> found = new ArrayList<>();
+        AxisAlignedBB mask = box.toLegacy();
+        for (int x = Mth.floor(box.minX); x < Mth.floor(box.maxX + 1); x++)
+            for (int z = Mth.floor(box.minZ); z < Mth.floor(box.maxZ + 1); z++) {
+                if (!hasChunk(x >> 4, z >> 4)) continue;
+                for (int y = Mth.floor(box.minY) - 1; y < Mth.floor(box.maxY + 1); y++) self().getBlock(x, y, z)
+                    .addCollisionBoxesToList(self(), x, y, z, mask, found, entity);
+            }
+        return found.stream()
+            .map(b -> Shapes.create(AABB.of(b)))
+            .toList();
+    }
+
+    /** Caixas das entidades em que {@code entity} esbarra dentro de {@code box}. */
+    default List<VoxelShape> getEntityCollisions(Entity entity, AABB box) {
+        List<VoxelShape> found = new ArrayList<>();
+        for (Entity other : getEntities(entity, box.inflate(0.25))) {
+            AxisAlignedBB own = other.getBoundingBox();
+            if (own != null && own.intersectsWith(box.toLegacy())) found.add(Shapes.create(AABB.of(own)));
+            AxisAlignedBB given = entity == null ? null : entity.getCollisionBox(other);
+            if (given != null && given.intersectsWith(box.toLegacy())) found.add(Shapes.create(AABB.of(given)));
+        }
+        return found;
+    }
+
+    /** Coloca no mundo a entidade e tudo o que está montado nela. */
+    default boolean tryAddFreshEntityWithPassengers(Entity entity) {
+        boolean added = false;
+        for (Entity e : entity.getSelfAndPassengers()) added |= addFreshEntity(e);
+        return added;
+    }
+
+    default void addFreshEntityWithPassengers(Entity entity) {
+        tryAddFreshEntityWithPassengers(entity);
     }
 }

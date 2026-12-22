@@ -212,7 +212,7 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity
 
 	@Override
 	public void remove() {
-		this.remove = true;
+		tileEntityInvalid = true;
 		if (!level.isRemote)
 			disassemble();
 		super.remove();
@@ -281,7 +281,7 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity
 	protected void visitNewPosition() {}
 
 	protected void tryDisassemble() {
-		if (remove) {
+		if (tileEntityInvalid) {
 			disassemble();
 			return;
 		}

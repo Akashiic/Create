@@ -5,6 +5,7 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.neoforge.capabilities.CapabilityHooks;
+import com.akashic.modern.neoforge.client.event.EntityRenderersEvent;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.AddReloadListenerEvent;
 import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
@@ -65,8 +66,10 @@ public final class CommonModLoader {
         if (client) ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.CLIENT, FMLPaths.CONFIGDIR.get());
         ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
         ModLoader.dispatchParallelEvent("preparação comum", FMLCommonSetupEvent::new);
-        if (client) ModLoader.dispatchParallelEvent("preparação do cliente", FMLClientSetupEvent::new);
-        else ModLoader.dispatchParallelEvent("preparação do servidor", FMLDedicatedServerSetupEvent::new);
+        if (client) {
+            ClientEvents.registerRenderers();
+            ModLoader.dispatchParallelEvent("preparação do cliente", FMLClientSetupEvent::new);
+        } else ModLoader.dispatchParallelEvent("preparação do servidor", FMLDedicatedServerSetupEvent::new);
         CapabilityHooks.init();
         DataMaps.init();
         RecipeManager.onReload(CommonModLoader::dataLoaded);
@@ -78,6 +81,14 @@ public final class CommonModLoader {
         for (PreparableReloadListener listener : NeoForge.EVENT_BUS.post(new AddReloadListenerEvent())
             .getListeners()) listener.reload(data);
         NeoForge.EVENT_BUS.post(new TagsUpdatedEvent(TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD, false));
+    }
+
+    /** Fica separada para o servidor nunca carregar classes do cliente. */
+    private static final class ClientEvents {
+
+        static void registerRenderers() {
+            ModLoader.postEvent(new EntityRenderersEvent.RegisterRenderers());
+        }
     }
 
     public static void complete() {

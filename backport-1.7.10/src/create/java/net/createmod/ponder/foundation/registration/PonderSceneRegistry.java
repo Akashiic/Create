@@ -114,7 +114,7 @@ public class PonderSceneRegistry implements SceneRegistryAccess {
 		return scenes;
 	}
 
-	public static PonderScene compileScene(PonderLocalization localization, StoryBoardEntry sb, @Nullable PonderLevel level) {
+	public static PonderScene compileScene(PonderLocalization localization, StoryBoardEntry sb, PonderLevel level) {
 		PonderScene scene = new PonderScene(level, localization, sb.getNamespace(), sb.getComponent(), sb.getTags(),
 			sb.getOrderingEntries());
 		SceneBuilder builder = scene.builder();

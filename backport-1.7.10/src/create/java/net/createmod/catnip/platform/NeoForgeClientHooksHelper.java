@@ -93,22 +93,22 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	}
 
 	@Override
-	public void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
+	public void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
 		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, bufferSource);
 	}
 
 	@Override
-	public void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer) {
+	public void bufferModel(BakedModel model, BlockPos pos, IBlockAccess level, BlockState state, PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer) {
 		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, resultConsumer);
 	}
 
 	@Override
-	public void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource) {
+	public void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource) {
 		BakedModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, bufferSource);
 	}
 
 	@Override
-	public void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer) {
+	public void bufferBlocks(Iterator<BlockPos> posIterator, IBlockAccess level, PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer) {
 		BakedModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, resultConsumer);
 	}
 
@@ -121,7 +121,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public Iterable<RenderType> getRenderTypesForBlockModel(BlockState state, Random random,
-															@Nullable TileEntity beWithModelData) {
+															TileEntity beWithModelData) {
 		BakedModel model = Minecraft.getMinecraft().getBlockRenderer().getBlockModel(state);
 		ModelData modelData = beWithModelData != null ? beWithModelData.getModelData() : ModelData.EMPTY;
 		return model.getRenderTypes(state, random, modelData);
@@ -129,21 +129,21 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public boolean doesBlockModelContainRenderType(RenderType layer, BlockState state, Random random,
-												   @Nullable TileEntity beWithModelData) {
+												   TileEntity beWithModelData) {
 		BakedModel model = Minecraft.getMinecraft().getBlockRenderer().getBlockModel(state);
 		ModelData modelData = beWithModelData != null ? beWithModelData.getModelData() : ModelData.EMPTY;
 		return model.getRenderTypes(state, random, modelData).contains(layer);
 	}
 
 	@Override
-	public void tesselateBlockVirtual(BlockRenderDispatcher dispatcher, BakedModel model, BlockState state, BlockPos pos, PoseStack poseStack, VertexConsumer consumer, boolean checkSides, Random randomSource, long seed, int packedOverlay, @Nullable RenderType renderType) {
+	public void tesselateBlockVirtual(BlockRenderDispatcher dispatcher, BakedModel model, BlockState state, BlockPos pos, PoseStack poseStack, VertexConsumer consumer, boolean checkSides, Random randomSource, long seed, int packedOverlay, RenderType renderType) {
 		ModelBlockRenderer modelRenderer = dispatcher.getModelRenderer();
 		ModelData modelData = model.getModelData(EmptyVirtualBlockGetter.FULL_DARK, pos, state, VirtualRenderHelper.VIRTUAL_DATA);
 		modelRenderer.tesselateBlock(EmptyVirtualBlockGetter.FULL_DARK, model, state, pos, poseStack, consumer, checkSides, randomSource, seed, packedOverlay, modelData, renderType);
 	}
 
 	@Override
-	public void tesselateBlockVirtual(World level, BlockRenderDispatcher dispatcher, BakedModel model, BlockState state, BlockPos pos, PoseStack poseStack, VertexConsumer consumer, boolean checkSides, Random randomSource, long seed, int packedOverlay, @Nullable RenderType renderType) {
+	public void tesselateBlockVirtual(World level, BlockRenderDispatcher dispatcher, BakedModel model, BlockState state, BlockPos pos, PoseStack poseStack, VertexConsumer consumer, boolean checkSides, Random randomSource, long seed, int packedOverlay, RenderType renderType) {
 		ModelBlockRenderer modelRenderer = dispatcher.getModelRenderer();
 		TileEntity blockEntity = level.getBlockEntity(pos);
 		ModelData modelData = model.getModelData(level, pos, state, blockEntity == null ? ModelData.EMPTY : blockEntity.getModelData());
@@ -152,7 +152,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public void renderGuiGameElementModel(BlockRenderDispatcher blockRenderer, MultiBufferSource.BufferSource buffer,
-										  PoseStack ms, BlockState blockState, BakedModel blockModel, int color, @Nullable TileEntity beWithModelData) {
+										  PoseStack ms, BlockState blockState, BakedModel blockModel, int color, TileEntity beWithModelData) {
 		ModelData modelData = beWithModelData != null ? beWithModelData.getModelData() : VirtualRenderHelper.VIRTUAL_DATA;
 
 		if (blockState.getBlock() == Blocks.AIR) {

@@ -63,6 +63,8 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
     /** Só cria algo com o Et Futurum. */
     public static final EntityType<EntityLivingBase> ARMOR_STAND = LegacyEntityTypes.get("armor_stand");
 
+    static void bootstrap() {}
+
     /** Constrói uma entidade. É serializável para dar para descobrir a classe sem construir nenhuma. */
     @FunctionalInterface
     public interface EntityFactory<T extends Entity> extends Serializable {

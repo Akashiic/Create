@@ -41,7 +41,7 @@ public class WeatheredIronWindowPaneCTBehaviour extends GlassPaneCTBehaviour {
 
 	@Override
 	public @Nullable CTSpriteShiftEntry getShift(BlockState state, Direction direction,
-		@Nullable TextureAtlasSprite sprite) {
+		TextureAtlasSprite sprite) {
 		return null;
 	}
 

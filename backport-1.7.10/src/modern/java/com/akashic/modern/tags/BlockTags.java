@@ -64,6 +64,8 @@ public final class BlockTags {
     public static final TagKey<Block> WOODEN_TRAPDOORS = tag("wooden_trapdoors");
     public static final TagKey<Block> WOOL = tag("wool");
 
+    public static final TagKey<Block> ENCHANTMENT_POWER_PROVIDER = tag("enchantment_power_provider");
+
     private BlockTags() {}
 
     public static final TagKey<Block> WALL_POST_OVERRIDE = tag("wall_post_override");

@@ -274,6 +274,12 @@ public class BlockPos extends Vec3i {
             containing(box.maxX, box.maxY, box.maxZ));
     }
 
+    public static Stream<BlockPos> betweenClosedStream(com.akashic.modern.world.level.levelgen.structure.BoundingBox box) {
+        return betweenClosedStream(
+            new BlockPos(box.minX(), box.minY(), box.minZ()),
+            new BlockPos(box.maxX(), box.maxY(), box.maxZ()));
+    }
+
     public static class MutableBlockPos extends BlockPos {
 
         public MutableBlockPos() {

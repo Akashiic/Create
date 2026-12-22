@@ -15,5 +15,13 @@ public final class LevelEvent {
     public static final int PARTICLES_WAX_OFF = 3004;
     public static final int PARTICLES_SCRAPE = 3005;
 
+    /**
+     * Quebra de bloco com o estado inteiro nos dados. O evento 2001 do 1.7.10 só leva 8 bits do metadata, e muitos blocos
+     * do Create passam disso.
+     */
+    public static final int DESTROY_BLOCK_STATE = 1_002_001;
+    /** Fumaça de ejetor com um {@code Direction} nos dados; a do 1.7.10 não sabe apontar para cima nem para baixo. */
+    public static final int SHOOT_SMOKE_DIRECTION = 1_002_000;
+
     private LevelEvent() {}
 }

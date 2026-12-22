@@ -20,8 +20,8 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-public record ClipboardEditPacket(int hotbarSlot, @Nullable ClipboardContent clipboardContent,
-								  @Nullable BlockPos targetedBlock) implements ServerboundPacketPayload {
+public record ClipboardEditPacket(int hotbarSlot, ClipboardContent clipboardContent,
+								  BlockPos targetedBlock) implements ServerboundPacketPayload {
 	public static final StreamCodec<RegistryFriendlyByteBuf, ClipboardEditPacket> STREAM_CODEC = StreamCodec.composite(
 		ByteBufCodecs.VAR_INT, ClipboardEditPacket::hotbarSlot,
 		CatnipStreamCodecBuilders.nullable(ClipboardContent.STREAM_CODEC), ClipboardEditPacket::clipboardContent,

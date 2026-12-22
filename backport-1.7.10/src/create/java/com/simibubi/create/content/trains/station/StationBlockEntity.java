@@ -495,7 +495,7 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 		return true;
 	}
 
-	public void dropSchedule(@Nullable EntityPlayerMP sender, @Nullable Train train) {
+	public void dropSchedule(@Nullable EntityPlayerMP sender, Train train) {
 		GlobalStation station = getStation();
 		if (station == null)
 			return;

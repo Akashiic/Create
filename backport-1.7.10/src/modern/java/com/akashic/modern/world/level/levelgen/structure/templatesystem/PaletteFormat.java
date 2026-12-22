@@ -31,7 +31,7 @@ import com.akashic.modern.world.level.block.state.properties.SlabType;
  * moderno, para abrir as cenas do Ponder e trocar schematics com o Create de verdade. Junto vai o nome e o metadata do
  * 1.7.10, que o jogo moderno ignora e que aqui recuperam o bloco sem perda.
  */
-final class PaletteFormat {
+public final class PaletteFormat {
 
     private static final String LEGACY_NAME = "LegacyName";
     private static final String LEGACY_META = "LegacyMeta";
@@ -53,7 +53,7 @@ final class PaletteFormat {
 
     private PaletteFormat() {}
 
-    static NBTTagCompound write(BlockState state) {
+    public static NBTTagCompound write(BlockState state) {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setString("Name", NAMES.computeIfAbsent(state, PaletteFormat::modernName));
         NBTTagCompound properties = new NBTTagCompound();
@@ -64,7 +64,7 @@ final class PaletteFormat {
         return tag;
     }
 
-    static BlockState read(NBTTagCompound tag) {
+    public static BlockState read(NBTTagCompound tag) {
         String legacy = tag.getString(LEGACY_NAME);
         BlockState state;
         boolean exact = !legacy.isEmpty() && Block.blockRegistry.containsKey(legacy);

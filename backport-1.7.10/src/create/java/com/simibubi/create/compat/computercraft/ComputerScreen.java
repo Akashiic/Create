@@ -28,11 +28,11 @@ public class ComputerScreen extends AbstractSimiScreen {
 	private AbstractSimiWidget computerWidget;
 	private IconButton confirmButton;
 
-	public ComputerScreen(Component title, @Nullable RenderWindowFunction additional, GuiScreen previousScreen, Supplier<Boolean> hasAttachedComputer) {
+	public ComputerScreen(Component title, RenderWindowFunction additional, GuiScreen previousScreen, Supplier<Boolean> hasAttachedComputer) {
 		this(title, () -> title, additional, previousScreen, hasAttachedComputer);
 	}
 
-	public ComputerScreen(Component title, Supplier<Component> displayTitle, @Nullable RenderWindowFunction additional, GuiScreen previousScreen, Supplier<Boolean> hasAttachedComputer) {
+	public ComputerScreen(Component title, Supplier<Component> displayTitle, RenderWindowFunction additional, GuiScreen previousScreen, Supplier<Boolean> hasAttachedComputer) {
 		super(title);
 		this.displayTitle = displayTitle;
 		this.additional = additional;

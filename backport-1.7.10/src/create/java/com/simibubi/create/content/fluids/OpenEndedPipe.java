@@ -278,7 +278,7 @@ public class OpenEndedPipe extends FlowSource {
 			return drainInner(maxDrain, null, action);
 		}
 
-		private FluidStack drainInner(int amount, @Nullable FluidStack filter, FluidAction action) {
+		private FluidStack drainInner(int amount, FluidStack filter, FluidAction action) {
 			FluidStack empty = FluidStack.EMPTY;
 			boolean filterPresent = filter != null;
 

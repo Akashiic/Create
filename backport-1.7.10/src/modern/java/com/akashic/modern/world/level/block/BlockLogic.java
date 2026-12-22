@@ -68,13 +68,19 @@ public final class BlockLogic {
         state.spawnAfterBreak(server, pos, tool, true);
     }
 
-    /** Número que guarda bloco e metadata, no formato que o 1.7.10 usa em partículas e efeitos. */
+    /**
+     * Número que guarda bloco e metadata, com 16 bits para cada um. Não é o que o 1.7.10 usa no evento de quebra, onde só
+     * cabem 256 metadatas; {@code LevelExt.levelEvent} cuida disso.
+     */
     public static int getId(BlockState state) {
-        return Block.getIdFromBlock(state.getBlock()) + (state.getMeta() << 12);
+        int id = Block.getIdFromBlock(state.getBlock());
+        if (id > 0xFFFF) throw new IllegalArgumentException("Bloco com número acima de 65535: " + state);
+        return id | state.getMeta() << 16;
     }
 
     public static BlockState stateById(int id) {
-        return BlockState.of(Block.getBlockById(id & 0xFFF), id >>> 12);
+        Block block = Block.getBlockById(id & 0xFFFF);
+        return BlockState.of(block == null ? net.minecraft.init.Blocks.air : block, id >>> 16);
     }
 
     public static Block byItem(Item item) {

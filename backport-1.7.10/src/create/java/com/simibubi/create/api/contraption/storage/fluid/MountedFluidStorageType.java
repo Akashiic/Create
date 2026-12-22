@@ -28,7 +28,7 @@ public abstract class MountedFluidStorageType<T extends MountedFluidStorage> {
 	}
 
 	@Nullable
-	public abstract T mount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be);
+	public abstract T mount(World level, BlockState state, BlockPos pos, TileEntity be);
 
 	/**
 	 * Utility for use with Registrate builders. Creates a builder transformer

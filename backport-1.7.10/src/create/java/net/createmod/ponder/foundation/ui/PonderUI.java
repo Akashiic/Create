@@ -899,7 +899,7 @@ public class PonderUI extends AbstractPonderScreen {
 		poseStack.popPose();
 	}
 
-	private void renderNextUp(GuiGraphics graphics, float partialTicks, @Nullable PonderScene nextScene) {
+	private void renderNextUp(GuiGraphics graphics, float partialTicks, PonderScene nextScene) {
 		if (!getActiveScene().isFinished())
 			return;
 

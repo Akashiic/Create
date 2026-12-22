@@ -43,7 +43,7 @@ public class TrainCargoManager extends MountedStorageManager {
 	}
 
 	@Override
-	public void read(NBTTagCompound nbt, boolean clientPacket, @Nullable Contraption contraption) {
+	public void read(NBTTagCompound nbt, boolean clientPacket, Contraption contraption) {
 		super.read(nbt, clientPacket, contraption);
 		ticksSinceLastExchange = nbt.getInt("TicksSinceLastExchange");
 	}

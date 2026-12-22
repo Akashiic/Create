@@ -90,7 +90,7 @@ public class EncasedFanBlockEntity extends KineticBlockEntity implements IAirCur
 
 	@Override
 	public boolean isSourceRemoved() {
-		return remove;
+		return tileEntityInvalid;
 	}
 
 	@Override

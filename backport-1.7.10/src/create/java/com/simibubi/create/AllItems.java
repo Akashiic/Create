@@ -14,8 +14,6 @@ import static com.simibubi.create.foundation.data.recipe.CommonMetal.TIN;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.URANIUM;
 
 import com.simibubi.create.AllTags.AllItemTags;
-import com.simibubi.create.api.data.datamaps.BlazeBurnerFuel;
-import com.simibubi.create.api.registry.CreateDataMaps;
 import com.simibubi.create.content.contraptions.glue.SuperGlueItem;
 import com.simibubi.create.content.contraptions.minecart.MinecartCouplingItem;
 import com.simibubi.create.content.contraptions.mounted.MinecartContraptionItem;
@@ -125,7 +123,6 @@ public class AllItems {
 
 	public static final ItemEntry<Item> BLAZE_CAKE = REGISTRATE.<Item>item("blaze_cake", ModernItem::new)
 		.tag(AllItemTags.UPRIGHT_ON_BELT.tag)
-		.dataMap(CreateDataMaps.SUPERHEATED_BLAZE_BURNER_FUELS, new BlazeBurnerFuel(3200))
 		.burnTime(6400)
 		.register();
 

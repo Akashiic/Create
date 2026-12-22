@@ -7,8 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.jetbrains.annotations.UnmodifiableView;
-
 import com.simibubi.create.Create;
 
 import net.minecraft.util.ResourceLocation;
@@ -17,11 +15,8 @@ public final class BogeySizes {
 	private static final Map<ResourceLocation, BogeySize> BOGEY_SIZES = new HashMap<>();
 	private static final List<BogeySize> SORTED_INCREASING = new ArrayList<>();
 	private static final List<BogeySize> SORTED_DECREASING = new ArrayList<>();
-	@UnmodifiableView
 	private static final Map<ResourceLocation, BogeySize> BOGEY_SIZES_VIEW = Collections.unmodifiableMap(BOGEY_SIZES);
-	@UnmodifiableView
 	private static final List<BogeySize> SORTED_INCREASING_VIEW = Collections.unmodifiableList(SORTED_INCREASING);
-	@UnmodifiableView
 	private static final List<BogeySize> SORTED_DECREASING_VIEW = Collections.unmodifiableList(SORTED_DECREASING);
 
 	public static final BogeySize SMALL = new BogeySize(Create.asResource("small"), 6.5f / 16f);
@@ -48,17 +43,14 @@ public final class BogeySizes {
 		SORTED_DECREASING.sort(Comparator.comparing(BogeySize::wheelRadius).reversed());
 	}
 
-	@UnmodifiableView
 	public static Map<ResourceLocation, BogeySize> all() {
 		return BOGEY_SIZES_VIEW;
 	}
 
-	@UnmodifiableView
 	public static List<BogeySize> allSortedIncreasing() {
 		return SORTED_INCREASING_VIEW;
 	}
 
-	@UnmodifiableView
 	public static List<BogeySize> allSortedDecreasing() {
 		return SORTED_DECREASING_VIEW;
 	}
