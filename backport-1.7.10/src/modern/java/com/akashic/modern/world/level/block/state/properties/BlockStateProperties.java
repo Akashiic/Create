@@ -79,4 +79,6 @@ public final class BlockStateProperties {
     public static final EnumProperty<WallSide> SOUTH_WALL = EnumProperty.create("south", WallSide.class);
     public static final EnumProperty<WallSide> WEST_WALL = EnumProperty.create("west", WallSide.class);
     public static final EnumProperty<PistonType> PISTON_TYPE = EnumProperty.create("type", PistonType.class);
+
+    public static final BooleanProperty HAS_BOOK = BooleanProperty.create("has_book");
 }
