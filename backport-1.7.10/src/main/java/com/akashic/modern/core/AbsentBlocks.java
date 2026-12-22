@@ -87,11 +87,13 @@ public final class AbsentBlocks {
                 .sound(SoundType.COPPER)
                 .noOcclusion(),
             CreativeTabs.tabRedstone);
-        coral("tube_coral", MapColor.COLOR_BLUE);
-        coral("brain_coral", MapColor.COLOR_PINK);
-        coral("bubble_coral", MapColor.COLOR_PURPLE);
-        coral("fire_coral", MapColor.COLOR_RED);
-        coral("horn_coral", MapColor.COLOR_YELLOW);
+        List<Block> corals = List.of(
+            coral("tube_coral", MapColor.COLOR_BLUE),
+            coral("brain_coral", MapColor.COLOR_PINK),
+            coral("bubble_coral", MapColor.COLOR_PURPLE),
+            coral("fire_coral", MapColor.COLOR_RED),
+            coral("horn_coral", MapColor.COLOR_YELLOW));
+        GameRegistry.registerWorldGenerator(new CoralPatches(corals), 0);
         BlockEntityType.CAMPFIRE.addValidBlocks(
             campfire("campfire", MapColor.PODZOL, 15, true, 1),
             campfire("soul_campfire", MapColor.PODZOL, 10, false, 2));
@@ -202,7 +204,7 @@ public final class AbsentBlocks {
         if (state.getBlock() instanceof ModernBlock block) block.onProjectileHit(level, state, hit, event.getProjectile());
     }
 
-    private static void coral(String name, net.minecraft.block.material.MapColor color) {
+    private static Block coral(String name, net.minecraft.block.material.MapColor color) {
         Block dead = block(
             "dead_" + name,
             p -> new CoralPlantBlock(null, p),
@@ -213,7 +215,7 @@ public final class AbsentBlocks {
                 .noOcclusion()
                 .instabreak(),
             CreativeTabs.tabDecorations);
-        block(
+        return block(
             name,
             p -> new CoralPlantBlock(dead, p),
             p -> p.mapColor(color)
