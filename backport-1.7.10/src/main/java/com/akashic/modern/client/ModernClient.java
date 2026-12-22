@@ -8,6 +8,7 @@ import net.minecraft.item.Item;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.akashic.modern.client.assets.ModernAssetPack;
 import com.akashic.modern.client.assets.OfficialAssetPack;
 import com.akashic.modern.client.assets.OfficialJar;
 import com.akashic.modern.client.model.BlockModelRenderer;
@@ -34,11 +35,10 @@ public final class ModernClient {
     /** Chame no preInit, antes de registrar blocos. */
     public static void preInit() {
         jar = OfficialJar.find(Minecraft.getMinecraft().mcDataDir);
-        if (jar != null) {
-            List<IResourcePack> packs = ObfuscationReflectionHelper
-                .getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), "defaultResourcePacks", "field_110449_ao");
-            packs.add(new OfficialAssetPack(jar));
-        }
+        List<IResourcePack> packs = ObfuscationReflectionHelper
+            .getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), "defaultResourcePacks", "field_110449_ao");
+        packs.add(new ModernAssetPack());
+        if (jar != null) packs.add(new OfficialAssetPack(jar));
         ModernBlock.modelRenderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new BlockModelRenderer(ModernBlock.modelRenderId));
         BlockEntityRenderers.init();
