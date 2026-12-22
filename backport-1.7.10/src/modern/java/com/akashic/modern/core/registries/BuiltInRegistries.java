@@ -182,7 +182,7 @@ public final class BuiltInRegistries {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
-        private final Aliases aliases = new Aliases();
+        final Aliases aliases = new Aliases();
 
         Legacy(ResourceKey<Registry<T>> key, RegistryNamespaced registry) {
             this.key = key;
@@ -276,7 +276,7 @@ public final class BuiltInRegistries {
 
         @Override
         public Item get(ResourceLocation name) {
-            return Flattening.findItem(name);
+            return Flattening.findItem(aliases.resolve(name, n -> Flattening.findItem(n) != null));
         }
 
         @Override

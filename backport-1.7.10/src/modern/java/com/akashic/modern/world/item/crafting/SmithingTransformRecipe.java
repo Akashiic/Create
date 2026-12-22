@@ -1,12 +1,15 @@
 package com.akashic.modern.world.item.crafting;
 
-import java.util.stream.Stream;
+import java.util.function.Function;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
+
+import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -61,8 +64,7 @@ public class SmithingTransformRecipe implements SmithingRecipe {
 
     @Override
     public boolean isIncomplete() {
-        return Stream.of(template, base, addition)
-            .anyMatch(Ingredient::hasNoItems);
+        return !template.isEmpty() && template.hasNoItems() || base.hasNoItems() || addition.hasNoItems();
     }
 
     @Override
@@ -72,9 +74,13 @@ public class SmithingTransformRecipe implements SmithingRecipe {
 
     public static class Serializer implements RecipeSerializer<SmithingTransformRecipe> {
 
+        /** A bancada de ferraria do Et Futurum é de antes dos moldes, que não existem lá. Sem o item, o espaço é vazio. */
+        private static final Codec<Ingredient> TEMPLATE = Codec.either(Ingredient.CODEC, Codec.PASSTHROUGH)
+            .xmap(found -> found.map(Function.identity(), missing -> Ingredient.EMPTY), Either::left);
+
         private static final MapCodec<SmithingTransformRecipe> CODEC = RecordCodecBuilder.mapCodec(
             i -> i.group(
-                Ingredient.CODEC.fieldOf("template")
+                TEMPLATE.fieldOf("template")
                     .forGetter(r -> r.template),
                 Ingredient.CODEC.fieldOf("base")
                     .forGetter(r -> r.base),
