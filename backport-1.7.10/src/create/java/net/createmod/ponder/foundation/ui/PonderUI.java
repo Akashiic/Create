@@ -15,9 +15,6 @@ import javax.annotation.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-import com.google.common.graph.ElementOrder;
-import com.google.common.graph.GraphBuilder;
-import com.google.common.graph.MutableGraph;
 import com.akashic.modern.blaze3d.platform.ClipboardManager;
 import com.akashic.modern.blaze3d.platform.Window;
 import com.akashic.modern.blaze3d.systems.RenderSystem;
@@ -74,6 +71,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.util.Graph;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class PonderUI extends AbstractPonderScreen {
@@ -215,7 +213,7 @@ public class PonderUI extends AbstractPonderScreen {
 		Map<ResourceLocation, PonderScene> sceneLookup = scenes.stream()
 			.collect(Collectors.toMap(PonderScene::getId, scene -> scene));
 
-		MutableGraph<PonderScene> graph = GraphBuilder.directed().nodeOrder(ElementOrder.insertion()).build();
+		Graph<PonderScene> graph = new Graph<>();
 		sceneList.forEach(graph::addNode);
 
 		IntStream.range(1, scenesWithoutOrdering.size())
@@ -286,7 +284,7 @@ public class PonderUI extends AbstractPonderScreen {
 		return sceneList;*/
 	}
 
-	private static List<PonderScene> topologicalSort(MutableGraph<PonderScene> graph) {
+	private static List<PonderScene> topologicalSort(Graph<PonderScene> graph) {
 		List<PonderScene> result = new ArrayList<>();
 		Set<PonderScene> visited = new HashSet<>();
 		Set<PonderScene> currentlyVisiting = new HashSet<>();
@@ -305,7 +303,7 @@ public class PonderUI extends AbstractPonderScreen {
 
 	private static boolean dfs(
 		PonderScene node,
-		MutableGraph<PonderScene> graph,
+		Graph<PonderScene> graph,
 		Set<PonderScene> visited,
 		Set<PonderScene> currentlyVisiting,
 		List<PonderScene> result

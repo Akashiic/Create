@@ -211,6 +211,33 @@ FILE_RULES = {
     'com/simibubi/create/content/trains/entity/Carriage.java': [
         (r'serialisedEntity = (tag\.getCompound\("Entity"\)\s*\.copy\(\))', r'serialisedEntity = (CompoundTag) \1'),
     ],
+    'com/simibubi/create/content/contraptions/mounted/MinecartContraptionItem.java': [
+        (r'import [\w.]*\.AbstractMinecart\.Type;', 'import com.akashic.modern.world.entity.vehicle.MinecartType;'),
+        (r'(?<![\w.])(?:AbstractMinecart\.)?Type\b(?=\.| \w)', 'MinecartType'),
+        (r'(\w+)\.getMinecartType\(\)', r'MinecartType.of(\1)'),
+        (r'AbstractMinecart\.createMinecart\(([^;]*?\.minecartType, \w+),\s*\w+\)', r'MinecartType.create(\1)'),
+    ],
+    'com/simibubi/create/foundation/codec/CreateStreamCodecs.java': [
+        # Gravar em NBT não pede os registros no 1.7.10.
+        (r'BiFunction<C, HolderLookup\.Provider, CompoundTag>', 'java.util.function.Function<C, CompoundTag>'),
+        (r'BiFunction<HolderLookup\.Provider, CompoundTag, C>', 'java.util.function.Function<CompoundTag, C>'),
+        (r'import (?:java\.util\.function\.BiFunction|net\.minecraft\.core\.HolderLookup);\n', ''),
+    ],
+    'com/simibubi/create/content/decoration/palettes/PaletteBlockPattern.java': [
+        # Os modelos e as receitas vêm do jar oficial.
+        (r'\n\tprivate (?:IPatternBlockStateGenerator|NonNullFunction<NonNullSupplier<Block>, NonNullBiConsumer)[^;{]*;', ''),
+        (r'\n\t\tpattern\.(?:additionalRecipes|blockStateGenerator) = [^;]*;', ''),
+        (r'\.blockStateFactory\(p -> p::\w+\)', ''),
+        (r'\n\tpublic IPatternBlockStateGenerator [\s\S]*?\n\t\}\n', ''),
+        (r'\n\tpublic void addRecipes[\s\S]*?\n\t\}\n', ''),
+        (r'\n\tprivate PaletteBlockPattern blockStateFactory[\s\S]*?\n\t\}\n', ''),
+        (r'\n\t// Model generators[\s\S]*?(?=\n\t// Utility)', ''),
+        (r'\n\t@FunctionalInterface\n\tstatic interface I\w+\s+extends [\s\S]*?\n\t\}\n', ''),
+        (r'import [\w.]*\.ConfiguredModel;\n', ''),
+    ],
+    'com/simibubi/create/content/decoration/palettes/PalettesVariantEntry.java': [
+        (r'\n\t\tREGISTRATE\.addDataGenerator\([^;]*;', ''),
+    ],
     'com/simibubi/create/Create.java': [
         # Integrações com mods que não existem no 1.7.10 e geração de dados.
         (r'\n[ \t]*Mods\.(?:CURIOS|INVENTORYSORTER)\.executeIfInstalled\([^;]*;', ''),

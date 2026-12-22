@@ -5,7 +5,6 @@ import javax.annotation.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-import net.createmod.ponder.mixin.client.accessor.GameRendererAccessor;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.core.BlockPos;
@@ -260,11 +259,11 @@ public class VecHelper {
 		if (mc.gameSettings.bobView().get()) {
 			Entity renderViewEntity = mc.getCameraEntity();
 			if (renderViewEntity instanceof EntityPlayer playerEntity) {
-				float walkDist_modified = playerEntity.walkDist;
+				float walkDist_modified = playerEntity.distanceWalkedModified;
 
-				float f = walkDist_modified - playerEntity.walkDistO;
+				float f = walkDist_modified - playerEntity.prevDistanceWalkedModified;
 				float f1 = -(walkDist_modified + f * partialTicks);
-				float f2 = Mth.lerp(partialTicks, playerEntity.oBob, playerEntity.bob);
+				float f2 = Mth.lerp(partialTicks, playerEntity.prevCameraYaw, playerEntity.cameraYaw);
 				Quaternionf q2 =
 					com.akashic.modern.math.Axis.XP.rotationDegrees(Math.abs(Mth.cos(f1 * (float) Math.PI - 0.2F) * f2) * 5.0F);
 				q2.conjugate();
@@ -283,7 +282,7 @@ public class VecHelper {
 		}
 
 		// ----- adjust for fov -----
-		float fov = (float) ((GameRendererAccessor) mc.getGameRenderer()).catnip$callGetFov(ari, partialTicks, true);
+		float fov = (float) mc.getGameRenderer().getFov(ari, partialTicks, true);
 
 		float half_height = (float) mc.getWindow()
 			.getGuiScaledHeight() / 2;

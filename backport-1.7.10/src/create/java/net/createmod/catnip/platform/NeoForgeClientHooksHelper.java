@@ -55,7 +55,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public Locale getCurrentLocale() {
-		return Locale.forLanguageTag(Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode().replace('_', '-'));
+		return Locale.forLanguageTag(Minecraft.getMinecraft().gameSettings.language.replace('_', '-'));
 	}
 
 	@Override

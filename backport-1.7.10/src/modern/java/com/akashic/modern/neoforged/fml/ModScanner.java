@@ -146,7 +146,7 @@ public final class ModScanner {
     private static Class<?> load(Found f) {
         try {
             return Class.forName(f.className, true, LOADER);
-        } catch (ClassNotFoundException e) {
+        } catch (ClassNotFoundException | LinkageError e) {
             throw new IllegalStateException("Não foi possível carregar " + f.className, e);
         }
     }
@@ -173,7 +173,7 @@ public final class ModScanner {
     }
 
     private static void subscribe(Found f, ModContainer container) {
-        for (Method method : load(f).getDeclaredMethods()) {
+        for (Method method : load(f).getMethods()) {
             if (!method.isAnnotationPresent(SubscribeEvent.class)) continue;
             boolean ofMod = IModBusEvent.class.isAssignableFrom(EventBus.eventType(method));
             ((EventBus) (ofMod ? container.getEventBus() : NeoForge.EVENT_BUS)).registerMethod(method);

@@ -1,10 +1,8 @@
 package com.simibubi.create.foundation.codec;
 
 import java.util.Vector;
-import java.util.function.BiFunction;
 
 import io.netty.buffer.ByteBuf;
-import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.ByteBufCodecs;
@@ -24,8 +22,8 @@ public interface CreateStreamCodecs {
 	 */
 	@Deprecated(forRemoval = true)
 	static <C> StreamCodec<RegistryFriendlyByteBuf, C> ofLegacyNbtWithRegistries(
-			BiFunction<C, HolderLookup.Provider, NBTTagCompound> writer,
-			BiFunction<HolderLookup.Provider, NBTTagCompound, C> reader
+			java.util.function.Function<C, NBTTagCompound> writer,
+			java.util.function.Function<NBTTagCompound, C> reader
 	) {
 		return new StreamCodec<>() {
 			@Override

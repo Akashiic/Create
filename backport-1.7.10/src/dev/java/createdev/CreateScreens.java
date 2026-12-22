@@ -11,9 +11,6 @@ import com.akashic.modern.client.gui.screens.ModernScreen;
 import com.akashic.modern.neoforged.fml.ModContainer;
 import com.akashic.modern.neoforged.fml.ModList;
 import com.akashic.modern.neoforged.fml.ModLoadingContext;
-import com.akashic.modern.world.level.block.state.BlockState;
-
-import com.simibubi.create.port.CreateEntry;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -106,9 +103,6 @@ public class CreateScreens {
     }
 
     private static void openConfig(Minecraft mc) throws ReflectiveOperationException {
-        Class.forName(CONFIG + "ConfigScreen")
-            .getField("shadowState")
-            .set(null, BlockState.of(CreateEntry.LARGE_COGWHEEL.get()));
         mc.displayGuiScreen(
             (GuiScreen) Class.forName(CONFIG + "BaseConfigScreen")
                 .getConstructor(GuiScreen.class, String.class)

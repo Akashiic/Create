@@ -101,9 +101,9 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
             throw new IllegalStateException(modid + ":" + name + " declarado depois do registro de " + type.location());
         RegistryEntry<R, T> entry = entryFactory
             .apply(DeferredHolder.create(type, new ResourceLocation(modid, name)));
-        if (registrations.computeIfAbsent(type, k -> new LinkedHashMap<>())
-            .putIfAbsent(name, new Registration<>(creator, entry)) != null)
-            throw new IllegalStateException("Nome repetido em " + type.location() + ": " + modid + ":" + name);
+        // Declarar de novo troca a declaração anterior; o Create faz isso com o item de uma das janelas.
+        registrations.computeIfAbsent(type, k -> new LinkedHashMap<>())
+            .put(name, new Registration<>(creator, entry));
         return entry;
     }
 
