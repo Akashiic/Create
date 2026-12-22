@@ -1,9 +1,13 @@
 package com.akashic.modern.core.registries;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
@@ -12,13 +16,13 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 
+import com.akashic.modern.core.Aliases;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.WritableRegistry;
+import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.core.component.DataComponentType;
-import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 
 /** Os registros do jogo. */
 public final class BuiltInRegistries {
@@ -40,6 +44,8 @@ public final class BuiltInRegistries {
     };
 
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
+    /** Todos os registros, pela chave de cada um. */
+    public static final Registry<Registry<?>> REGISTRY = new Root();
 
     static {
         for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE)) register(r);
@@ -49,10 +55,12 @@ public final class BuiltInRegistries {
 
     /** Torna um registro encontrável pela chave dele. */
     public static <R extends Registry<?>> R register(R registry) {
-        ALL.put(
-            registry.key()
-                .location(),
-            registry);
+        ResourceLocation name = registry.key()
+            .location();
+        Registry<?> before = ALL.put(name, registry);
+        // Um vazio pode ter sido criado por quem só tinha a chave; com objetos dentro, eles se perderiam.
+        if (before != null && before != registry && before.size() > 0)
+            throw new IllegalStateException("O registro " + name + " já existe e já tem objetos");
         return registry;
     }
 
@@ -62,11 +70,82 @@ public final class BuiltInRegistries {
         return (Registry<T>) ALL.computeIfAbsent(key.location(), k -> new MappedRegistry<>(key));
     }
 
+    /** Vista do conjunto de registros. A ordem é a alfabética. */
+    private static final class Root implements WritableRegistry<Registry<?>> {
+
+        private static final ResourceKey<Registry<Registry<?>>> KEY = ResourceKey
+            .createRegistryKey(new ResourceLocation("root"));
+
+        private static List<ResourceLocation> names() {
+            return ALL.keySet()
+                .stream()
+                .sorted(
+                    Comparator.comparing(ResourceLocation::getResourceDomain)
+                        .thenComparing(ResourceLocation::getResourcePath))
+                .toList();
+        }
+
+        @Override
+        public ResourceKey<Registry<Registry<?>>> key() {
+            return KEY;
+        }
+
+        @Override
+        public ResourceLocation getKey(Registry<?> value) {
+            ResourceLocation name = value.key()
+                .location();
+            return ALL.get(name) == value ? name : null;
+        }
+
+        @Override
+        public Registry<?> get(ResourceLocation name) {
+            return ALL.get(name);
+        }
+
+        @Override
+        public boolean containsKey(ResourceLocation name) {
+            return ALL.containsKey(name);
+        }
+
+        @Override
+        public int getId(Registry<?> value) {
+            return names().indexOf(getKey(value));
+        }
+
+        @Override
+        public Registry<?> byId(int id) {
+            List<ResourceLocation> names = names();
+            return id >= 0 && id < names.size() ? ALL.get(names.get(id)) : null;
+        }
+
+        @Override
+        public Set<ResourceLocation> keySet() {
+            return new LinkedHashSet<>(names());
+        }
+
+        @Override
+        public Iterator<Registry<?>> iterator() {
+            List<Registry<?>> all = new ArrayList<>();
+            for (ResourceLocation name : names()) all.add(ALL.get(name));
+            return all.iterator();
+        }
+
+        @Override
+        public void add(ResourceLocation name, Registry<?> value) {
+            if (!name.equals(
+                value.key()
+                    .location()))
+                throw new IllegalArgumentException("O registro " + value.key() + " não pode ter o nome " + name);
+            BuiltInRegistries.register(value);
+        }
+    }
+
     /** Vista de um registro do 1.7.10. */
     private static final class Legacy<T> implements Registry<T> {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
+        private final Aliases aliases = new Aliases();
 
         Legacy(ResourceKey<Registry<T>> key, RegistryNamespaced registry) {
             this.key = key;
@@ -88,12 +167,13 @@ public final class BuiltInRegistries {
         @SuppressWarnings("unchecked")
         public T get(ResourceLocation name) {
             // O registro de blocos responde ar para nomes desconhecidos.
-            return containsKey(name) ? (T) registry.getObject(name.toString()) : null;
+            ResourceLocation found = resolve(name);
+            return registry.containsKey(found.toString()) ? (T) registry.getObject(found.toString()) : null;
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return registry.containsKey(name.toString());
+            return registry.containsKey(resolve(name).toString());
         }
 
         @Override
@@ -124,10 +204,21 @@ public final class BuiltInRegistries {
         public void add(ResourceLocation name, T value) {
             throw new UnsupportedOperationException("Registre " + name + " pelo GameRegistry");
         }
+
+        private ResourceLocation resolve(ResourceLocation name) {
+            return aliases.resolve(name, n -> registry.containsKey(n.toString()));
+        }
+
+        @Override
+        public void addAlias(ResourceLocation from, ResourceLocation to) {
+            aliases.add(from, to);
+        }
     }
 
     /** Vista dos fluidos do Forge, que não têm domínio no nome. Os do port são registrados como "create:nome". */
     private static final class Fluids implements Registry<Fluid> {
+
+        private final Aliases aliases = new Aliases();
 
         @Override
         public ResourceKey<Registry<Fluid>> key() {
@@ -147,12 +238,12 @@ public final class BuiltInRegistries {
 
         @Override
         public Fluid get(ResourceLocation name) {
-            return FluidRegistry.getFluid(raw(name));
+            return FluidRegistry.getFluid(raw(resolve(name)));
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return FluidRegistry.isFluidRegistered(raw(name));
+            return FluidRegistry.isFluidRegistered(raw(resolve(name)));
         }
 
         @Override
@@ -183,6 +274,15 @@ public final class BuiltInRegistries {
         @Override
         public void add(ResourceLocation name, Fluid value) {
             throw new UnsupportedOperationException("Registre " + name + " pelo FluidRegistry");
+        }
+
+        private ResourceLocation resolve(ResourceLocation name) {
+            return aliases.resolve(name, n -> FluidRegistry.isFluidRegistered(raw(n)));
+        }
+
+        @Override
+        public void addAlias(ResourceLocation from, ResourceLocation to) {
+            aliases.add(from, to);
         }
     }
 }

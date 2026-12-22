@@ -6,6 +6,8 @@ import java.util.stream.Stream;
 
 import net.minecraft.util.ResourceLocation;
 
+import com.akashic.modern.neoforge.registries.datamaps.DataMapType;
+import com.akashic.modern.neoforge.registries.datamaps.DataMaps;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
@@ -53,6 +55,12 @@ public interface Holder<T> {
             .orElse("[unregistered]");
     }
 
+    /** Valor do objeto em uma tabela de dados, ou {@code null}. */
+    default <A> A getData(DataMapType<T, A> type) {
+        return unwrapKey().map(k -> DataMaps.get(type, k))
+            .orElse(null);
+    }
+
     static <T> Holder<T> direct(T value) {
         return new Reference<>(null, value);
     }
@@ -60,7 +68,7 @@ public interface Holder<T> {
     /** Referência com nome. Duas são iguais quando apontam para o mesmo objeto. */
     final class Reference<T> implements Holder<T> {
 
-        private final ResourceKey<T> key;
+        private ResourceKey<T> key;
         private final T value;
 
         public Reference(ResourceKey<T> key, T value) {
@@ -70,6 +78,13 @@ public interface Holder<T> {
 
         public ResourceKey<T> key() {
             return key;
+        }
+
+        /** Dá nome a uma referência criada junto com o objeto, antes de ele ser registrado. */
+        void bindKey(ResourceKey<T> key) {
+            if (this.key != null && this.key != key)
+                throw new IllegalStateException(this + " já tem nome; não pode virar " + key);
+            this.key = key;
         }
 
         @Override
