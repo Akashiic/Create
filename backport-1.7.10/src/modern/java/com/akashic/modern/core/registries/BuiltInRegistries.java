@@ -16,6 +16,7 @@ import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
+import com.akashic.modern.world.level.material.FlowingTwin;
 import com.akashic.modern.core.component.DataComponentType;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -126,8 +127,14 @@ public final class BuiltInRegistries {
         }
     }
 
-    /** Vista dos fluidos do Forge, que não têm domínio no nome. Os do port são registrados como "create:nome". */
+    /**
+     * Vista dos fluidos do Forge, que não têm domínio no nome. Os do port são registrados como "create:nome". O fluido
+     * correndo não está no FluidRegistry, mas é achado pelo nome moderno, "flowing_" mais o da fonte.
+     */
     private static final class Fluids implements Registry<Fluid> {
+
+        private static final ResourceLocation EMPTY = new ResourceLocation("empty");
+        private static final String FLOWING = "flowing_";
 
         @Override
         public ResourceKey<Registry<Fluid>> key() {
@@ -141,23 +148,33 @@ public final class BuiltInRegistries {
 
         @Override
         public ResourceLocation getKey(Fluid value) {
-            return value == null || !FluidRegistry.isFluidRegistered(value) ? null
-                : new ResourceLocation(value.getName());
+            if (value == null) return null;
+            if (value == com.akashic.modern.world.level.material.Fluids.EMPTY) return EMPTY;
+            Fluid source = value.getSource();
+            if (!FluidRegistry.isFluidRegistered(source)) return null;
+            return new ResourceLocation(source == value ? source.getName() : FlowingTwin.nameFor(source.getName()));
         }
 
         @Override
         public Fluid get(ResourceLocation name) {
-            return FluidRegistry.getFluid(raw(name));
+            if (name.equals(EMPTY)) return com.akashic.modern.world.level.material.Fluids.EMPTY;
+            Fluid found = FluidRegistry.getFluid(raw(name));
+            String path = name.getResourcePath();
+            if (found != null || !path.startsWith(FLOWING)) return found;
+            Fluid source = FluidRegistry
+                .getFluid(raw(new ResourceLocation(name.getResourceDomain(), path.substring(FLOWING.length()))));
+            return source == null ? null : source.getFlowing();
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return FluidRegistry.isFluidRegistered(raw(name));
+            return get(name) != null;
         }
 
         @Override
         public int getId(Fluid value) {
-            return value.getID();
+            return value.getSource()
+                .getID();
         }
 
         @Override

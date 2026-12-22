@@ -26,6 +26,7 @@ public final class Blocks {
     public static final Block BLACK_CARPET = Flattening.block("black_carpet");
     public static final Block BLACK_CONCRETE = Flattening.block("black_concrete");
     public static final Block BLACK_WOOL = Flattening.block("black_wool");
+    public static final Block BLUE_ICE = Flattening.block("blue_ice");
     public static final Block BLUE_ORCHID = Flattening.block("blue_orchid");
     public static final Block BLUE_WOOL = Flattening.block("blue_wool");
     public static final Block BRICKS = Flattening.block("bricks");
