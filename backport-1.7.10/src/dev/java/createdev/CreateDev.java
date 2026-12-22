@@ -3,6 +3,7 @@ package createdev;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 
 /** Mod de desenvolvimento: monta cenas para conferir o port sem ninguém na frente. Não vai no jar do mod. */
 @Mod(modid = "createdev", name = "Create Dev", version = "1", dependencies = "required-after:create")
@@ -15,5 +16,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ClientScene());
+    }
+
+    @Mod.EventHandler
+    public void started(FMLServerStartedEvent event) {
+        if (Boolean.getBoolean("createdev.data")) DataCheck.run();
     }
 }
