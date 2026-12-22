@@ -256,6 +256,15 @@ public final class Flattening {
         return plainName(item);
     }
 
+    /** Nomes modernos dos itens que no 1.7.10 são só um metadata deste. */
+    public static List<ResourceLocation> partNames(Item item) {
+        return itemNames().getOrDefault(item, List.of())
+            .stream()
+            .filter(n -> !n.target.whole())
+            .map(Named::name)
+            .toList();
+    }
+
     private static ResourceLocation plainName(Item item) {
         String id = Item.itemRegistry.getNameForObject(item);
         if (id == null) return null;
@@ -307,11 +316,13 @@ public final class Flattening {
     }
 
     private static Block findBlock(String id) {
-        return Block.blockRegistry.containsKey(id) ? (Block) Block.blockRegistry.getObject(id) : null;
+        String real = LegacyNames.find(Block.blockRegistry, id);
+        return real == null ? null : (Block) Block.blockRegistry.getObject(real);
     }
 
     private static Item findItem(String id) {
-        return (Item) Item.itemRegistry.getObject(id);
+        String real = LegacyNames.find(Item.itemRegistry, id);
+        return real == null ? null : (Item) Item.itemRegistry.getObject(real);
     }
 
     /**
