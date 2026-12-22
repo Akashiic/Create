@@ -55,9 +55,10 @@ import com.akashic.modern.neoforge.common.CommonHooks;
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.ext.LivingEntityExt;
+import com.akashic.modern.world.entity.ModernLivingEntity;
 import com.akashic.modern.world.item.ItemStacks;
 
-public class PackageEntity extends EntityLivingBase implements IEntityWithComplexSpawn {
+public class PackageEntity extends ModernLivingEntity implements IEntityWithComplexSpawn {
 
 	private Entity originalEntity;
 	public ItemStack box;
@@ -463,7 +464,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	}
 
 	@Nullable
-	protected SoundEvent getDeathSound() {
+	protected SoundEvent getDeathSoundEvent() {
 		return null;
 	}
 

@@ -16,7 +16,7 @@ import net.createmod.catnip.nbt.NBTProcessors;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.util.EnumChatFormatting;
 import com.akashic.modern.client.model.HumanoidModel.ArmPose;
-import com.akashic.modern.client.player.AbstractClientPlayer;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.Component;

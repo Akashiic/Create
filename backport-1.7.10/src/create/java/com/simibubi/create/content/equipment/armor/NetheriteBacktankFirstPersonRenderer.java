@@ -6,7 +6,7 @@ import com.simibubi.create.Create;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.model.PlayerModel;
 import com.akashic.modern.client.model.geom.ModelPart;
-import com.akashic.modern.client.player.AbstractClientPlayer;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;

@@ -21,7 +21,7 @@ import net.createmod.catnip.math.VecHelper;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.model.HumanoidModel.ArmPose;
-import com.akashic.modern.client.player.AbstractClientPlayer;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
