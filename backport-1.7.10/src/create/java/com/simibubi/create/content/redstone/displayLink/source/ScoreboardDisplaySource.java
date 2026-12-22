@@ -13,7 +13,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.World;
-import com.akashic.modern.world.scores.Objective;
+import net.minecraft.scoreboard.ScoreObjective;
 
 public class ScoreboardDisplaySource extends ValueListDisplaySource {
 
@@ -25,23 +25,22 @@ public class ScoreboardDisplaySource extends ValueListDisplaySource {
 			return Stream.empty();
 
 		String name = context.sourceConfig()
-			.getString("Objective");
+			.getString("ScoreObjective");
 
 		return showScoreboard(sLevel, name, maxRows);
 	}
 
 	protected Stream<IntAttached<MutableComponent>> showScoreboard(WorldServer sLevel, String objectiveName,
 		int maxRows) {
-		Objective objective = sLevel.getScoreboard()
+		ScoreObjective objective = sLevel.getScoreboard()
 			.getObjective(objectiveName);
 		if (objective == null)
 			return notFound(objectiveName).stream();
 
-		return sLevel.getScoreboard()
-			.listPlayerScores(objective)
+		return com.akashic.modern.world.scores.Scores.list(sLevel.getScoreboard(), objective)
 			.stream()
 			.map(score -> {
-                return IntAttached.with(score.value(), Component.literal(score.owner())
+                return IntAttached.with(score.getScorePoints(), Component.literal(score.getPlayerName())
                     .copy());
             })
 			.sorted(IntAttached.comparator())
@@ -67,7 +66,7 @@ public class ScoreboardDisplaySource extends ValueListDisplaySource {
 					.withStyle(s -> s.withColor(0x5391E1)),
 					CreateLang.translateDirect("gui.schedule.lmb_edit")
 						.withStyle(EnumChatFormatting.DARK_GRAY, EnumChatFormatting.ITALIC)));
-			}, "Objective");
+			}, "ScoreObjective");
 		else
 			addFullNumberConfig(builder);
 	}

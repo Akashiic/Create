@@ -102,7 +102,7 @@ public interface ITrackBlock {
 		if (world != null) {
 			Block block = world.getBlockState(BlockPos.containing(pos)).getBlock();
 			if (block instanceof ITrackBlock track) {
-				return track.getMaterial();
+				return track.getTrackMaterial();
 			}
 		}
 		return defaultMaterial;
@@ -190,6 +190,6 @@ public interface ITrackBlock {
 			.normalize()) < 0 ? AxisDirection.POSITIVE : AxisDirection.NEGATIVE);
 	}
 
-	TrackMaterial getMaterial();
+	TrackMaterial getTrackMaterial();
 
 }

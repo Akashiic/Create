@@ -180,7 +180,7 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 		activeSource = DisplaySource.get(new ResourceLocation(data.getString("Id")));
 		sourceConfig = new NBTTagCompound();
 		if (activeSource != null)
-			sourceConfig = data.copy();
+			sourceConfig = (NBTTagCompound) data.copy();
 	}
 
 	@Override

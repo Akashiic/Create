@@ -4,6 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.tileentity.TileEntity;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
+import com.akashic.modern.client.Camera;
+import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.client.renderer.LevelRenderer;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
@@ -14,6 +16,10 @@ public final class BlockEntityRenderDispatcher {
     public static final BlockEntityRenderDispatcher INSTANCE = new BlockEntityRenderDispatcher();
 
     private BlockEntityRenderDispatcher() {}
+
+    public Camera getCamera() {
+        return GameRenderer.INSTANCE.getMainCamera();
+    }
 
     public <T extends TileEntity> BlockEntityRenderer<T> getRenderer(T be) {
         return BlockEntityRenderers.get(be);

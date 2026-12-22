@@ -87,6 +87,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "fluid.FlowingLiquidMixin",
                 "fluid.LiquidMixin",
                 "event.ChunkMixin",
+                "event.ScoreboardPacketsMixin",
                 "event.LevelMixin",
                 "event.EntityMixin",
                 "event.LivingEntityMixin",

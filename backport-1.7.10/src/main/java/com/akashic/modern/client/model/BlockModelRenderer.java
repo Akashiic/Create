@@ -19,6 +19,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
+import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -55,8 +56,8 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
         Random random = new Random(seed);
         ChunkRenderTypeSet types = model.getRenderTypes(state, random, data);
         int pass = ForgeHooksClient.getWorldRenderPass();
-        boolean ao = Minecraft.isAmbientOcclusionEnabled() && model.useAmbientOcclusion()
-            && modern.getLightEmission(state, level, pos) == 0;
+        boolean smooth = Minecraft.isAmbientOcclusionEnabled();
+        boolean emits = smooth && modern.getLightEmission(state, level, pos) != 0;
         Tessellator tessellator = SmoothLight.tessellator();
         boolean drawn = false;
         for (int i = 0; i <= SIDES.length; i++) {
@@ -66,6 +67,9 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
                 random.setSeed(seed);
                 List<BakedQuad> quads = model.getQuads(state, side, random, data, type);
                 if (quads.isEmpty()) continue;
+                // O modelo pode pedir luz suave até em bloco que ilumina.
+                TriState wanted = smooth ? model.useAmbientOcclusion(state, data, type) : TriState.FALSE;
+                boolean ao = wanted.isTrue() || wanted.isDefault() && !emits;
                 if (side != null && !renderer.renderAllFaces
                     && !block.shouldSideBeRendered(
                         level,

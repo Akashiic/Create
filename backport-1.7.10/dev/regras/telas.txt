@@ -142,8 +142,6 @@ troca \bEntity prevRVE = mc\.renderViewEntity; => net.minecraft.entity.EntityLiv
 troca \n\t\t\tif \(!\(block instanceof EntityBlock\)\)\n\t\t\t\treturn;(?=\n\t\t\tblockEntity\.) => 
 troca \bBlockEntityTicker<\?> ticker = \(\(EntityBlock\) block\)\.getTicker\(world, => BlockEntityTicker<?> ticker = !(block instanceof EntityBlock entityBlock) ? null : entityBlock.getTicker(world,
 troca \bentity\.setColor\(DyeColor\.(\w+)\); => entity.setFleeceColor(DyeColor.\1.getId());
-troca \bWalkAnimationState animation = entity\.walkAnimation;\s*animation\.update\(-animation\.position\(\), 1\);\s*animation\.setSpeed\(1\); => entity.limbSwingAmount = 1;
-remove net.minecraft.world.entity.WalkAnimationState
 
 # Flores de dois blocos, estatísticas e a conquista de colocar um bloco, que não existe no 1.7.10
 troca \bDoublePlantBlock\.HALF\b => BlockStateProperties.DOUBLE_BLOCK_HALF

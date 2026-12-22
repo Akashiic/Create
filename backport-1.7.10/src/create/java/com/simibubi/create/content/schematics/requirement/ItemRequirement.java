@@ -14,7 +14,6 @@ import com.simibubi.create.api.schematic.requirement.SchematicRequirementRegistr
 import com.simibubi.create.api.schematic.requirement.SpecialBlockEntityItemRequirement;
 import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.simibubi.create.api.schematic.requirement.SpecialEntityItemRequirement;
-import com.simibubi.create.compat.framedblocks.FramedBlocksInSchematics;
 import com.simibubi.create.foundation.data.recipe.Mods;
 
 import net.createmod.catnip.components.ComponentProcessors;
@@ -87,8 +86,6 @@ public class ItemRequirement {
 				requirement = requirement.union(beRequirement.getRequiredItems(be, state));
 			} else if (be instanceof SpecialBlockEntityItemRequirement specialBE) {
 				requirement = requirement.union(specialBE.getRequiredItems(state));
-			} else if (com.simibubi.create.compat.Mods.FRAMEDBLOCKS.contains(block)) {
-				requirement = requirement.union(FramedBlocksInSchematics.getRequiredItems(state, be));
 			}
 		}
 

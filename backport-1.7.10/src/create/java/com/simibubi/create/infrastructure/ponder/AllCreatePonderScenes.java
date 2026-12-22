@@ -61,7 +61,7 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.neoforge.registries.DeferredHolder;
+import com.akashic.modern.resources.ResourceKey;
 
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.util.ResourceLocation;
@@ -394,7 +394,7 @@ public class AllCreatePonderScenes {
 					// note: these blocks probably WON'T be in the Create Registrate, but a simple
 					// code trace reveals the Entry's registrate isn't used
 					Create.registrate(),
-					DeferredHolder.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(trackSupplier.get()))
+					ResourceKey.create(Registries.BLOCK, BuiltInRegistries.BLOCK.getKey(trackSupplier.get()))
 				))
 				.toArray(BlockEntry[]::new))
 			.addStoryBoard("train_track/placement", TrackScenes::placement)

@@ -73,3 +73,20 @@ troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList
 troca \bmc\.crosshairPickEntity = => mc.pointedEntity =
 # No 1.7.10 o boneco de neve nunca perde a abóbora.
 troca \bentity instanceof EntitySnowman snowGolem && snowGolem\.hasPumpkin\(\) => entity instanceof EntitySnowman
+# Placar: o do 1.7.10, com outros nomes.
+net.minecraft.world.scores.Scoreboard = net.minecraft.scoreboard.Scoreboard
+net.minecraft.world.scores.Objective = net.minecraft.scoreboard.ScoreObjective
+remove net.minecraft.world.scores.ScoreHolder
+remove net.minecraft.world.scores.criteria.ObjectiveCriteria
+remove net.minecraft.world.scores.criteria.ObjectiveCriteria.RenderType
+com.google.common.collect.Streams = com.akashic.modern.util.Streams
+troca \.camera\.getPosition\(\) => .getCamera().getPosition()
+troca \bmc\.getHitResult\(\) = (BlockHitResult\.miss\(.*\)); => mc.setHitResult(\1);
+troca \bcontainer\.getContainerSize\(\) => container.getSizeInventory()
+troca \bNBTTagCompound::copy\b => t -> (NBTTagCompound) t.copy()
+troca \bsourceConfig = data\.copy\(\); => sourceConfig = (NBTTagCompound) data.copy();
+troca \bgetAbilities\(\)\.invulnerable\b => capabilities.disableDamage
+troca \bsender\.server\b => sender.mcServer
+remove net.minecraft.world.level.chunk.ChunkSource
+# As vilas do 1.7.10 não têm pontos de interesse.
+remove net.minecraft.world.entity.ai.village.poi.PoiTypes

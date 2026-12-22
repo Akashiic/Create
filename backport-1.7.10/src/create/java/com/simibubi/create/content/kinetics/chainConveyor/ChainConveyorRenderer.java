@@ -184,7 +184,7 @@ public class ChainConveyorRenderer extends KineticBlockEntityRenderer<ChainConve
 				level.getBrightness(LightLayer.SKY, tilePos.offset(blockPos)));
 
 			boolean far = Minecraft.getMinecraft().theWorld == be.getLevel() && !Minecraft.getMinecraft()
-				.getBlockEntityRenderDispatcher().camera.getPosition()
+				.getBlockEntityRenderDispatcher().getCamera().getPosition()
 					.closerThan(Vec3.atCenterOf(tilePos)
 						.add(blockPos.getX() / 2f, blockPos.getY() / 2f, blockPos.getZ() / 2f), MIP_DISTANCE);
 

@@ -41,6 +41,16 @@ public final class NativeImage implements AutoCloseable {
         pixels[index(x, y)] = abgr;
     }
 
+    /** Mistura a cor com a que já está no ponto, pela transparência da nova. */
+    public void blendPixel(int x, int y, int abgr) {
+        int at = index(x, y), old = pixels[at];
+        float over = (abgr >>> 24) / 255F, under = 1 - over;
+        int mixed = Math.min(255, (int) ((abgr >>> 24) * over + (old >>> 24) * under)) << 24;
+        for (int shift = 0; shift < 24; shift += 8)
+            mixed |= Math.min(255, (int) ((abgr >> shift & 255) * over + (old >> shift & 255) * under)) << shift;
+        pixels[at] = mixed;
+    }
+
     public void fillRect(int x, int y, int width, int height, int abgr) {
         for (int row = y; row < y + height; row++) {
             int start = index(x, row);

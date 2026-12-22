@@ -172,4 +172,8 @@ public interface MinecraftExt {
             hit.getLocation()
                 .toLegacy());
     }
+
+    default void setHitResult(BlockHitResult hit) {
+        ((Minecraft) this).objectMouseOver = hit.toLegacy();
+    }
 }

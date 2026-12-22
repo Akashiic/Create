@@ -136,7 +136,7 @@ public class TrackBlockOutline {
 
 		if (mc.getHitResult() != null && mc.getHitResult().getType() != Type.MISS) {
 			Vec3 priorLoc = mc.getHitResult().getLocation();
-			mc.getHitResult() = BlockHitResult.miss(priorLoc, Direction.UP, BlockPos.containing(priorLoc));
+			mc.setHitResult(BlockHitResult.miss(priorLoc, Direction.UP, BlockPos.containing(priorLoc)));
 		}
 	}
 

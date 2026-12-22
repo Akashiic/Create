@@ -746,7 +746,7 @@ public class TrackBlock extends ModernBlock
 				if (!bezierConnection.isPrimary())
 					continue;
 				TrackMaterial material = bezierConnection.getMaterial();
-				if (material == getMaterial()) {
+				if (material == getTrackMaterial()) {
 					sameTypeTrackAmount += bezierConnection.getTrackItemCost();
 				} else {
 					otherTrackAmounts.put(material, otherTrackAmounts.getOrDefault(material, 0) + 1);
@@ -776,7 +776,7 @@ public class TrackBlock extends ModernBlock
 	}
 
 	@Override
-	public TrackMaterial getMaterial() {
+	public TrackMaterial getTrackMaterial() {
 		return material;
 	}
 

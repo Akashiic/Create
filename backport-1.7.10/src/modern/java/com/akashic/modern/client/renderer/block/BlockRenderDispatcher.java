@@ -10,6 +10,7 @@ import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
 import com.akashic.modern.client.renderer.MultiBufferSource;
+import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
@@ -41,16 +42,23 @@ public class BlockRenderDispatcher {
 
     public void renderSingleBlock(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light,
         int overlay) {
+        renderSingleBlock(state, poseStack, buffer, light, overlay, ModelData.EMPTY, null);
+    }
+
+    public void renderSingleBlock(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light,
+        int overlay, ModelData data, RenderType type) {
         renderer.renderModel(
             poseStack.last(),
-            buffer.getBuffer(ItemBlockRenderTypes.getRenderType(state, false)),
+            buffer.getBuffer(type != null ? type : ItemBlockRenderTypes.getRenderType(state, false)),
             state,
             getBlockModel(state),
             1,
             1,
             1,
             light,
-            overlay);
+            overlay,
+            data,
+            type);
     }
 
     /** Os vértices saem na posição dentro do pedaço de 16 blocos, como no jogo moderno. */

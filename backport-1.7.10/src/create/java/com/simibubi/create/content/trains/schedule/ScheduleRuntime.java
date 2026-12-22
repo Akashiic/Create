@@ -391,7 +391,7 @@ public class ScheduleRuntime {
 			tag.put("Schedule", schedule.write());
 		NBTHelper.writeEnum(tag, "State", state);
 		tag.putIntArray("ConditionProgress", conditionProgress);
-		tag.put("ConditionContext", NBTHelper.writeCompoundList(conditionContext, NBTTagCompound::copy));
+		tag.put("ConditionContext", NBTHelper.writeCompoundList(conditionContext, t -> (NBTTagCompound) t.copy()));
 		tag.putIntArray("TransitTimes", predictionTicks);
 		return tag;
 	}

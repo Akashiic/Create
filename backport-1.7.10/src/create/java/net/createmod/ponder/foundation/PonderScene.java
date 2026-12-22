@@ -97,7 +97,7 @@ public class PonderScene {
 //	private String defaultTitle;
 
 	private final WorldSectionElement baseWorldSection;
-	private final Entity renderViewEntity;
+	private final ArmorStand renderViewEntity;
 	private Vec3 pointOfInterest;
 	@Nullable
 	private Vec3 chasingPointOfInterest;

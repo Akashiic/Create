@@ -243,6 +243,11 @@ public final class ModelManager {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void beforeStitch(TextureStitchEvent.Pre event) {
         if (event.map.getTextureType() != 0) return;
+        // Na primeira vez, antes de os mods terminarem de carregar, o 1.7.10 ainda não acha os arquivos.
+        if (!Minecraft.getMinecraft()
+            .getResourceManager()
+            .getResourceDomains()
+            .contains(ModelIds.MODERN)) return;
         long start = System.nanoTime();
         ModelIds.reload();
         unbaked = new HashMap<>();
@@ -304,7 +309,6 @@ public final class ModelManager {
         missing = null;
         generation++;
         CreativeModeTabs.modelsLoaded();
-        // Na primeira vez, antes de os mods terminarem de carregar, o 1.7.10 ainda não acha os arquivos.
         if (nothingRead()) return;
         ModLoader.postEvent(new ModelEvent.ModifyBakingResult(new ModelMap(this)));
     }

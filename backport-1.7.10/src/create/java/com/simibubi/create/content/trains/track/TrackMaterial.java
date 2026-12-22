@@ -161,7 +161,7 @@ public class TrackMaterial {
 
 	public static TrackMaterial fromItem(Item item) {
 		if (item instanceof BlockItem blockItem && blockItem.getBlock() instanceof ITrackBlock trackBlock)
-			return trackBlock.getMaterial();
+			return trackBlock.getTrackMaterial();
 		return TrackMaterial.ANDESITE;
 	}
 

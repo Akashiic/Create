@@ -25,7 +25,6 @@ import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.jei.CreateJEI;
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
 import com.simibubi.create.content.logistics.AddressEditBox;
@@ -44,7 +43,6 @@ import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
-import mezz.jei.api.runtime.IIngredientFilter;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.animation.LerpedFloat.Chaser;
@@ -1769,28 +1767,10 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 	}
 
 	private boolean shouldSyncFromJEI() {
-		if (Mods.JEI.isLoaded()) {
-			boolean hasFocus = CreateJEI.runtime.getIngredientListOverlay().hasKeyboardFocus();
-			return hasFocus && !previousJEISearchText.equals(CreateJEI.runtime.getIngredientFilter().getFilterText());
-		}
 		return false;
 	}
 
 	private void syncJEI(boolean fromJei) {
-		if (!Mods.JEI.isLoaded())
-			return;
-
-		SearchSyncMode mode = AllConfigs.client().syncRecipeViewerSearch.get();
-		if (mode == SearchSyncMode.NONE)
-			return;
-
-		IIngredientFilter filter = CreateJEI.runtime.getIngredientFilter();
-		if (mode.isBothOr(SearchSyncMode.SYNC_FROM_JEI) && fromJei) {
-			previousJEISearchText = filter.getFilterText();
-			searchBox.setValue(previousJEISearchText);
-		} else if (mode.isBothOr(SearchSyncMode.SYNC_FROM_STOCK_KEEPER) && !fromJei) {
-			filter.setFilterText(searchBox.getValue());
-		}
 	}
 
 	public enum SearchSyncMode implements StringRepresentable {

@@ -11,7 +11,6 @@ import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.math.Axis;
 import com.simibubi.create.CreateClient;
-import com.simibubi.create.compat.Mods;
 import com.simibubi.create.compat.trainmap.TrainMapSync.SignalState;
 import com.simibubi.create.compat.trainmap.TrainMapSync.TrainMapSyncEntry;
 import com.simibubi.create.compat.trainmap.TrainMapSync.TrainState;
@@ -51,12 +50,7 @@ public class TrainMapManager {
 	public static void tick() {
 		ResourceKey<World> playerDimension = Minecraft.getMinecraft().theWorld.dimension();
 
-		if (Mods.XAEROWORLDMAP.isLoaded() && XaeroTrainMap.isMapOpen(Minecraft.getMinecraft().currentScreen)) {
-			ResourceKey<World> renderedDimension = XaeroTrainMap.getRenderedDimension();
-			tick(renderedDimension != null ? renderedDimension : playerDimension);
-		} else {
-			tick(playerDimension);
-		}
+		tick(playerDimension);
 	}
 
 	public static void tick(ResourceKey<World> dimension) {

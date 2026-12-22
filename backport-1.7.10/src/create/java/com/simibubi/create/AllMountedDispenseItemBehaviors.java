@@ -99,9 +99,9 @@ public class AllMountedDispenseItemBehaviors {
 			double y = pos.getY() + facing.y * .7 + .5;
 			double z = pos.getZ() + facing.z * .7 + .5;
 			EntitySmallFireball fireball = com.akashic.modern.world.entity.projectile.Projectile.smallFireball(context.world, x, y, z,
-				random.nextGaussian() * 0.05 + facing.x + context.motion.x,
+				new Vec3(random.nextGaussian() * 0.05 + facing.x + context.motion.x,
 				random.nextGaussian() * 0.05 + facing.y + context.motion.y,
-				random.nextGaussian() * 0.05 + facing.z + context.motion.z
+				random.nextGaussian() * 0.05 + facing.z + context.motion.z).normalize()
 			);
 			context.world.addFreshEntity(fireball);
 			stack.shrink(1);

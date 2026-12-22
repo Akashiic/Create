@@ -97,9 +97,7 @@ import net.minecraft.nbt.NBTTagList;
 import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;
-import com.akashic.modern.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
@@ -1079,21 +1077,6 @@ public abstract class Contraption {
 			int flags = LevelExt.UPDATE_MOVE_BY_PISTON | LevelExt.UPDATE_ALL;
 			world.sendBlockUpdated(add, block.state(), Blocks.AIR.defaultBlockState(), flags);
 
-			// when the blockstate is set to air, the block's POI data is removed, but
-			// markAndNotifyBlock tries to
-			// remove it again, so to prevent an error from being logged by double-removal
-			// we add the POI data back now
-			// (code copied from ServerWorld.onBlockStateChange)
-			WorldServer serverWorld = (WorldServer) world;
-			PoiTypes.forState(block.state())
-				.ifPresent(poiType -> {
-					world.getServer()
-						.execute(() -> {
-							serverWorld.getPoiManager()
-								.add(add, poiType);
-						});
-				});
-
 			world.markAndNotifyBlock(add, world.getChunkAt(add), block.state(), Blocks.AIR.defaultBlockState(), flags,
 				512);
 			block.state().updateIndirectNeighbourShapes(world, add, flags & -2);
@@ -1345,9 +1328,6 @@ public abstract class Contraption {
 	}
 
 	protected boolean shouldUpdateAfterMovement(StructureBlockInfo info) {
-		if (PoiTypes.forState(info.state())
-			.isPresent())
-			return false;
 		if (info.state().getBlock() instanceof SlidingDoorBlock)
 			return false;
 		return true;

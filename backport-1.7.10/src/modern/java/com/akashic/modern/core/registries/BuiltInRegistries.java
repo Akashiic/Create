@@ -214,6 +214,8 @@ public final class BuiltInRegistries {
 
         @Override
         public ResourceLocation getKey(T value) {
+            // Quem faz as vezes de um bloco moderno responde pelo nome dele, mesmo que nada instalado o tenha.
+            if (value instanceof Flattening.FlatBlock flat) return new ResourceLocation(flat.name);
             String name = registry.getNameForObject(value);
             return name == null ? null : new ResourceLocation(name);
         }

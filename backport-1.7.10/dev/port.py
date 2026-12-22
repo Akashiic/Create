@@ -260,8 +260,7 @@ FILE_RULES = {
     ],
     'com/simibubi/create/AllMountedDispenseItemBehaviors.java': [
         (r'new FireworkRocketEntity\((context\.world, stack, x, y, z), true\)', r'com.akashic.modern.ext.FireworkExt.shotAtAngle(\1)'),
-        # A bola de fogo do 1.7.10 já normaliza a direção, e o desenho dela é sempre o da carga de fogo.
-        (r'(new SmallFireball\([^;]*?)new Vec3\(([^;]*)\)\.normalize\(\)', r'\1\2'),
+        # O desenho da bola de fogo do 1.7.10 é sempre o da carga de fogo.
         (r'\n[ \t]*fireball\.setItem\(stack\);[^\n]*', ''),
     ],
     'net/createmod/catnip/placement/PlacementOffset.java': [
@@ -335,6 +334,62 @@ FILE_RULES = {
     'com/simibubi/create/AllBlocks.java': [
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
     ],
+    'com/simibubi/create/content/redstone/displayLink/source/ScoreboardDisplaySource.java': [
+        (r'sLevel\.getScoreboard\(\)\s*\.listPlayerScores\(objective\)', 'com.akashic.modern.world.scores.Scores.list(sLevel.getScoreboard(), objective)'),
+        (r'score\.value\(\)', 'score.getScorePoints()'),
+        (r'score\.owner\(\)', 'score.getPlayerName()'),
+    ],
+    'com/simibubi/create/content/redstone/displayLink/source/StatTrackingDisplaySource.java': [
+        (r'scoreboard\.addObjective\(name, [^;]*;', 'com.akashic.modern.world.scores.Scores.addDummy(scoreboard, name, getObjectiveDisplayName());'),
+        (r'scoreboard\.getOrCreatePlayerScore\(ScoreHolder\.forNameOnly\(s\.getScoreboardName\(\)\), objective\)\s*\.set\(',
+         'scoreboard.func_96529_a(s.getScoreboardName(), objective)\n\t\t\t\t.setScorePoints('),
+    ],
+    'com/simibubi/create/content/contraptions/Contraption.java': [
+        # As vilas do 1.7.10 não têm pontos de interesse.
+        (r"\n\n\t\t\t// when the blockstate is set to air, the block's POI[\s\S]*?\n\t\t\t\t\}\);\n(?=\n\t\t\tworld\.markAndNotifyBlock)", '\n'),
+        (r'\n\t\tif \(PoiTypes\.forState\(info\.state\(\)\)\s*\.isPresent\(\)\)\s*return false;', ''),
+    ],
+    # Mods que não existem no 1.7.10.
+    'com/simibubi/create/content/contraptions/actors/harvester/HarvesterMovementBehaviour.java': [
+        (r'\n\t\t\tif \([^;{]*Mods\.FARMERSDELIGHT\.isLoaded\(\)\) \{[^}]*\}\n', ''),
+        (r'import [^;]*FarmersDelightCompat;\n', ''),
+    ],
+    'com/simibubi/create/content/schematics/requirement/ItemRequirement.java': [
+        (r' else if \((?:[\w.]*\.)?Mods\.FRAMEDBLOCKS\.contains\(block\)\) \{[^}]*\}', ''),
+        (r'import [^;]*FramedBlocksInSchematics;\n', ''),
+    ],
+    'com/simibubi/create/content/kinetics/saw/TreeCutter.java': [
+        (r'return Mods\.DYNAMICTREES\.runIfInstalled\(\(\) -> \(\) -> DynamicTree\.isDynamicBranch\(startBlock\)\)\s*\.orElse\(false\);', 'return false;'),
+        (r'\n\t\tif \(canDynamicTreeCutFrom\(startBlock\)\)\s*return Mods\.DYNAMICTREES[^;]*;', ''),
+        (r'import [^;]*\.DynamicTree;\n', ''),
+    ],
+    # O mapa dos trens entra com a frente das integrações, no JourneyMap e no Xaero do 1.7.10.
+    'com/simibubi/create/compat/trainmap/TrainMapEvents.java': [
+        (r'\n\t\tif \(Mods\.\w+\.isLoaded\(\)\)\s*\w+TrainMap\.\w+\([^;]*;', ''),
+    ],
+    'com/simibubi/create/compat/trainmap/TrainMapManager.java': [
+        (r'if \(Mods\.XAEROWORLDMAP[\s\S]*?\} else \{\s*tick\(playerDimension\);\s*\}', 'tick(playerDimension);'),
+    ],
+    # A busca junto com a do NEI também é da frente das integrações.
+    'com/simibubi/create/content/logistics/stockTicker/StockKeeperRequestScreen.java': [
+        (r'\n\t\tif \(Mods\.JEI\.isLoaded\(\)\) \{[^}]*CreateJEI[^}]*\}', ''),
+        (r'\n\t\tif \(!Mods\.JEI\.isLoaded\(\)\)\s*return;\s*SearchSyncMode mode[\s\S]*?\n\t\t\}(?=\n\t\})', ''),
+        (r'import (?:mezz|[^;]*\.CreateJEI)[^;]*;\n', ''),
+    ],
+    'com/simibubi/create/content/kinetics/waterwheel/WaterWheelStructuralBlock.java': [
+        (r'manager\.crack\((.*), bhr\.getDirection\(\)\);',
+         r'com.akashic.modern.client.particle.BlockDestroyEffects.crack(manager, \1, bhr.getDirection());'),
+    ],
+    'com/simibubi/create/infrastructure/ponder/AllCreatePonderScenes.java': [
+        (r'DeferredHolder\.create\((Registries\.BLOCK, BuiltInRegistries)', r'ResourceKey.create(\1'),
+        (r'import [^;]*\.DeferredHolder;\n', 'import net.minecraft.resources.ResourceKey;\n'),
+    ],
+    # Block já tem um getMaterial no 1.7.10.
+    'com/simibubi/create/content/trains/track/ITrackBlock.java': (material := [
+        (r'\b(track(?:Block)?\.|(?<![\w.]))getMaterial\(\)', r'\1getTrackMaterial()'),
+    ]),
+    'com/simibubi/create/content/trains/track/TrackBlock.java': material,
+    'com/simibubi/create/content/trains/track/TrackMaterial.java': material,
 }
 
 
@@ -354,7 +409,7 @@ for name, methods in {
 SKIPPED = re.compile(r"""
     com/simibubi/create/(?:
         compat/(?:computercraft/implementation|curios|dynamictrees|farmersdelight|framedblocks|ftb|inventorySorter|jei/(?!ConversionRecipe)|pojav|sodium|tconstruct)/?
-      | compat/trainmap/(?:FTB|Xaero)
+      | compat/trainmap/(?:FTB|Journey|Xaero)
       | foundation/(?:mixin|pack)/
       | foundation/advancement/(?:AllTriggers|CriterionTriggerBase|SimpleCreateTrigger)
       | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen

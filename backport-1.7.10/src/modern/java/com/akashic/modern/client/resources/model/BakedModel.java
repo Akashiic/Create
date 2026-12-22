@@ -17,6 +17,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
+import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -54,6 +55,11 @@ public interface BakedModel {
     }
 
     boolean useAmbientOcclusion();
+
+    /** @param type nulo para todas as camadas */
+    default TriState useAmbientOcclusion(BlockState state, ModelData data, RenderType type) {
+        return useAmbientOcclusion() ? TriState.DEFAULT : TriState.FALSE;
+    }
 
     boolean isGui3d();
 

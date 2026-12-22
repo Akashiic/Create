@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 
 import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.Direction;
 import com.akashic.modern.neoforge.client.extensions.common.IClientBlockExtensions;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -24,6 +25,11 @@ public final class BlockDestroyEffects {
     public static boolean hit(BlockState state, World level, MovingObjectPosition target, EffectRenderer manager) {
         return IClientBlockExtensions.of(state)
             .addHitEffects(state, level, BlockHitResult.of(target), manager);
+    }
+
+    /** Solta a partícula de bater do bloco que está em {@code pos}, que pode não ser o que o jogador mira. */
+    public static void crack(EffectRenderer manager, BlockPos pos, Direction side) {
+        manager.addBlockHitEffects(pos.getX(), pos.getY(), pos.getZ(), side.ordinal());
     }
 
     public static void destroy(BlockState state, World level, BlockPos pos, EffectRenderer manager) {

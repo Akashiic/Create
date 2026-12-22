@@ -298,10 +298,8 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 			Block block = blockState.getBlock();
 			if (blockEntity == null)
 				return;
-			if (!(block instanceof EntityBlock))
-				return;
 			blockEntity.setBlockState(world.getBlockState(pos));
-			BlockEntityTicker<?> ticker = ((EntityBlock) block).getTicker(world, blockState, blockEntity.getType());
+			BlockEntityTicker<?> ticker = !(block instanceof EntityBlock entityBlock) ? null : entityBlock.getTicker(world, blockState, blockEntity.getType());
 			if (ticker != null)
 				addTicker(blockEntity, ticker);
 			renderedBlockEntities.add(blockEntity);

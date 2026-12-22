@@ -11,11 +11,8 @@ import com.akashic.modern.network.chat.MutableComponent;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
-import com.akashic.modern.world.scores.Objective;
-import com.akashic.modern.world.scores.ScoreHolder;
-import com.akashic.modern.world.scores.Scoreboard;
-import com.akashic.modern.world.scores.criteria.ObjectiveCriteria;
-import com.akashic.modern.world.scores.criteria.ObjectiveCriteria.RenderType;
+import net.minecraft.scoreboard.ScoreObjective;
+import net.minecraft.scoreboard.Scoreboard;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -32,12 +29,12 @@ public abstract class StatTrackingDisplaySource extends ScoreboardDisplaySource 
 		String name = "create_auto_" + getObjectiveName();
 		Scoreboard scoreboard = level.getScoreboard();
 		if (scoreboard.getObjective(name) == null)
-			scoreboard.addObjective(name, ObjectiveCriteria.DUMMY, getObjectiveDisplayName(), RenderType.INTEGER, false, null);
-		Objective objective = scoreboard.getObjective(name);
+			com.akashic.modern.world.scores.Scores.addDummy(scoreboard, name, getObjectiveDisplayName());
+		ScoreObjective objective = scoreboard.getObjective(name);
 
 		sLevel.getServer().getPlayerList().getPlayers()
-			.forEach(s -> scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly(s.getScoreboardName()), objective)
-				.set(updatedScoreOf(s)));
+			.forEach(s -> scoreboard.func_96529_a(s.getScoreboardName(), objective)
+				.setScorePoints(updatedScoreOf(s)));
 
 		return showScoreboard(sLevel, name, maxRows);
 	}
