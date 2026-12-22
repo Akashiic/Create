@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -11,6 +12,7 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityBlaze;
@@ -95,6 +97,14 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         this.updateInterval = from.updateInterval;
         this.trackDeltas = from.trackDeltas;
         this.dimensions = dimensions;
+    }
+
+    /**
+     * Os tipos do 1.7.10. Quem precisa deles passa por aqui, porque esta classe tem de começar a carregar antes de
+     * {@link LegacyEntityTypes}, que cria objetos dela.
+     */
+    static Map<String, EntityType<?>> vanilla() {
+        return LegacyEntityTypes.vanilla();
     }
 
     /** Tipo de uma entidade qualquer, também as do jogo e as de outros mods. */
@@ -505,5 +515,12 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         } catch (ReflectiveOperationException e) {
             throw new IllegalArgumentException("Não deu para descobrir a classe da entidade", e);
         }
+    }
+
+    /** O que um ovo de criatura cria, ou {@code null}. */
+    public static EntityType<?> ofEgg(ItemStack egg) {
+        String name = EntityList.getStringFromID(egg.getItemDamage());
+        return name == null ? null
+            : byString(name).orElse(null);
     }
 }

@@ -26,7 +26,9 @@ public final class ServerData {
         ModLoader.postEvent(
             new AddPackFindersEvent(PackType.SERVER_DATA, source -> source.loadPacks(DataFiles::add)));
         OreTags.init();
+        RegistryLoader.load();
         TagLoader.load();
+        DataMapLoader.load();
         RecipeLoader.load();
     }
 }

@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -15,6 +16,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityFurnace;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -46,6 +48,8 @@ import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.ItemTooltipContext;
+import com.akashic.modern.world.item.TooltipFlag;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
@@ -425,5 +429,14 @@ public interface ItemStackExt {
         return isEmpty() ? SoundEvents.GENERIC_EAT
             : stack().getItem()
                 .getEatingSound();
+    }
+
+    /** Linhas da dica do item, com o que os outros mods acrescentam. */
+    default List<Component> getTooltipLines(ItemTooltipContext context, EntityPlayer player, TooltipFlag flag) {
+        List<Component> lines = new ArrayList<>();
+        for (Object line : stack().getTooltip(player, flag.isAdvanced())) lines.add(
+            Component.literal((String) line)
+                .withStyle(lines.isEmpty() ? stack().getRarity().rarityColor : EnumChatFormatting.GRAY));
+        return lines;
     }
 }

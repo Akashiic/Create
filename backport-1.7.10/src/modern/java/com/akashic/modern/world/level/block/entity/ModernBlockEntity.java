@@ -461,4 +461,9 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
         <T> T getOrDefault(DataComponentType<? extends T> type, T fallback);
     }
+
+    /** Põe em um NBT solto o nome do tipo de entidade a que ele pertence. */
+    public static void addEntityType(NBTTagCompound tag, BlockEntityType<?> type) {
+        tag.setString("id", String.valueOf(BlockEntityType.getKey(type)));
+    }
 }

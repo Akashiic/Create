@@ -21,3 +21,23 @@ net.minecraft.world.level.saveddata.maps.MapItemSavedData = net.minecraft.world.
 
 # Métodos estáticos que não cabem na ItemStack do jogo.
 troca \bItemStack\.listMatches\( => ItemStacks.listMatches(
+troca \bTileEntity\.(loadStatic|addEntityType)\( => ModernBlockEntity.\1(
+importa ModernBlockEntity = com.akashic.modern.world.level.block.entity.ModernBlockEntity
+
+troca \b(sei|egg)\.getType\((\w+)\) => EntityType.ofEgg(\2)
+troca RegistryOps<NBTBase> registryOps = registries\.createSerializationContext\(NbtOps\.INSTANCE\) => NbtOps registryOps = NbtOps.INSTANCE
+
+# O método está na própria ItemStackHandler do port.
+remove com.simibubi.create.foundation.mixin.accessor.ItemStackHandlerAccessor
+troca \(\(ItemStackHandlerAccessor\) (\w+)\)\.create\$getStacks\(\) => \1.create$getStacks()
+
+net.minecraft.world.WorldlyContainer = net.minecraft.inventory.ISidedInventory
+troca \bcontainer\.getSlotsForFace\((\w+)\) => container.getAccessibleSlotsFromSide(\1.get3DDataValue())
+
+net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity = net.minecraft.tileentity.TileEntityFurnace
+troca \bTileEntityFurnace::isFuel\b => TileEntityFurnace::isItemFuel
+
+net.minecraft.world.level.block.entity.SpawnerBlockEntity = net.minecraft.tileentity.TileEntityMobSpawner
+troca \(\(TileEntityMobSpawner\) (\w+)\)\.getSpawner\(\) => BaseSpawner.of((TileEntityMobSpawner) \1)
+
+troca \binventory\.items\.size\(\) => inventory.mainInventory.length

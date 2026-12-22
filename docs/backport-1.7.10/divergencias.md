@@ -18,3 +18,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Seletores de comando (`@e[...]`) | Todas as opções | Sem `tag`, `advancements` e `predicate`; `gamemode=spectator` só encontra alguém se outro mod criar esse modo | O 1.7.10 não tem esses sistemas |
 | Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
 | Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |
+| Encantamentos Capacity e Potato Recovery | O jogo guarda o nome | Têm número, escolhido na primeira vez e guardado em `config/create-ids.cfg`; precisa ser o mesmo no servidor e nos clientes | O 1.7.10 só conhece encantamentos por número |
+| Custo dos encantamentos na bigorna | `anvil_cost` do arquivo de dados | A raridade decide, como em todo encantamento do 1.7.10 | A bigorna do 1.7.10 não consulta o encantamento |
+| Quando os arquivos de dados são lidos | Ao abrir cada mundo e com `/reload` | Uma vez, no fim do carregamento do jogo | As receitas e o dicionário de minérios do 1.7.10 também são de antes do mundo |
+| Entrada da composteira por máquinas | Inventário do jogo | Inventário do port sobre a composteira do Et Futurum | O do Et Futurum muda o bloco só de alguém perguntar se um item cabe |

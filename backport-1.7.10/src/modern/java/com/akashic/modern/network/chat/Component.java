@@ -123,6 +123,10 @@ public interface Component extends FormattedText, Message {
             return fromJson(json, null);
         }
 
+        public static MutableComponent fromJson(JsonElement json) {
+            return fromJson(json, null);
+        }
+
         public static MutableComponent fromJson(JsonElement json, HolderLookup.Provider registries) {
             return json == null || json.isJsonNull() ? null
                 : (MutableComponent) ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, json)

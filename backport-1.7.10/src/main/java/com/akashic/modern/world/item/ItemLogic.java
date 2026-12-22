@@ -208,9 +208,7 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
         return java.awt.Color.HSBtoRGB(left / 3, 1, 1) & 0xFFFFFF;
     }
 
-    // Mundo em que a dica está sendo montada
-
-    record TooltipContext(World level) {
+    record TooltipContext(World level) implements ItemTooltipContext {
 
         public static TooltipContext of(World level) {
             return new TooltipContext(level);
