@@ -24,7 +24,7 @@ import com.akashic.modern.world.item.ItemCooldowns;
 import com.akashic.modern.world.item.ItemStacks;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityPlayer}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
-public interface PlayerExt {
+public interface PlayerExt extends LivingEntityExt {
 
     private EntityPlayer player() {
         return (EntityPlayer) this;
