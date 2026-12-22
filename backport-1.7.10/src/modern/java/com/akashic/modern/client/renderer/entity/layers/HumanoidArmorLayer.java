@@ -41,6 +41,13 @@ public final class HumanoidArmorLayer<T extends EntityLivingBase, M extends Huma
             EntityLivingBase entity, EquipmentSlot slot, int light, HumanoidModel<?> model, ItemStack stack);
     }
 
+    /** Item de armadura que se desenha sozinho. */
+    public interface SelfDrawn {
+
+        void renderArmorPiece(HumanoidArmorLayer<?, ?, ?> layer, PoseStack poseStack, MultiBufferSource buffer,
+            EntityLivingBase entity, EquipmentSlot slot, int light, HumanoidModel<?> model, ItemStack stack);
+    }
+
     private final A innerModel;
     private final A outerModel;
 
@@ -79,13 +86,17 @@ public final class HumanoidArmorLayer<T extends EntityLivingBase, M extends Huma
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static boolean renderCustomPiece(RendererLivingEntity renderer, EntityLivingBase entity, EquipmentSlot slot,
         ItemStack stack) {
-        if (CUSTOM_PIECES.isEmpty() || stack == null) return false;
+        if (stack == null || CUSTOM_PIECES.isEmpty() && !(stack.getItem() instanceof SelfDrawn)) return false;
         if (!(EntityRenderDispatcher.INSTANCE.findWrapped(renderer) instanceof LivingEntityRenderer living)
             || !(living.getModel() instanceof HumanoidModel model)) return false;
         model.pull();
         HumanoidArmorLayer layer = new HumanoidArmorLayer(living, Models.INNER, Models.OUTER);
         int light = (int) OpenGlHelper.lastBrightnessX | (int) OpenGlHelper.lastBrightnessY << 16;
         try {
+            if (stack.getItem() instanceof SelfDrawn item) {
+                item.renderArmorPiece(layer, new PoseStack(), BUFFER, entity, slot, light, model, stack);
+                return true;
+            }
             for (CustomPiece piece : CUSTOM_PIECES)
                 if (piece.render(layer, new PoseStack(), BUFFER, entity, slot, light, model, stack)) return true;
             return false;

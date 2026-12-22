@@ -28,6 +28,13 @@ import net.minecraft.world.WorldType;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.akashic.modern.blaze3d.platform.Lighting;
+import com.akashic.modern.blaze3d.vertex.PoseStack;
+import com.akashic.modern.client.renderer.GuiBufferSource;
+import com.akashic.modern.client.renderer.LightTexture;
+import com.akashic.modern.client.renderer.entity.ItemRenderer;
+import com.akashic.modern.client.renderer.texture.OverlayTexture;
+import com.akashic.modern.world.item.ItemDisplayContext;
 import com.akashic.modern.client.model.ModelManager;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -82,12 +89,15 @@ public class ItemScene {
         int pages = (all.size() + Grid.PAGE - 1) / Grid.PAGE;
         for (int page = 0; page < pages; page++) {
             if (tick == next + page * 6) mc.displayGuiScreen(
-                new Grid(all.subList(page * Grid.PAGE, Math.min(all.size(), (page + 1) * Grid.PAGE))));
+                new Grid(all.subList(page * Grid.PAGE, Math.min(all.size(), (page + 1) * Grid.PAGE)), false));
             if (tick == next + page * 6 + 5) shot("itens-" + (page + 1));
         }
         next += pages * 6;
-        if (tick == next) mc.displayGuiScreen(new Grid(worn()));
+        if (tick == next) mc.displayGuiScreen(new Grid(worn(), false));
         if (tick == next + 5) shot("gastos-e-encantados");
+        next += 6;
+        if (tick == next) mc.displayGuiScreen(new Grid(worn(), true));
+        if (tick == next + 5) shot("encantados-desenho-moderno");
         if (tick == next + 6) {
             ReflectionHelper.setPrivateValue(GuiContainerCreative.class, null, tab(), "selectedTabIndex", "field_147058_w");
             mc.displayGuiScreen(new GuiContainerCreative(mc.thePlayer));
@@ -162,9 +172,12 @@ public class ItemScene {
                 .setBaseValue(0);
             String[] parts = i == 0
                 ? new String[] { "cardboard_boots", "cardboard_leggings", "cardboard_chestplate", "cardboard_helmet" }
-                : new String[] { "netherite_diving_boots", null, null, "netherite_diving_helmet" };
+                : new String[] { "netherite_diving_boots", null, "netherite_backtank", "netherite_diving_helmet" };
             for (int p = 0; p < 4; p++)
                 if (parts[p] != null) zombie.setCurrentItemOrArmor(p + 1, ItemChecks.stack(parts[p]));
+            // O da esquerda usa o brilho do próprio 1.7.10, para comparar.
+            zombie.getEquipmentInSlot(3)
+                .addEnchantment(Enchantment.protection, 1);
             zombie.setCurrentItemOrArmor(0, ItemChecks.stack("cardboard_sword"));
             world.spawnEntityInWorld(zombie);
         }
@@ -186,8 +199,31 @@ public class ItemScene {
 
         private final List<ItemStack> items;
 
-        Grid(List<ItemStack> items) {
+        private final boolean modern;
+
+        /** @param modern desenha pelo ItemRenderer da camada, que é o que o código do Create chama */
+        Grid(List<ItemStack> items, boolean modern) {
             this.items = items;
+            this.modern = modern;
+        }
+
+        private static void drawModern(ItemStack stack, int x, int y) {
+            GuiBufferSource buffer = new GuiBufferSource();
+            Lighting.setupForFlatItems();
+            PoseStack pose = new PoseStack();
+            pose.translate(x + 8, y + 8, 100);
+            pose.scale(16, -16, 16);
+            ItemRenderer.INSTANCE.renderStatic(
+                stack,
+                ItemDisplayContext.GUI,
+                LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY,
+                pose,
+                buffer,
+                null,
+                0);
+            buffer.endBatch();
+            Lighting.setupFor3DItems();
         }
 
         @Override
@@ -197,6 +233,10 @@ public class ItemScene {
             GL11.glEnable(GL12.GL_RESCALE_NORMAL);
             for (int i = 0; i < items.size(); i++) {
                 int x = 2 + i % COLUMNS * 18, y = 2 + i / COLUMNS * 18;
+                if (modern) {
+                    drawModern(items.get(i), x, y);
+                    continue;
+                }
                 RenderItem.getInstance()
                     .renderItemAndEffectIntoGUI(fontRendererObj, mc.getTextureManager(), items.get(i), x, y);
                 RenderItem.getInstance()

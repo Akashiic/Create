@@ -70,8 +70,10 @@ final class VertexBatch implements VertexConsumer {
     void draw(RenderType type, boolean translucentPass) {
         if (count == 0 || type.isTranslucent() != translucentPass) return;
         type.setup();
-        upload(type);
+        if (type.isGlint()) type.glint(() -> send(type));
+        else send(type);
         type.clear();
+        count = 0;
     }
 
     boolean isEmpty() {
@@ -80,12 +82,18 @@ final class VertexBatch implements VertexConsumer {
 
     /** Manda os vértices, com o estado que já estiver posto. */
     void upload(RenderType type) {
+        send(type);
+        count = 0;
+    }
+
+    private void send(RenderType type) {
         Tessellator t = Tessellator.instance;
         t.startDrawing(type.mode());
         for (int i = 0; i < count; i++) {
             int o = i * STRIDE;
             int c = data[o + 5];
-            t.setColorRGBA(c >>> 24, c >> 16 & 255, c >> 8 & 255, c & 255);
+            // A cor do brilho é uma só, e já está posta.
+            if (!type.isGlint()) t.setColorRGBA(c >>> 24, c >> 16 & 255, c >> 8 & 255, c & 255);
             if (type.usesLight()) t.setBrightness(data[o + 6]);
             int n = data[o + 7];
             if (n != 0) t.setNormal((byte) n / 127F, (byte) (n >> 8) / 127F, (byte) (n >> 16) / 127F);
@@ -97,6 +105,5 @@ final class VertexBatch implements VertexConsumer {
                 Float.intBitsToFloat(data[o + 4]));
         }
         t.draw();
-        count = 0;
     }
 }

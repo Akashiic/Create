@@ -16,6 +16,11 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 
+import com.akashic.modern.blaze3d.vertex.PoseStack;
+import com.akashic.modern.client.model.HumanoidModel;
+import com.akashic.modern.client.renderer.MultiBufferSource;
+import com.akashic.modern.client.renderer.RenderType;
+import com.akashic.modern.client.renderer.entity.layers.HumanoidArmorLayer;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
@@ -25,6 +30,7 @@ import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ArmorItem;
 import com.akashic.modern.world.item.ArmorMaterial;
@@ -39,6 +45,9 @@ import com.akashic.modern.world.item.Tier;
 import com.akashic.modern.world.item.component.Unbreakable;
 import com.akashic.modern.world.item.crafting.Ingredient;
 import com.tterrag.registrate.AbstractRegistrate;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /** Itens de verdade para as conferências: vestir, comer, bater, encantar. Usam os nomes e os modelos do Create. */
 public final class TestItems {
@@ -109,6 +118,11 @@ public final class TestItems {
         }
         add(registrate, names, "netherite_diving_helmet", ArmorItem.Type.HELMET);
         add(registrate, names, "netherite_diving_boots", ArmorItem.Type.BOOTS);
+
+        names.add("netherite_backtank");
+        registrate.item("netherite_backtank", p -> new Backtank(DIVING, p))
+            .properties(p -> p.durability(500))
+            .register();
 
         names.add("cardboard_sword");
         registrate.item("cardboard_sword", p -> new SwordItem(WOOD, p))
@@ -187,6 +201,32 @@ public final class TestItems {
                     .equals("create"))
             .map(ItemStacks::of)
             .toList();
+    }
+
+    /** Desenha as duas camadas da armadura, como o LayeredArmorItem do Create. */
+    private static final class Backtank extends ArmorItem implements HumanoidArmorLayer.SelfDrawn {
+
+        Backtank(Holder<com.akashic.modern.world.item.ArmorMaterial> material, ItemProperties properties) {
+            super(material, ArmorItem.Type.CHESTPLATE, properties);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        @SuppressWarnings({ "unchecked", "rawtypes" })
+        public void renderArmorPiece(HumanoidArmorLayer<?, ?, ?> layer, PoseStack pose, MultiBufferSource buffer,
+            EntityLivingBase entity, EquipmentSlot slot, int light, HumanoidModel<?> original, ItemStack stack) {
+            if (!canEquip(stack, slot, entity)) return;
+            for (int i = 2; i >= 1; i--) {
+                HumanoidModel<?> model = i == 2 ? layer.innerModel() : layer.outerModel();
+                original.copyPropertiesTo((HumanoidModel) model);
+                layer.setPartVisibility(model, slot);
+                ResourceLocation texture = new ResourceLocation(
+                    "create:textures/models/armor/netherite_diving_layer_" + i + ".png");
+                model.renderToBuffer(pose, buffer.getBuffer(RenderType.armorCutoutNoCull(texture)), light, 0, -1);
+                if (stack.hasFoil())
+                    model.renderToBuffer(pose, buffer.getBuffer(RenderType.armorEntityGlint()), light, 0, -1);
+            }
+        }
     }
 
     /** Quantas vezes saíram efeitos de uso. */

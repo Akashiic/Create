@@ -44,3 +44,4 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Encantamentos que só o jogo moderno tem | Maldições, Passos Profundos e outros | Não existem; Remendo e Passos Gélidos funcionam se o Et Futurum estiver instalado | O 1.7.10 não tem esses encantamentos |
 | Espinhos e outros na mesa de encantar | A mesa só os oferece a parte dos itens que os aceitam | Igual nos itens do Create; os outros itens seguem o 1.7.10 | A regra do 1.7.10 é por classe de item |
 | Peças de mergulho de netherita na ferraria | Pedem o molde de netherita | Pedem só a peça de cobre e a barra de netherita, como tudo na bancada de ferraria do Et Futurum | O molde não existe no 1.7.10 |
+| Brilho de encantado | Desenho e velocidade do jogo moderno | Igual ao de qualquer item encantado do 1.7.10, nos itens e nas armaduras do Create | Um brilho diferente destoaria dos outros itens do modpack |
