@@ -108,6 +108,10 @@ public interface Component extends FormattedText, Message {
             return fromJsonLenient(json, null);
         }
 
+        public static String toJson(Component text) {
+            return toJson(text, null);
+        }
+
         public static String toJson(Component text, HolderLookup.Provider registries) {
             return ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, text)
                 .getOrThrow(JsonParseException::new)

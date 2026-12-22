@@ -29,6 +29,8 @@ public final class BlockEntityRenderers extends TileEntitySpecialRenderer {
     private static final Map<BlockEntityType<?>, BlockEntityRendererProvider<?>> PROVIDERS = new IdentityHashMap<>();
     private static final Map<BlockEntityType<?>, BlockEntityRenderer<?>> RENDERERS = new IdentityHashMap<>();
 
+    private static final Map<TileEntitySpecialRenderer, LegacyBlockEntityRenderer> LEGACY = new IdentityHashMap<>();
+
     private final MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate();
 
     private BlockEntityRenderers() {}
@@ -58,10 +60,16 @@ public final class BlockEntityRenderers extends TileEntitySpecialRenderer {
         BlockEntityRenderer<?> renderer = RENDERERS.get(type);
         if (renderer == null) {
             BlockEntityRendererProvider<?> provider = PROVIDERS.get(type);
-            if (provider == null) return null;
+            if (provider == null) return (BlockEntityRenderer<T>) legacy(be);
             RENDERERS.put(type, renderer = provider.create(new BlockEntityRendererProvider.Context()));
         }
         return (BlockEntityRenderer<T>) renderer;
+    }
+
+    private static BlockEntityRenderer<TileEntity> legacy(TileEntity be) {
+        TileEntitySpecialRenderer legacy = TileEntityRendererDispatcher.instance.getSpecialRenderer(be);
+        if (legacy == null || legacy instanceof BlockEntityRenderers) return null;
+        return LEGACY.computeIfAbsent(legacy, LegacyBlockEntityRenderer::new);
     }
 
     @Override

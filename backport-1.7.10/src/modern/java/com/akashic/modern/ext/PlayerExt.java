@@ -14,6 +14,7 @@ import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
+import net.minecraft.stats.StatBase;
 import net.minecraft.util.FoodStats;
 import net.minecraft.world.WorldServer;
 
@@ -124,6 +125,11 @@ public interface PlayerExt extends LivingEntityExt {
         if (!(player() instanceof EntityPlayerMP server)) return OptionalInt.empty();
         return PlayerActions.get()
             .openMenu(server, provider, extra);
+    }
+
+    /** @param stat {@code null} para o que o 1.7.10 não conta */
+    default void awardStat(StatBase stat) {
+        if (stat != null) ((EntityPlayer) this).addStat(stat, 1);
     }
 
     default ItemCooldowns getCooldowns() {
