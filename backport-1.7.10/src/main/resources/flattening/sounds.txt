@@ -1,4 +1,4 @@
-# Som moderno -> o mais parecido entre os do 1.7.10. Usado quando o Et Futurum não traz o som moderno.
+# Som moderno -> o mais parecido entre os do 1.7.10. Usado quando o Et Futurum não pôde baixar o som moderno.
 entity.item.pickup random.pop
 entity.item.break random.break
 ui.button.click gui.button.press
@@ -33,6 +33,7 @@ block.lava.extinguish random.fizz
 entity.generic.extinguish_fire random.fizz
 entity.generic.explode random.explode
 entity.generic.eat random.eat
+entity.generic.drink random.drink
 entity.tnt.primed game.tnt.primed
 entity.snowball.throw random.bow
 entity.player.attack.crit game.player.hurt
@@ -162,3 +163,20 @@ entity.painting.place dig.wood
 entity.painting.break dig.wood
 block.slime_block.place mob.slime.big
 block.slime_block.fall mob.slime.big
+block.bell.use note.pling
+block.bubble_column.whirlpool_ambient liquid.water
+block.respawn_anchor.charge portal.trigger
+entity.boat.paddle_land step.gravel
+entity.frog.tongue mob.slime.small
+entity.player.attack.nodamage random.wood_click
+entity.warden.tendril_clicks random.wood_click
+item.armor.equip_generic mob.horse.leather
+item.armor.equip_gold mob.horse.armor
+item.armor.equip_leather mob.horse.leather
+item.armor.equip_netherite mob.horse.armor
+item.book.put random.wood_click
+item.dye.use random.pop
+item.elytra.flying minecart.inside
+item.ink_sac.use random.pop
+particle.soul_escape mob.ghast.moan
+ui.stonecutter.take_result dig.stone

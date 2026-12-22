@@ -9,7 +9,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.client.Minecraft;
-import com.akashic.modern.client.player.AbstractClientPlayer;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.client.renderer.ItemInHandRenderer;
 import com.akashic.modern.client.renderer.entity.player.PlayerRenderer;

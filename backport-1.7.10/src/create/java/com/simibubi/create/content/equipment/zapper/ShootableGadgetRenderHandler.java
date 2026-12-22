@@ -5,7 +5,7 @@ import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.math.Axis;
 
 import net.minecraft.client.Minecraft;
-import com.akashic.modern.client.player.AbstractClientPlayer;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.client.renderer.ItemInHandRenderer;
 import com.akashic.modern.client.renderer.MultiBufferSource;

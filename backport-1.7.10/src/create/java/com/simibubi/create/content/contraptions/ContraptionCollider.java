@@ -34,9 +34,9 @@ import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
-import com.akashic.modern.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import com.akashic.modern.client.player.RemotePlayer;
+import net.minecraft.client.entity.EntityOtherPlayerMP;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
@@ -344,7 +344,7 @@ public class ContraptionCollider {
 		double motion = contraptionMotion.subtract(entity.getDeltaMovement()).y;
 		double trend = Math.signum(currentDiff - prevDiff);
 
-		ClientPacketListener handler = entity.connection;
+		NetHandlerPlayClient handler = entity.connection;
 		if (handler.getOnlinePlayers()
 			.size() > 1) {
 			if (packetCooldown > 0)
@@ -376,7 +376,7 @@ public class ContraptionCollider {
 		WorldClient level = Minecraft.getMinecraft().theWorld;
 		if (!(level.getEntity(contraptionId) instanceof ControlledContraptionEntity contraptionEntity))
 			return;
-		if (!(level.getEntity(remotePlayerId) instanceof RemotePlayer player))
+		if (!(level.getEntity(remotePlayerId) instanceof EntityOtherPlayerMP player))
 			return;
 		remoteSafetyLocks.computeIfAbsent(contraptionEntity, $ -> new WeakHashMap<>())
 			.put(player, suggestedOffset);

@@ -19,7 +19,7 @@ import net.createmod.catnip.math.VecHelper;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import com.akashic.modern.client.player.RemotePlayer;
+import net.minecraft.client.entity.EntityOtherPlayerMP;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import net.minecraft.nbt.NBTTagCompound;
@@ -45,7 +45,7 @@ public class ContraptionHandlerClient {
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)
 	public static void preventRemotePlayersWalkingAnimations(PlayerTickEvent.Post event) {
-		if (!(event.getEntity() instanceof RemotePlayer remotePlayer))
+		if (!(event.getEntity() instanceof EntityOtherPlayerMP remotePlayer))
 			return;
 
 		NBTTagCompound data = remotePlayer.getPersistentData();

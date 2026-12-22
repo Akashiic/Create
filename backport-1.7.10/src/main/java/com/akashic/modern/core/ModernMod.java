@@ -6,12 +6,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.client.assets.ModernSounds;
 import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.compat.nei.NeiTooltips;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.internal.CommonModLoader;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 import com.akashic.modern.neoforged.fml.ModScanner;
+import com.akashic.modern.network.LayerNetwork;
 import com.akashic.modern.server.ServerData;
 import com.akashic.modern.world.inventory.MenuNetwork;
 import com.akashic.modern.world.item.LegacyBuckets;
@@ -22,6 +24,7 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -47,6 +50,12 @@ public class ModernMod {
 
     private static final Logger LOGGER = LogManager.getLogger("Create");
 
+    /** O Et Futurum junta os pedidos de sons nesta fase e baixa tudo na seguinte. */
+    @Mod.EventHandler
+    public void construct(FMLConstructionEvent event) {
+        if (event.getSide() == Side.CLIENT) ModernSounds.request();
+    }
+
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         try {
@@ -63,6 +72,7 @@ public class ModernMod {
         if (client) ModernClient.preInit();
         MenuNetwork.init();
         LegacyBuckets.install();
+        LayerNetwork.init();
 
         ((Runnable) Class.forName(CONTENT)
             .getDeclaredConstructor()

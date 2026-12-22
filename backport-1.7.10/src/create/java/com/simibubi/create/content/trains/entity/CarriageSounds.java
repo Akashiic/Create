@@ -270,7 +270,7 @@ public class CarriageSounds {
 	}
 
 	static class LoopingSound extends AbstractTickableSoundInstance {
-		private static final SubtitleOverlay OVERLAY = Minecraft.getMinecraft().gui().getSubtitleOverlay();
+		private static final SubtitleOverlay OVERLAY = com.akashic.modern.client.gui.Gui.INSTANCE.getSubtitleOverlay();
 
 		private final boolean repeatSubtitle;
 		private final WeighedSoundEvents weighedSoundEvents = this.resolve(Minecraft.getMinecraft().getSoundManager());

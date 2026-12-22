@@ -57,7 +57,7 @@ public class BlueprintItem extends ModernItem {
 			return InteractionResult.FAIL;
 
 		World world = ctx.getLevel();
-		EntityHanging hangingentity = new BlueprintEntity(world, pos, face, face.getAxis()
+		com.akashic.modern.world.entity.ModernHangingEntity hangingentity = new BlueprintEntity(world, pos, face, face.getAxis()
 			.isHorizontal() ? Direction.DOWN : ctx.getHorizontalDirection());
 		CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
 

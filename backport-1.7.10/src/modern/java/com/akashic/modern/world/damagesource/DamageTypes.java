@@ -11,6 +11,9 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.tags.DamageTypeTags;
+import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.tags.TagManager;
 
 /** Danos do jogo moderno que têm um equivalente no 1.7.10, que os distingue só por um texto. */
 public final class DamageTypes {
@@ -23,6 +26,7 @@ public final class DamageTypes {
     public static final ResourceKey<DamageType> ON_FIRE = burning("on_fire", "onFire", 0);
     public static final ResourceKey<DamageType> LAVA = burning("lava", "lava", 0.1F);
     public static final ResourceKey<DamageType> IN_WALL = plain("in_wall", "inWall", 0);
+    public static final ResourceKey<DamageType> CRAMMING = plain("cramming", "cramming", 0);
     public static final ResourceKey<DamageType> DROWN = add(
         "drown",
         new DamageType("drown", 0, DamageEffects.DROWNING));
@@ -82,7 +86,42 @@ public final class DamageTypes {
             .stream()
             .sorted((a, b) -> a.location().toString().compareTo(b.location().toString()))
             .forEach(key -> registry.add(key.location(), VALUES.get(key)));
+        fillTags();
         return registry;
+    }
+
+    /** As tags que o jogo moderno traz. As do Create são lidas do jar oficial e se somam a estas. */
+    private static void fillTags() {
+        tag(
+            DamageTypeTags.BYPASSES_ARMOR,
+            ON_FIRE,
+            IN_WALL,
+            CRAMMING,
+            DROWN,
+            GENERIC,
+            WITHER,
+            STARVE,
+            FALL,
+            MAGIC,
+            INDIRECT_MAGIC,
+            FELL_OUT_OF_WORLD);
+        tag(DamageTypeTags.BYPASSES_EFFECTS, STARVE);
+        tag(DamageTypeTags.BYPASSES_INVULNERABILITY, FELL_OUT_OF_WORLD);
+        TagManager.addTag(DamageTypeTags.BYPASSES_SHIELD, DamageTypeTags.BYPASSES_ARMOR);
+        tag(DamageTypeTags.BYPASSES_SHIELD, CACTUS, FALLING_ANVIL, IN_FIRE, LAVA, LIGHTNING_BOLT);
+        tag(DamageTypeTags.IS_DROWNING, DROWN);
+        tag(DamageTypeTags.IS_EXPLOSION, EXPLOSION, PLAYER_EXPLOSION);
+        tag(DamageTypeTags.IS_FALL, FALL);
+        tag(DamageTypeTags.IS_FIRE, IN_FIRE, ON_FIRE, LAVA, FIREBALL);
+        tag(DamageTypeTags.IS_LIGHTNING, LIGHTNING_BOLT);
+        tag(DamageTypeTags.IS_PLAYER_ATTACK, PLAYER_ATTACK);
+        tag(DamageTypeTags.IS_PROJECTILE, ARROW, FIREBALL, THROWN);
+        tag(DamageTypeTags.WITCH_RESISTANT_TO, MAGIC, INDIRECT_MAGIC, THORNS);
+    }
+
+    @SafeVarargs
+    private static void tag(TagKey<DamageType> tag, ResourceKey<DamageType>... members) {
+        for (ResourceKey<DamageType> key : members) TagManager.add(tag, VALUES.get(key));
     }
 
     /** Tipo de um dano criado pelo jogo ou por outro mod; o desconhecido vale como genérico. */

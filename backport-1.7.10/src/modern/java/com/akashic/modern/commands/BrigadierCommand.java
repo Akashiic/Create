@@ -3,6 +3,7 @@ package com.akashic.modern.commands;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -10,7 +11,11 @@ import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 
 import com.mojang.brigadier.ParseResults;
+import com.mojang.brigadier.context.SuggestionContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestion;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mojang.brigadier.tree.CommandNode;
 
 /** Uma raiz do Brigadier, como "/create", vista como comando do 1.7.10. */
@@ -89,10 +94,7 @@ final class BrigadierCommand extends CommandBase {
         String line = line(args);
         int word = line.lastIndexOf(' ') + 1;
         Set<String> options = new LinkedHashSet<>();
-        for (Suggestion s : commands.getDispatcher()
-            .getCompletionSuggestions(parse(sender, line))
-            .join()
-            .getList()) {
+        for (Suggestion s : suggestions(parse(sender, line), line)) {
             String full = s.apply(line);
             if (full.length() <= word) continue;
             // O chat do 1.7.10 completa e alterna uma palavra por vez.
@@ -100,5 +102,35 @@ final class BrigadierCommand extends CommandBase {
             options.add(full.substring(word, end < 0 ? full.length() : end));
         }
         return new ArrayList<>(options);
+    }
+
+    /**
+     * O mesmo que o Brigadier faz, sem oferecer o que quem digita não pode usar. No jogo moderno o servidor nem conta
+     * esses comandos ao cliente, e por isso o Brigadier não confere.
+     */
+    private static List<Suggestion> suggestions(ParseResults<CommandSourceStack> parsed, String line) {
+        SuggestionContext<CommandSourceStack> at = parsed.getContext()
+            .findSuggestionContext(line.length());
+        int start = Math.min(at.startPos, line.length());
+        String lower = line.toLowerCase(Locale.ROOT);
+        List<Suggestions> found = new ArrayList<>();
+        for (CommandNode<CommandSourceStack> node : at.parent.getChildren()) {
+            if (!node.canUse(
+                parsed.getContext()
+                    .getSource()))
+                continue;
+            try {
+                found.add(
+                    node.listSuggestions(
+                        parsed.getContext()
+                            .build(line),
+                        new SuggestionsBuilder(line, lower, start))
+                        .join());
+            } catch (CommandSyntaxException ignored) {
+                // Este argumento não tem o que sugerir para o que foi digitado.
+            }
+        }
+        return Suggestions.merge(line, found)
+            .getList();
     }
 }

@@ -9,6 +9,8 @@ import java.util.stream.Stream;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -31,6 +33,8 @@ import com.akashic.modern.neoforge.attachment.AttachmentType;
 import com.akashic.modern.neoforge.attachment.IAttachmentHolder;
 import com.akashic.modern.neoforge.capabilities.EntityCapability;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.tags.FluidTags;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.util.Mth;
@@ -888,6 +892,34 @@ public interface EntityExt extends IAttachmentHolder {
 
     default boolean shouldBeSaved() {
         return !entity().isDead;
+    }
+
+    /** O controle de volume que vale para os sons desta entidade. */
+    default SoundSource getSoundSource() {
+        Entity self = entity();
+        if (self instanceof EntityPlayer) return SoundSource.PLAYERS;
+        if (self instanceof IMob) return SoundSource.HOSTILE;
+        if (self instanceof EntityItem || self instanceof EntityXPOrb) return SoundSource.AMBIENT;
+        return SoundSource.NEUTRAL;
+    }
+
+    default void playSound(SoundEvent sound) {
+        playSound(sound, 1, 1);
+    }
+
+    /** O próprio jogador não recebe do servidor o som que ele fez: o cliente dele já tocou. */
+    default void playSound(SoundEvent sound, float volume, float pitch) {
+        Entity self = entity();
+        if (isSilent()) return;
+        self.worldObj.playSound(
+            self instanceof EntityPlayer player ? player : null,
+            getX(),
+            getY(),
+            getZ(),
+            sound,
+            getSoundSource(),
+            volume,
+            pitch);
     }
 
     // Guardados no mixin: o 1.7.10 não tem entidade muda, sem gravidade nem presa em bloco que não seja teia.
