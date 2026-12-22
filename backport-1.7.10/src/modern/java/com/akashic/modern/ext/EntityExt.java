@@ -16,6 +16,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.util.Mth;
@@ -479,5 +480,13 @@ public interface EntityExt {
             case FRONT_BACK -> -yaw;
             case LEFT_RIGHT -> 180 - yaw;
         };
+    }
+
+    default void moveTo(Vec3 pos) {
+        absMoveTo(pos.x, pos.y, pos.z);
+    }
+
+    default Component getName() {
+        return Component.literal(entity().getCommandSenderName());
     }
 }

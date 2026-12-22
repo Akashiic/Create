@@ -14,6 +14,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.RegistryAliases;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
@@ -67,6 +68,7 @@ public final class BuiltInRegistries {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
+        private final RegistryAliases aliases = new RegistryAliases();
 
         Legacy(ResourceKey<Registry<T>> key, RegistryNamespaced registry) {
             this.key = key;
@@ -88,12 +90,21 @@ public final class BuiltInRegistries {
         @SuppressWarnings("unchecked")
         public T get(ResourceLocation name) {
             // O registro de blocos responde ar para nomes desconhecidos.
-            return containsKey(name) ? (T) registry.getObject(name.toString()) : null;
+            return containsKey(name) ? (T) registry.getObject(resolve(name).toString()) : null;
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return registry.containsKey(name.toString());
+            return registry.containsKey(resolve(name).toString());
+        }
+
+        private ResourceLocation resolve(ResourceLocation name) {
+            return aliases.resolve(name, n -> registry.containsKey(n.toString()));
+        }
+
+        @Override
+        public void addAlias(ResourceLocation from, ResourceLocation to) {
+            aliases.add(from, to);
         }
 
         @Override
@@ -129,6 +140,17 @@ public final class BuiltInRegistries {
     /** Vista dos fluidos do Forge, que não têm domínio no nome. Os do port são registrados como "create:nome". */
     private static final class Fluids implements Registry<Fluid> {
 
+        private final RegistryAliases aliases = new RegistryAliases();
+
+        private String resolve(ResourceLocation name) {
+            return raw(aliases.resolve(name, n -> FluidRegistry.isFluidRegistered(raw(n))));
+        }
+
+        @Override
+        public void addAlias(ResourceLocation from, ResourceLocation to) {
+            aliases.add(from, to);
+        }
+
         @Override
         public ResourceKey<Registry<Fluid>> key() {
             return Registries.FLUID;
@@ -147,12 +169,12 @@ public final class BuiltInRegistries {
 
         @Override
         public Fluid get(ResourceLocation name) {
-            return FluidRegistry.getFluid(raw(name));
+            return FluidRegistry.getFluid(resolve(name));
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return FluidRegistry.isFluidRegistered(raw(name));
+            return FluidRegistry.isFluidRegistered(resolve(name));
         }
 
         @Override

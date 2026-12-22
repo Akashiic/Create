@@ -24,6 +24,7 @@ public class MappedRegistry<T> implements Registry<T> {
     private final Map<T, ResourceLocation> names = new IdentityHashMap<>();
     private final Map<T, Integer> ids = new IdentityHashMap<>();
     private final List<T> values = new ArrayList<>();
+    private final RegistryAliases aliases = new RegistryAliases();
 
     public MappedRegistry(ResourceKey<? extends Registry<T>> key) {
         this.key = key;
@@ -50,12 +51,12 @@ public class MappedRegistry<T> implements Registry<T> {
 
     @Override
     public T get(ResourceLocation name) {
-        return byName.get(name);
+        return byName.get(aliases.resolve(name, byName::containsKey));
     }
 
     @Override
     public boolean containsKey(ResourceLocation name) {
-        return byName.containsKey(name);
+        return byName.containsKey(aliases.resolve(name, byName::containsKey));
     }
 
     @Override
@@ -77,5 +78,10 @@ public class MappedRegistry<T> implements Registry<T> {
     public Iterator<T> iterator() {
         return Collections.unmodifiableList(values)
             .iterator();
+    }
+
+    @Override
+    public void addAlias(ResourceLocation from, ResourceLocation to) {
+        aliases.add(from, to);
     }
 }

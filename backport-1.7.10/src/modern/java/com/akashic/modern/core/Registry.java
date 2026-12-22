@@ -38,6 +38,9 @@ public interface Registry<T> extends IdMap<T> {
     /** Acrescenta um objeto. Os registros do 1.7.10 recusam, porque lá quem registra é o FML. */
     void add(ResourceLocation name, T value);
 
+    /** Faz um nome antigo levar a um novo. Um objeto registrado com o nome antigo continua valendo. */
+    void addAlias(ResourceLocation from, ResourceLocation to);
+
     default T get(ResourceKey<T> key) {
         return key == null ? null : get(key.location());
     }
