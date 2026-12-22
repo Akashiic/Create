@@ -56,6 +56,7 @@ public class CreateDev {
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         if (NETWORK) NetworkProbe.serverStarted();
+        if (TestMachine.ON) InventoryCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (EVENTS && event.getSide()
             .isServer()) EventCheck.run(MinecraftServer.getServer());

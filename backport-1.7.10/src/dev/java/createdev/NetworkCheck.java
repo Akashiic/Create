@@ -12,9 +12,14 @@ import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.WorldType;
 
+import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.neoforge.client.event.ClientPlayerNetworkEvent;
 import com.akashic.modern.neoforge.network.PacketDistributor;
 import com.akashic.modern.neoforge.network.handling.IPayloadContext;
+import com.akashic.modern.network.RegistryFriendlyByteBuf;
+import com.akashic.modern.network.codec.ByteBufCodecs;
+import com.akashic.modern.network.codec.StreamCodec;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -144,9 +149,33 @@ public class NetworkCheck extends EventScript {
             ask("config");
         });
         step(1, () -> {
+            for (Registry<?> registry : List.<Registry<?>>of(
+                BuiltInRegistries.ITEM,
+                BuiltInRegistries.BLOCK,
+                BuiltInRegistries.FLUID,
+                BuiltInRegistries.MOB_EFFECT,
+                BuiltInRegistries.ENTITY_TYPE,
+                BuiltInRegistries.PARTICLE_TYPE,
+                BuiltInRegistries.DATA_COMPONENT_TYPE))
+                same(where + ": registro " + registry.key()
+                    .location(), null, roundTrip(registry));
+        });
+        step(1, () -> {
             same(where + ": quem vê a vaca", List.of("cow"), ANSWERS);
             same(where + ": configuração mudada", NetworkProbe.CHANGED, NetworkProbe.VALUE.get());
         });
+    }
+
+    /** @return o primeiro objeto que volta diferente, ou {@code null} se todos voltam iguais */
+    private static <T> Object roundTrip(Registry<T> registry) {
+        StreamCodec<RegistryFriendlyByteBuf, T> codec = ByteBufCodecs.registry(registry.key());
+        if (registry.size() == 0) return "vazio";
+        for (T value : registry) {
+            RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer());
+            codec.encode(buffer, value);
+            if (codec.decode(buffer) != value || buffer.isReadable()) return registry.getKey(value);
+        }
+        return null;
     }
 
     @Override
