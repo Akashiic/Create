@@ -22,7 +22,7 @@ import com.akashic.modern.neoforge.fluids.FluidStack;
 public class NeoForgeFluidHelper implements ModFluidHelper<FluidStack> {
 	@SideOnly(Side.CLIENT)
 	@Override
-	public int getColor(FluidStack stack, @Nullable IBlockAccess level, @Nullable BlockPos pos) {
+	public int getColor(FluidStack stack, IBlockAccess level, BlockPos pos) {
 		Fluid fluid = stack.getFluid();
 		IClientFluidTypeExtensions extension = IClientFluidTypeExtensions.of(fluid);
 		if (level == null || pos == null)

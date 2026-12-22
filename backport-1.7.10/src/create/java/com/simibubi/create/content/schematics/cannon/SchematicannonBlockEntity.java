@@ -824,7 +824,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 		playFiringSound();
 	}
 
-	protected void launchBlock(BlockPos target, ItemStack stack, BlockState state, @Nullable NBTTagCompound data) {
+	protected void launchBlock(BlockPos target, ItemStack stack, BlockState state, NBTTagCompound data) {
 		if (!state.isAir())
 			blocksPlaced++;
 		flyingBlocks.add(new LaunchedItem.ForBlockState(this.getBlockPos(), target, stack, state, data));

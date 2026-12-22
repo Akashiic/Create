@@ -9,6 +9,7 @@ import com.akashic.modern.core.Holder;
 import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.level.block.state.StateHolder;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -20,7 +21,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
  * @param level   de 1 a 8, onde 8 é o bloco cheio
  * @param falling se está caindo do bloco de cima
  */
-public record FluidState(Fluid type, int level, boolean falling) {
+public record FluidState(Fluid type, int level, boolean falling) implements StateHolder<Fluid, FluidState> {
 
     public static final FluidState EMPTY = new FluidState(Fluids.EMPTY, 0, false);
 
@@ -41,6 +42,11 @@ public record FluidState(Fluid type, int level, boolean falling) {
     /** Inverso de {@link #ofBlockLevel}. */
     public int toBlockLevel() {
         return isSource() ? 0 : 8 - Math.min(level, 8) + (falling ? 8 : 0);
+    }
+
+    @Override
+    public Fluid getOwner() {
+        return type;
     }
 
     public Fluid getType() {

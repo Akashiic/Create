@@ -53,7 +53,7 @@ public abstract class CriterionTriggerBase<T extends CriterionTriggerBase.Instan
 		return id;
 	}
 
-	protected void trigger(EntityPlayerMP player, @Nullable List<Supplier<Object>> suppliers) {
+	protected void trigger(EntityPlayerMP player, List<Supplier<Object>> suppliers) {
 		PlayerAdvancements playerAdvancements = player.getAdvancements();
 		Set<Listener<T>> playerListeners = this.listeners.get(playerAdvancements);
 		if (playerListeners != null) {

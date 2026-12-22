@@ -53,7 +53,7 @@ public class SequencedGearshiftBlock extends HorizontalAxisKineticBlock implemen
 	}
 
 	@Override
-	public boolean shouldCheckWeakPower(BlockState state, SignalGetter level, BlockPos pos, Direction side) {
+	public boolean shouldCheckWeakPower(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
 		return false;
 	}
 

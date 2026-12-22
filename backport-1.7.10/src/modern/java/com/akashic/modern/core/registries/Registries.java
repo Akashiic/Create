@@ -45,10 +45,6 @@ public final class Registries {
     public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
     public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
 
-    public static final ResourceKey<Registry<EntityType<?>>> ENTITY_TYPE = key("entity_type");
-    public static final ResourceKey<Registry<EntityDataSerializer<?>>> ENTITY_DATA_SERIALIZER = key("entity_data_serializer");
-    public static final ResourceKey<Registry<DamageType>> DAMAGE_TYPE = key("damage_type");
-    public static final ResourceKey<Registry<ParticleType<?>>> PARTICLE_TYPE = key("particle_type");
     public static final ResourceKey<Registry<ArmorMaterial>> ARMOR_MATERIAL = key("armor_material");
     public static final ResourceKey<Registry<TrimMaterial>> TRIM_MATERIAL = key("trim_material");
     public static final ResourceKey<Registry<TrimPattern>> TRIM_PATTERN = key("trim_pattern");
@@ -57,6 +53,10 @@ public final class Registries {
     public static final ResourceKey<Registry<RecipeType<?>>> RECIPE_TYPE = key("recipe_type");
     public static final ResourceKey<Registry<RecipeSerializer<?>>> RECIPE_SERIALIZER = key("recipe_serializer");
 
+    public static final ResourceKey<Registry<EntityType<?>>> ENTITY_TYPE = key("entity_type");
+    public static final ResourceKey<Registry<EntityDataSerializer<?>>> ENTITY_DATA_SERIALIZER = key("entity_data_serializer");
+    public static final ResourceKey<Registry<DamageType>> DAMAGE_TYPE = key("damage_type");
+    public static final ResourceKey<Registry<ParticleType<?>>> PARTICLE_TYPE = key("particle_type");
     public static final ResourceKey<Registry<net.minecraft.potion.Potion>> MOB_EFFECT = key("mob_effect");
     public static final ResourceKey<Registry<IAttribute>> ATTRIBUTE = key("attribute");
     public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");

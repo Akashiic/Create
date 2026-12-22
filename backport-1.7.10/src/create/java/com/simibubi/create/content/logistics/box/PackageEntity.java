@@ -245,7 +245,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	}
 
 	@Override
-	public boolean canBeCollidedWith() {
+	public boolean isSolidForOthers() {
 		return false;
 	}
 
@@ -258,7 +258,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 			return InteractionResult.SUCCESS;
 		pPlayer.setItemInHand(pHand, box);
 		level().playSound(null, blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f,
-			.75f + level().random.nextFloat());
+			.75f + level().rand.nextFloat());
 		remove(RemovalReason.DISCARDED);
 		return InteractionResult.SUCCESS;
 	}

@@ -23,7 +23,7 @@ public enum DefaultUnpackingHandler implements UnpackingHandler {
 	INSTANCE;
 
 	@Override
-	public boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, @Nullable PackageOrderWithCrafts orderContext, boolean simulate) {
+	public boolean unpack(World level, BlockPos pos, BlockState state, Direction side, List<ItemStack> items, PackageOrderWithCrafts orderContext, boolean simulate) {
 		TileEntity targetBE = level.getBlockEntity(pos);
 		if (targetBE == null)
 			return false;

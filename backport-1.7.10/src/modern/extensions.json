@@ -38,5 +38,6 @@
   "net.minecraft.client.model.ModelBox": "com.akashic.modern.ext.ModelBoxExt",
   "net.minecraft.client.renderer.entity.Render": "com.akashic.modern.ext.RenderExt",
   "net.minecraft.client.renderer.entity.RendererLivingEntity": "com.akashic.modern.ext.LivingRenderExt",
-  "net.minecraft.client.renderer.ItemRenderer": "com.akashic.modern.ext.HandRendererExt"
+  "net.minecraft.client.renderer.ItemRenderer": "com.akashic.modern.ext.HandRendererExt",
+  "net.minecraft.dispenser.BehaviorProjectileDispense": "com.akashic.modern.ext.ProjectileDispenseExt"
 }

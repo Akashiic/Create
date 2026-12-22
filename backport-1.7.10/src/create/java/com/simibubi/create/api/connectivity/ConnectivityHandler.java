@@ -283,7 +283,7 @@ public class ConnectivityHandler {
 
 	// tryReconnect helps whenever only a few tanks have been removed
 	private static <T extends TileEntity & IMultiBlockEntityContainer> void splitMultiAndInvalidate(T be,
-																									 @Nullable SearchCache<T> cache, boolean tryReconnect) {
+																									 SearchCache<T> cache, boolean tryReconnect) {
 		World level = be.getLevel();
 		if (level == null)
 			return;

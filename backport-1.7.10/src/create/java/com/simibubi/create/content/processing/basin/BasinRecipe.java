@@ -145,7 +145,7 @@ public class BasinRecipe extends StandardProcessingRecipe<RecipeInput> {
 				CraftingInput remainderInput = getCraftingInput(availableItems, extractedItemsFromSlot);
 
 				if (recipe instanceof BasinRecipe basinRecipe) {
-					recipeOutputItems.addAll(basinRecipe.rollResults(basin.getLevel().random));
+					recipeOutputItems.addAll(basinRecipe.rollResults(basin.getLevel().rand));
 
 					for (FluidStack fluidStack : basinRecipe.getFluidResults())
 						if (!fluidStack.isEmpty())

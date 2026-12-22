@@ -6,8 +6,6 @@ import java.util.List;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.simibubi.create.content.trains.schedule.hat.TrainHatInfo;
 import com.simibubi.create.content.trains.schedule.hat.TrainHatInfoReloadListener;
-import com.simibubi.create.foundation.mixin.accessor.AgeableListModelAccessor;
-import com.simibubi.create.foundation.mixin.accessor.EntityRenderDispatcherAccessor;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
@@ -94,7 +92,7 @@ public class CreateHatArmorLayer<T extends EntityLivingBase, M extends EntityMod
 		for (EntityRenderer<? extends EntityPlayer> renderer : renderManager.getSkinMap()
 			.values())
 			registerOn(renderer);
-		for (EntityRenderer<?> renderer : ((EntityRenderDispatcherAccessor) renderManager).create$getRenderers().values())
+		for (EntityRenderer<?> renderer : renderManager.getRenderers().values())
 			registerOn(renderer);
 	}
 
@@ -113,9 +111,9 @@ public class CreateHatArmorLayer<T extends EntityLivingBase, M extends EntityMod
 	}
 
 	private static ModelPart getHeadPart(AgeableListModel<?> model) {
-		for (ModelPart part : ((AgeableListModelAccessor) model).create$callHeadParts())
+		for (ModelPart part : model.headParts())
 			return part;
-		for (ModelPart part : ((AgeableListModelAccessor) model).create$callBodyParts())
+		for (ModelPart part : model.bodyParts())
 			return part;
 		return null;
 	}

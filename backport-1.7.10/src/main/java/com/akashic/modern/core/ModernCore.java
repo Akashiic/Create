@@ -40,6 +40,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.FireballMixin",
                 "ext.ArrowMixin",
                 "ext.ThrowableMixin",
+                "ext.ProjectileDispenseMixin",
                 "ext.LivingEntityMixin",
                 "ext.AttributeInstanceMixin",
                 "ext.AttributeMixin",
@@ -63,7 +64,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] { "com.akashic.modern.core.BlockKinds" };
+        return new String[] { "com.akashic.modern.core.ModernKinds" };
     }
 
     @Override

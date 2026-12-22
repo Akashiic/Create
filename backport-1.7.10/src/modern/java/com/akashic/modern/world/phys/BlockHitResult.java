@@ -36,6 +36,15 @@ public class BlockHitResult extends HitResult {
             false);
     }
 
+    public MovingObjectPosition toLegacy() {
+        return new MovingObjectPosition(
+            blockPos.getX(),
+            blockPos.getY(),
+            blockPos.getZ(),
+            direction.get3DDataValue(),
+            location.toLegacy());
+    }
+
     public BlockHitResult withDirection(Direction direction) {
         return new BlockHitResult(miss, location, direction, blockPos, inside);
     }

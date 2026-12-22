@@ -25,9 +25,6 @@ import com.akashic.modern.core.WritableRegistry;
 import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.core.particles.ParticleType;
-import com.akashic.modern.world.damagesource.DamageType;
-import com.akashic.modern.world.damagesource.DamageTypes;
 import com.akashic.modern.world.item.ArmorMaterial;
 import com.akashic.modern.world.item.CreativeModeTab;
 import com.akashic.modern.world.item.CreativeModeTabRegistry;
@@ -35,6 +32,9 @@ import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.world.damagesource.DamageType;
+import com.akashic.modern.world.damagesource.DamageTypes;
 import com.akashic.modern.world.effect.MobEffectRegistry;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.entity.EntityTypeRegistry;
@@ -182,7 +182,7 @@ public final class BuiltInRegistries {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
-        private final Aliases aliases = new Aliases();
+        final Aliases aliases = new Aliases();
 
         Legacy(ResourceKey<Registry<T>> key, RegistryNamespaced registry) {
             this.key = key;
@@ -276,7 +276,7 @@ public final class BuiltInRegistries {
 
         @Override
         public Item get(ResourceLocation name) {
-            return Flattening.findItem(name);
+            return Flattening.findItem(aliases.resolve(name, n -> Flattening.findItem(n) != null));
         }
 
         @Override

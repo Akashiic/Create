@@ -103,7 +103,7 @@ public class SailBlock extends WrenchableDirectionalBlock {
 		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
-	public void applyDye(BlockState state, World world, BlockPos pos, Vec3 hit, @Nullable DyeColor color) {
+	public void applyDye(BlockState state, World world, BlockPos pos, Vec3 hit, DyeColor color) {
 		BlockState newState =
 			(color == null ? AllBlocks.SAIL_FRAME : AllBlocks.DYED_SAILS.get(color)).getDefaultState();
 		newState = BlockHelper.copyProperties(state, newState);

@@ -114,7 +114,7 @@ public class DirectBeltInputBehaviour extends BlockEntityBehaviour {
 	}
 
 	@Nullable
-	public ItemStack tryExportingToBeltFunnel(ItemStack stack, @Nullable Direction side, boolean simulate) {
+	public ItemStack tryExportingToBeltFunnel(ItemStack stack, Direction side, boolean simulate) {
 		BlockPos funnelPos = blockEntity.getBlockPos()
 			.above();
 		World world = getWorld();

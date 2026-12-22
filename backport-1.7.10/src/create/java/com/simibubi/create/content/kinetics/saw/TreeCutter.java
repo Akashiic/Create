@@ -331,7 +331,7 @@ public class TreeCutter {
 		}
 
 		@Override
-		public void destroyBlocks(World world, ItemStack toDamage, @Nullable EntityPlayer playerEntity,
+		public void destroyBlocks(World world, ItemStack toDamage, EntityPlayer playerEntity,
 								  BiConsumer<BlockPos, ItemStack> drop) {
 			attachments.forEach(makeCallbackFor(world, 1 / 32f, toDamage, playerEntity, drop));
 			logs.forEach(makeCallbackFor(world, 1 / 2f, toDamage, playerEntity, drop));

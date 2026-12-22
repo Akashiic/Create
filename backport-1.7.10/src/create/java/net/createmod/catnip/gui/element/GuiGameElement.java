@@ -58,7 +58,7 @@ public class GuiGameElement {
 		return new GuiBlockStateRenderBuilder(state);
 	}
 
-	public static GuiRenderBuilder of(BlockState state, @Nullable TileEntity blockEntity) {
+	public static GuiRenderBuilder of(BlockState state, TileEntity blockEntity) {
 		return new GuiBlockEntityRenderBuilder(state, blockEntity);
 	}
 
@@ -172,7 +172,7 @@ public class GuiGameElement {
 		@Nullable
 		protected TileEntity blockEntity;
 
-		public GuiBlockModelRenderBuilder(BakedModel blockmodel, @Nullable BlockState blockState, @Nullable TileEntity blockEntity) {
+		public GuiBlockModelRenderBuilder(BakedModel blockmodel, BlockState blockState, TileEntity blockEntity) {
 			this.blockState = blockState == null ? Blocks.AIR.defaultBlockState() : blockState;
 			this.blockModel = blockmodel;
 			this.blockEntity = blockEntity;
@@ -212,7 +212,7 @@ public class GuiGameElement {
 
 	public static class GuiBlockEntityRenderBuilder extends GuiBlockModelRenderBuilder {
 
-		public GuiBlockEntityRenderBuilder(BlockState blockState, @Nullable TileEntity blockEntity) {
+		public GuiBlockEntityRenderBuilder(BlockState blockState, TileEntity blockEntity) {
 			super(
 				Minecraft.getMinecraft().getBlockRenderer().getBlockModel(blockState),
 				blockState,

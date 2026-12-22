@@ -58,7 +58,7 @@ public abstract class AbstractBellBlock<BE extends AbstractBellBlockEntity> exte
 	}
 
 	@Override
-	public boolean onHit(World world, BlockState state, BlockHitResult hit, @Nullable EntityPlayer player, boolean flag) {
+	public boolean onHit(World world, BlockState state, BlockHitResult hit, EntityPlayer player, boolean flag) {
 		BlockPos pos = hit.getBlockPos();
 		Direction direction = hit.getDirection();
 		if (direction == null)

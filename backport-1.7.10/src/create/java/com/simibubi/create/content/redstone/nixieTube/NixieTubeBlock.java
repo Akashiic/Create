@@ -138,7 +138,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 	 */
 	public static boolean walkNixies(World world, BlockPos start,
 									 boolean allowComputerControlled,
-									 @Nullable BiConsumer<BlockPos, Integer> callback) {
+									 BiConsumer<BlockPos, Integer> callback) {
 		BlockState state = world.getBlockState(start);
 		if (!(state.getBlock() instanceof NixieTubeBlock))
 			return false;

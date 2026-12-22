@@ -65,7 +65,7 @@ public class HosePulleyFluidHandler implements IFluidHandler {
 		return drainInternal(maxDrain, null, action);
 	}
 
-	private FluidStack drainInternal(int maxDrain, @Nullable FluidStack resource, FluidAction action) {
+	private FluidStack drainInternal(int maxDrain, FluidStack resource, FluidAction action) {
 		if (resource != null && !internalTank.isEmpty() && !FluidStack.isSameFluidSameComponents(resource, internalTank.getFluid()))
 			return FluidStack.EMPTY;
 		if (internalTank.getFluidAmount() >= 1000)

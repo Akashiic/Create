@@ -69,7 +69,7 @@ public interface ITrackBlock {
 	}
 
 	public default Collection<DiscoveredLocation> getConnected(IBlockAccess worldIn, BlockPos pos, BlockState state,
-															   boolean linear, @Nullable TrackNodeLocation connectedTo) {
+															   boolean linear, TrackNodeLocation connectedTo) {
 		IBlockAccess world = connectedTo != null && worldIn instanceof WorldServer sl ? sl.getServer()
 			.getLevel(connectedTo.dimension) : worldIn;
 		Vec3 center = Vec3.atBottomCenterOf(pos)

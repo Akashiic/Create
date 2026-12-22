@@ -51,7 +51,7 @@ public class RecipeTrie<R extends Recipe<?>> {
 		this.universalIngredientId = universalIngredientId;
 	}
 
-	public static Set<AbstractVariant> getVariants(@Nullable IItemHandler itemStorage, @Nullable IFluidHandler fluidStorage) {
+	public static Set<AbstractVariant> getVariants(@Nullable IItemHandler itemStorage, IFluidHandler fluidStorage) {
 		Set<AbstractVariant> variants = new HashSet<>();
 
 		if (itemStorage != null) {

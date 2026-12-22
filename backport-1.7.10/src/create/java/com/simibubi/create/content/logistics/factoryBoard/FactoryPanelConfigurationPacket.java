@@ -47,7 +47,7 @@ public class FactoryPanelConfigurationPacket extends BlockEntityConfigurationPac
 
 	public FactoryPanelConfigurationPacket(FactoryPanelPosition position, String address,
 		Map<FactoryPanelPosition, Integer> inputAmounts, List<ItemStack> craftingArrangement, int outputAmount,
-		int promiseClearingInterval, @Nullable FactoryPanelPosition removeConnection, boolean clearPromises,
+		int promiseClearingInterval, FactoryPanelPosition removeConnection, boolean clearPromises,
 		boolean reset, boolean sendRedstoneReset) {
 		super(position.pos());
 		this.position = position;

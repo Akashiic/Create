@@ -73,7 +73,7 @@ public class ChainConveyorBlock extends KineticBlock implements IBE<ChainConveyo
 	}
 
 	@Override
-	public void playerDestroy(World level, EntityPlayer player, BlockPos pos, BlockState state, @Nullable TileEntity blockEntity, ItemStack tool) {
+	public void playerDestroy(World level, EntityPlayer player, BlockPos pos, BlockState state, TileEntity blockEntity, ItemStack tool) {
 		super.playerDestroy(level, player, pos, state, blockEntity, tool);
 	}
 

@@ -50,7 +50,7 @@ public class FakeTrackBlock extends ModernBlock implements EntityBlock, ProperWa
 
 	@Override
 	public @Nullable PathType getBlockPathType(BlockState state, IBlockAccess level, BlockPos pos,
-											   @Nullable EntityLiving mob) {
+											   EntityLiving mob) {
 		return PathType.DAMAGE_OTHER;
 	}
 

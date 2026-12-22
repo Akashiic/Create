@@ -81,7 +81,7 @@ public class BogeyStyle {
 	}
 
 	@SideOnly(Side.CLIENT)
-	public void render(BogeySize size, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay, float wheelAngle, @Nullable NBTTagCompound bogeyData, boolean inContraption) {
+	public void render(BogeySize size, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay, float wheelAngle, NBTTagCompound bogeyData, boolean inContraption) {
 		if (bogeyData == null)
 			bogeyData = new NBTTagCompound();
 
