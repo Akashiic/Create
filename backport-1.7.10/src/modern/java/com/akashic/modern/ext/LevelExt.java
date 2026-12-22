@@ -31,6 +31,7 @@ import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.TickRateManager;
+import com.akashic.modern.world.item.alchemy.PotionBrewing;
 import com.akashic.modern.world.item.crafting.RecipeManager;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.Dimensions;
@@ -537,6 +538,10 @@ public interface LevelExt {
 
     default RecipeManager getRecipeManager() {
         return RecipeManager.get();
+    }
+
+    default PotionBrewing potionBrewing() {
+        return PotionBrewing.get();
     }
 
     /** Recalcula a luz do bloco e do céu em volta de {@code pos}. */

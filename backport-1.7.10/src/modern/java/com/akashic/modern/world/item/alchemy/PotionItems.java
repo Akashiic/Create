@@ -57,9 +57,10 @@ public final class PotionItems {
     }
 
     public static PotionContents read(ItemStack stack) {
-        Optional<Holder<Potion>> potion = named(stack.getItemDamage());
+        int damage = stack.getItemDamage();
+        Optional<Holder<Potion>> potion = named(damage);
         // Efeitos que o número junta de um jeito sem nome moderno, como o nível II alongado, vão como efeitos avulsos.
-        List<PotionEffect> custom = potion.isPresent() ? List.of() : Potion.effectsOf(drinkable(stack.getItemDamage()));
+        List<PotionEffect> custom = potion.isPresent() ? List.of() : Potion.effectsOf(drinkable(damage));
         NBTTagCompound tag = stack.getTagCompound();
         Optional<Integer> color = tag != null && tag.hasKey(COLOR, 99) ? Optional.of(tag.getInteger(COLOR))
             : Optional.empty();
@@ -75,7 +76,9 @@ public final class PotionItems {
                 p -> p.value()
                     .getEffects())
                 .orElse(List.of());
-            if (custom.containsAll(own)) custom.removeAll(own);
+            // Só com o bit de beber ou de arremessar, a garrafa não tem outra poção além dos avulsos.
+            boolean bare = damage != 0 && (damage & ~(DRINKABLE | SPLASH)) == 0;
+            if (!bare && custom.containsAll(own)) custom.removeAll(own);
             else potion = Optional.empty();
         }
         return new PotionContents(potion, color, custom);
