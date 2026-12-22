@@ -22,3 +22,5 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Custo dos encantamentos na bigorna | `anvil_cost` do arquivo de dados | A raridade decide, como em todo encantamento do 1.7.10 | A bigorna do 1.7.10 não consulta o encantamento |
 | Quando os arquivos de dados são lidos | Ao abrir cada mundo e com `/reload` | Uma vez, no fim do carregamento do jogo | As receitas e o dicionário de minérios do 1.7.10 também são de antes do mundo |
 | Entrada da composteira por máquinas | Inventário do jogo | Inventário do port sobre a composteira do Et Futurum | O do Et Futurum muda o bloco só de alguém perguntar se um item cabe |
+| Blocos do Create numa explosão de TNT | Desde a 1.20, a TNT não destrói nenhum item dos blocos que quebra | Cada item sobra com chance de um para a força da explosão, como nos blocos do 1.7.10 | O 1.7.10 não diz ao bloco o que explodiu, e a perda vale para todos os blocos do jogo |
+| Sorteio das tabelas de saque | Cada tabela tem uma sequência própria, tirada da semente do mundo | Usa o sorteio comum do mundo, com as mesmas chances | O 1.7.10 não guarda sequências; a chance de cada item é igual |

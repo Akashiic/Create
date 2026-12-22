@@ -12,12 +12,15 @@ import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.particle.EffectRenderer;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.play.server.S29PacketSoundEffect;
@@ -282,6 +285,9 @@ public class ModernBlock extends Block {
         ArrayList<ItemStack> drops = new ArrayList<>(block.getDrops(state, params));
         drops.removeIf(ItemStack::isEmpty);
         EntityPlayer player = entity instanceof EntityPlayer p ? p : null;
+        ItemStack held = ItemStacks.unwrap(tool);
+        boolean silk = EnchantmentHelper.getEnchantmentLevel(Enchantment.silkTouch.effectId, held) > 0;
+        int fortune = EnchantmentHelper.getEnchantmentLevel(Enchantment.fortune.effectId, held);
         float chance = ForgeEventFactory.fireBlockHarvesting(
             drops,
             level,
@@ -290,9 +296,9 @@ public class ModernBlock extends Block {
             pos.getY(),
             pos.getZ(),
             state.getMeta(),
-            0,
+            silk ? 0 : fortune,
             1,
-            false,
+            silk,
             player);
         for (ItemStack stack : drops) if (level.rand.nextFloat() <= chance) level.popResource(pos, stack);
     }
@@ -987,12 +993,38 @@ public class ModernBlock extends Block {
 
     @Override
     public final ArrayList<ItemStack> getDrops(World level, int x, int y, int z, int meta, int fortune) {
-        ArrayList<ItemStack> drops = new ArrayList<>();
-        if (!(level instanceof WorldServer server)) return drops;
+        if (!(level instanceof WorldServer server)) return new ArrayList<>();
         BlockState state = stateOf(meta);
-        LootParams.Builder params = BlockLoot.params(server, new BlockPos(x, y, z), state);
-        for (ItemStack stack : getDrops(state, params)) if (!stack.isEmpty()) drops.add(stack);
+        return drops(state, legacyParams(server, new BlockPos(x, y, z), state, fortune));
+    }
+
+    private ArrayList<ItemStack> drops(BlockState state, LootParams.Builder params) {
+        ArrayList<ItemStack> drops = new ArrayList<>(getDrops(state, params));
+        drops.removeIf(ItemStack::isEmpty);
         return drops;
+    }
+
+    /** O 1.7.10 diz só o nível de fortuna; as tabelas querem uma ferramenta. */
+    private static LootParams.Builder legacyParams(WorldServer level, BlockPos pos, BlockState state, int fortune) {
+        LootParams.Builder params = BlockLoot.params(level, pos, state);
+        if (fortune <= 0) return params;
+        ItemStack tool = new ItemStack(Items.diamond_pickaxe);
+        tool.addEnchantment(Enchantment.fortune, fortune);
+        return params.withParameter(LootContextParams.TOOL, tool);
+    }
+
+    /** {@code chance} menor do que um vem das explosões. Quem sabe o que sobra de uma é a tabela do bloco. */
+    @Override
+    public final void dropBlockAsItemWithChance(World level, int x, int y, int z, int meta, float chance, int fortune) {
+        if (!(level instanceof WorldServer server) || level.restoringBlockSnapshots || chance <= 0) return;
+        BlockPos pos = new BlockPos(x, y, z);
+        BlockState state = stateOf(meta);
+        LootParams.Builder params = legacyParams(server, pos, state, fortune);
+        if (chance < 1) params.withParameter(LootContextParams.EXPLOSION_RADIUS, 1 / chance);
+        ArrayList<ItemStack> drops = drops(state, params);
+        float kept = ForgeEventFactory
+            .fireBlockHarvesting(drops, level, this, x, y, z, meta, fortune, 1, false, harvesters.get());
+        for (ItemStack stack : drops) if (level.rand.nextFloat() <= kept) level.popResource(pos, stack);
     }
 
     @Override

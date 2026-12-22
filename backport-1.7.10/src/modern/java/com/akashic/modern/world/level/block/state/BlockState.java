@@ -42,6 +42,7 @@ import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.EmptyBlockGetter;
+import com.akashic.modern.world.level.block.BlockLogic;
 import com.akashic.modern.world.level.block.Mirror;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.RenderShape;
@@ -392,7 +393,7 @@ public final class BlockState {
     }
 
     public List<ItemStack> getDrops(LootParams.Builder params) {
-        return block instanceof ModernBlock m ? m.getDrops(this, params) : List.of();
+        return BlockLogic.getDrops(this, params);
     }
 
     public ItemStack getCloneItemStack(HitResult target, World level, BlockPos pos, EntityPlayer player) {

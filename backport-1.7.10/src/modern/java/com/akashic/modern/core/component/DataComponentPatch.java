@@ -14,6 +14,7 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.akashic.modern.util.Unit;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.DataResult;
 
 /** Mudanças em relação aos dados que o item já tem de fábrica. Vazio quer dizer dado removido. */
@@ -22,10 +23,14 @@ public final class DataComponentPatch {
     public static final DataComponentPatch EMPTY = new DataComponentPatch(Map.of());
 
     /** Uma chave com "!" na frente marca o dado que foi tirado. */
+    /** Sem Codec.unit, que não existe na versão desta biblioteca que o FalsePatternLib carrega. */
+    private static final Codec<Unit> UNIT = MapCodec.unit(Unit.INSTANCE)
+        .codec();
+
     public static final Codec<DataComponentPatch> CODEC = Codec
         .<Key, Object>dispatchedMap(
             Codec.STRING.comapFlatMap(Key::parse, Key::toString),
-            key -> key.removed ? (Codec<Object>) (Codec<?>) Codec.unit(Unit.INSTANCE) : valueCodec(key.type))
+            key -> key.removed ? (Codec<Object>) (Codec<?>) UNIT : valueCodec(key.type))
         .xmap(values -> {
             Builder builder = builder();
             values.forEach((key, value) -> builder.setRaw(key.type, key.removed ? Optional.empty() : Optional.of(value)));

@@ -41,3 +41,5 @@ net.minecraft.world.level.block.entity.SpawnerBlockEntity = net.minecraft.tileen
 troca \(\(TileEntityMobSpawner\) (\w+)\)\.getSpawner\(\) => BaseSpawner.of((TileEntityMobSpawner) \1)
 
 troca \binventory\.items\.size\(\) => inventory.mainInventory.length
+# Nome completo escrito no meio do código, que a troca de imports não alcança.
+troca \bnet\.minecraft\.world\.level\.storage\.loot\. => com.akashic.modern.world.level.storage.loot.
