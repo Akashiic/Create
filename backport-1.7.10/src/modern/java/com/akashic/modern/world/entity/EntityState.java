@@ -16,6 +16,15 @@ import io.netty.buffer.ByteBuf;
 /** Dados e regras comuns das entidades do port, que não cabem em uma classe mãe porque há duas. */
 public final class EntityState {
 
+    /** Se uma entidade aparece para quem está em um ponto. No cliente quem responde é o renderizador dela. */
+    @FunctionalInterface
+    public interface RenderCheck {
+
+        boolean test(Entity entity, double x, double y, double z);
+    }
+
+    public static RenderCheck renderCheck = Entity::shouldRender;
+
     private final Entity entity;
     private final EntityType<?> type;
     private SynchedEntityData data;

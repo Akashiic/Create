@@ -34,5 +34,9 @@
   "net.minecraft.entity.projectile.EntityArrow": "com.akashic.modern.world.entity.projectile.Projectile",
   "net.minecraft.entity.projectile.EntityFireball": "com.akashic.modern.world.entity.projectile.Projectile",
   "net.minecraft.entity.projectile.EntityFishHook": "com.akashic.modern.world.entity.projectile.Projectile",
-  "net.minecraft.util.DamageSource": "com.akashic.modern.ext.DamageSourceExt"
+  "net.minecraft.util.DamageSource": "com.akashic.modern.ext.DamageSourceExt",
+  "net.minecraft.client.model.ModelBox": "com.akashic.modern.ext.ModelBoxExt",
+  "net.minecraft.client.renderer.entity.Render": "com.akashic.modern.ext.RenderExt",
+  "net.minecraft.client.renderer.entity.RendererLivingEntity": "com.akashic.modern.ext.LivingRenderExt",
+  "net.minecraft.client.renderer.ItemRenderer": "com.akashic.modern.ext.HandRendererExt"
 }
