@@ -17,6 +17,7 @@ public final class VanillaGuiLayers {
     public static final ResourceLocation AIR_LEVEL = new ResourceLocation("air_level");
     public static final ResourceLocation EXPERIENCE_LEVEL = new ResourceLocation("experience_level");
     public static final ResourceLocation BOSS_OVERLAY = new ResourceLocation("boss_overlay");
+    public static final ResourceLocation TITLE = new ResourceLocation("title");
     public static final ResourceLocation CHAT = new ResourceLocation("chat");
     public static final ResourceLocation TAB_LIST = new ResourceLocation("tab_list");
 

@@ -15,7 +15,7 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.LevelEvent;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.tileentity.TileEntityHopper;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 import com.akashic.modern.neoforge.capabilities.Capabilities.ItemHandler;
@@ -50,7 +50,7 @@ public class DrillBlockEntity extends BlockBreakingKineticBlockEntity {
 		TileEntity blockEntityBelow = level.getBlockEntity(breakingPos.below());
 		TileEntity blockEntityAbove = level.getBlockEntity(breakingPos.above());
 
-		if (inv == null && !(blockEntityBelow instanceof HopperBlockEntity)
+		if (inv == null && !(blockEntityBelow instanceof TileEntityHopper)
 			&& !(blockEntityAbove instanceof ChuteBlockEntity chute && chute.getItemMotion() > 0))
 			return false;
 
@@ -73,7 +73,7 @@ public class DrillBlockEntity extends BlockBreakingKineticBlockEntity {
 		if (inv != null)
 			for (ItemStack stack : BlockLogic.getDrops(stateToBreak, sl, breakingPos, null))
 				inv.handleInsertion(stack, Direction.UP, false);
-		else if (blockEntityBelow instanceof HopperBlockEntity hbe) {
+		else if (blockEntityBelow instanceof TileEntityHopper hbe) {
 			IItemHandler handler = level.getCapability(ItemHandler.BLOCK, hbe.getBlockPos(), null);
 			if (handler != null)
 				for (ItemStack stack : BlockLogic.getDrops(stateToBreak, sl, breakingPos, null))

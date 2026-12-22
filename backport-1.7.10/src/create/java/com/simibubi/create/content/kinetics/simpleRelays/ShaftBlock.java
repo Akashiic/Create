@@ -2,7 +2,7 @@ package com.simibubi.create.content.kinetics.simpleRelays;
 
 import java.util.function.Predicate;
 
-import com.google.common.base.Predicates;
+import com.akashic.modern.util.Predicates;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.decoration.encasing.EncasableBlock;

@@ -1,5 +1,6 @@
 package com.akashic.modern.world.inventory;
 
+import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -105,6 +106,21 @@ public abstract class ModernMenu extends Container {
 
     public boolean canDragTo(Slot slot) {
         return true;
+    }
+
+    /** No cliente, quando chega do servidor o conteúdo de todos os espaços. O item do cursor o 1.7.10 manda à parte. */
+    public void initializeContents(int stateId, List<ItemStack> items, ItemStack carried) {
+        for (int i = 0; i < items.size(); i++) getSlot(i).set(items.get(i));
+    }
+
+    @Override
+    public void putStacksInSlots(ItemStack[] stacks) {
+        initializeContents(
+            0,
+            Arrays.stream(stacks)
+                .map(ItemStacks::wrap)
+                .toList(),
+            getCarried());
     }
 
     /** No cliente, quando chega do servidor o conteúdo de um espaço. */

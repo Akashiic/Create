@@ -7,7 +7,7 @@ import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 
 /** Métodos do jogo moderno acrescentados a {@link ResourceLocation}. */
-public interface ResourceLocationExt {
+public interface ResourceLocationExt extends Comparable<ResourceLocation> {
 
     Codec<ResourceLocation> CODEC = Codec.STRING.xmap(ResourceLocation::new, ResourceLocation::toString);
     StreamCodec<ByteBuf, ResourceLocation> STREAM_CODEC = ByteBufCodecs.STRING_UTF8
@@ -19,6 +19,13 @@ public interface ResourceLocationExt {
 
     default String getPath() {
         return ((ResourceLocation) this).getResourcePath();
+    }
+
+    /** Primeiro pelo caminho, depois pelo mod, como no jogo. */
+    @Override
+    default int compareTo(ResourceLocation other) {
+        int byPath = getPath().compareTo(other.getPath());
+        return byPath != 0 ? byPath : getNamespace().compareTo(other.getNamespace());
     }
 
     default ResourceLocation withPath(String path) {

@@ -65,6 +65,7 @@ public final class RecipeLoader {
                 names.size() > SHOWN ? " e mais " + (names.size() - SHOWN) : "");
             LOGGER.debug("  {}: {}", problem, names);
         });
+        LegacyRecipes.install(loaded);
         RecipeManager.get()
             .replaceRecipes(loaded);
     }

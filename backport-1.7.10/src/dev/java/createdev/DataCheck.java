@@ -118,6 +118,7 @@ final class DataCheck {
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
+        RecipeCheck.run();
         System.out.println("CREATEDEV dados escritos");
     }
 

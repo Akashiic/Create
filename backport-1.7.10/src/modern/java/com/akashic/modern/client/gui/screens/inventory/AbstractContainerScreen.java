@@ -22,6 +22,7 @@ import com.akashic.modern.client.gui.components.Renderable;
 import com.akashic.modern.client.gui.components.events.ContainerEventHandler;
 import com.akashic.modern.client.gui.components.events.GuiEventListener;
 import com.akashic.modern.client.gui.narration.NarratableEntry;
+import com.akashic.modern.client.gui.screens.ModernScreen;
 import com.akashic.modern.client.gui.screens.ScreenInput;
 import com.akashic.modern.client.gui.screens.ScreenWidgets;
 import com.akashic.modern.client.gui.screens.TooltipPass;
@@ -39,6 +40,7 @@ public abstract class AbstractContainerScreen<T extends Container> extends GuiCo
     private static final int VEIL_TOP = 0xC0101010;
     private static final int VEIL_BOTTOM = 0xD0101010;
     private static final int LABEL_COLOR = 0x404040;
+    private static final int SLOT_COLOR = 0x80FFFFFF;
 
     /** De onde vêm as linhas da dica de um item. O NEI, quando presente, acrescenta as dele. */
     private static BiFunction<GuiContainer, ItemStack, List<Component>> tooltipLines = (screen, stack) -> GuiGraphics
@@ -82,6 +84,18 @@ public abstract class AbstractContainerScreen<T extends Container> extends GuiCo
 
     public static void setTooltipLines(BiFunction<GuiContainer, ItemStack, List<Component>> lines) {
         tooltipLines = lines;
+    }
+
+    public static boolean hasShiftDown() {
+        return isShiftKeyDown();
+    }
+
+    public static boolean hasControlDown() {
+        return isCtrlKeyDown();
+    }
+
+    public static boolean hasAltDown() {
+        return ModernScreen.hasAltDown();
     }
 
     @Override
@@ -315,6 +329,11 @@ public abstract class AbstractContainerScreen<T extends Container> extends GuiCo
 
     public void renderTransparentBackground(GuiGraphics graphics) {
         graphics.fillGradient(0, 0, width, height, VEIL_TOP, VEIL_BOTTOM);
+    }
+
+    /** A cor do véu sobre o espaço sob o mouse. */
+    public int getSlotColor(int slot) {
+        return SLOT_COLOR;
     }
 
     protected abstract void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY);
