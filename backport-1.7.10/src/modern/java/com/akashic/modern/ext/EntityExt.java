@@ -274,6 +274,13 @@ public interface EntityExt extends IAttachmentHolder {
         setXRot(pitch);
     }
 
+    default void absMoveTo(double x, double y, double z, float yaw, float pitch) {
+        moveTo(x, y, z, yaw, pitch);
+        Entity e = entity();
+        e.prevRotationYaw = e.rotationYaw;
+        e.prevRotationPitch = e.rotationPitch;
+    }
+
     default void moveTo(double x, double y, double z) {
         absMoveTo(x, y, z);
     }

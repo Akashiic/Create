@@ -20,6 +20,10 @@ public class EntityHitResult extends HitResult {
         return new EntityHitResult(hit.entityHit, Vec3.of(hit.hitVec));
     }
 
+    public MovingObjectPosition toLegacy() {
+        return new MovingObjectPosition(entity, location.toLegacy());
+    }
+
     public Entity getEntity() {
         return entity;
     }

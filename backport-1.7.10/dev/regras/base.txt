@@ -52,3 +52,15 @@ remove com.simibubi.create.compat.jei.category.sequencedAssembly.SequencedAssemb
 troca \bEntity prevRVE = => EntityLivingBase prevRVE =
 troca \bmc\.renderViewEntity = this\.renderViewEntity; => mc.renderViewEntity = (EntityLivingBase) this.renderViewEntity;
 importa EntityLivingBase = net.minecraft.entity.EntityLivingBase
+# Acessos que no original são mixins e aqui a camada oferece.
+troca \(\((?:MinecraftAccessor)\) (\w+)\)\.create\$setMissTime\( => \1.setMissTime(
+remove com.simibubi.create.foundation.mixin.accessor.MinecraftAccessor
+troca \.getSkin\(\)\.texture\(\) => .getLocationSkin()
+troca \bentity\.getPickedResult\(hitResult\) => entity.getPickedResult(((EntityHitResult) hitResult).toLegacy())
+# Criaturas que perdem de vista quem veste papelão: as tarefas do 1.7.10 são outras, e a raiva mora em cada uma.
+troca \bif \(mob\.targetSelector != null\)\n[\s\S]*?\n\t\t\t\t\}\n => MobTargets.stopSeeking(mob);\n
+troca \bif \(entity instanceof NeutralMob nMob[\s\S]*?stopBeingAngry\(\);\n\t\t\} => MobTargets.calmDown(mob, CardboardArmorHandler::testForStealth);
+importa MobTargets = com.akashic.modern.world.entity.ai.MobTargets
+remove net.minecraft.world.entity.NeutralMob
+remove net.minecraft.world.entity.ai.goal.WrappedGoal
+remove net.minecraft.world.entity.ai.goal.target.TargetGoal

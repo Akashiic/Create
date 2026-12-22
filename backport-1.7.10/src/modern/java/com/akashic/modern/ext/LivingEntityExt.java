@@ -6,6 +6,8 @@ import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
@@ -257,6 +259,20 @@ public interface LivingEntityExt extends EntityExt {
 
     default EntityLivingBase getLastHurtByMob() {
         return living().getAITarget();
+    }
+
+    /** Quem a criatura persegue. As antigas guardam o alvo em outro lugar, fora das tarefas. */
+    default EntityLivingBase getTarget() {
+        if (!(living() instanceof EntityLiving mob)) return null;
+        EntityLivingBase target = mob.getAttackTarget();
+        return target == null && mob instanceof EntityCreature old
+            && old.getEntityToAttack() instanceof EntityLivingBase other ? other : target;
+    }
+
+    default void setTarget(EntityLivingBase target) {
+        if (!(living() instanceof EntityLiving mob)) return;
+        mob.setAttackTarget(target);
+        if (mob instanceof EntityCreature old) old.setTarget((Entity) target);
     }
 
     default void setLastHurtByMob(EntityLivingBase attacker) {

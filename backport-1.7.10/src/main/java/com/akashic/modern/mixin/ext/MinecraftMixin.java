@@ -19,6 +19,8 @@ public abstract class MinecraftMixin implements MinecraftExt, DeltaTracker {
 
     @Shadow
     private Timer timer;
+    @Shadow
+    private int leftClickCounter;
 
     @Unique
     private long create$frameStart;
@@ -31,6 +33,11 @@ public abstract class MinecraftMixin implements MinecraftExt, DeltaTracker {
         long now = System.nanoTime();
         if (create$frameStart != 0) create$frameTicks = (now - create$frameStart) * 20 / 1.0E9F;
         create$frameStart = now;
+    }
+
+    @Override
+    public void setMissTime(int ticks) {
+        leftClickCounter = ticks;
     }
 
     @Override
