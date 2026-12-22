@@ -41,6 +41,8 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ResourceLocationMixin",
                 "ext.FluidMixin",
                 "ext.ItemMixin",
+                "ext.FallingBlockMixin",
+                "ext.NetherPortalMixin",
                 "ext.PotionEntityMixin",
                 "ext.SignMixin",
                 "ext.DamageSourceMixin",

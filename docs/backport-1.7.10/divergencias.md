@@ -43,3 +43,4 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |
 | Água dentro de blocos | É do jogo | Quem guarda é a NeoStates. Sem ela o port abre, mas nenhum bloco fica alagado | O 1.7.10 não tem isso |
 | Água que sai de um bloco alagado | A forma dos dois blocos vizinhos é somada para saber se tapa a passagem | Tapa só se um dos dois fecha a face sozinho | É como a NeoStates pergunta; só muda quando dois blocos parciais se completam |
+| Portal do outro lado dos trilhos | O jogo procura o portal a até 16 blocos no Nether e 128 no mundo normal | É o mesmo em que um jogador sairia no 1.7.10, que procura a até 128 blocos nos dois | Trem e jogador têm de sair no mesmo lugar |

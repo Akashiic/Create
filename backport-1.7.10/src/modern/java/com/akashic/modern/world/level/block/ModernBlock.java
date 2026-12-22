@@ -380,7 +380,12 @@ public class ModernBlock extends Block {
         return state.isRedstoneConductor(level, pos);
     }
 
-    public void onNeighborChange(BlockState state, IBlockAccess level, BlockPos pos, BlockPos neighbor) {}
+    /** A entidade de bloco em {@code neighbor} mudou. */
+    public void onNeighborChange(BlockState state, World level, BlockPos pos, BlockPos neighbor) {}
+
+    /** O que aparece além dos itens quando o bloco é quebrado, como experiência. */
+    public void spawnAfterBreak(BlockState state, WorldServer level, BlockPos pos, ItemStack tool,
+        boolean experience) {}
 
     // Aparência e propriedades por estado
 
@@ -990,8 +995,9 @@ public class ModernBlock extends Block {
 
     @Override
     public final void onNeighborChange(IBlockAccess level, int x, int y, int z, int nx, int ny, int nz) {
+        if (!(level instanceof World world)) return;
         BlockPos pos = new BlockPos(x, y, z);
-        onNeighborChange(level.getBlockState(pos), level, pos, new BlockPos(nx, ny, nz));
+        onNeighborChange(world.getBlockState(pos), world, pos, new BlockPos(nx, ny, nz));
     }
 
     @Override

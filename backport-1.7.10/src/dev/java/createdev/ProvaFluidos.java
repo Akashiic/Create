@@ -112,6 +112,8 @@ public final class ProvaFluidos {
             Prova.resumo("fluidos");
             agua.terminar();
             nado.terminar();
+            new ProvaPortal().comecar();
+            Prova.resumo("portais");
         }
     }
 
