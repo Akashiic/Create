@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.simibubi.create.api.data.recipe.DatagenMod;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe.Factory;
-import com.simibubi.create.foundation.data.SimpleDatagenIngredient;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 
 import com.akashic.modern.core.NonNullList;
@@ -124,10 +123,6 @@ public abstract class ProcessingRecipeBuilder<P extends ProcessingRecipeParams, 
 		return self();
 	}
 
-	public S require(DatagenMod mod, String id) {
-		params.ingredients.add(SimpleDatagenIngredient.of(mod, id));
-		return self();
-	}
 
 	public S require(FlowingFluid fluid, int amount) {
 		return require(SizedFluidIngredient.of(fluid.getSource(), amount));

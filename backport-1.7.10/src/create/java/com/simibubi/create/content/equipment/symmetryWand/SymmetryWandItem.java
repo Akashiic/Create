@@ -181,7 +181,7 @@ public class SymmetryWandItem extends ModernItem {
 		checkComponents(wand);
 		if (!isEnabled(wand))
 			return;
-		if (!BlockItem.BY_BLOCK.containsKey(block.getBlock()))
+		if (!(com.akashic.modern.world.item.BlockItems.get(block.getBlock()) != null))
 			return;
 
 		Map<BlockPos, BlockState> blockSet = new HashMap<>();

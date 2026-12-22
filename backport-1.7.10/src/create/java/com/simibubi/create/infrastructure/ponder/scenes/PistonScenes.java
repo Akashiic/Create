@@ -271,7 +271,7 @@ public class PistonScenes {
 
 		scene.world().setBlock(util.grid().at(0, 1, 2), Blocks.ROSE_BUSH.defaultBlockState(), false);
 		scene.world().setBlock(util.grid().at(0, 2, 2), Blocks.ROSE_BUSH.defaultBlockState()
-			.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER), false);
+			.setValue(com.akashic.modern.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER), false);
 		scene.world().showIndependentSection(rose, Direction.DOWN);
 		Vec3 filter = util.vector().topOf(piston)
 			.add(.125, 0, 0);

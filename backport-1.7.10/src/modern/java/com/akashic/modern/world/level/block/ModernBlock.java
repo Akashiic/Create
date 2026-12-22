@@ -1474,8 +1474,4 @@ public class ModernBlock extends Block {
             || state.is(com.akashic.modern.world.level.block.Blocks.BARRIER)
             || state.is(BlockTags.SHULKER_BOXES);
     }
-
-    /** Depois da quebra, com os drops já no chão. */
-    public void spawnAfterBreak(BlockState state, WorldServer level, BlockPos pos, ItemStack tool,
-        boolean experience) {}
 }

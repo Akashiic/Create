@@ -182,8 +182,6 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 		}
 		ItemStack ammoStack = ammo.stack();
 		PotatoCannonProjectileType type = ammo.type();
-		if (registries == null)
-			return;
 
 		HolderLookup<Enchantment> lookup = RegistryAccess.GLOBAL.lookupOrThrow(Registries.ENCHANTMENT);
 		int power = stack.getEnchantmentLevel(lookup.getOrThrow(Enchantments.POWER));

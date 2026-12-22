@@ -24,7 +24,6 @@ import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
-import com.akashic.modern.ext.ListTagExt;
 
 public interface CatnipStreamCodecs {
 	StreamCodec<ByteBuf, Character> CHAR = new StreamCodec<>() {
@@ -68,12 +67,16 @@ public interface CatnipStreamCodecs {
 	StreamCodec<FriendlyByteBuf, NBTTagList> COMPOUND_LIST_TAG = new StreamCodec<>() {
 		@Override
 		public NBTTagList decode(FriendlyByteBuf buffer) {
-			return ListTagExt.of(buffer.readList(COMPOUND_AS_TAG));
+			NBTTagList list = new NBTTagList();
+			for (NBTBase tag : buffer.readList(COMPOUND_AS_TAG)) list.appendTag(tag);
+			return list;
 		}
 
 		@Override
 		public void encode(FriendlyByteBuf buffer, NBTTagList value) {
-			buffer.writeCollection(value.asList(), COMPOUND_AS_TAG);
+			java.util.List<NBTBase> tags = new java.util.ArrayList<>();
+			for (int i = 0; i < value.tagCount(); i++) tags.add(value.getCompoundTagAt(i));
+			buffer.writeCollection(tags, COMPOUND_AS_TAG);
 		}
 	};
 

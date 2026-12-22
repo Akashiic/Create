@@ -503,7 +503,7 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
 	}
 
 	protected ItemStack getItemForBlock(BlockState blockState) {
-		Item item = BlockItem.BY_BLOCK.getOrDefault(blockState.getBlock(), Items.AIR);
+		Item item = java.util.Objects.requireNonNullElse(com.akashic.modern.world.item.BlockItems.get(blockState.getBlock()), Items.AIR);
 		return item == Items.AIR ? ItemStacks.EMPTY : ItemStacks.of(item);
 	}
 

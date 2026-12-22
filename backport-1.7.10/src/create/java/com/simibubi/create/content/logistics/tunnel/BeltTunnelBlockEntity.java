@@ -111,13 +111,13 @@ public class BeltTunnelBlockEntity extends SmartBlockEntity {
 		NBTTagList flapsNBT = compound.getList("Flaps", NBTBase.TAG_INT);
 		for (NBTBase inbt : flapsNBT)
 			if (inbt instanceof NBTTagInt)
-				newFlaps.add(Direction.from3DDataValue(((NBTTagInt) inbt).getAsInt()));
+				newFlaps.add(Direction.from3DDataValue(((NBTTagInt) inbt).func_150287_d()));
 
 		sides.clear();
 		NBTTagList sidesNBT = compound.getList("Sides", NBTBase.TAG_INT);
 		for (NBTBase inbt : sidesNBT)
 			if (inbt instanceof NBTTagInt)
-				sides.add(Direction.from3DDataValue(((NBTTagInt) inbt).getAsInt()));
+				sides.add(Direction.from3DDataValue(((NBTTagInt) inbt).func_150287_d()));
 
 		for (Direction d : Iterate.directions)
 			if (!newFlaps.contains(d))

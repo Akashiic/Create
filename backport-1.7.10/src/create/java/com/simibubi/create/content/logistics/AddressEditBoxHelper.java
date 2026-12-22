@@ -56,7 +56,7 @@ public class AddressEditBoxHelper {
 			alreadyAdded.add(localAddress);
 		}
 
-		for (int i = 0; i < InventoryPlayer.INVENTORY_SIZE; i++)
+		for (int i = 0; i < 36; i++)
 			appendAddresses(options, alreadyAdded, player.getInventory().getItem(i));
 
 		for (WeakReference<ClipboardBlockEntity> wr : NEARBY_CLIPBOARDS.asMap()

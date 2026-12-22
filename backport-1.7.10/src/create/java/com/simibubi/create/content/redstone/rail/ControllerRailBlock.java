@@ -46,7 +46,7 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 
 	public ControllerRailBlock(Properties properties) {
 		super(true, properties);
-		this.registerDefaultState(this.stateDefinition.any()
+		this.registerDefaultState(getStateDefinition().any()
 			.setValue(POWER, 0)
 			.setValue(BACKWARDS, false)
 			.setValue(SHAPE, RailShape.NORTH_SOUTH)

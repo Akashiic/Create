@@ -398,9 +398,9 @@ public class DeployerHandler {
 		BlockPos posUp = pos.above();
 		BlockState stateUp = world.getBlockState(posUp);
 		if (blockstate.getBlock() instanceof net.minecraft.block.BlockDoublePlant
-			&& blockstate.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER
+			&& blockstate.getValue(com.akashic.modern.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER
 			&& stateUp.getBlock() == blockstate.getBlock()
-			&& stateUp.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
+			&& stateUp.getValue(com.akashic.modern.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) {
 			// hack to prevent DoublePlantBlock from dropping a duplicate item
 			world.setBlock(pos, Blocks.AIR.defaultBlockState(), LevelExt.UPDATE_ALL | LevelExt.UPDATE_SUPPRESS_DROPS);
 			world.setBlock(posUp, Blocks.AIR.defaultBlockState(), LevelExt.UPDATE_ALL | LevelExt.UPDATE_SUPPRESS_DROPS);

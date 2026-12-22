@@ -43,8 +43,7 @@ public class SchematicAndQuillItem extends ModernItem {
 	}
 
 	public static void clampGlueBoxes(World level, AABB aabb, NBTTagCompound nbt) {
-		NBTTagList listtag = nbt.getList("entities", 10)
-			.copy();
+		NBTTagList listtag = (NBTTagList) nbt.getList("entities", 10).copy();
 
 		for (Iterator<NBTBase> iterator = listtag.iterator(); iterator.hasNext();) {
 			NBTBase tag = iterator.next();
