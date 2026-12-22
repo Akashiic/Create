@@ -89,6 +89,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "item.EnchantingTableMixin",
                 "item.EnchantmentHelperMixin",
                 "item.PreviousEquipmentAccessor",
+                "item.UnbreakableMixin",
                 "item.UseEffectsMixin",
                 "item.WornAttributesMixin",
                 "entity.EntityMixin",

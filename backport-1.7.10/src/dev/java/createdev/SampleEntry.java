@@ -121,6 +121,13 @@ public class SampleEntry implements Runnable {
                 .initialProperties(() -> BlockTemplates.ANDESITE)
                 .simpleItem()
                 .register();
+        // A tabela de drop dele depende da ferramenta e dos encantamentos.
+        REGISTRATE.block("zinc_ore", ModernBlock::new)
+            .properties(
+                p -> p.strength(3, 3)
+                    .requiresCorrectToolForDrops())
+            .simpleItem()
+            .register();
     }
 
     /** Criar a classe já declara os blocos. */
