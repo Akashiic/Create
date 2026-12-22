@@ -169,7 +169,7 @@ public class BeltSlicer {
 			boolean beltFound = false;
 			Search:
 			while (true) {
-				for (int i = 0; i < player.getInventory().getContainerSize(); ++i) {
+				for (int i = 0; i < player.getInventory().getSizeInventory(); ++i) {
 					if (amountRetrieved == requiredShafts && beltFound)
 						break Search;
 

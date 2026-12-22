@@ -103,7 +103,7 @@ public class AirCurrent {
 			}
 
 			if (entity instanceof EntityPlayerMP)
-				((EntityPlayerMP) entity).connection.aboveGroundTickCount = 0;
+				((EntityPlayerMP) entity).playerNetServerHandler.resetAboveGroundTicks();
 
 			FanProcessingType processingType = getTypeAt((float) entityDistance);
 

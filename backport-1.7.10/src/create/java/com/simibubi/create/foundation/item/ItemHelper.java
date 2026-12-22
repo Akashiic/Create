@@ -5,12 +5,11 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.content.logistics.box.PackageEntity;
 import com.simibubi.create.foundation.block.IBE;
-import com.simibubi.create.foundation.mixin.accessor.ItemStackHandlerAccessor;
 
 import net.createmod.catnip.data.Pair;
 import com.akashic.modern.core.BlockPos;
@@ -327,7 +326,7 @@ public class ItemHelper {
 	}
 
 	public static ItemContainerContents containerContentsFromHandler(ItemStackHandler handler) {
-		return ItemContainerContents.fromItems(((ItemStackHandlerAccessor) handler).create$getStacks());
+		return ItemContainerContents.fromItems(handler.getStacks());
 	}
 
 	public static ItemStack limitCountToMaxStackSize(ItemStack stack, boolean simulate) {

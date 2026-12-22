@@ -73,7 +73,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraft.world.level.Level.ExplosionInteraction;
+import com.akashic.modern.world.level.ExplosionInteraction;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.phys.Vec3;
 

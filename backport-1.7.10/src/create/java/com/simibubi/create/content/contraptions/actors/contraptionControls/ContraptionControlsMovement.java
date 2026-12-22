@@ -52,7 +52,7 @@ public class ContraptionControlsMovement implements MovementBehaviour {
 		NBTTagCompound blockEntityData = ctx.blockEntityData;
 		if (blockEntityData == null)
 			return null;
-		return ItemStacks.parseOptional(ctx.world.registryAccess(), blockEntityData.getCompound("Filter"));
+		return ItemStacks.parseOptional(blockEntityData.getCompound("Filter"));
 	}
 
 	public static boolean isDisabledInitially(MovementContext ctx) {

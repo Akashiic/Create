@@ -1,6 +1,6 @@
 package com.simibubi.create.content.redstone.displayLink.target;
 
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 import org.apache.commons.lang3.mutable.MutableObject;
 
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
@@ -21,7 +21,7 @@ public class NixieTubeDisplayTarget extends SingleLineDisplayTarget {
 
 	@Override
 	protected void acceptLine(MutableComponent text, DisplayLinkContext context) {
-		String tagElement = Component.Serializer.toJson(text, context.level().registryAccess());
+		String tagElement = Component.Serializer.toJson(text);
 		NixieTubeBlock.walkNixies(context.level(), context.getTargetPos(), false, (currentPos, rowPosition) -> {
 			TileEntity blockEntity = context.level()
 				.getBlockEntity(currentPos);

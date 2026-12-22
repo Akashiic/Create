@@ -523,7 +523,7 @@ public class Carriage {
 
 		carriage.stalled = tag.getBoolean("Stalled");
 		carriage.presentConductors = Couple.create(tag.getBoolean("FrontConductor"), tag.getBoolean("BackConductor"));
-		carriage.serialisedEntity = tag.getCompound("Entity")
+		carriage.serialisedEntity = (NBTTagCompound) tag.getCompound("Entity")
 			.copy();
 
 		NBTHelper.iterateCompoundList(tag.getList("EntityPositioning", NBTBase.TAG_COMPOUND),

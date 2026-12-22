@@ -41,7 +41,6 @@ public final class GlobalRegistryAccess {
 	}
 
 	public static RegistryAccess getOrThrow() {
-		RegistryAccess registryAccess = get();
 		if (registryAccess == null) {
 			throw new IllegalStateException("Could not get RegistryAccess");
 		}

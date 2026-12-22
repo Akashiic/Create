@@ -37,7 +37,7 @@ public interface ISyncPersistentData {
 		@Override
 		@SideOnly(Side.CLIENT)
 		public void handle(EntityClientPlayerMP player) {
-			Entity entityByID = player.clientLevel.getEntity(entityId);
+			Entity entityByID = ((net.minecraft.client.multiplayer.WorldClient) player.worldObj).getEntity(entityId);
 			NBTTagCompound data = entityByID.getPersistentData();
 			new HashSet<>(data.getAllKeys()).forEach(data::remove);
 			data.merge(readData);

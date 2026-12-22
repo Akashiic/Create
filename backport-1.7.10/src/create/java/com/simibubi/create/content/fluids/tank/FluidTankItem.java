@@ -24,6 +24,7 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.world.item.ItemProperties;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class FluidTankItem extends BlockItem {
 
@@ -61,7 +62,7 @@ public class FluidTankItem extends BlockItem {
 					nbt.put("TankContent", fluid.saveOptional());
 				}
 			}
-			TileEntity.addEntityType(nbt, ((IBE<?>) this.getBlock()).getBlockEntityType());
+			ModernBlockEntity.addEntityType(nbt, ((IBE<?>) this.getBlock()).getBlockEntityType());
 			itemStack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(nbt));
 		}
 		return super.updateCustomBlockEntityTag(blockPos, level, player, itemStack, blockState);

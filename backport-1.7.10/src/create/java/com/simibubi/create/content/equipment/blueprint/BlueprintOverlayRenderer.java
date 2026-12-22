@@ -174,7 +174,7 @@ public class BlueprintOverlayRenderer {
 
 	private static boolean canAfford(EntityPlayer player, BigItemStack entry) {
 		int itemsPresent = 0;
-		for (int i = 0; i < player.getInventory().items.size(); i++) {
+		for (int i = 0; i < player.getInventory().items().size(); i++) {
 			ItemStack item = player.getInventory()
 				.getItem(i);
 			if (item.isEmpty() || !ItemStacks.isSameItemSameComponents(item, entry.stack))
@@ -215,7 +215,7 @@ public class BlueprintOverlayRenderer {
 		boolean success = true;
 		Minecraft mc = Minecraft.getMinecraft();
 		ItemStackHandler playerInv = new ItemStackHandler(mc.thePlayer.getInventory()
-			.getContainerSize());
+			.getSizeInventory());
 		for (int i = 0; i < playerInv.getSlots(); i++)
 			playerInv.setStackInSlot(i, mc.thePlayer.getInventory()
 				.getItem(i)
@@ -263,7 +263,7 @@ public class BlueprintOverlayRenderer {
 					recipe = mc.theWorld.getRecipeManager()
 						.getRecipeFor(RecipeType.CRAFTING, craftingInventory.asCraftInput(), mc.theWorld);
 				ItemStack resultFromRecipe = recipe.filter(r -> r.value().matches(craftingInventory.asCraftInput(), mc.theWorld))
-					.map(r -> r.value().assemble(craftingInventory.asCraftInput(), mc.theWorld.registryAccess()))
+					.map(r -> r.value().assemble(craftingInventory.asCraftInput()))
 					.orElse(ItemStacks.EMPTY);
 
 				if (resultFromRecipe.isEmpty()) {
@@ -320,7 +320,7 @@ public class BlueprintOverlayRenderer {
 
 	public static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || mc.currentScreen != null)
+		if (mc.gameSettings.hideGUI || mc.currentScreen != null)
 			return;
 
 		if (!active || empty)

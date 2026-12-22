@@ -66,7 +66,7 @@ public class ClipboardValueSettingsHandler {
 		if (!(smartBE instanceof ClipboardBlockEntity) && smartBE.getAllBehaviours()
 			.stream()
 			.noneMatch(b -> b instanceof ClipboardCloneable cc
-				&& cc.writeToClipboard(mc.theWorld.registryAccess(), new NBTTagCompound(), target.getDirection()))
+				&& cc.writeToClipboard(new NBTTagCompound(), target.getDirection()))
 			&& !(smartBE instanceof ClipboardCloneable))
 			return;
 
@@ -118,16 +118,14 @@ public class ClipboardValueSettingsHandler {
 		boolean canCopy = smartBE.getAllBehaviours()
 			.stream()
 			.anyMatch(b -> b instanceof ClipboardCloneable cc
-				&& cc.writeToClipboard(mc.theWorld.registryAccess(), new NBTTagCompound(), target.getDirection()))
+				&& cc.writeToClipboard(new NBTTagCompound(), target.getDirection()))
 			|| smartBE instanceof ClipboardCloneable ccbe
-				&& ccbe.writeToClipboard(mc.theWorld.registryAccess(), new NBTTagCompound(), target.getDirection());
+				&& ccbe.writeToClipboard(new NBTTagCompound(), target.getDirection());
 
 		boolean canPaste = tagElement != null && (smartBE.getAllBehaviours()
 			.stream()
-			.anyMatch(b -> b instanceof ClipboardCloneable cc && cc.readFromClipboard(mc.theWorld.registryAccess(),
-				tagElement.getCompound(cc.getClipboardKey()), mc.thePlayer, target.getDirection(), true))
-			|| smartBE instanceof ClipboardCloneable ccbe && ccbe.readFromClipboard(mc.theWorld.registryAccess(),
-				tagElement.getCompound(ccbe.getClipboardKey()), mc.thePlayer, target.getDirection(), true));
+			.anyMatch(b -> b instanceof ClipboardCloneable cc && cc.readFromClipboard(tagElement.getCompound(cc.getClipboardKey()), mc.thePlayer, target.getDirection(), true))
+			|| smartBE instanceof ClipboardCloneable ccbe && ccbe.readFromClipboard(tagElement.getCompound(ccbe.getClipboardKey()), mc.thePlayer, target.getDirection(), true));
 
 		if (!canCopy && !canPaste)
 			return;

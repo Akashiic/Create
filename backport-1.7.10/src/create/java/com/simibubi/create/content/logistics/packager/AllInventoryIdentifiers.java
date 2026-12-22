@@ -33,7 +33,7 @@ public class AllInventoryIdentifiers {
 
 		// connect double chests
 		InventoryIdentifier.REGISTRY.registerProvider(block -> {
-			Collection<Property<?>> properties = block.getStateDefinition().getProperties();
+			Collection<Property<?>> properties = block.defaultBlockState().getProperties();
 			if (properties.contains(ChestBlock.TYPE) && properties.contains(ChestBlock.FACING)) {
 				return AllInventoryIdentifiers::chest;
 			}

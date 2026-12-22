@@ -21,7 +21,7 @@ public class TrackPlacementOverlay implements LayeredDraw.Layer {
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
+		if (mc.gameSettings.hideGUI || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 		if (TrackPlacement.hoveringPos == null)
 			return;
@@ -33,7 +33,7 @@ public class TrackPlacementOverlay implements LayeredDraw.Layer {
 		if (((GuiAccessor) mc.gui).create$getToolHighlightTimer() > 0)
 			return;
 
-		boolean active = mc.gameSettings.keySprint.isDown();
+		boolean active = mc.gameSettings.keyBindSprint.isDown();
         MutableComponent text = CreateLang.translateDirect("track.hold_for_smooth_curve", Component.keybind("key.sprint")
 			.withStyle(active ? EnumChatFormatting.WHITE : EnumChatFormatting.GRAY));
 

@@ -6,7 +6,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 import org.joml.Matrix4f;
 import com.akashic.modern.blaze3d.platform.GLFW;
 

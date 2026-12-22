@@ -458,10 +458,9 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 			int minChunkZ = SectionPos.blockToSectionCoord(minZ);
 			int maxChunkZ = SectionPos.blockToSectionCoord(maxZ);
 
-			ChunkSource chunkSource = level.getChunkSource();
 			for (int chunkX = minChunkX; chunkX <= maxChunkX; ++chunkX) {
 				for (int chunkZ = minChunkZ; chunkZ <= maxChunkZ; ++chunkZ) {
-					if (!chunkSource.hasChunk(chunkX, chunkZ)) {
+					if (!level.hasChunk(chunkX, chunkZ)) {
 						return false;
 					}
 				}

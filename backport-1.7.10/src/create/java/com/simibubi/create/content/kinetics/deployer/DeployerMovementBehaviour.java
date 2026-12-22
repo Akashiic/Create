@@ -248,13 +248,13 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 		InventoryPlayer inv = player.getInventory();
 		FilterItemStack filter = context.getFilterFromBE();
 
-		for (List<ItemStack> list : Arrays.asList(inv.armor, inv.offhand, inv.items)) {
+		for (List<ItemStack> list : Arrays.asList(inv.armor(), inv.offhand(), inv.items())) {
 			for (int i = 0; i < list.size(); ++i) {
 				ItemStack itemstack = list.get(i);
 				if (itemstack.isEmpty())
 					continue;
 
-				if (list == inv.items && i == inv.currentItem && filter.test(context.world, itemstack))
+				if (list == inv.items() && i == inv.currentItem && filter.test(context.world, itemstack))
 					continue;
 
 				collectOrDropItem(context, itemstack);
@@ -268,7 +268,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 		DeployerFakePlayer player = getPlayer(context);
 		if (player == null)
 			return;
-		context.data.put("HeldItem", player.getMainHandItem().saveOptional(context.world.registryAccess()));
+		context.data.put("HeldItem", player.getMainHandItem().saveOptional());
 	}
 
 	private DeployerFakePlayer getPlayer(MovementContext context) {
@@ -280,7 +280,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 				.load(context.blockEntityData.getList("InventoryPlayer", NBTBase.TAG_COMPOUND));
 			if (context.data.contains("HeldItem"))
 				deployerFakePlayer.setItemInHand(InteractionHand.MAIN_HAND,
-					ItemStacks.parseOptional(context.world.registryAccess(), context.data.getCompound("HeldItem")));
+					ItemStacks.parseOptional(context.data.getCompound("HeldItem")));
 			context.blockEntityData.remove("InventoryPlayer");
 			context.temporaryData = deployerFakePlayer;
 		}

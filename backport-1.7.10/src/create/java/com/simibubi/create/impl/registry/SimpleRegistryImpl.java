@@ -53,7 +53,7 @@ public abstract sealed class SimpleRegistryImpl<K, V> implements SimpleRegistry<
 	@SuppressWarnings("unchecked")
 	public synchronized V get(StateHolder<K, ?> state) {
 		Objects.requireNonNull(state, "state");
-		K owner = ((StateHolderAccessor<K, ?>) state).getOwner();
+		K owner = state.getOwner();
 		return this.get(owner);
 	}
 
