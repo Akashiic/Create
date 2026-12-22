@@ -17,7 +17,7 @@ public class CreateDev {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ProvaFluidos.registrar();
-        if (Boolean.getBoolean("createdev.entities")) TestEntities.register();
+        if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
     }
@@ -48,6 +48,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ParticleScene());
+        if (Boolean.getBoolean("createdev.riding") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new RidingScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()

@@ -87,6 +87,8 @@ final class TestEntities {
 
         @Override
         public InteractionResult interact(EntityPlayer player, InteractionHand hand) {
+            // Como os veículos do jogo, espera o servidor.
+            if (worldObj.isRemote) return InteractionResult.SUCCESS;
             return player.startRiding(this) ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
 
