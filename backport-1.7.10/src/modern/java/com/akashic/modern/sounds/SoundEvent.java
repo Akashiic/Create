@@ -32,9 +32,14 @@ public record SoundEvent(ResourceLocation location) implements Supplier<SoundEve
         return location;
     }
 
-    /** Nome no formato que o 1.7.10 toca. */
+    /** Nome para os métodos do 1.7.10 que tocam sons. O cliente acha o equivalente dos que ele não tem. */
     public String id() {
-        return LegacySoundNames.get(location);
+        return location.toString();
+    }
+
+    /** A quantos blocos de distância o servidor avisa os jogadores. */
+    public float getRange(float volume) {
+        return volume > 1 ? 16 * volume : 16;
     }
 
     @Override

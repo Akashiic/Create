@@ -79,11 +79,6 @@ public class NbtOps implements DynamicOps<NBTBase> {
     }
 
     @Override
-    public DataResult<Boolean> getBooleanValue(NBTBase tag) {
-        return getNumberValue(tag).map(number -> number.byteValue() != 0);
-    }
-
-    @Override
     public DataResult<Number> getNumberValue(NBTBase tag) {
         return switch (tag) {
             case NBTTagByte n -> DataResult.success(n.func_150290_f());

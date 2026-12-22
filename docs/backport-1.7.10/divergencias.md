@@ -27,3 +27,7 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Entrada da composteira por máquinas | Inventário do jogo | Inventário do port sobre a composteira do Et Futurum | O do Et Futurum muda o bloco só de alguém perguntar se um item cabe |
 | Blocos do Create numa explosão de TNT | Desde a 1.20, a TNT não destrói nenhum item dos blocos que quebra | Cada item sobra com chance de um para a força da explosão, como nos blocos do 1.7.10 | O 1.7.10 não diz ao bloco o que explodiu, e a perda vale para todos os blocos do jogo |
 | Sorteio das tabelas de saque | Cada tabela tem uma sequência própria, tirada da semente do mundo | Usa o sorteio comum do mundo, com as mesmas chances | O 1.7.10 não guarda sequências; a chance de cada item é igual |
+| Legendas dos sons | Aparecem no canto da tela, se ligadas | Não aparecem | O 1.7.10 não tem legendas |
+| Sons do jogo moderno | Vêm com o jogo | O Et Futurum os baixa da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, toca o som mais parecido do 1.7.10 | O 1.7.10 não os tem e não podem ir no nosso jar |
+| Variação de um som sorteado | Todos os jogadores por perto ouvem a mesma | Cada cliente sorteia a sua | O motor de som do 1.7.10 sorteia sozinho |
+| Amontoado de entidades vivas do port | Limite pela regra `maxEntityCramming` | Sempre 24, o valor normal da regra | O 1.7.10 não tem a regra |
