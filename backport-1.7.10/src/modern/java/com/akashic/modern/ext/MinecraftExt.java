@@ -13,6 +13,8 @@ import org.lwjgl.opengl.Display;
 
 import com.akashic.modern.blaze3d.platform.Window;
 import com.akashic.modern.client.DeltaTracker;
+import com.akashic.modern.client.color.block.BlockColors;
+import com.akashic.modern.client.color.item.ItemColors;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.RenderBuffers;
 import com.akashic.modern.client.renderer.block.BlockRenderDispatcher;
@@ -79,6 +81,14 @@ public interface MinecraftExt {
 
     default BlockEntityRenderDispatcher getBlockEntityRenderDispatcher() {
         return BlockEntityRenderDispatcher.INSTANCE;
+    }
+
+    default BlockColors getBlockColors() {
+        return BlockColors.INSTANCE;
+    }
+
+    default ItemColors getItemColors() {
+        return ItemColors.INSTANCE;
     }
 
     default RenderBuffers renderBuffers() {

@@ -314,7 +314,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			withBlockEntityDo(level, pos, be -> be.setCasingType(CasingType.BRASS));
 			updateCoverProperty(level, pos, level.getBlockState(pos));
 
-			SoundType soundType = AllBlocks.BRASS_CASING.getDefaultState()
+			com.akashic.modern.world.level.block.SoundType soundType = AllBlocks.BRASS_CASING.getDefaultState()
 				.getSoundType(level, pos, player);
 			level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS,
 				(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
@@ -326,7 +326,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			withBlockEntityDo(level, pos, be -> be.setCasingType(CasingType.ANDESITE));
 			updateCoverProperty(level, pos, level.getBlockState(pos));
 
-			SoundType soundType = AllBlocks.ANDESITE_CASING.getDefaultState()
+			com.akashic.modern.world.level.block.SoundType soundType = AllBlocks.ANDESITE_CASING.getDefaultState()
 				.getSoundType(level, pos, player);
 			level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS,
 				(soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);

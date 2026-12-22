@@ -25,6 +25,9 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class InItemGroupAttribute implements ItemAttribute {
+	public static final MapCodec<InItemGroupAttribute> CODEC = BuiltInRegistries.CREATIVE_MODE_TAB.byNameCodec()
+			.xmap(InItemGroupAttribute::new, i -> i.group)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, InItemGroupAttribute> STREAM_CODEC = CatnipStreamCodecBuilders.nullable(ResourceLocation.STREAM_CODEC)
 		.map(i -> new InItemGroupAttribute(BuiltInRegistries.CREATIVE_MODE_TAB.get(i)),
@@ -112,6 +115,10 @@ public class InItemGroupAttribute implements ItemAttribute {
 			return list;
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

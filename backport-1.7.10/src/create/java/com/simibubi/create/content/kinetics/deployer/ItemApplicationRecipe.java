@@ -89,6 +89,10 @@ public class ItemApplicationRecipe extends ProcessingRecipe<RecipeWrapper, ItemA
 			this.streamCodec = ProcessingRecipe.streamCodec(factory, ItemApplicationRecipeParams.STREAM_CODEC);
 		}
 
+		@Override
+		public MapCodec<R> codec() {
+			return codec;
+		}
 
 		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, R> streamCodec() {

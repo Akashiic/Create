@@ -87,6 +87,10 @@ public class MechanicalCraftingRecipe extends ShapedRecipe {
 	}
 
 	public static class Serializer implements RecipeSerializer<MechanicalCraftingRecipe> {
+		public static final MapCodec<MechanicalCraftingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			RecipeSerializer.SHAPED_RECIPE.codec().forGetter(t -> t),
+			Codec.BOOL.fieldOf("accept_mirrored").forGetter(MechanicalCraftingRecipe::acceptsMirrored)
+		).apply(instance, MechanicalCraftingRecipe::fromShaped));
 
 		public static final StreamCodec<RegistryFriendlyByteBuf, MechanicalCraftingRecipe> STREAM_CODEC = StreamCodec.composite(
 			ShapedRecipe.Serializer.STREAM_CODEC, i -> i,
@@ -94,6 +98,10 @@ public class MechanicalCraftingRecipe extends ShapedRecipe {
 			MechanicalCraftingRecipe::fromShaped
 		);
 
+		@Override
+		public MapCodec<MechanicalCraftingRecipe> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, MechanicalCraftingRecipe> streamCodec() {

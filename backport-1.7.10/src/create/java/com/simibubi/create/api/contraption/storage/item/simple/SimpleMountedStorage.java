@@ -34,6 +34,7 @@ import com.akashic.modern.neoforge.items.ItemStackHandler;
  * It is also possible to extend this class to create your own implementation.
  */
 public class SimpleMountedStorage extends WrapperMountedItemStorage<ItemStackHandler> {
+	public static final MapCodec<SimpleMountedStorage> CODEC = codec(SimpleMountedStorage::new);
 
 	public SimpleMountedStorage(MountedItemStorageType<?> type, IItemHandler handler) {
 		super(type, copyToItemStackHandler(handler));

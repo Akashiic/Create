@@ -2,6 +2,7 @@ package com.akashic.modern.world.item;
 
 import java.util.function.IntFunction;
 
+import net.minecraft.block.material.MapColor;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -71,6 +72,27 @@ public enum DyeColor implements StringRepresentable {
 
     public int getTextColor() {
         return textColor;
+    }
+
+    public MapColor getMapColor() {
+        return switch (this) {
+            case WHITE -> MapColor.snowColor;
+            case ORANGE -> MapColor.adobeColor;
+            case MAGENTA -> MapColor.magentaColor;
+            case LIGHT_BLUE -> MapColor.lightBlueColor;
+            case YELLOW -> MapColor.yellowColor;
+            case LIME -> MapColor.limeColor;
+            case PINK -> MapColor.pinkColor;
+            case GRAY -> MapColor.grayColor;
+            case LIGHT_GRAY -> MapColor.silverColor;
+            case CYAN -> MapColor.cyanColor;
+            case PURPLE -> MapColor.purpleColor;
+            case BLUE -> MapColor.blueColor;
+            case BROWN -> MapColor.brownColor;
+            case GREEN -> MapColor.greenColor;
+            case RED -> MapColor.redColor;
+            case BLACK -> MapColor.blackColor;
+        };
     }
 
     public TagKey<Item> getTag() {

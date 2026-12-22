@@ -126,7 +126,7 @@ public class TrackBlockItem extends BlockItem {
 			player.setItemInHand(pContext.getHand(), stack);
 		}
 
-		SoundType soundtype = state.getSoundType();
+		com.akashic.modern.world.level.block.SoundType soundtype = state.getSoundType();
 		if (soundtype != null)
 			level.playSound(null, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
 				(soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);

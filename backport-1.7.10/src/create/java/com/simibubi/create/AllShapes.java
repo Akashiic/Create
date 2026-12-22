@@ -14,9 +14,6 @@ import net.createmod.catnip.math.VoxelShaper;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import net.minecraft.block.Block;
-import com.akashic.modern.world.level.block.Blocks;
-import com.akashic.modern.world.level.block.DirectionalBlock;
-import com.akashic.modern.world.level.block.piston.PistonHeadBlock;
 import com.akashic.modern.world.phys.shapes.BooleanOp;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
@@ -196,10 +193,7 @@ public class AllShapes {
 	// Internally Shared Shapes
 	private static final VoxelShape
 
-	PISTON_HEAD = Blocks.PISTON_HEAD.defaultBlockState()
-		.setValue(DirectionalBlock.FACING, UP)
-		.setValue(PistonHeadBlock.SHORT, true)
-		.getShape(null, null), PISTON_EXTENDED =
+	PISTON_HEAD = shape(0, 12, 0, 16, 16, 16).add(6, 0, 6, 10, 12, 10).build(), PISTON_EXTENDED =
 			shape(CASING_12PX.get(UP)).add(FOUR_VOXEL_POLE.get(Axis.Y))
 				.build(),
 		SMALL_GEAR_SHAPE = cuboid(2, 6, 2, 14, 10, 14), LARGE_GEAR_SHAPE = cuboid(0, 6, 0, 16, 10, 16),

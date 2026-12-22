@@ -16,6 +16,7 @@ import com.akashic.modern.neoforge.items.ItemStackHandler;
  * whose class is exactly {@link ItemStackHandler}.
  */
 public class FallbackMountedStorage extends SimpleMountedStorage {
+	public static final MapCodec<FallbackMountedStorage> CODEC = SimpleMountedStorage.codec(FallbackMountedStorage::new);
 
 	public FallbackMountedStorage(IItemHandler handler) {
 		super(AllMountedStorageTypes.FALLBACK.get(), handler);

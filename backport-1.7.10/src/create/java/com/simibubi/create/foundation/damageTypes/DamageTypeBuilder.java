@@ -1,6 +1,5 @@
 package com.simibubi.create.foundation.damageTypes;
 
-import com.akashic.modern.data.worldgen.BootstrapContext;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.damagesource.CombatEntry;
 import com.akashic.modern.world.damagesource.CombatTracker;
@@ -91,9 +90,4 @@ public class DamageTypeBuilder {
 		return new DamageType(msgId, scaling, exhaustion, effects, deathMessageType);
 	}
 
-	public DamageType register(BootstrapContext<DamageType> ctx) {
-		DamageType type = build();
-		ctx.register(key, type);
-		return type;
-	}
 }

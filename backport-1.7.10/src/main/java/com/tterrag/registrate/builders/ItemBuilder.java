@@ -1,8 +1,11 @@
 package com.tterrag.registrate.builders;
 
+import java.util.function.Supplier;
+
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 
+import com.akashic.modern.client.color.item.ItemColor;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
 import com.akashic.modern.world.item.BurnTimes;
@@ -13,6 +16,8 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
+
+import cpw.mods.fml.common.FMLCommonHandler;
 
 public class ItemBuilder<T extends Item, P> extends AbstractBuilder<Item, T, P, ItemBuilder<T, P>> {
 
@@ -43,6 +48,15 @@ public class ItemBuilder<T extends Item, P> extends AbstractBuilder<Item, T, P, 
 
     public ItemBuilder<T, P> tab(CreativeTabs tab) {
         return onRegister(item -> item.setCreativeTab(tab));
+    }
+
+    /** Cor das faces com "tintindex". */
+    public ItemBuilder<T, P> color(NonNullSupplier<Supplier<ItemColor>> color) {
+        // A cor só existe no cliente.
+        if (FMLCommonHandler.instance()
+            .getSide()
+            .isClient()) onRegister(item -> ClientItemProperties.setColor(item, color));
+        return this;
     }
 
     /** Tempo de queima na fornalha, em ticks. */

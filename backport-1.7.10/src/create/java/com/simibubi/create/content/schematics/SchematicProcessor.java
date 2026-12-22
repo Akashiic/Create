@@ -22,6 +22,7 @@ import com.akashic.modern.world.level.levelgen.structure.templatesystem.Structur
 
 public class SchematicProcessor extends StructureProcessor {
 	public static final SchematicProcessor INSTANCE = new SchematicProcessor();
+	public static final MapCodec<SchematicProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
 	private SchematicProcessor() {
 	}

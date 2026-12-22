@@ -7,7 +7,7 @@ import net.minecraft.world.IBlockAccess;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
-import com.akashic.modern.client.color.BlockColors;
+import com.akashic.modern.client.color.block.BlockColors;
 import com.akashic.modern.client.renderer.LevelRenderer;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
@@ -54,7 +54,7 @@ public class ModelBlockRenderer {
         int light = LevelRenderer.getLightColor(level, side == null ? pos : pos.relative(side));
         for (BakedQuad quad : quads) {
             int color = quad.isTinted()
-                ? BlockColors.get(state.getBlock(), level, pos.getX(), pos.getY(), pos.getZ(), quad.getTintIndex())
+                ? BlockColors.INSTANCE.getColor(state, level, pos, quad.getTintIndex())
                 : 0xFFFFFF;
             float shade = level.getShade(quad.getDirection(), quad.isShade());
             consumer.putBulkData(

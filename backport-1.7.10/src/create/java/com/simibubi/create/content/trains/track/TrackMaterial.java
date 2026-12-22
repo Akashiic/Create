@@ -24,7 +24,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.Ingredient;
 import net.minecraft.block.Block;
-import com.akashic.modern.world.level.block.state.BlockBehaviour;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.world.item.ItemStacks;

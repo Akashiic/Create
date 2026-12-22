@@ -11,7 +11,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.client.ForgeHooksClient;
 
-import com.akashic.modern.client.color.BlockColors;
+import com.akashic.modern.client.color.block.BlockColors;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 import com.akashic.modern.client.resources.model.BakedModel;
@@ -51,7 +51,7 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
 
         BakedModel model = ModelManager.INSTANCE.getModel(state);
         ModelData data = model.getModelData(level, pos, state, ModelData.EMPTY);
-                long seed = Mth.getSeed(x, y, z);
+        long seed = modern.getSeed(state, pos);
         Random random = new Random(seed);
         ChunkRenderTypeSet types = model.getRenderTypes(state, random, data);
         int pass = ForgeHooksClient.getWorldRenderPass();
@@ -75,7 +75,7 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
                         side.ordinal()))
                     continue;
                 for (BakedQuad quad : quads)
-                    draw(quad, side, block, level, x, y, z, ao, tessellator, renderer.overrideBlockTexture);
+                    draw(quad, side, state, level, pos, ao, tessellator, renderer.overrideBlockTexture);
                 drawn = true;
             }
         }
@@ -83,10 +83,12 @@ public class BlockModelRenderer implements ISimpleBlockRenderingHandler {
         return drawn;
     }
 
-    private static void draw(BakedQuad quad, Direction side, Block block, IBlockAccess level, int x, int y, int z,
+    private static void draw(BakedQuad quad, Direction side, BlockState state, IBlockAccess level, BlockPos pos,
         boolean modelAo, Tessellator t, IIcon override) {
+        Block block = state.getBlock();
+        int x = pos.getX(), y = pos.getY(), z = pos.getZ();
         boolean ao = modelAo && quad.hasAmbientOcclusion();
-        int color = quad.isTinted() ? BlockColors.get(block, level, x, y, z, quad.getTintIndex()) : 0xFFFFFF;
+        int color = quad.isTinted() ? BlockColors.INSTANCE.getColor(state, level, pos, quad.getTintIndex()) : 0xFFFFFF;
         // Com luz suave quem escurece as faces é a Angelica.
         float shade = quad.isShade() && !(ao && SmoothLight.AVAILABLE) ? FACE_SHADE[quad.getDirection()
             .ordinal()] : 1;

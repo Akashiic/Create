@@ -24,6 +24,9 @@ import com.akashic.modern.neoforged.fml.ModList;
 import com.akashic.modern.neoforged.neoforgespi.language.IModInfo;
 
 public record AddedByAttribute(String modId) implements ItemAttribute {
+	public static final MapCodec<AddedByAttribute> CODEC = Codec.STRING
+			.xmap(AddedByAttribute::new, AddedByAttribute::modId)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, AddedByAttribute> STREAM_CODEC = ByteBufCodecs.STRING_UTF8
 		.map(AddedByAttribute::new, AddedByAttribute::modId);
@@ -67,6 +70,10 @@ public record AddedByAttribute(String modId) implements ItemAttribute {
 			return id == null ? Collections.emptyList() : List.of(new AddedByAttribute(id));
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

@@ -20,6 +20,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 public record InTagAttribute(TagKey<Item> tag) implements ItemAttribute {
+	public static final MapCodec<InTagAttribute> CODEC = TagKey.codec(Registries.ITEM)
+			.xmap(InTagAttribute::new, InTagAttribute::tag)
+			.fieldOf("value");
 
 	public static final StreamCodec<ByteBuf, InTagAttribute> STREAM_CODEC = CatnipStreamCodecBuilders.tagKey(Registries.ITEM)
 		.map(InTagAttribute::new, InTagAttribute::tag);
@@ -57,6 +60,10 @@ public record InTagAttribute(TagKey<Item> tag) implements ItemAttribute {
 				.collect(Collectors.toList());
 		}
 
+		@Override
+		public MapCodec<? extends ItemAttribute> codec() {
+			return CODEC;
+		}
 
 		@Override
 		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {

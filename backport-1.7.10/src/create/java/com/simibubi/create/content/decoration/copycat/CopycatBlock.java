@@ -289,7 +289,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 	// Wrapped properties
 
 	@Override
-	public SoundType getSoundType(BlockState state, World level, BlockPos pos, Entity entity) {
+	public com.akashic.modern.world.level.block.SoundType getSoundType(BlockState state, World level, BlockPos pos, Entity entity) {
 		return getMaterial(level, pos).getSoundType();
 	}
 

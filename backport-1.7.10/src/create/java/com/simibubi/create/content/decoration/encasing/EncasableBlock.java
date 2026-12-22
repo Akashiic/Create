@@ -42,7 +42,7 @@ public interface EncasableBlock {
 
 	default void playEncaseSound(World level, BlockPos pos) {
 		BlockState newState = level.getBlockState(pos);
-		SoundType soundType = newState.getSoundType();
+		com.akashic.modern.world.level.block.SoundType soundType = newState.getSoundType();
 		level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
 	}
 }

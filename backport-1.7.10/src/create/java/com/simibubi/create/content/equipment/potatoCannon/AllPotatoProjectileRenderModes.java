@@ -38,6 +38,7 @@ public class AllPotatoProjectileRenderModes {
 	public enum Billboard implements PotatoProjectileRenderMode {
 		INSTANCE;
 
+		public static final MapCodec<Billboard> CODEC = MapCodec.unit(INSTANCE);
 
 		@Override
 		@SideOnly(Side.CLIENT)
@@ -54,11 +55,16 @@ public class AllPotatoProjectileRenderModes {
 				.rotateXDegrees(AngleHelper.deg(Mth.atan2(diff.y, Mth.sqrt((float) (diff.x * diff.x + diff.z * diff.z)))));
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileRenderMode> codec() {
+			return CODEC;
+		}
 	}
 
 	public enum Tumble implements PotatoProjectileRenderMode {
 		INSTANCE;
 
+		public static final MapCodec<Tumble> CODEC = MapCodec.unit(INSTANCE);
 
 		@Override
 		@SideOnly(Side.CLIENT)
@@ -69,9 +75,17 @@ public class AllPotatoProjectileRenderModes {
 				.rotateXDegrees((entity.ticksExisted + pt) * entityRandom(entity, 32));
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileRenderMode> codec() {
+			return CODEC;
+		}
 	}
 
 	public record TowardMotion(int spriteAngleOffset, float spin) implements PotatoProjectileRenderMode {
+		public static final MapCodec<TowardMotion> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			Codec.INT.fieldOf("sprite_angle_offset").forGetter(i -> i.spriteAngleOffset),
+			Codec.FLOAT.fieldOf("spin").forGetter(i -> i.spin)
+		).apply(instance, TowardMotion::new));
 
 		@Override
 		@SideOnly(Side.CLIENT)
@@ -86,9 +100,16 @@ public class AllPotatoProjectileRenderModes {
 				.rotateZDegrees(-spriteAngleOffset);
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileRenderMode> codec() {
+			return CODEC;
+		}
 	}
 
 	public record StuckToEntity(Vec3 offset) implements PotatoProjectileRenderMode {
+		public static final MapCodec<StuckToEntity> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			Vec3.CODEC.fieldOf("offset").forGetter(i -> i.offset)
+		).apply(instance, StuckToEntity::new));
 
 		@Override
 		@SideOnly(Side.CLIENT)
@@ -96,6 +117,10 @@ public class AllPotatoProjectileRenderModes {
 			TransformStack.of(ms).rotateYDegrees(AngleHelper.deg(Mth.atan2(offset.x, offset.z)));
 		}
 
+		@Override
+		public MapCodec<? extends PotatoProjectileRenderMode> codec() {
+			return CODEC;
+		}
 	}
 
 	private static int entityRandom(Entity entity, int maxValue) {

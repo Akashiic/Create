@@ -65,7 +65,6 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.TrapDoorBlock;
-import com.akashic.modern.world.level.block.state.BlockBehaviour;
 import com.akashic.modern.world.level.block.state.properties.PistonType;
 import com.akashic.modern.world.level.material.MapColor;
 import com.akashic.modern.world.level.block.BlockTemplates;
@@ -86,7 +85,7 @@ public class BuilderTransformers {
 
 	public static <B extends StandardBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> bogey() {
 		return b -> b.initialProperties(SharedProperties::softMetal)
-			.properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+			.properties(p -> p.sound(com.akashic.modern.world.level.block.SoundType.NETHERITE_BLOCK))
 			.properties(p -> p.noOcclusion())
 			.transform(pickaxeOnly())
 			.onRegister(
@@ -180,7 +179,7 @@ public class BuilderTransformers {
 		return b -> b.initialProperties(() -> BlockTemplates.LADDER)
 			.properties(p -> p.mapColor(color))
 			.addLayer(() -> RenderType::cutout)
-			.properties(p -> p.sound(SoundType.COPPER))
+			.properties(p -> p.sound(com.akashic.modern.world.level.block.SoundType.COPPER))
 			.transform(pickaxeOnly())
 			.tag(BlockTags.CLIMBABLE)
 			.item()
@@ -191,7 +190,7 @@ public class BuilderTransformers {
 																						 Supplier<DataIngredient> ingredient, net.minecraft.block.material.MapColor color, CTSpriteShiftEntry scaffoldShift,
 																						 CTSpriteShiftEntry scaffoldInsideShift, CTSpriteShiftEntry casingShift) {
 		return b -> b.initialProperties(() -> BlockTemplates.SCAFFOLDING)
-			.properties(p -> p.sound(SoundType.COPPER)
+			.properties(p -> p.sound(com.akashic.modern.world.level.block.SoundType.COPPER)
 				.mapColor(color))
 			.addLayer(() -> RenderType::cutout)
 			.onRegister(connectedTextures(
@@ -216,7 +215,7 @@ public class BuilderTransformers {
 	public static <B extends CasingBlock> NonNullUnaryOperator<BlockBuilder<B, CreateRegistrate>> casing(
 		Supplier<CTSpriteShiftEntry> ct) {
 		return b -> b.initialProperties(SharedProperties::stone)
-			.properties(p -> p.sound(SoundType.WOOD))
+			.properties(p -> p.sound(com.akashic.modern.world.level.block.SoundType.WOOD))
 			.transform(axeOrPickaxe())
 			.onRegister(connectedTextures(() -> new EncasedCTBehaviour(ct.get())))
 			.onRegister(casingConnectivity((block, cc) -> cc.makeCasing(block, ct.get())))
@@ -290,7 +289,7 @@ public class BuilderTransformers {
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> bell() {
 		return b -> b.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.noOcclusion()
-				.sound(SoundType.ANVIL))
+				.sound(com.akashic.modern.world.level.block.SoundType.ANVIL))
 			.transform(pickaxeOnly())
 			.addLayer(() -> RenderType::cutoutMipped)
 			.tag(AllBlockTags.BRITTLE.tag)
@@ -340,7 +339,7 @@ public class BuilderTransformers {
 			.properties(p -> p.noOcclusion())
 			.properties(p -> p.isRedstoneConductor(($1, $2, $3) -> false))
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_BLUE)
-				.sound(SoundType.NETHERITE_BLOCK))
+				.sound(com.akashic.modern.world.level.block.SoundType.NETHERITE_BLOCK))
 			.transform(pickaxeOnly())
 			.addLayer(() -> RenderType::cutoutMipped)
 			.item()
@@ -350,7 +349,7 @@ public class BuilderTransformers {
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> palettesIronBlock() {
 		return b -> b.initialProperties(SharedProperties::softMetal)
 			.properties(p -> p.mapColor(MapColor.COLOR_GRAY)
-				.sound(SoundType.NETHERITE_BLOCK)
+				.sound(com.akashic.modern.world.level.block.SoundType.NETHERITE_BLOCK)
 				.requiresCorrectToolForDrops())
 			.transform(pickaxeOnly())
 			.tag(AllBlockTags.WRENCH_PICKUP.tag)

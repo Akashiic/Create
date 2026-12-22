@@ -21,6 +21,20 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class RotationIndicatorParticleData
 	implements ParticleOptions, ICustomParticleDataWithSprite<RotationIndicatorParticleData> {
 
+	public static final MapCodec<RotationIndicatorParticleData> CODEC = RecordCodecBuilder.mapCodec(i -> i
+		.group(Codec.INT.fieldOf("color")
+				.forGetter(p -> p.color),
+			Codec.FLOAT.fieldOf("speed")
+				.forGetter(p -> p.speed),
+			Codec.FLOAT.fieldOf("radius1")
+				.forGetter(p -> p.radius1),
+			Codec.FLOAT.fieldOf("radius2")
+				.forGetter(p -> p.radius2),
+			Codec.INT.fieldOf("life_span")
+				.forGetter(p -> p.lifeSpan),
+			Axis.CODEC.fieldOf("axis")
+				.forGetter(p -> p.axis))
+		.apply(i, RotationIndicatorParticleData::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, RotationIndicatorParticleData> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.INT, p -> p.color,
