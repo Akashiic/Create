@@ -102,8 +102,8 @@ public abstract class ParrotPose {
 		protected Vec3 getFacedVec(PonderScene scene) {
 			Minecraft minecraft = Minecraft.getMinecraft();
 			Window w = minecraft.getWindow();
-			double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-			double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+			double mouseX = minecraft.mouseHandler().xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
+			double mouseY = minecraft.mouseHandler().ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
 			return scene.getTransform()
 				.screenToScene(mouseX, mouseY, 300, 0);
 		}

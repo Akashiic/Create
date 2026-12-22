@@ -32,7 +32,7 @@ public record MinecartControllerUpdatePacket(int entityId, NBTTagCompound nbt) i
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		Entity entityByID = player.clientLevel.getEntity(entityId);
+		Entity entityByID = ((net.minecraft.client.multiplayer.WorldClient) player.worldObj).getEntity(entityId);
 		if (entityByID == null)
 			return;
 		if (entityByID.hasData(AllAttachmentTypes.MINECART_CONTROLLER)) {

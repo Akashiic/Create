@@ -9,6 +9,7 @@ import com.akashic.modern.server.packs.PackType;
 import com.akashic.modern.tags.OreTags;
 import com.akashic.modern.tags.TagLoader;
 import com.akashic.modern.world.item.crafting.RecipeLoader;
+import com.akashic.modern.world.level.storage.loot.LootLoader;
 
 /**
  * Lê os arquivos de dados, na ordem do jogo moderno. Lá isso acontece ao abrir cada mundo e com {@code /reload}; aqui,
@@ -32,5 +33,6 @@ public final class ServerData {
         TagLoader.load();
         DataMapLoader.load();
         RecipeLoader.load();
+        LootLoader.load();
     }
 }

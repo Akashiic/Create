@@ -118,7 +118,7 @@ public class TableClothBlock extends ModernBlock implements IHaveBigOutline, IWr
 
 	@Override
 	public List<ItemStack> getDrops(BlockState pState,
-		net.minecraft.world.level.storage.loot.LootParams.Builder pParams) {
+		com.akashic.modern.world.level.storage.loot.LootParams.Builder pParams) {
 		List<ItemStack> drops = super.getDrops(pState, pParams);
 
 		if (!(pParams.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof TableClothBlockEntity dcbe))

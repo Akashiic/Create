@@ -1,7 +1,5 @@
 package com.simibubi.create.content.logistics.tunnel;
 
-import static net.minecraft.block.Block.box;
-
 import net.createmod.catnip.math.VoxelShaper;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
@@ -12,9 +10,9 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 public class BeltTunnelShapes {
 
-	private static VoxelShape block = box(0, -5, 0, 16, 16, 16);
+	private static VoxelShape block = Shapes.box16(0, -5, 0, 16, 16, 16);
 
-	private static VoxelShaper opening = VoxelShaper.forHorizontal(box(2, -5, 14, 14, 10, 16),
+	private static VoxelShaper opening = VoxelShaper.forHorizontal(Shapes.box16(2, -5, 14, 14, 10, 16),
 			Direction.SOUTH);
 
 	private static final VoxelShaper STRAIGHT = VoxelShaper.forHorizontalAxis(Shapes.join(block,

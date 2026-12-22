@@ -20,7 +20,7 @@ public record HighlightPacket(BlockPos pos) implements ClientboundPacketPayload 
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		if (!player.clientLevel.isLoaded(pos)) {
+		if (!((net.minecraft.client.multiplayer.WorldClient) player.worldObj).isLoaded(pos)) {
 			return;
 		}
 

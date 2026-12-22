@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.IntFunction;
 
 /** Lista que não aceita {@code null} e volta ao valor padrão quando é limpa. */
 public class NonNullList<E> extends AbstractList<E> {
@@ -35,6 +36,35 @@ public class NonNullList<E> extends AbstractList<E> {
     @SafeVarargs
     public static <E> NonNullList<E> of(E defaultValue, E... values) {
         return new NonNullList<>(Arrays.asList(values), defaultValue);
+    }
+
+    /** Lista de tamanho fixo que lê e grava em outro lugar. */
+    public static <E> NonNullList<E> view(E defaultValue, int size, IntFunction<E> get, IndexSetter<E> set) {
+        return new NonNullList<>(new AbstractList<>() {
+
+            @Override
+            public E get(int index) {
+                return get.apply(Objects.checkIndex(index, size));
+            }
+
+            @Override
+            public E set(int index, E value) {
+                E before = get(index);
+                set.accept(index, value);
+                return before;
+            }
+
+            @Override
+            public int size() {
+                return size;
+            }
+        }, defaultValue);
+    }
+
+    @FunctionalInterface
+    public interface IndexSetter<E> {
+
+        void accept(int index, E value);
     }
 
     @Override

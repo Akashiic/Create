@@ -148,7 +148,7 @@ public class SubMenuConfigScreen extends ConfigScreen {
 
 			String command = change.annotations.get("Execute");
 			if (minecraft.thePlayer != null && command != null && command.startsWith("/")) {
-				minecraft.thePlayer.connection.sendCommand(command.substring(1));
+				minecraft.thePlayer.sendChatMessage(command);
 			}
 		});
 		clearChanges();

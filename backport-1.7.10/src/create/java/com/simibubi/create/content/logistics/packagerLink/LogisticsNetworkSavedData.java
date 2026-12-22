@@ -11,14 +11,14 @@ import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.WorldSavedData;
+import com.akashic.modern.world.level.saveddata.SavedData;
 
-public class LogisticsNetworkSavedData extends WorldSavedData {
+public class LogisticsNetworkSavedData extends SavedData {
 
 	private Map<UUID, LogisticsNetwork> logisticsNetworks = new HashMap<>();
 
-	public static WorldSavedData.Factory<LogisticsNetworkSavedData> factory() {
-		return new WorldSavedData.Factory<>(LogisticsNetworkSavedData::new, LogisticsNetworkSavedData::load);
+	public static SavedData.Factory<LogisticsNetworkSavedData> factory() {
+		return new SavedData.Factory<>(LogisticsNetworkSavedData::new, LogisticsNetworkSavedData::load);
 	}
 
 	@Override

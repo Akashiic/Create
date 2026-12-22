@@ -6,6 +6,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 import com.mojang.serialization.Codec;
 
@@ -100,5 +102,9 @@ public interface DataComponentMap extends Iterable<TypedDataComponent<?>> {
         public DataComponentMap build() {
             return values.isEmpty() && EMPTY != null ? EMPTY : new Simple(new LinkedHashMap<>(values));
         }
+    }
+
+    default Stream<TypedDataComponent<?>> stream() {
+        return StreamSupport.stream(spliterator(), false);
     }
 }

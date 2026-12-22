@@ -10,6 +10,7 @@ import net.minecraft.util.IChatComponent;
 
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.util.FormattedCharSequence;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
@@ -102,18 +103,6 @@ public interface Component extends FormattedText, Message {
     final class Serializer {
 
         private Serializer() {}
-
-        public static String toJson(Component text) {
-            return toJson(text, null);
-        }
-
-        public static MutableComponent fromJson(String json) {
-            return fromJson(json, null);
-        }
-
-        public static MutableComponent fromJson(JsonElement json) {
-            return fromJson(json, null);
-        }
 
         public static MutableComponent fromJsonLenient(String json) {
             return fromJsonLenient(json, null);

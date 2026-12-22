@@ -8,6 +8,7 @@ import java.util.Set;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFood;
+import net.minecraft.item.ItemPotion;
 import net.minecraft.item.ItemRecord;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
@@ -26,6 +27,7 @@ import com.akashic.modern.util.Unit;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.JukeboxPlayable;
+import com.akashic.modern.world.item.alchemy.PotionItems;
 import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.component.DyedItemColor;
 import com.akashic.modern.world.item.component.FireworkExplosion;
@@ -49,6 +51,7 @@ final class LegacyItemData {
     private static final Set<String> TYPED = Set
         .of(ItemComponents.KEY, "Unbreakable", "ench", "StoredEnchantments", "Fireworks", "Explosion");
     private static final Set<String> BOOK = Set.of("pages", "title", "author", "generation", "resolved");
+    private static final Set<String> POTION = Set.of("CustomPotionEffects", "CustomPotionColor");
     private static final Set<String> DISPLAY = Set.of("Name", "Lore", "color");
 
     private LegacyItemData() {}
@@ -79,6 +82,7 @@ final class LegacyItemData {
             (stack, value) -> write(stack, "Explosion", value == null ? null : writeExplosion(value))));
         ItemComponents.bridge(DataComponents.FIREWORKS, new Bridge<>(LegacyItemData::readFireworks, LegacyItemData::writeFireworks));
         ItemComponents.bridge(DataComponents.CONTAINER, new Bridge<>(LegacyItemData::readShulker, LegacyItemData::writeShulker));
+        ItemComponents.bridge(DataComponents.POTION_CONTENTS, PotionItems.BRIDGE);
 
         ItemComponents.factory(DataComponents.DAMAGE, stack -> 0);
         ItemComponents.factory(DataComponents.ENCHANTMENTS, stack -> ItemEnchantments.EMPTY);
@@ -155,7 +159,9 @@ final class LegacyItemData {
     // CUSTOM_DATA
 
     private static boolean isTyped(ItemStack stack, String key) {
-        return TYPED.contains(key) || isBook(stack) && BOOK.contains(key) || isShulker(stack) && key.equals("Items");
+        return TYPED.contains(key) || isBook(stack) && BOOK.contains(key)
+            || stack.getItem() instanceof ItemPotion && POTION.contains(key)
+            || isShulker(stack) && key.equals("Items");
     }
 
     private static CustomData readRest(ItemStack stack) {

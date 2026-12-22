@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.util.TriConsumer;
+import com.akashic.modern.util.TriConsumer;
 import org.lwjgl.opengl.GL30;
 
 import com.akashic.modern.blaze3d.systems.RenderSystem;
@@ -27,6 +27,8 @@ import net.minecraft.client.gui.GuiMainMenu;
 import com.akashic.modern.client.renderer.PanoramaRenderer;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.client.gui.screens.ModernScreen;
+import org.lwjgl.opengl.GL11;
 
 public abstract class ConfigScreen extends AbstractSimiScreen {
 
@@ -43,7 +45,7 @@ public abstract class ConfigScreen extends AbstractSimiScreen {
 		(graphics, x, y, alpha) -> graphics.fill(-200, -200, 200, 200, 0x60_000000)
 	);
 
-	private static final PanoramaRenderer vanillaPanorama = new PanoramaRenderer(GuiMainMenu.CUBE_MAP);
+	private static final PanoramaRenderer vanillaPanorama = new PanoramaRenderer(ModernScreen.CUBE_MAP);
 
 	public ConfigScreen(@Nullable GuiScreen parent) {
 		this.parent = parent;
@@ -80,7 +82,7 @@ public abstract class ConfigScreen extends AbstractSimiScreen {
 	@Override
 	protected void prepareFrame() {
 		UIRenderHelper.swapAndBlitColor(minecraft.getMainRenderTarget(), UIRenderHelper.framebuffer);
-		RenderSystem.clear(GL30.GL_STENCIL_BUFFER_BIT | GL30.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+		RenderSystem.clear(GL11.GL_STENCIL_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
 	}
 
 	@Override

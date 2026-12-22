@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.blockEntity.behaviour.fluid;
 
 import java.util.function.Consumer;
 
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;

@@ -37,8 +37,7 @@ public class ServerboundChainConveyorRidingPacket extends BlockEntityConfigurati
 	@Override
 	protected void applySettings(EntityPlayerMP sender, ChainConveyorBlockEntity be) {
 		sender.fallDistance = 0;
-		sender.connection.aboveGroundTickCount = 0;
-		sender.connection.aboveGroundVehicleTickCount = 0;
+		sender.playerNetServerHandler.resetAboveGroundTicks();
 
 		if (stop)
 			ServerChainConveyorHandler.handleStopRidingPacket(sender);

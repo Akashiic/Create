@@ -7,7 +7,6 @@ import com.simibubi.create.foundation.gui.menu.GhostItemMenu;
 
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
-import com.akashic.modern.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -29,6 +28,7 @@ import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.SlotItemHandler;
 
 import java.util.Optional;
+import com.akashic.modern.world.inventory.SlotPackets;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class BlueprintMenu extends GhostItemMenu<BlueprintSection> {
@@ -84,7 +84,7 @@ public class BlueprintMenu extends GhostItemMenu<BlueprintSection> {
 				return;
 
 			ghostInventory.setStackInSlot(9, ItemStacks.EMPTY);
-			serverplayerentity.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), 36 + 9, ItemStacks.EMPTY));
+			serverplayerentity.playerNetServerHandler.sendPacket(SlotPackets.setSlot(containerId, 36 + 9, ItemStacks.EMPTY));
 			contentHolder.inferredIcon = false;
 			return;
 		}
@@ -95,7 +95,7 @@ public class BlueprintMenu extends GhostItemMenu<BlueprintSection> {
 		contentHolder.inferredIcon = true;
 		ItemStack toSend = itemstack.copy();
 		toSend.set(AllDataComponents.INFERRED_FROM_RECIPE, true);
-		serverplayerentity.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), 36 + 9, toSend));
+		serverplayerentity.playerNetServerHandler.sendPacket(SlotPackets.setSlot(containerId, 36 + 9, toSend));
 	}
 
 	@Override
@@ -168,7 +168,7 @@ public class BlueprintMenu extends GhostItemMenu<BlueprintSection> {
 			if (index == 9 && hasItem() && !contentHolder.getBlueprintWorld().isRemote) {
 				contentHolder.inferredIcon = false;
 				EntityPlayerMP serverplayerentity = (EntityPlayerMP) player;
-				serverplayerentity.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), 36 + 9, getItem()));
+				serverplayerentity.playerNetServerHandler.sendPacket(SlotPackets.setSlot(containerId, 36 + 9, getItem()));
 			}
 			if (index < 9)
 				onCraftMatrixChanged();

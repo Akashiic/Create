@@ -6,7 +6,7 @@ import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.mutable.MutableBoolean;
-import org.apache.commons.lang3.mutable.MutableInt;
+import com.akashic.modern.util.MutableInt;
 import javax.annotation.Nullable;
 
 import com.google.common.collect.Lists;
@@ -168,10 +168,10 @@ public class ClipboardScreen extends AbstractSimiScreen {
 			}
 		}
 
-		int mx = (int) (this.minecraft.mouseHandler.xpos() * (double) this.minecraft.getWindow()
+		int mx = (int) (this.minecraft.mouseHandler().xpos() * (double) this.minecraft.getWindow()
 			.getGuiScaledWidth() / (double) this.minecraft.getWindow()
 				.getScreenWidth());
-		int my = (int) (this.minecraft.mouseHandler.ypos() * (double) this.minecraft.getWindow()
+		int my = (int) (this.minecraft.mouseHandler().ypos() * (double) this.minecraft.getWindow()
 			.getGuiScaledHeight() / (double) this.minecraft.getWindow()
 				.getScreenHeight());
 

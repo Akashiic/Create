@@ -16,6 +16,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.HitResult.Type;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.ext.FontExt;
 
 public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBlockEntityRenderer<T> {
 
@@ -53,9 +54,9 @@ public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBl
 		int j = (int) (f2 * 255.0F) << 24;
 		FontRenderer font = mc.fontRenderer;
 		float f1 = (float) (-font.width(tag) / 2);
-		font.drawInBatch(tag, f1, (float) 0, 553648127, false, matrix4f, buffer, FontRenderer.DisplayMode.SEE_THROUGH, j,
+		font.drawInBatch(tag, f1, (float) 0, 553648127, false, matrix4f, buffer, FontExt.DisplayMode.SEE_THROUGH, j,
 			light);
-		font.drawInBatch(tag, f1, (float) 0, -1, false, matrix4f, buffer, FontRenderer.DisplayMode.NORMAL, 0, light);
+		font.drawInBatch(tag, f1, (float) 0, -1, false, matrix4f, buffer, FontExt.DisplayMode.NORMAL, 0, light);
 		ms.popPose();
 	}
 

@@ -1,17 +1,25 @@
 package com.akashic.modern.neoforge.registries.datamaps;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Consumer;
 
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.common.conditions.ICondition;
+import com.akashic.modern.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.server.packs.DataFiles;
 import com.akashic.modern.server.packs.DataFiles.DataFile;
@@ -36,6 +44,7 @@ public final class DataMapLoader {
         Map<DataMapType<?, ?>, Map<ResourceKey<?>, ?>> loaded = new HashMap<>();
         for (DataMapType<?, ?> type : DataMaps.types()) loaded.put(type, read(type));
         DataMaps.accept(loaded);
+        NeoForgeDataMaps.apply();
         LOGGER.info("{} tabelas de dados lidas", loaded.size());
     }
 
@@ -63,12 +72,16 @@ public final class DataMapLoader {
             if (!wanted(type.id(), o)) return;
             if (o.has("value")) plain = o.get("value");
         }
+        List<ResourceKey<R>> keys = new ArrayList<>();
+        each(registry, target, keys::add);
+        // Antes de ler o valor: o de um bloco que não existe aqui costuma citar outro que também não existe.
+        if (keys.isEmpty()) return;
         DataResult<T> read = type.codec()
             .parse(JsonOps.INSTANCE, plain);
         read.error()
             .ifPresent(e -> LOGGER.error("Valor inválido para {} em {}: {}", target, type, e.message()));
         read.result()
-            .ifPresent(value -> each(registry, target, key -> values.put(key, value)));
+            .ifPresent(value -> keys.forEach(key -> values.put(key, value)));
     }
 
     /** O nome de um objeto do registro ou, com {@code #}, o de uma tag. O que não existe aqui fica de fora. */
@@ -77,6 +90,16 @@ public final class DataMapLoader {
             @SuppressWarnings("unchecked")
             TagKey<R> tag = TagKey
                 .create((ResourceKey<Registry<R>>) (ResourceKey<?>) registry.key(), new ResourceLocation(target.substring(1)));
+            // Um item do 1.7.10 pode ser vários do jogo moderno, um para cada metadata.
+            if (tag.isFor(Registries.ITEM)) {
+                TagManager.stacks((TagKey<Item>) (TagKey<?>) tag)
+                    .stream()
+                    .map(DataMapLoader::name)
+                    .filter(Objects::nonNull)
+                    .distinct()
+                    .forEach(name -> action.accept(ResourceKey.create(tag.registry(), name)));
+                return;
+            }
             TagManager.values(tag)
                 .forEach(
                     v -> registry.getResourceKey(v)
@@ -87,6 +110,11 @@ public final class DataMapLoader {
         if (registry.containsKey(name)) registry.getResourceKey(registry.get(name))
             .ifPresent(action);
         else LOGGER.debug("Fora da tabela de dados, porque não existe: {}", target);
+    }
+
+    private static ResourceLocation name(ItemStack stack) {
+        ResourceLocation name = Flattening.modernName(stack);
+        return name != null ? name : Flattening.modernName(stack.getItem());
     }
 
     private static boolean wanted(ResourceLocation name, JsonObject json) {

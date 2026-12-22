@@ -52,10 +52,14 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.InventoryMixin",
                 "ext.ListTagMixin",
                 "ext.TagMixin",
+                "ext.ServerConnectionMixin",
                 "accessor.MapColorAccessor",
                 "TileEntityMixin",
                 "ChunkMixin",
+                "SelfTurningBlockMixin",
+                "StructurePlacingMixin",
                 "WorldMixin",
+                "ExplosionMixin",
                 "WorldServerMixin",
                 "event.ChunkMixin",
                 "event.LevelMixin",
@@ -73,7 +77,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "event.GameModeMixin",
                 "event.ServerConnectionMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "event.client.MinecraftMixin", "event.client.MultiPlayerGameModeMixin", "event.client.ScreenMixin", "event.client.GameRendererMixin", "event.client.HandRendererMixin", "event.client.PlayerRendererMixin", "event.client.ItemOverlayMixin", "event.client.ClientConnectionMixin"));
+            .isClient()) mixins.addAll(List.of("ext.TextureManagerMixin", "client.RenderItemMixin", "client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "ext.GameModeMixin", "event.client.MinecraftMixin", "event.client.MultiPlayerGameModeMixin", "event.client.ScreenMixin", "event.client.GameRendererMixin", "event.client.HandRendererMixin", "event.client.PlayerRendererMixin", "event.client.ClientConnectionMixin"));
         return mixins;
     }
 

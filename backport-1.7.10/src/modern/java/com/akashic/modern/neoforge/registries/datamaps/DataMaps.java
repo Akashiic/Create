@@ -41,6 +41,12 @@ public final class DataMaps {
         values = Map.copyOf(loaded);
     }
 
+    /** Tudo o que uma tabela tem. */
+    @SuppressWarnings("unchecked")
+    public static <R, T> Map<ResourceKey<R>, T> all(DataMapType<R, T> type) {
+        return (Map<ResourceKey<R>, T>) (Map<?, ?>) values.getOrDefault(type, Map.of());
+    }
+
     /** @return {@code null} se a tabela não tem o objeto */
     @SuppressWarnings("unchecked")
     public static <R, T> T get(DataMapType<R, T> type, ResourceKey<R> key) {

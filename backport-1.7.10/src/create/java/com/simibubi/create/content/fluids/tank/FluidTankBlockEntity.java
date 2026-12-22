@@ -321,9 +321,7 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 					}
 
 					level.setBlock(pos, blockState.setValue(FluidTankBlock.SHAPE, shape), LevelExt.UPDATE_CLIENTS | LevelExt.UPDATE_INVISIBLE | LevelExt.UPDATE_KNOWN_SHAPE);
-					level.getChunkSource()
-						.getLightEngine()
-						.checkBlock(pos);
+					level.checkLight(pos);
 				}
 			}
 		}
@@ -466,9 +464,7 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 			fluidLevel.chase(fillState, 0.5f, Chaser.EXP);
 		}
 		if (luminosity != prevLum && hasLevel())
-			level.getChunkSource()
-				.getLightEngine()
-				.checkBlock(worldPosition);
+			level.checkLight(worldPosition);
 
 		if (compound.contains("LazySync"))
 			fluidLevel.chase(fluidLevel.getChaseTarget(), 0.125f, Chaser.EXP);

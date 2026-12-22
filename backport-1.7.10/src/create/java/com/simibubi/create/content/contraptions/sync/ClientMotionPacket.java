@@ -32,8 +32,7 @@ public record ClientMotionPacket(Vec3 motion, boolean onGround, float limbSwing)
 		if (onGround) {
 			sender.causeFallDamage(sender.fallDistance, 1, sender.damageSources().fall());
 			sender.fallDistance = 0;
-			sender.connection.aboveGroundTickCount = 0;
-			sender.connection.aboveGroundVehicleTickCount = 0;
+			sender.playerNetServerHandler.resetAboveGroundTicks();
 		}
 		CatnipServices.NETWORK.sendToClientsTrackingEntity(sender,
 				new LimbSwingUpdatePacket(sender.getId(), sender.position(), limbSwing));

@@ -39,7 +39,7 @@ public record ContraptionSeatMappingPacket(int entityId, Map<UUID, Integer> mapp
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		Entity entityByID = player.clientLevel.getEntity(entityId);
+		Entity entityByID = ((net.minecraft.client.multiplayer.WorldClient) player.worldObj).getEntity(entityId);
 		if (!(entityByID instanceof AbstractContraptionEntity contraptionEntity))
 			return;
 

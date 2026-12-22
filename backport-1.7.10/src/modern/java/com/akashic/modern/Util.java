@@ -107,6 +107,10 @@ public final class Util {
             }
         }
 
+        public void openUri(String uri) {
+            openUri(URI.create(uri));
+        }
+
         public void openFile(java.io.File file) {
             openUri(file.toURI());
         }

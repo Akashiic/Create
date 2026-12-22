@@ -1,9 +1,10 @@
 package com.akashic.modern.ext;
 
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -11,15 +12,21 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
+import net.minecraft.util.FoodStats;
 import net.minecraft.world.WorldServer;
 
+import com.akashic.modern.world.CommandPermissions;
 import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.server.level.PlayerTeleporter;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.server.level.PlayerTeleporter;
+import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.MenuProvider;
 import com.akashic.modern.world.PlayerActions;
 import com.akashic.modern.world.entity.HumanoidArm;
@@ -27,9 +34,6 @@ import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.item.ItemCooldowns;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ProjectileWeapon;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.FoodStats;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.phys.AABB;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityPlayer}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
@@ -108,16 +112,18 @@ public interface PlayerExt extends LivingEntityExt {
         displayClientMessage(message, false);
     }
 
-    default boolean openMenu(MenuProvider provider) {
+    default OptionalInt openMenu(MenuProvider provider) {
         return openMenu(provider, buf -> {});
     }
 
-    default boolean openMenu(MenuProvider provider, BlockPos pos) {
+    default OptionalInt openMenu(MenuProvider provider, BlockPos pos) {
         return openMenu(provider, buf -> buf.writeBlockPos(pos));
     }
 
-    default boolean openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
-        return player() instanceof EntityPlayerMP server && PlayerActions.get().openMenu(server, provider, extra);
+    default OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
+        if (!(player() instanceof EntityPlayerMP server)) return OptionalInt.empty();
+        return PlayerActions.get()
+            .openMenu(server, provider, extra);
     }
 
     default ItemCooldowns getCooldowns() {
@@ -227,7 +233,7 @@ public interface PlayerExt extends LivingEntityExt {
     }
 
     default boolean hasPermissions(int level) {
-        return ((EntityPlayer) this).canCommandSenderUseCommand(level, "");
+        return CommandPermissions.has((EntityPlayer) this, level);
     }
 
     /** Operador no criativo, o único que pode mexer em blocos de comando. */

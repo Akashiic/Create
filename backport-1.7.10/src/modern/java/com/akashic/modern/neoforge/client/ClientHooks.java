@@ -1,13 +1,19 @@
 package com.akashic.modern.neoforge.client;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
+import com.akashic.modern.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.neoforge.client.event.InputEvent;
@@ -15,12 +21,17 @@ import com.akashic.modern.neoforge.client.event.RenderArmEvent;
 import com.akashic.modern.neoforge.client.event.RenderHandEvent;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.network.chat.FormattedText;
+import com.akashic.modern.util.FormattedCharSequence;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.entity.HumanoidArm;
+import com.akashic.modern.world.inventory.tooltip.TooltipComponent;
 import com.akashic.modern.world.item.ItemDisplayContext;
 
 /** Perguntas que o jogo moderno faz aos mods no cliente. */
 public final class ClientHooks {
+
+    private static final int MOUSE_GAP = 12;
 
     private ClientHooks() {}
 
@@ -79,5 +90,27 @@ public final class ClientHooks {
         return Minecraft.getMinecraft()
             .getTimer()
             .getGameTimeDeltaPartialTick(true);
+    }
+
+    /** Monta a dica, quebrando as linhas que não caberiam na tela de nenhum dos lados do mouse. */
+    public static List<ClientTooltipComponent> gatherTooltipComponents(ItemStack stack,
+        List<? extends FormattedText> lines, Optional<TooltipComponent> image, int mouseX, int screenWidth,
+        int screenHeight, FontRenderer font) {
+        int width = 0;
+        for (FormattedText line : lines) width = Math.max(width, font.width(line));
+        int limit = 0;
+        if (mouseX + MOUSE_GAP + width + 4 > screenWidth && mouseX - MOUSE_GAP - 4 - width < 4)
+            limit = mouseX > screenWidth / 2 ? mouseX - MOUSE_GAP - 8 : screenWidth - MOUSE_GAP - 4 - mouseX;
+
+        List<ClientTooltipComponent> parts = new ArrayList<>();
+        for (int i = 0; i < lines.size(); i++) {
+            if (i == 1) image.ifPresent(drawing -> parts.add(ClientTooltipComponent.create(drawing)));
+            FormattedText line = lines.get(i);
+            if (limit > 0 && font.width(line) > limit)
+                for (FormattedCharSequence part : font.split(line, limit)) parts.add(ClientTooltipComponent.create(part));
+            else parts.add(ClientTooltipComponent.create(FormattedCharSequence.of(line)));
+        }
+        if (lines.size() <= 1) image.ifPresent(drawing -> parts.add(ClientTooltipComponent.create(drawing)));
+        return parts;
     }
 }

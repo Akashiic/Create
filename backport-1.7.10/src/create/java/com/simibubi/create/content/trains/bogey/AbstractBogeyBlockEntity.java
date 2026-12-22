@@ -62,14 +62,14 @@ public abstract class AbstractBogeyBlockEntity extends CachedRenderBBBlockEntity
 	}
 
 	@Override
-	protected void saveAdditional(NBTTagCompound tag) {
+	protected void saveAdditional(NBTTagCompound tag, HolderLookup.Provider registries) {
 		NBTTagCompound data = this.getBogeyData();
 		if (data != null) tag.put(BOGEY_DATA_KEY, data); // Now contains style
 		super.saveAdditional(tag);
 	}
 
 	@Override
-	protected void loadAdditional(NBTTagCompound tag) {
+	protected void loadAdditional(NBTTagCompound tag, HolderLookup.Provider registries) {
 		if (tag.contains(BOGEY_DATA_KEY))
 			this.bogeyData = tag.getCompound(BOGEY_DATA_KEY);
 		else

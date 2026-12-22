@@ -153,13 +153,13 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 		if (schedule == null)
 			throw new LuaException("train doesn't have a schedule");
 
-		return fromCompoundTag(schedule.write(blockEntity.getLevel().registryAccess()));
+		return fromCompoundTag(schedule.write());
 	}
 
 	@LuaFunction(mainThread = true)
 	public final void setSchedule(IArguments arguments) throws LuaException {
 		Train train = getTrainOrThrow();
-		Schedule schedule = Schedule.fromTag(blockEntity.getLevel().registryAccess(), toCompoundTag(new CreateLuaTable(arguments.getTable(0))));
+		Schedule schedule = Schedule.fromTag(toCompoundTag(new CreateLuaTable(arguments.getTable(0))));
 
 		// We must check the completed schedule, because `toCompoundTag` normalizes all NBTTagCompound keys to CamelCase
 		// and so `Entries`, `entries`, `EnTrIeS`, etc. will all be converted to `Entries` in the schedule

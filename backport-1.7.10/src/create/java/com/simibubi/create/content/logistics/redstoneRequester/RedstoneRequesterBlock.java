@@ -42,6 +42,7 @@ import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class RedstoneRequesterBlock extends ModernBlock implements IBE<RedstoneRequesterBlockEntity>, IWrenchable {
 
@@ -55,7 +56,7 @@ public class RedstoneRequesterBlock extends ModernBlock implements IBE<RedstoneR
 
 	@Override
 	protected void createBlockStateDefinition(
-		net.minecraft.world.level.block.state.StateDefinition.Builder pBuilder) {
+		com.akashic.modern.world.level.block.state.StateDefinition.Builder pBuilder) {
 		super.createBlockStateDefinition(pBuilder.add(POWERED, AXIS));
 	}
 
@@ -109,7 +110,7 @@ public class RedstoneRequesterBlock extends ModernBlock implements IBE<RedstoneR
 		if (isRequester) {
 			NBTTagCompound beTag = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY).copyTag();
 			beTag.putUUID("Freq", be.behaviour.freqId);
-			TileEntity.addEntityType(beTag, AllBlockEntityTypes.REDSTONE_REQUESTER.get());
+			ModernBlockEntity.addEntityType(beTag, AllBlockEntityTypes.REDSTONE_REQUESTER.get());
 			stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(beTag));
 		}
 

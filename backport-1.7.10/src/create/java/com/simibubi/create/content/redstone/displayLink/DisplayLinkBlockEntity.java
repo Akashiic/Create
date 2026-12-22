@@ -164,7 +164,7 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 		tag.putInt("TargetLine", targetLine);
 
 		if (activeSource != null) {
-			NBTTagCompound data = sourceConfig.copy();
+			NBTTagCompound data = (NBTTagCompound) sourceConfig.copy();
 			ResourceLocation id = CreateBuiltInRegistries.DISPLAY_SOURCE.getKey(this.activeSource);
 			if (id != null) {
 				data.putString("Id", id.toString());

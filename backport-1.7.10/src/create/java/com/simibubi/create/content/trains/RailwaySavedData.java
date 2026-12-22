@@ -17,16 +17,16 @@ import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.WorldSavedData;
+import com.akashic.modern.world.level.saveddata.SavedData;
 
-public class RailwaySavedData extends WorldSavedData {
+public class RailwaySavedData extends SavedData {
 
 	private Map<UUID, TrackGraph> trackNetworks = new HashMap<>();
 	private Map<UUID, SignalEdgeGroup> signalEdgeGroups = new HashMap<>();
 	private Map<UUID, Train> trains = new HashMap<>();
 
-	public static WorldSavedData.Factory<RailwaySavedData> factory() {
-		return new WorldSavedData.Factory<>(RailwaySavedData::new, RailwaySavedData::load);
+	public static SavedData.Factory<RailwaySavedData> factory() {
+		return new SavedData.Factory<>(RailwaySavedData::new, RailwaySavedData::load);
 	}
 
 	@Override

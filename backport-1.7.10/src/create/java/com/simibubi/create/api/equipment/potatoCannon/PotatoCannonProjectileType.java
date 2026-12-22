@@ -51,9 +51,9 @@ public record PotatoCannonProjectileType(HolderSet<Item> items, int reloadTicks,
 		PotatoProjectileBlockHitAction.CODEC.optionalFieldOf("on_block_hit").forGetter(p -> p.onBlockHit)
 	).apply(i, PotatoCannonProjectileType::new));
 
-	public static Optional<Reference<PotatoCannonProjectileType>> getTypeForItem(RegistryAccess registryAccess, Item item) {
+	public static Optional<Reference<PotatoCannonProjectileType>> getTypeForItem(Item item) {
 		// Cache this if it causes performance issues, but it probably won't
-		return registryAccess.lookupOrThrow(CreateRegistries.POTATO_PROJECTILE_TYPE)
+		return RegistryAccess.GLOBAL.lookupOrThrow(CreateRegistries.POTATO_PROJECTILE_TYPE)
 			.listElements()
 			.filter(ref -> ref.value().items.contains(item.builtInRegistryHolder()))
 			.findFirst();

@@ -70,7 +70,7 @@ public class TrainHUD {
 		displayedThrottle.chase(editedThrottle != null ? editedThrottle : train.throttle, .75f, Chaser.EXP);
 		displayedThrottle.tickChaser();
 
-		boolean isSprintKeyPressed = ControlsUtil.isActuallyPressed(mc.gameSettings.keySprint);
+		boolean isSprintKeyPressed = ControlsUtil.isActuallyPressed(mc.gameSettings.keyBindSprint);
 
 		if (isSprintKeyPressed && honkPacketCooldown-- <= 0) {
 			train.determineHonk(mc.theWorld);
@@ -110,7 +110,7 @@ public class TrainHUD {
 	private static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		float partialTicks = deltaTracker.getGameTimeDeltaPartialTick(false);
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
+		if (mc.gameSettings.hideGUI || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		if (!(ControlsHandler.getContraption() instanceof CarriageContraptionEntity cce))

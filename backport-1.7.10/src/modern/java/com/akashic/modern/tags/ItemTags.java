@@ -43,4 +43,8 @@ public final class ItemTags {
     private static TagKey<Item> tag(String name) {
         return TagKey.create(Registries.ITEM, new ResourceLocation(name));
     }
+
+    public static TagKey<Item> create(ResourceLocation name) {
+        return TagKey.create(Registries.ITEM, name);
+    }
 }

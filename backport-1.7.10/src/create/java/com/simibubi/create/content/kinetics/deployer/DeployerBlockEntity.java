@@ -200,7 +200,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 
 			boolean changed = false;
 			InventoryPlayer inventory = player.getInventory();
-			for (int i = 0; i < inventory.getContainerSize(); i++) {
+			for (int i = 0; i < inventory.getSizeInventory(); i++) {
 				if (overflowItems.size() > 10)
 					break;
 				ItemStack item = inventory.getItem(i);

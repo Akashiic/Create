@@ -1,7 +1,7 @@
 package com.akashic.modern.world.level.block;
 
-import java.util.Map;
 import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.block.Block;
@@ -14,8 +14,6 @@ public interface WeatheringCopper extends ChangeOverTimeBlock<WeatheringCopper.W
 
     /** Próxima fase de cada bloco. No jogo moderno isto vem de um mapa de dados. */
     Map<Block, Block> NEXT = new IdentityHashMap<>();
-    /** Versão encerada de cada bloco. No jogo moderno também é um mapa de dados. */
-    Map<Block, Block> WAXED = new IdentityHashMap<>();
 
     static Optional<Block> getPrevious(Block block) {
         for (Map.Entry<Block, Block> e : NEXT.entrySet()) if (e.getValue() == block) return Optional.of(e.getKey());

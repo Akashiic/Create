@@ -59,6 +59,9 @@ public final class RenderSystem {
 
     public static void setShader(Supplier<?> shader) {}
 
+    /** A névoa do 1.7.10 só tem um formato. */
+    public static void setShaderFogShape(FogShape shape) {}
+
     public static void setShaderTexture(int unit, ResourceLocation location) {
         if (unit != 0) return;
         texture = location;
@@ -230,9 +233,6 @@ public final class RenderSystem {
         GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
         GL11.glFogf(GL11.GL_FOG_END, distance);
     }
-
-    /** O 1.7.10 não separa a distância na horizontal da vertical. */
-    public static void setShaderFogShape(FogShape shape) {}
 
     public static void lineWidth(float width) {
         GL11.glLineWidth(width);

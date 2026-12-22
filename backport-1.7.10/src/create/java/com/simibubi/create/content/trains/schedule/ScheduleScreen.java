@@ -101,7 +101,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		schedule = new Schedule();
 		NBTTagCompound tag = menu.contentHolder.getOrDefault(AllDataComponents.TRAIN_SCHEDULE, new NBTTagCompound());
 		if (!tag.isEmpty())
-			schedule = Schedule.fromTag(menu.player.registryAccess(), tag);
+			schedule = Schedule.fromTag(tag);
 		menu.slotsActive = false;
 		editorSubWidgets = new EditorSubWidgets();
 	}
@@ -710,7 +710,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 					renderActionTooltip(graphics,
 						ImmutableList.of(CreateLang.translateDirect("gui.schedule.duplicate")), mx, my);
 					if (click == 0) {
-						entries.add(entries.indexOf(entry), entry.clone(minecraft.theWorld.registryAccess()));
+						entries.add(entries.indexOf(entry), entry.clone());
 						init();
 					}
 					return true;
@@ -897,7 +897,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 			return super.keyPressed(pKeyCode, pScanCode, pModifiers);
 		InputConstants.Key mouseKey = InputConstants.getKey(pKeyCode, pScanCode);
 		boolean hitEnter = getFocused() instanceof EditBox && (pKeyCode == 257 || pKeyCode == 335);
-		boolean hitE = getFocused() == null || minecraft.gameSettings.keyInventory.isActiveAndMatches(mouseKey);
+		boolean hitE = getFocused() == null || minecraft.gameSettings.keyBindInventory.isActiveAndMatches(mouseKey);
 		if (hitEnter) {
 			onEditorClose.accept(true);
 			stopEditing();

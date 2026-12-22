@@ -62,14 +62,14 @@ public class OpenCreateMenuButton extends Button {
 			new SingleMenuRow("menu.singleplayer"),
 			new SingleMenuRow("menu.multiplayer"),
 			new SingleMenuRow("fml.menu.mods", "menu.online"),
-			new SingleMenuRow("narrator.button.language", "narrator.button.accessibility")
+			new SingleMenuRow("menu.options", "menu.quit")
 		));
 
 		public static final MenuRows INGAME_MENU = new MenuRows(Arrays.asList(
 			new SingleMenuRow("menu.returnToGame"),
-			new SingleMenuRow("gui.advancements", "gui.stats"),
-			new SingleMenuRow("menu.sendFeedback", "menu.reportBugs"),
-			new SingleMenuRow("menu.options", "menu.shareToLan"),
+			new SingleMenuRow("gui.achievements", "gui.stats"),
+			new SingleMenuRow("menu.shareToLan"),
+			new SingleMenuRow("menu.options", "fml.menu.modoptions"),
 			new SingleMenuRow("menu.returnToMenu")
 		));
 

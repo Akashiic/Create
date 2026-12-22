@@ -33,6 +33,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.ext.FontExt;
 
 public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayBlockEntity> {
 
@@ -95,7 +96,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 
 			if (buffer instanceof BufferSource bs) {
 				BakedGlyph texturedglyph = fontSet.whiteGlyph();
-				bs.endBatch(texturedglyph.renderType(FontRenderer.DisplayMode.NORMAL));
+				bs.endBatch(texturedglyph.renderType(FontExt.DisplayMode.NORMAL));
 			}
 
 			ms.popPose();
@@ -218,7 +219,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 		}
 
 		private RenderType renderTypeOf(BakedGlyph bakedglyph) {
-			return bakedglyph.renderType(FontRenderer.DisplayMode.NORMAL);
+			return bakedglyph.renderType(FontExt.DisplayMode.NORMAL);
 		}
 
 		private boolean isNotEmpty(BakedGlyph bakedglyph) {

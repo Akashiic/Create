@@ -17,7 +17,6 @@ import com.akashic.modern.commands.ClientCommands;
 import com.akashic.modern.neoforge.client.event.ClientTickEvent;
 import com.akashic.modern.neoforge.client.event.RegisterClientCommandsEvent;
 import com.akashic.modern.neoforge.client.event.RegisterClientReloadListenersEvent;
-import com.akashic.modern.neoforge.client.event.RegisterItemDecorationsEvent;
 import com.akashic.modern.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.akashic.modern.neoforge.client.event.RenderFrameEvent;
 import com.akashic.modern.neoforge.client.event.TextureAtlasStitchedEvent;
@@ -101,10 +100,9 @@ public final class ClientBridge {
         }
     }
 
-    /** Teclas, comandos e desenhos de itens, antes da preparação dos mods, como no jogo moderno. */
+    /** Teclas e comandos, antes da preparação dos mods, como no jogo moderno. */
     static void register() {
         ModLoader.postEvent(new RegisterKeyMappingsEvent());
-        ModLoader.postEvent(new RegisterItemDecorationsEvent());
         ClientCommands.start(dispatcher -> NeoForge.EVENT_BUS.post(new RegisterClientCommandsEvent(dispatcher)));
         RegisterClientReloadListenersEvent listeners = new RegisterClientReloadListenersEvent();
         ModLoader.postEvent(listeners);

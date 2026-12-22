@@ -13,20 +13,26 @@ import java.util.UUID;
 import java.util.function.IntFunction;
 
 import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTSizeTracker;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.Registry;
 import com.akashic.modern.network.codec.StreamDecoder;
 import com.akashic.modern.network.codec.StreamEncoder;
 import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.core.Registry;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DynamicOps;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufInputStream;
 import io.netty.buffer.ByteBufOutputStream;
+import io.netty.handler.codec.DecoderException;
+import io.netty.handler.codec.EncoderException;
 
 /** Buffer de pacote com as leituras e gravações do jogo moderno. */
 public class FriendlyByteBuf extends PacketBuffer {
@@ -260,5 +266,21 @@ public class FriendlyByteBuf extends PacketBuffer {
     private static int checkSize(int size, int available) {
         if (size < 0 || size > available) throw new IllegalArgumentException("Tamanho inválido no pacote: " + size);
         return size;
+    }
+
+    /** Escreve um valor no formato que o codec dá a ele em NBT. */
+    public <T> FriendlyByteBuf writeWithCodec(DynamicOps<NBTBase> format, Codec<T> codec, T value) {
+        NBTTagCompound tag = new NBTTagCompound();
+        tag.setTag(
+            "v",
+            codec.encodeStart(format, value)
+                .getOrThrow(problem -> new EncoderException("Não deu para escrever " + value + ": " + problem)));
+        return writeNbt(tag);
+    }
+
+    /** Lê o que {@link #writeWithCodec} escreveu. */
+    public <T> T readWithCodecTrusted(DynamicOps<NBTBase> format, Codec<T> codec) {
+        return codec.parse(format, readNbt().getTag("v"))
+            .getOrThrow(problem -> new DecoderException("Não deu para ler: " + problem));
     }
 }

@@ -104,7 +104,6 @@ CLASSES = {
     'net.minecraft.world.level.GameRules': 'net.minecraft.world.GameRules',
     'net.minecraft.world.level.chunk.LevelChunk': 'net.minecraft.world.chunk.Chunk',
     'net.minecraft.world.level.chunk.ChunkAccess': 'net.minecraft.world.chunk.Chunk',
-    'net.minecraft.world.level.saveddata.SavedData': 'net.minecraft.world.WorldSavedData',
     'net.minecraft.world.level.material.Fluid': 'net.minecraftforge.fluids.Fluid',
     'net.minecraft.world.phys.shapes.EntityCollisionContext':
         'com.akashic.modern.world.phys.shapes.CollisionContext',
@@ -160,6 +159,7 @@ IMPORTS = {
     'net.minecraft.world.level.block.Block.Properties':
         'com.akashic.modern.world.level.block.ModernBlock.Properties',
     'net.minecraft.world.item.Item.Properties': 'com.akashic.modern.world.item.ItemProperties',
+    'net.minecraft.world.level.Level.ExplosionInteraction': 'com.akashic.modern.world.level.ExplosionInteraction',
     'net.minecraft.world.item.Item.TooltipContext': 'com.akashic.modern.world.item.ItemLogic.TooltipContext',
 }
 # Chamadas que só servem para gerar os arquivos de dados, que o jar oficial já traz prontos.
@@ -185,10 +185,30 @@ FILE_RULES = {
     ],
     'com/simibubi/create/foundation/data/WindowGen.java': [
         # Os modelos dos vidros vêm do jar oficial.
-        (r'\n[ \t]*(?:NonNullBiConsumer<DataGenContext|Function<RegistrateBlockstateProvider)[^;=]*=[^;]*;', ''),
         (r',\s*NonNullBiConsumer<DataGenContext<Block, G>, RegistrateBlockstateProvider> stateProvider', ''),
+        (r'\n[ \t]*(?:NonNullBiConsumer<DataGenContext|Function<RegistrateBlockstateProvider)[^;=]*=[^;]*;', ''),
         (r', stateProvider(?=[,)])', ''),
         (r'(\w+)::defaultMapColor\b', r'() -> \1.defaultMapColor()'),
+    ],
+    'com/simibubi/create/content/kinetics/belt/BeltShapes.java': [
+        (r'import static [\w.]*Block\.box;\n', ''),
+        (r'(?<![\w.])box\(', 'Shapes.box16('),
+    ],
+    'com/simibubi/create/content/logistics/tunnel/BeltTunnelShapes.java': [
+        (r'import static [\w.]*Block\.box;\n', ''),
+        (r'(?<![\w.])box\(', 'Shapes.box16('),
+    ],
+    'com/simibubi/create/content/kinetics/belt/BeltBlock.java': [
+        # O 1.7.10 não tem o mundo de depuração.
+        (r'\n\t\tif \([^;{]*DebugLevelSource\)\s*return;', ''),
+        (r'import [\w.]*DebugLevelSource;\n', ''),
+    ],
+    'com/simibubi/create/content/kinetics/mechanicalArm/ArmBlockEntity.java': [
+        (r'\n\t*ChunkSource chunkSource = level\.getChunkSource\(\);', ''),
+        (r'chunkSource\.hasChunk\(', 'level.hasChunk('),
+    ],
+    'com/simibubi/create/content/trains/entity/Carriage.java': [
+        (r'serialisedEntity = (tag\.getCompound\("Entity"\)\s*\.copy\(\))', r'serialisedEntity = (CompoundTag) \1'),
     ],
     'com/simibubi/create/AllBlocks.java': [
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
@@ -212,11 +232,14 @@ SKIPPED = re.compile(r"""
       | foundation/(?:render/(?:AllInstanceTypes|SpecialModels)|utility/flywheel/)
       | content/decoration/copycat/SpecialCopycatPanelBlockState
     )
-  | net/createmod/catnip/(?:levelWrappers|impl)/
+  | net/createmod/catnip/levelWrappers/
   | net/createmod/ponder/mixin/
 """, re.X)
 # Expressões que o código original usa para o Minecraft do cliente.
 MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
+# Expressões que dão os registros do mundo, como em level().registryAccess().
+REGISTRIES = (r'registries|(?:\w+(?:\([^()]*\))?\s*\.\s*)*(?:registryAccess|getHolderLookupProvider)\(\)'
+              r'|(?:\w+\s*\.\s*)*(?:context|ctx)\s*\.\s*registries\(\)')
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     # Antes de tudo, porque pode estar no meio de um tipo que as regras de baixo procuram.
@@ -242,12 +265,8 @@ CODE = [
     (r'\bWorld\.isInSpawnableBounds\(', 'LevelExt.isInSpawnableBounds('),
     (r'\bBlock\.(UPDATE_\w+)', r'LevelExt.\1'),
     # Registros: o 1.7.10 não precisa deles para ler ou gravar NBT.
-    (r',\s*(?:final\s+)?HolderLookup\.Provider\s+\w+', ''),
-    (r'\bHolderLookup\.Provider\s+\w+,\s*', ''),
-    (r'\(HolderLookup\.Provider\s+\w+\)', '()'),
-    (r',\s*(?:registries|(?:\w+\.)?registryAccess\(\))(?=\s*[,)])', ''),
-    (r'\((?:registries|(?:\w+\.)?registryAccess\(\)),\s*', '('),
-    (r'\((?:registries|(?:\w+\.)?registryAccess\(\))\)', '()'),
+    (rf'(?:,\s*|(?<=\())(?:{REGISTRIES})(?=\s*\))', ''),
+    (rf'(?<=[(,])(\s*)(?:{REGISTRIES}),\s*', r'\1'),
     (r'\b(\w+)\s*->\s*null\b', r'\1 -> null'),
     (r'@OnlyIn\((?:value\s*=\s*)?(?:Dist|Side)\.CLIENT\)', '@SideOnly(Side.CLIENT)'),
     # Cliente: o 1.7.10 guarda as mesmas coisas em campos com outro nome.
@@ -336,6 +355,7 @@ NEEDS = {
     'BlockTemplates': 'com.akashic.modern.world.level.block.BlockTemplates',
     'BlockLogic': 'com.akashic.modern.world.level.block.BlockLogic',
     'Shapes': 'com.akashic.modern.world.phys.shapes.Shapes',
+    'RegistryAccess': 'com.akashic.modern.core.RegistryAccess',
 }
 
 
@@ -465,6 +485,30 @@ def strip_visuals(source):
     return source.replace('SizeRenderer(BogeyRenderer renderer, BogeyVisualizer visualizer)', 'SizeRenderer(BogeyRenderer renderer)')
 
 
+def drop_registries(body):
+    """Tira os parâmetros com os registros do mundo, que no 1.7.10 são globais, e quem os passa adiante."""
+    declared = r'(?:final\s+)?(?:@\w+\s+)?(?:(?:HolderLookup\.)?Provider|RegistryAccess)\s+(\w+)'
+    names = {m.group(1) for m in re.finditer(rf'(?<=[(,])\s*{declared}(?=\s*[,)])', body)}
+    names |= {m.group(1) for m in re.finditer(rf'^\s*{declared} = [^;]*;', body, re.M)}
+    if not names:
+        return body
+    body = re.sub(rf'^\s*{declared} = [^;]*;\n', '', body, flags=re.M)
+    body = re.sub(rf',\s*{declared}(?=\s*[,)])', '', body)
+    body = re.sub(rf'(?<=\()\s*{declared}(?:,\s*|(?=\)))', '', body)
+    name = '|'.join(sorted(names))
+    body = re.sub(rf',\s*(?:{name})(?=\s*[,)])', '', body)
+    body = re.sub(rf'(?<=[(,])\s*(?:{name})(?:,\s*|(?=\)))', '', body)
+    return re.sub(rf'(?<![\w.])(?:{name})\.', 'RegistryAccess.GLOBAL.', body)
+
+
+def qualified(m):
+    """Troca um nome completo de classe no meio do código."""
+    fqn = m.group(0)
+    if fqn in CLASSES:
+        return CLASSES[fqn]
+    return shim(fqn)[0]
+
+
 def split_extended(body, imports):
     """Troca pela classe da camada moderna os usos que não podem ser a do 1.7.10."""
     for name, (new, fqn) in EXTENDED.items():
@@ -496,6 +540,8 @@ def port(source, path=''):
         cut = [m for m in re.finditer(r'^import .*\n', source, re.M)][-1].end()
         source = drop_unused(source[:cut], source[cut:]) + source[cut:]
 
+    own_names = {m[2]: CLASSES.get(m[1]) or shim(m[1])[0] or m[1] for m in re.finditer(r'^import ([\w.]+\.(\w+));', source, re.M)}
+
     def on_import(m):
         static, fqn = m.group(1) or '', m.group(2)
         if fqn in DROPPED or fqn.startswith(('com.tterrag.registrate.providers', 'com.simibubi.create.foundation.data.ModelGen',
@@ -507,6 +553,10 @@ def port(source, path=''):
         if base in CLASSES:
             new = CLASSES[base]
             old_name, new_name = base.rsplit('.', 1)[1], new.rsplit('.', 1)[1]
+            if old_name != new_name and own_names.get(new_name, new) != new and not static:
+                # MobEffect é Potion no 1.7.10, e o jogo moderno tem outra Potion. O nome inteiro separa as duas.
+                renames[old_name] = new
+                return ''
             if old_name != new_name:
                 renames[old_name] = new_name
             return f'import {static}{new}{"." + member if member else ""};\n'
@@ -525,6 +575,10 @@ def port(source, path=''):
     if first:
         cut = [m for m in re.finditer(r'^import .*\n', source, re.M)][-1].end()
         head, body = source[:cut], split_extended(source[cut:], source[:cut])
+        head = re.sub(r'^(import [^;]*;)[ \t]*//.*$', r'\1', head, flags=re.M)
+        if re.search(r'\.(?:HolderLookup(?:\.Provider)?|RegistryAccess);', head):
+            body = drop_registries(body)
+        body = re.sub(r'\bnet\.(?:minecraft|neoforged)(?:\.[a-z_0-9]+)+\.[A-Z]\w*', qualified, body)
         for pattern, new, fqn in NESTED:
             body, n = re.subn(pattern, new, body)
             if n:
@@ -546,7 +600,7 @@ def port(source, path=''):
     if re.search(r'\bclass \w+[^{;]*? extends \w*Item\b', body) and not re.search(r'^import .*\.Properties;', imports, re.M):
         body = re.sub(r'(?<![\w.])Properties\b(?!\s*\{)', 'ItemProperties', body)
     for name, fqn in NEEDS.items():
-        if re.search(rf'\b{name}\b' if name == 'ItemProperties' else rf'\b{name}\.', body) and fqn not in imports:
+        if re.search(rf'\b{name}\b' if name == 'ItemProperties' else rf'(?<![\w.]){name}[.<]', body) and f' {fqn};' not in imports:
             extra.add(f'import {fqn};\n')
     lines = [l for l in imports.splitlines(True)]
     seen, kept = set(), []

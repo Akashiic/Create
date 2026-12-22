@@ -116,7 +116,7 @@ public class ItemHatchBlock extends HorizontalDirectionalBlock
 		if (!depositItemInHand && stack.is(Items.TOOLS_WRENCH))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-		for (int i = 0; i < inventory.items.size(); i++) {
+		for (int i = 0; i < inventory.items().size(); i++) {
 			if (InventoryExt.isHotbarSlot(i) != depositItemInHand)
 				continue;
 			if (depositItemInHand && i != inventory.currentItem)
