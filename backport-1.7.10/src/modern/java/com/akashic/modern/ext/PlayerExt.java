@@ -2,7 +2,6 @@ package com.akashic.modern.ext;
 
 import java.util.function.Consumer;
 
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,14 +10,15 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
 import net.minecraft.world.WorldServer;
 
-import com.akashic.modern.server.level.ServerPlayerGameMode;
-import com.akashic.modern.server.level.PlayerTeleporter;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.server.level.PlayerTeleporter;
+import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.MenuProvider;
 import com.akashic.modern.world.PlayerActions;

@@ -16,3 +16,8 @@ troca \(playerEntity\.getItemBySlot\(EquipmentSlot\.CHEST\)\s*\.getItem\(\) inst
 # O campo já é público na ShapedRecipe do port.
 remove com.simibubi.create.foundation.mixin.accessor.ShapedRecipeAccessor
 troca \(\(ShapedRecipeAccessor\) (\w+)\)\.create\$getPattern\(\) => \1.pattern
+
+net.minecraft.world.level.saveddata.maps.MapItemSavedData = net.minecraft.world.storage.MapData
+
+# Métodos estáticos que não cabem na ItemStack do jogo.
+troca \bItemStack\.listMatches\( => ItemStacks.listMatches(

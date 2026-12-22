@@ -23,7 +23,11 @@ public interface IClientItemExtensions {
     }
 
     static IClientItemExtensions of(Item item) {
-        return REGISTERED.getOrDefault(item, DEFAULT);
+        IClientItemExtensions known = REGISTERED.get(item);
+        if (known != null) return known;
+        REGISTERED.put(item, DEFAULT);
+        item.initializeClient(extensions -> REGISTERED.put(item, extensions));
+        return REGISTERED.get(item);
     }
 
     default BlockEntityWithoutLevelRenderer getCustomRenderer() {

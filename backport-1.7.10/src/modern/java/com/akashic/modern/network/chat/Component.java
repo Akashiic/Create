@@ -10,6 +10,7 @@ import net.minecraft.util.IChatComponent;
 
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.util.FormattedCharSequence;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;

@@ -11,6 +11,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.ItemComponents;
 import com.akashic.modern.ext.ItemExt;
@@ -91,7 +93,17 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
 
     /** @return {@code true} cancela o balanço do braço */
     default boolean onEntitySwing(ItemStack stack, EntityLivingBase entity, InteractionHand hand) {
+        return onEntitySwing(stack, entity);
+    }
+
+    /** Forma antiga, sem a mão. */
+    default boolean onEntitySwing(ItemStack stack, EntityLivingBase entity) {
         return false;
+    }
+
+    /** Se o braço desce e sobe de novo quando a pilha na mão muda. */
+    default boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return !ItemStacks.matches(oldStack, newStack);
     }
 
     /** Se o item pode ser posto neste lugar do corpo pela tela do inventário. */
@@ -198,5 +210,14 @@ public interface ItemLogic extends ItemExt, ItemComponents.Defaults {
 
     // Mundo em que a dica está sendo montada
 
-    record TooltipContext(World level) {}
+    record TooltipContext(World level) {
+
+        public static TooltipContext of(World level) {
+            return new TooltipContext(level);
+        }
+
+        public HolderLookup.Provider registries() {
+            return RegistryAccess.GLOBAL;
+        }
+    }
 }

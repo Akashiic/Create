@@ -30,21 +30,24 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Flattening.FlatBlock;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.registries.BuiltInRegistries;
+import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.neoforge.common.ToolStates;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
+import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
+import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
-import com.akashic.modern.util.Mth;
+import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.block.Mirror;
-import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.level.block.ModernBlock;
-import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.RenderShape;
 import com.akashic.modern.world.level.block.Rotation;
+import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.Property;
 import com.akashic.modern.world.level.material.FluidState;
@@ -707,6 +710,6 @@ public final class BlockState implements StateHolder<Block, BlockState> {
 
     /** O que uma ferramenta faz deste bloco, ou {@code null} se nada. */
     public BlockState getToolModifiedState(UseOnContext context, ItemAbility ability, boolean simulate) {
-        return ToolModifications.apply(this, context, ability, simulate);
+        return ToolStates.modified(this, context, ability, simulate);
     }
 }

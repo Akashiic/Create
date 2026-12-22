@@ -25,7 +25,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.DataComponentType;
+import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.core.component.ItemComponents;
 import com.akashic.modern.core.component.PatchedDataComponentMap;
 import com.akashic.modern.nbt.NbtOps;
 import net.minecraft.item.ItemStack;
@@ -171,6 +173,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     // Componentes, que passam do item para o bloco colocado e de volta
 
     /** O que a entidade recebeu do item e não usou em nenhum campo dela. */
+    @Override
     public DataComponentMap components() {
         return components;
     }
@@ -185,27 +188,38 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     /** Inverso de {@link #applyImplicitComponents}. */
     protected void collectImplicitComponents(DataComponentMap.Builder components) {}
 
+    /** Tira do NBT o que já vai nos dados do item. */
+    public void removeComponentsFromTag(NBTTagCompound tag) {}
+
+    @Override
     public final void applyComponentsFromItemStack(ItemStack stack) {
-        Set<DataComponentType<?>> used = new HashSet<>(List.of(DataComponents.BLOCK_ENTITY_DATA));
-        DataComponentMap values = stack.getComponents();
+        applyComponents(ItemComponents.prototype(stack), stack.getComponentsPatch());
+    }
+
+    public final void applyComponents(DataComponentMap prototype, DataComponentPatch patch) {
+        Set<DataComponentType<?>> used = new HashSet<>();
+        used.add(DataComponents.BLOCK_ENTITY_DATA);
+        DataComponentMap all = PatchedDataComponentMap.fromPatch(prototype, patch);
         applyImplicitComponents(new DataComponentInput() {
 
             @Override
             public <T> T get(DataComponentType<T> type) {
                 used.add(type);
-                return values.get(type);
+                return all.get(type);
             }
 
             @Override
             public <T> T getOrDefault(DataComponentType<? extends T> type, T fallback) {
                 used.add(type);
-                return values.getOrDefault(type, fallback);
+                return all.getOrDefault(type, fallback);
             }
         });
-        DataComponentMap changed = PatchedDataComponentMap.fromPatch(DataComponentMap.EMPTY, stack.getComponentsPatch());
-        components = changed.filter(type -> !used.contains(type));
+        components = patch.forget(used::contains)
+            .split()
+            .added();
     }
 
+    @Override
     public final DataComponentMap collectComponents() {
         DataComponentMap.Builder builder = DataComponentMap.builder()
             .addAll(components);

@@ -185,8 +185,8 @@ FILE_RULES = {
     ],
     'com/simibubi/create/foundation/data/WindowGen.java': [
         # Os modelos dos vidros vêm do jar oficial.
-        (r'\n[ \t]*(?:NonNullBiConsumer<DataGenContext|Function<RegistrateBlockstateProvider)[^;=]*=[^;]*;', ''),
         (r',\s*NonNullBiConsumer<DataGenContext<Block, G>, RegistrateBlockstateProvider> stateProvider', ''),
+        (r'\n[ \t]*(?:NonNullBiConsumer<DataGenContext|Function<RegistrateBlockstateProvider)[^;=]*=[^;]*;', ''),
         (r', stateProvider(?=[,)])', ''),
         (r'(\w+)::defaultMapColor\b', r'() -> \1.defaultMapColor()'),
     ],

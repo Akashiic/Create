@@ -4,33 +4,33 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.neoforge.common.world.BiomeModifier;
 import com.akashic.modern.network.syncher.EntityDataSerializer;
+import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.damagesource.DamageType;
 import com.akashic.modern.world.entity.EntityType;
-import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.world.item.crafting.RecipeSerializer;
-import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.inventory.MenuType;
 import com.akashic.modern.world.item.ArmorMaterial;
 import com.akashic.modern.world.item.CreativeModeTab;
+import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.item.armortrim.TrimMaterial;
 import com.akashic.modern.world.item.armortrim.TrimPattern;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.core.component.DataComponentType;
-import net.minecraft.world.World;
-import com.akashic.modern.sounds.SoundEvent;
-import com.akashic.modern.neoforge.common.world.BiomeModifier;
-import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
 import com.akashic.modern.world.level.levelgen.feature.Feature;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
 import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
-import net.minecraft.world.biome.BiomeGenBase;
-import com.akashic.modern.world.inventory.MenuType;
 
 /** Chaves dos registros do jogo. */
 public final class Registries {
