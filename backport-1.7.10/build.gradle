@@ -176,15 +176,31 @@ def devJar = tasks.register('devJar', Jar) {
     archiveBaseName = 'create-dev'
     archiveClassifier = 'dev'
 }
-tasks.register('reobfDevJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
-    def base = tasks.named('reobfJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar).get()
-    inputJar = devJar.flatMap { it.archiveFile }
-    mcVersion = base.mcVersion
-    srg = base.srg
-    fieldCsv = base.fieldCsv
-    methodCsv = base.methodCsv
-    exceptorCfg = base.exceptorCfg
-    recompMcJar = base.recompMcJar
-    referenceClasspath.from base.referenceClasspath
-    archiveBaseName = 'create-dev'
+// O jar com o Create de verdade. Enquanto houver erros, as classes vêm do dev/erros.py, que usa o compilador do Eclipse:
+// um método com erro só falha quando é chamado. Depois passa a ser o próprio jar do mod.
+def createJar = tasks.register('createJar', Jar) {
+    dependsOn 'jar'
+    from { zipTree(tasks.jar.archiveFile) }
+    from 'build/create-classes'
+    from 'src/create/resources'
+    manifest { from({ zipTree(tasks.jar.archiveFile).matching { include 'META-INF/MANIFEST.MF' }.singleFile }) }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveBaseName = 'create-completo'
+    archiveClassifier = 'dev'
 }
+def reobf = { target, source, name ->
+    tasks.register(target, com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+        def base = tasks.named('reobfJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar).get()
+        inputJar = source.flatMap { it.archiveFile }
+        mcVersion = base.mcVersion
+        srg = base.srg
+        fieldCsv = base.fieldCsv
+        methodCsv = base.methodCsv
+        exceptorCfg = base.exceptorCfg
+        recompMcJar = base.recompMcJar
+        referenceClasspath.from base.referenceClasspath
+        archiveBaseName = name
+    }
+}
+reobf('reobfDevJar', devJar, 'create-dev')
+reobf('reobfCreateJar', createJar, 'create-completo')

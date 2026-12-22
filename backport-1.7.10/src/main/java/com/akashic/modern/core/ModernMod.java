@@ -36,8 +36,8 @@ import cpw.mods.fml.common.event.FMLServerStoppingEvent;
 import cpw.mods.fml.relauncher.Side;
 
 /**
- * Ponto de entrada do mod no 1.7.10. Prepara a camada de compatibilidade, chama o conteúdo e registra o que ele
- * declarou. A camada não conhece o Create: quem o liga é a classe {@link #CONTENT}, um {@link Runnable}.
+ * Ponto de entrada do mod no 1.7.10. Prepara a camada de compatibilidade, cria as classes com
+ * {@code @Mod} do código convertido e registra o que elas declararam.
  */
 @Mod(
     modid = "create",
@@ -46,7 +46,8 @@ import cpw.mods.fml.relauncher.Side;
     dependencies = "required-after:gtnhlib;required-after:endlessids;after:etfuturum;after:neostates")
 public class ModernMod {
 
-    public static final String CONTENT = "com.simibubi.create.port.CreateEntry";
+    /** Blocos de amostra do mod de teste, usados quando o jar não traz o Create. */
+    private static final String SAMPLE = "createdev.SampleEntry";
 
     private static final Logger LOGGER = LogManager.getLogger("Create");
 
@@ -74,7 +75,7 @@ public class ModernMod {
         LegacyBuckets.install();
         LayerNetwork.init();
 
-        ((Runnable) Class.forName(CONTENT)
+        if (ModernMod.class.getResource("/com/simibubi/create/Create.class") == null) ((Runnable) Class.forName(SAMPLE)
             .getDeclaredConstructor()
             .newInstance()).run();
         String version = event.getModMetadata().version;

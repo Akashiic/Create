@@ -70,6 +70,8 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
     }
 
     private final String modid;
+    /** Se os eventos de registro do mod já chamam esta declaração. */
+    private boolean listening;
     private final Map<ResourceKey<?>, Map<String, Registration<?, ?>>> registrations = new LinkedHashMap<>();
     /** Chamadas de objetos ainda não registrados, inclusive os que ainda nem terminaram de ser declarados. */
     private final Map<ResourceKey<?>, Map<String, List<NonNullConsumer<?>>>> callbacks = new LinkedHashMap<>();
@@ -211,13 +213,15 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
     /** Registra cada tipo de objeto quando chegar a vez dele no carregamento. */
     public S registerEventListeners(IEventBus bus) {
+        listening = true;
         bus.addListener(RegisterEvent.class, event -> registerEntries(event.getRegistryKey()));
         bus.addListener(EventPriority.LOWEST, RegisterEvent.class, event -> finish(event.getRegistryKey()));
         return self();
     }
 
-    /** Cria e registra tudo o que foi declarado, sem esperar os eventos. Chame uma vez, no preInit do mod. */
+    /** Cria e registra tudo o que foi declarado, se ninguém ligou os eventos. Chame uma vez, no preInit do mod. */
     public void registerAll() {
+        if (listening) return;
         // Blocos líquidos precisam dos fluidos; itens e entidades de bloco precisam dos blocos.
         Set<ResourceKey<?>> order = new java.util.LinkedHashSet<>(
             List.of(Registries.FLUID, Registries.BLOCK, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE));

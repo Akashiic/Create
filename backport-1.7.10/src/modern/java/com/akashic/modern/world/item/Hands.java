@@ -14,6 +14,16 @@ public interface Hands {
 
     default void swingOffhand(EntityPlayer player) {}
 
+    /** Se a segunda mão está agindo agora no lugar da principal, como o Backhand faz durante o uso dela. */
+    default boolean usingOffhand(EntityPlayer player) {
+        return false;
+    }
+
+    /** Mão que está agindo agora. */
+    static InteractionHand acting(EntityPlayer player) {
+        return get().usingOffhand(player) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+    }
+
     /** Mão que está usando {@code stack}. O Backhand chama os métodos do item com a pilha da segunda mão. */
     static InteractionHand using(EntityPlayer player, ItemStack stack) {
         return stack != null && stack != player.getCurrentEquippedItem() && stack == get().getOffhand(player)

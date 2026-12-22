@@ -244,6 +244,20 @@ FILE_RULES = {
         (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
     ],
 }
+
+
+def in_steps(m):
+    """Cada chamada solta de um método de inicialização vira um passo que pode falhar sozinho; ver a classe Steps."""
+    def step(call):
+        name = re.sub(r'\(.*', '', call[2]) if 'addListener' not in call[2] else call[2].split('(', 1)[1][:-1].replace('"', '')
+        return f'{call[1]}com.simibubi.create.port.Steps.run("{name}", () -> {call[2]});'
+    return m[1] + re.sub(r'^(\t{2,3})((?!return|super|throw|this)[\w.]+\([^;{\n]*\));$', step, m[2], flags=re.M) + m[3]
+
+
+for name, methods in {
+        'com/simibubi/create/Create.java': 'onCtor|init|onRegister',
+        'com/simibubi/create/CreateClient.java': 'onCtorClient|clientInit'}.items():
+    FILE_RULES[name].append((rf'(\n\tpublic static void (?:{methods})\([^)]*\) \{{\n)([\s\S]*?)(\n\t\}}\n)', in_steps))
 # Arquivos que o port não usa.
 SKIPPED = re.compile(r"""
     com/simibubi/create/(?:

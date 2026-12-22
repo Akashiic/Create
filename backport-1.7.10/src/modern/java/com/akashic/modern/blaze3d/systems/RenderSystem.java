@@ -62,16 +62,6 @@ public final class RenderSystem {
     /** A névoa do 1.7.10 só tem um formato. */
     public static void setShaderFogShape(FogShape shape) {}
 
-    public static void setShaderFogStart(float start) {
-        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
-        GL11.glFogf(GL11.GL_FOG_START, start);
-    }
-
-    public static void setShaderFogEnd(float end) {
-        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
-        GL11.glFogf(GL11.GL_FOG_END, end);
-    }
-
     public static void setShaderTexture(int unit, ResourceLocation location) {
         if (unit != 0) return;
         texture = location;
@@ -236,6 +226,17 @@ public final class RenderSystem {
 
     public static void clearColor(float r, float g, float b, float a) {
         GL11.glClearColor(r, g, b, a);
+    }
+
+    /** No jogo moderno a neblina é sempre uma reta entre duas distâncias. */
+    public static void setShaderFogStart(float distance) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_START, distance);
+    }
+
+    public static void setShaderFogEnd(float distance) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_END, distance);
     }
 
     public static void lineWidth(float width) {

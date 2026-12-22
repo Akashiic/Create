@@ -65,6 +65,7 @@ public final class CommonModLoader {
             .isClient();
         if (client) ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.CLIENT, FMLPaths.CONFIGDIR.get());
         ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
+        if (client) ClientBridge.register();
         ModLoader.dispatchParallelEvent("preparação comum", FMLCommonSetupEvent::new);
         if (client) {
             ClientEvents.registerRenderers();
@@ -92,6 +93,8 @@ public final class CommonModLoader {
     }
 
     public static void complete() {
+        if (FMLLoader.getDist()
+            .isClient()) ClientBridge.startReloading();
         ModLoader.dispatchParallelEvent("fim do carregamento", FMLLoadCompleteEvent::new);
     }
 }

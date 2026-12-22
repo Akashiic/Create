@@ -105,6 +105,8 @@ final class LegacyEvents {
         Deque<Pair<?, ?>> stack = STACK.get();
         Pair<?, ?> pair = find(stack, legacy);
         if (pair == null) {
+            // Quem não quis o evento na primeira prioridade não é consultado de novo nas outras.
+            if (phase != 0) return;
             pair = pairs.apply(legacy);
             if (pair == null) return;
             stack.push(pair);

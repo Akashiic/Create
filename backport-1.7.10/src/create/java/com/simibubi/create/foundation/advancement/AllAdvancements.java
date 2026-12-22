@@ -16,7 +16,6 @@ import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.foundation.advancement.CreateAdvancement.Builder;
 
-import com.akashic.modern.advancements.Advancement;
 import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;

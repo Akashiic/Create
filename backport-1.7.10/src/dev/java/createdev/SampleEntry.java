@@ -1,4 +1,4 @@
-package com.simibubi.create.port;
+package createdev;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -20,13 +20,12 @@ import com.akashic.modern.world.level.material.MapColor;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
-import createdev.StubItems;
 
 /**
  * Blocos de prova, com os modelos do jar oficial, usados enquanto o código do Create não entra no jar. Cobrem as
  * famílias de blocos da camada de compatibilidade.
  */
-public class CreateEntry implements Runnable {
+public class SampleEntry implements Runnable {
 
     private static final class Registrate extends AbstractRegistrate<Registrate> {
 

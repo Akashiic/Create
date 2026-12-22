@@ -1,12 +1,8 @@
 package createdev;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Deque;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
-import java.util.function.Consumer;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -49,7 +45,6 @@ import com.akashic.modern.neoforge.event.tick.EntityTickEvent;
 import com.akashic.modern.neoforge.event.tick.LevelTickEvent;
 import com.akashic.modern.neoforge.event.tick.ServerTickEvent;
 import com.akashic.modern.neoforge.internal.ForgeBridge;
-import com.akashic.modern.neoforged.bus.api.Event;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.entity.EntityDimensions;
@@ -60,21 +55,15 @@ import com.mojang.authlib.GameProfile;
  * Provoca no servidor cada evento que o port promete e confere se ele chegou e se o jogo obedeceu à resposta.
  * Uso: {@code FICAR=20 dev/servidor.sh -Dcreatedev.events=true}.
  */
-final class EventCheck {
+final class EventCheck extends EventScript {
 
     /** Altura da pista de provas, acima de qualquer terreno. */
     private static final int FLOOR = 200;
 
-    private record Step(int pause, Runnable action) {}
-
-    private final Deque<Step> steps = new ArrayDeque<>();
-    private final List<String> failures = new ArrayList<>();
     private final WorldServer world;
     private final FakePlayer player;
     private final int x;
     private final int z;
-    private int wait;
-    private int passed;
 
     private EventCheck(MinecraftServer server) {
         world = server.worldServerForDimension(0);
@@ -90,60 +79,6 @@ final class EventCheck {
         EventCheck check = new EventCheck(server);
         check.plan();
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, e -> check.tick());
-    }
-
-    private void tick() {
-        while (!steps.isEmpty() && wait-- <= 0) {
-            Step step = steps.poll();
-            try {
-                step.action.run();
-            } catch (Throwable e) {
-                e.printStackTrace();
-                failures.add("um passo quebrou: " + e);
-            }
-            wait = step.pause;
-            if (!steps.isEmpty()) continue;
-            failures.forEach(f -> System.out.println("CREATEDEV evento ERRADO: " + f));
-            System.out.println("CREATEDEV eventos: " + passed + " certos, " + failures.size() + " errados");
-        }
-    }
-
-    private void step(int waitAfter, Runnable action) {
-        steps.add(new Step(waitAfter, action));
-    }
-
-    private void check(String what, boolean right) {
-        if (right) passed++;
-        else failures.add(what);
-    }
-
-    private void same(String what, Object expected, Object got) {
-        check(what + ": esperado " + expected + ", veio " + got, Objects.equals(expected, got));
-    }
-
-    /** Um ouvinte que o roteiro liga e desliga, e que conta quantas vezes foi chamado. */
-    private static final class Probe<E extends Event> {
-
-        private final Consumer<E> listener;
-        private int calls;
-        private E last;
-
-        Probe(Class<E> type, Consumer<E> reaction) {
-            listener = e -> {
-                calls++;
-                last = e;
-                reaction.accept(e);
-            };
-            NeoForge.EVENT_BUS.addListener(type, listener);
-        }
-
-        void close() {
-            NeoForge.EVENT_BUS.unregister(listener);
-        }
-    }
-
-    private <E extends Event> Probe<E> probe(Class<E> type, Consumer<E> reaction) {
-        return new Probe<>(type, reaction);
     }
 
     private <T extends Entity> T spawn(T entity, double dx, double dz) {

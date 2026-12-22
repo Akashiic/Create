@@ -69,14 +69,14 @@ public class CreateClient {
 	public static void onCtorClient(IEventBus modEventBus) {
 		IEventBus neoEventBus = NeoForge.EVENT_BUS;
 
-		modEventBus.addListener(CreateClient::clientInit);
-		modEventBus.addListener(AllParticleTypes::registerFactories);
+		com.simibubi.create.port.Steps.run("CreateClient::clientInit", () -> modEventBus.addListener(CreateClient::clientInit));
+		com.simibubi.create.port.Steps.run("AllParticleTypes::registerFactories", () -> modEventBus.addListener(AllParticleTypes::registerFactories));
 
 
-		MODEL_SWAPPER.registerListeners(modEventBus);
+		com.simibubi.create.port.Steps.run("MODEL_SWAPPER.registerListeners", () -> MODEL_SWAPPER.registerListeners(modEventBus));
 
-		ZAPPER_RENDER_HANDLER.registerListeners(neoEventBus);
-		POTATO_CANNON_RENDER_HANDLER.registerListeners(neoEventBus);
+		com.simibubi.create.port.Steps.run("ZAPPER_RENDER_HANDLER.registerListeners", () -> ZAPPER_RENDER_HANDLER.registerListeners(neoEventBus));
+		com.simibubi.create.port.Steps.run("POTATO_CANNON_RENDER_HANDLER.registerListeners", () -> POTATO_CANNON_RENDER_HANDLER.registerListeners(neoEventBus));
 
 	}
 
@@ -89,20 +89,20 @@ public class CreateClient {
 		//BUFFER_CACHE.registerCompartment(ContraptionRenderInfo.CONTRAPTION, 20);
 		//BUFFER_CACHE.registerCompartment(WorldSectionElement.DOC_WORLD_SECTION, 20);
 
-		SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.PARTIAL);
-		SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.DIRECTIONAL_PARTIAL);
-		SuperByteBufferCache.getInstance().registerCompartment(KineticBlockEntityRenderer.KINETIC_BLOCK);
-		SuperByteBufferCache.getInstance().registerCompartment(WaterWheelRenderer.WATER_WHEEL);
-		SuperByteBufferCache.getInstance().registerCompartment(ContraptionEntityRenderer.CONTRAPTION, 20);
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.PARTIAL));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.DIRECTIONAL_PARTIAL));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(KineticBlockEntityRenderer.KINETIC_BLOCK));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(WaterWheelRenderer.WATER_WHEEL));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(ContraptionEntityRenderer.CONTRAPTION, 20));
 
-		AllPartialModels.init();
+		com.simibubi.create.port.Steps.run("AllPartialModels.init", () -> AllPartialModels.init());
 
 
 		//AllPonderTags.register();
 		//PonderIndex.register();
-		PonderIndex.addPlugin(new CreatePonderPlugin());
+		com.simibubi.create.port.Steps.run("PonderIndex.addPlugin", () -> PonderIndex.addPlugin(new CreatePonderPlugin()));
 
-		setupConfigUIBackground();
+		com.simibubi.create.port.Steps.run("setupConfigUIBackground", () -> setupConfigUIBackground());
 	}
 
 	private static void setupConfigUIBackground() {

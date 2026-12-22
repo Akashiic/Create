@@ -82,7 +82,39 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "advancement.StatFileWriterMixin",
                 "advancement.ServerPlayerMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("advancement.ClientStatsMixin", "advancement.ToastMixin", "advancement.AchievementScreenMixin", "client.SoundManagerMixin", "client.SoundHandlerMixin", "ext.TextureManagerMixin", "client.RenderItemMixin", "client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "ext.GameModeMixin"));
+            .isClient()) mixins.addAll(
+                List.of(
+                    "advancement.AchievementScreenMixin",
+                    "advancement.ClientStatsMixin",
+                    "advancement.ToastMixin",
+                    "client.ModelBipedMixin",
+                    "client.RenderGlobalMixin",
+                    "client.RenderItemMixin",
+                    "client.RenderManagerMixin",
+                    "client.SoundHandlerMixin",
+                    "client.SoundManagerMixin",
+                    "client.TextureAtlasSpriteMixin",
+                    "event.client.ClientConnectionMixin",
+                    "event.client.GameRendererMixin",
+                    "event.client.HandRendererMixin",
+                    "event.client.MinecraftMixin",
+                    "event.client.MultiPlayerGameModeMixin",
+                    "event.client.PlayerRendererMixin",
+                    "event.client.ScreenMixin",
+                    "ext.ContainerScreenMixin",
+                    "ext.FontMixin",
+                    "ext.GameModeMixin",
+                    "ext.GameRendererMixin",
+                    "ext.HandRendererMixin",
+                    "ext.HudMixin",
+                    "ext.KeyMappingMixin",
+                    "ext.LivingRenderMixin",
+                    "ext.MinecraftMixin",
+                    "ext.ModelBoxMixin",
+                    "ext.OptionsMixin",
+                    "ext.RenderMixin",
+                    "ext.ScreenMixin",
+                    "ext.TextureManagerMixin"));
         return mixins;
     }
 
