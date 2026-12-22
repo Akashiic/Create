@@ -9,7 +9,6 @@ import com.akashic.modern.network.FriendlyByteBuf;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.akashic.modern.util.Mth;
 
 public class ElevatorContactEditPacket extends BlockEntityConfigurationPacket<ElevatorContactBlockEntity> {
 	public static final StreamCodec<FriendlyByteBuf, ElevatorContactEditPacket> STREAM_CODEC = StreamCodec.composite(

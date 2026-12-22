@@ -53,6 +53,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
@@ -61,15 +62,15 @@ public class MinecartContraptionItem extends ModernItem {
 
 	private final EntityMinecart.Type minecartType;
 
-	public static MinecartContraptionItem rideable(Properties builder) {
+	public static MinecartContraptionItem rideable(ItemProperties builder) {
 		return new MinecartContraptionItem(Type.RIDEABLE, builder);
 	}
 
-	public static MinecartContraptionItem furnace(Properties builder) {
+	public static MinecartContraptionItem furnace(ItemProperties builder) {
 		return new MinecartContraptionItem(Type.FURNACE, builder);
 	}
 
-	public static MinecartContraptionItem chest(Properties builder) {
+	public static MinecartContraptionItem chest(ItemProperties builder) {
 		return new MinecartContraptionItem(Type.CHEST, builder);
 	}
 
@@ -78,7 +79,7 @@ public class MinecartContraptionItem extends ModernItem {
 		return AllConfigs.server().kinetics.minecartContraptionInContainers.get();
 	}
 
-	private MinecartContraptionItem(Type minecartTypeIn, Properties builder) {
+	private MinecartContraptionItem(Type minecartTypeIn, ItemProperties builder) {
 		super(builder);
 		this.minecartType = minecartTypeIn;
 		DispenserBlock.registerBehavior(this, DISPENSER_BEHAVIOR);

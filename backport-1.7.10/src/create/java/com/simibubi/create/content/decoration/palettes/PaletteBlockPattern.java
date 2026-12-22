@@ -124,11 +124,6 @@ public class PaletteBlockPattern {
 		return textures[index];
 	}
 
-	public void addRecipes(NonNullSupplier<Block> baseBlock, DataGenContext<Block, ? extends Block> c,
-		RegistrateRecipeProvider p) {
-		additionalRecipes.apply(baseBlock)
-			.accept(c, p);
-	}
 
 	public Optional<Supplier<ConnectedTextureBehaviour>> createCTBehaviour(String variant) {
 		return ctFactory.map(d -> () -> d.apply(variant));

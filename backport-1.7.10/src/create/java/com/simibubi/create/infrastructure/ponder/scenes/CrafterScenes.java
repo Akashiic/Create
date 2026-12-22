@@ -24,7 +24,6 @@ import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
-import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class CrafterScenes {

@@ -36,11 +36,12 @@ import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.event.entity.player.AttackEntityEvent;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 
 @EventBusSubscriber
 public class CardboardSwordItem extends SwordItem {
 
-	public CardboardSwordItem(Properties pProperties) {
+	public CardboardSwordItem(ItemProperties pProperties) {
 		super(AllToolMaterials.CARDBOARD, pProperties);
 	}
 

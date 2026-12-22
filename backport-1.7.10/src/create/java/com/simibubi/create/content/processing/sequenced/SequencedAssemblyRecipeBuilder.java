@@ -6,15 +6,12 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import com.simibubi.create.AllRecipeTypes;
-import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipeParams;
 import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Builder;
 
-import com.akashic.modern.data.recipes.RecipeOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.item.Item;
@@ -100,12 +97,4 @@ public class SequencedAssemblyRecipeBuilder {
 		return new RecipeHolder<>(id, recipe);
 	}
 
-	public void build(RecipeOutput consumer) {
-		RecipeHolder<SequencedAssemblyRecipe> holder = build();
-
-		ResourceLocation id = new ResourceLocation(holder.id().getNamespace(),
-				AllRecipeTypes.SEQUENCED_ASSEMBLY.getId().getPath() + "/" + holder.id().getPath());
-
-		consumer.accept(id, holder.value(), null, recipeConditions.toArray(new ICondition[0]));
-	}
 }

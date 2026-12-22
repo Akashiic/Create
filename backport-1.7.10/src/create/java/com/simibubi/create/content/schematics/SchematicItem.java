@@ -44,13 +44,14 @@ import com.akashic.modern.world.level.levelgen.structure.templatesystem.Structur
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class SchematicItem extends ModernItem {
 
 	private static final Logger LOGGER = LogUtils.getLogger();
 
-	public SchematicItem(Properties properties) {
+	public SchematicItem(ItemProperties properties) {
 		super(properties);
 	}
 

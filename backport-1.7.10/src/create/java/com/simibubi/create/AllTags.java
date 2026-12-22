@@ -322,6 +322,7 @@ public class AllTags {
 	}
 
 	public enum AllRecipeSerializerTags {
+		AUTOMATION_IGNORE;
 
 		public final TagKey<RecipeSerializer<?>> tag;
 

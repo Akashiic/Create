@@ -23,6 +23,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.living.LivingBreatheEvent;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 
 @EventBusSubscriber
@@ -30,7 +31,7 @@ public class DivingHelmetItem extends BaseArmorItem {
 	public static final EquipmentSlot SLOT = EquipmentSlot.HEAD;
 	public static final ArmorItem.Type TYPE = ArmorItem.Type.HELMET;
 
-	public DivingHelmetItem(Holder<ArmorMaterial> material, Properties properties, ResourceLocation textureLoc) {
+	public DivingHelmetItem(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc) {
 		super(material, TYPE, properties, textureLoc);
 	}
 

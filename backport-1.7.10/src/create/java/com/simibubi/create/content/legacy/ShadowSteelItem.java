@@ -3,10 +3,11 @@ package com.simibubi.create.content.legacy;
 import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.util.Mth;
 import net.minecraft.entity.item.EntityItem;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class ShadowSteelItem extends NoGravMagicalDohickyItem {
 
-	public ShadowSteelItem(Properties properties) {
+	public ShadowSteelItem(ItemProperties properties) {
 		super(properties);
 	}
 

@@ -13,12 +13,13 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 public class ExperienceNuggetItem extends ModernItem {
 
-	public ExperienceNuggetItem(Properties pProperties) {
+	public ExperienceNuggetItem(ItemProperties pProperties) {
 		super(pProperties);
 	}
 

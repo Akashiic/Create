@@ -6,7 +6,6 @@ import com.akashic.modern.core.BlockPos;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;

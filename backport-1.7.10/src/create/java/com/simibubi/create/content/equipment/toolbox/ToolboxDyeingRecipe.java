@@ -4,9 +4,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllRecipeTypes;
 
 import com.akashic.modern.core.HolderLookup;
-import com.akashic.modern.core.RegistryAccess;
-import net.minecraft.util.ResourceLocation;
-import com.akashic.modern.world.inventory.CraftingContainer;
 import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.CraftingBookCategory;

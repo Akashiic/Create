@@ -11,11 +11,12 @@ import net.minecraft.item.ItemStack;
 import javax.annotation.Nullable;
 
 import java.util.Locale;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class BaseArmorItem extends ArmorItem {
 	protected final ResourceLocation textureLoc;
 
-	public BaseArmorItem(Holder<ArmorMaterial> armorMaterial, ArmorItem.Type type, Properties properties, ResourceLocation textureLoc) {
+	public BaseArmorItem(Holder<ArmorMaterial> armorMaterial, ArmorItem.Type type, ItemProperties properties, ResourceLocation textureLoc) {
 		super(armorMaterial, type, properties.stacksTo(1));
 		this.textureLoc = textureLoc;
 	}

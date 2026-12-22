@@ -1,7 +1,5 @@
 package net.createmod.ponder.foundation.instruction;
 
-import net.createmod.ponder.api.element.AnimatedOverlayElement;
-import net.createmod.ponder.api.element.AnimatedSceneElement;
 import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.element.AnimatedOverlayElementBase;
 import net.createmod.ponder.foundation.element.AnimatedSceneElementBase;

@@ -26,6 +26,7 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class CogwheelBlockItem extends BlockItem {
 
@@ -34,7 +35,7 @@ public class CogwheelBlockItem extends BlockItem {
 	private final int placementHelperId;
 	private final int integratedCogHelperId;
 
-	public CogwheelBlockItem(CogWheelBlock block, Properties builder) {
+	public CogwheelBlockItem(CogWheelBlock block, ItemProperties builder) {
 		super(block, builder);
 		large = block.isLarge;
 

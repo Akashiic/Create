@@ -14,7 +14,6 @@ import com.akashic.modern.world.entity.projectile.Projectile;
 import net.minecraft.entity.projectile.EntityEgg;
 import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.item.ItemStack;
-import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.alchemy.Potions;
 import net.minecraft.world.World;

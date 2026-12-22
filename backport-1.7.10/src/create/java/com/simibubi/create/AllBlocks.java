@@ -71,26 +71,22 @@ import com.simibubi.create.content.decoration.copycat.CopycatPanelBlock;
 import com.simibubi.create.content.decoration.copycat.CopycatPanelModel;
 import com.simibubi.create.content.decoration.copycat.CopycatStepBlock;
 import com.simibubi.create.content.decoration.copycat.CopycatStepModel;
-import com.simibubi.create.content.decoration.copycat.SpecialCopycatPanelBlockState;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
 import com.simibubi.create.content.decoration.girder.ConnectedGirderModel;
 import com.simibubi.create.content.decoration.girder.GirderBlock;
-import com.simibubi.create.content.decoration.girder.GirderBlockStateGenerator;
 import com.simibubi.create.content.decoration.girder.GirderEncasedShaftBlock;
 import com.simibubi.create.content.decoration.placard.PlacardBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.decoration.steamWhistle.WhistleBlock;
 import com.simibubi.create.content.decoration.steamWhistle.WhistleExtenderBlock;
-import com.simibubi.create.content.decoration.steamWhistle.WhistleGenerator;
 import com.simibubi.create.content.equipment.armor.BacktankBlock;
 import com.simibubi.create.content.equipment.bell.HauntedBellBlock;
 import com.simibubi.create.content.equipment.bell.HauntedBellMovementBehaviour;
 import com.simibubi.create.content.equipment.bell.PeculiarBellBlock;
 import com.simibubi.create.content.equipment.clipboard.ClipboardBlock;
 import com.simibubi.create.content.equipment.clipboard.ClipboardBlockItem;
-import com.simibubi.create.content.equipment.clipboard.ClipboardOverrides;
 import com.simibubi.create.content.equipment.toolbox.ToolboxBlock;
 import com.simibubi.create.content.fluids.PipeAttachmentModel;
 import com.simibubi.create.content.fluids.drain.ItemDrainBlock;
@@ -99,21 +95,17 @@ import com.simibubi.create.content.fluids.pipes.EncasedPipeBlock;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
 import com.simibubi.create.content.fluids.pipes.GlassFluidPipeBlock;
 import com.simibubi.create.content.fluids.pipes.SmartFluidPipeBlock;
-import com.simibubi.create.content.fluids.pipes.SmartFluidPipeGenerator;
 import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
 import com.simibubi.create.content.fluids.spout.SpoutBlock;
 import com.simibubi.create.content.fluids.tank.FluidTankBlock;
-import com.simibubi.create.content.fluids.tank.FluidTankGenerator;
 import com.simibubi.create.content.fluids.tank.FluidTankItem;
 import com.simibubi.create.content.fluids.tank.FluidTankModel;
 import com.simibubi.create.content.fluids.tank.FluidTankMovementBehavior;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
-import com.simibubi.create.content.kinetics.belt.BeltGenerator;
 import com.simibubi.create.content.kinetics.belt.BeltModel;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlock;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
-import com.simibubi.create.content.kinetics.chainDrive.ChainDriveGenerator;
 import com.simibubi.create.content.kinetics.chainDrive.ChainGearshiftBlock;
 import com.simibubi.create.content.kinetics.clock.CuckooClockBlock;
 import com.simibubi.create.content.kinetics.crafter.CrafterCTBehaviour;
@@ -132,17 +124,14 @@ import com.simibubi.create.content.kinetics.fan.NozzleBlock;
 import com.simibubi.create.content.kinetics.flywheel.FlywheelBlock;
 import com.simibubi.create.content.kinetics.gantry.GantryShaftBlock;
 import com.simibubi.create.content.kinetics.gauge.GaugeBlock;
-import com.simibubi.create.content.kinetics.gauge.GaugeGenerator;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlock;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmItem;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlock;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
-import com.simibubi.create.content.kinetics.motor.CreativeMotorGenerator;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlock;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
-import com.simibubi.create.content.kinetics.saw.SawGenerator;
 import com.simibubi.create.content.kinetics.saw.SawMovementBehaviour;
 import com.simibubi.create.content.kinetics.simpleRelays.BracketedKineticBlockModel;
 import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
@@ -157,14 +146,12 @@ import com.simibubi.create.content.kinetics.steamEngine.SteamEngineBlock;
 import com.simibubi.create.content.kinetics.transmission.ClutchBlock;
 import com.simibubi.create.content.kinetics.transmission.GearshiftBlock;
 import com.simibubi.create.content.kinetics.transmission.sequencer.SequencedGearshiftBlock;
-import com.simibubi.create.content.kinetics.transmission.sequencer.SequencedGearshiftGenerator;
 import com.simibubi.create.content.kinetics.turntable.TurntableBlock;
 import com.simibubi.create.content.kinetics.waterwheel.LargeWaterWheelBlock;
 import com.simibubi.create.content.kinetics.waterwheel.LargeWaterWheelBlockItem;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlock;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelStructuralBlock;
 import com.simibubi.create.content.logistics.chute.ChuteBlock;
-import com.simibubi.create.content.logistics.chute.ChuteGenerator;
 import com.simibubi.create.content.logistics.chute.ChuteItem;
 import com.simibubi.create.content.logistics.chute.SmartChuteBlock;
 import com.simibubi.create.content.logistics.crate.CreativeCrateBlock;
@@ -177,9 +164,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockItem;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelModel;
 import com.simibubi.create.content.logistics.funnel.AndesiteFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.BeltFunnelBlock;
-import com.simibubi.create.content.logistics.funnel.BeltFunnelGenerator;
 import com.simibubi.create.content.logistics.funnel.BrassFunnelBlock;
-import com.simibubi.create.content.logistics.funnel.FunnelGenerator;
 import com.simibubi.create.content.logistics.funnel.FunnelItem;
 import com.simibubi.create.content.logistics.funnel.FunnelMovementBehaviour;
 import com.simibubi.create.content.logistics.itemHatch.ItemHatchBlock;
@@ -190,7 +175,6 @@ import com.simibubi.create.content.logistics.packager.PackagerBlock;
 import com.simibubi.create.content.logistics.packager.repackager.RepackagerBlock;
 import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBlockItem;
 import com.simibubi.create.content.logistics.packagerLink.PackagerLinkBlock;
-import com.simibubi.create.content.logistics.packagerLink.PackagerLinkGenerator;
 import com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterBlock;
 import com.simibubi.create.content.logistics.redstoneRequester.RedstoneRequesterBlockItem;
 import com.simibubi.create.content.logistics.stockTicker.StockTickerBlock;
@@ -204,7 +188,6 @@ import com.simibubi.create.content.logistics.vault.ItemVaultItem;
 import com.simibubi.create.content.materials.ExperienceBlock;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 import com.simibubi.create.content.processing.basin.BasinBlock;
-import com.simibubi.create.content.processing.basin.BasinGenerator;
 import com.simibubi.create.content.processing.basin.BasinMovementBehaviour;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockItem;
@@ -216,26 +199,17 @@ import com.simibubi.create.content.redstone.contact.ContactMovementBehaviour;
 import com.simibubi.create.content.redstone.contact.RedstoneContactBlock;
 import com.simibubi.create.content.redstone.contact.RedstoneContactItem;
 import com.simibubi.create.content.redstone.deskBell.DeskBellBlock;
-import com.simibubi.create.content.redstone.diodes.AbstractDiodeGenerator;
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlock;
-import com.simibubi.create.content.redstone.diodes.BrassDiodeGenerator;
 import com.simibubi.create.content.redstone.diodes.PoweredLatchBlock;
-import com.simibubi.create.content.redstone.diodes.PoweredLatchGenerator;
 import com.simibubi.create.content.redstone.diodes.ToggleLatchBlock;
-import com.simibubi.create.content.redstone.diodes.ToggleLatchGenerator;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlock;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockItem;
 import com.simibubi.create.content.redstone.link.RedstoneLinkBlock;
-import com.simibubi.create.content.redstone.link.RedstoneLinkGenerator;
 import com.simibubi.create.content.redstone.link.controller.LecternControllerBlock;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlock;
-import com.simibubi.create.content.redstone.nixieTube.NixieTubeGenerator;
 import com.simibubi.create.content.redstone.rail.ControllerRailBlock;
-import com.simibubi.create.content.redstone.rail.ControllerRailGenerator;
 import com.simibubi.create.content.redstone.smartObserver.SmartObserverBlock;
-import com.simibubi.create.content.redstone.smartObserver.SmartObserverGenerator;
 import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlock;
-import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchGenerator;
 import com.simibubi.create.content.schematics.cannon.SchematicannonBlock;
 import com.simibubi.create.content.schematics.table.SchematicTableBlock;
 import com.simibubi.create.content.trains.bogey.BogeySizes;
@@ -248,7 +222,6 @@ import com.simibubi.create.content.trains.station.StationBlock;
 import com.simibubi.create.content.trains.track.FakeTrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackBlockItem;
-import com.simibubi.create.content.trains.track.TrackBlockStateGenerator;
 import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.simibubi.create.content.trains.track.TrackModel;
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
@@ -264,31 +237,19 @@ import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.UncontainableBlockItem;
-import com.simibubi.create.foundation.mixin.accessor.BlockLootSubProviderAccessor;
-import com.simibubi.create.foundation.utility.DyeHelper;
 import com.simibubi.create.infrastructure.config.CStress;
 import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.createmod.catnip.data.Couple;
 import com.akashic.modern.client.renderer.RenderType;
-import com.akashic.modern.core.Direction.Axis;
-import com.akashic.modern.core.Direction.AxisDirection;
-import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.data.loot.BlockLootSubProvider;
-import com.akashic.modern.data.recipes.RecipeCategory;
-import com.akashic.modern.data.recipes.ShapedRecipeBuilder;
-import com.akashic.modern.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.tags.BlockTags;
-import com.akashic.modern.tags.ItemTags;
 import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.Rarity;
-import com.akashic.modern.world.item.enchantment.Enchantment;
-import com.akashic.modern.world.item.enchantment.Enchantments;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.IronBarsBlock;
@@ -300,19 +261,7 @@ import com.akashic.modern.world.level.block.state.properties.BlockStatePropertie
 import com.akashic.modern.world.level.block.state.properties.PistonType;
 import com.akashic.modern.world.level.material.MapColor;
 import com.akashic.modern.world.level.material.PushReaction;
-import com.akashic.modern.world.level.storage.loot.LootPool;
-import com.akashic.modern.world.level.storage.loot.LootTable;
-import com.akashic.modern.world.level.storage.loot.LootTable.Builder;
-import com.akashic.modern.world.level.storage.loot.entries.LootItem;
-import com.akashic.modern.world.level.storage.loot.functions.ApplyBonusCount;
-import com.akashic.modern.world.level.storage.loot.functions.CopyComponentsFunction;
-import com.akashic.modern.world.level.storage.loot.functions.CopyNameFunction;
-import com.akashic.modern.world.level.storage.loot.predicates.ExplosionCondition;
-import com.akashic.modern.world.level.storage.loot.predicates.LootItemCondition;
-import com.akashic.modern.world.level.storage.loot.providers.number.ConstantValue;
 
-import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
-import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.neoforge.common.util.DeferredSoundType;
 import com.akashic.modern.world.level.block.BlockTemplates;
@@ -788,7 +737,7 @@ public class AllBlocks {
 		.transform(axeOrPickaxe())
 		.item(BracketBlockItem::new)
 		.tag(AllItemTags.INVALID_FOR_TRACK_PAVING.tag)
-		.transform(BracketGenerator.itemModel("wooden"))
+		.build()
 		.register();
 
 	public static final BlockEntry<BracketBlock> METAL_BRACKET = REGISTRATE.block("metal_bracket", BracketBlock::new)
@@ -796,7 +745,7 @@ public class AllBlocks {
 		.transform(pickaxeOnly())
 		.item(BracketBlockItem::new)
 		.tag(AllItemTags.INVALID_FOR_TRACK_PAVING.tag)
-		.transform(BracketGenerator.itemModel("metal"))
+		.build()
 		.register();
 
 	// Fluids
@@ -2016,7 +1965,7 @@ public class AllBlocks {
 			.onRegister(CreateRegistrate.blockModel(() -> ConnectedGirderModel::new))
 			.register();
 
-	public static final BlockEntry<Block> COPYCAT_BASE = REGISTRATE.block("copycat_base", ModernBlock::new)
+	public static final BlockEntry<Block> COPYCAT_BASE = REGISTRATE.<Block>block("copycat_base", ModernBlock::new)
 		.initialProperties(SharedProperties::softMetal)
 		.properties(p -> p.mapColor(MapColor.GLOW_LICHEN))
 		.addLayer(() -> RenderType::cutoutMipped)
@@ -2117,7 +2066,7 @@ public class AllBlocks {
 			.addLayer(() -> RenderType::cutoutMipped)
 			.register();
 
-	public static final BlockEntry<Block> ZINC_ORE = REGISTRATE.block("zinc_ore", ModernBlock::new)
+	public static final BlockEntry<Block> ZINC_ORE = REGISTRATE.<Block>block("zinc_ore", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.GOLD_ORE)
 		.properties(p -> p.mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops()
@@ -2133,7 +2082,7 @@ public class AllBlocks {
 		.build()
 		.register();
 
-	public static final BlockEntry<Block> DEEPSLATE_ZINC_ORE = REGISTRATE.block("deepslate_zinc_ore", ModernBlock::new)
+	public static final BlockEntry<Block> DEEPSLATE_ZINC_ORE = REGISTRATE.<Block>block("deepslate_zinc_ore", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.DEEPSLATE_GOLD_ORE)
 		.properties(p -> p.mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops()
@@ -2149,7 +2098,7 @@ public class AllBlocks {
 		.build()
 		.register();
 
-	public static final BlockEntry<Block> RAW_ZINC_BLOCK = REGISTRATE.block("raw_zinc_block", ModernBlock::new)
+	public static final BlockEntry<Block> RAW_ZINC_BLOCK = REGISTRATE.<Block>block("raw_zinc_block", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.RAW_GOLD_BLOCK)
 		.properties(p -> p.mapColor(MapColor.GLOW_LICHEN)
 			.requiresCorrectToolForDrops())
@@ -2162,7 +2111,7 @@ public class AllBlocks {
 		.build()
 		.register();
 
-	public static final BlockEntry<Block> ZINC_BLOCK = REGISTRATE.block("zinc_block", ModernBlock::new)
+	public static final BlockEntry<Block> ZINC_BLOCK = REGISTRATE.<Block>block("zinc_block", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.IRON_BLOCK)
 		.properties(p -> p.mapColor(MapColor.GLOW_LICHEN)
 			.requiresCorrectToolForDrops())
@@ -2176,7 +2125,7 @@ public class AllBlocks {
 		.lang("Block of Zinc")
 		.register();
 
-	public static final BlockEntry<Block> ANDESITE_ALLOY_BLOCK = REGISTRATE.block("andesite_alloy_block", ModernBlock::new)
+	public static final BlockEntry<Block> ANDESITE_ALLOY_BLOCK = REGISTRATE.<Block>block("andesite_alloy_block", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.ANDESITE)
 		.properties(p -> p.mapColor(MapColor.STONE)
 			.requiresCorrectToolForDrops())
@@ -2188,17 +2137,17 @@ public class AllBlocks {
 		.lang("Block of Andesite Alloy")
 		.register();
 
-	public static final BlockEntry<Block> INDUSTRIAL_IRON_BLOCK = REGISTRATE.block("industrial_iron_block", ModernBlock::new)
+	public static final BlockEntry<Block> INDUSTRIAL_IRON_BLOCK = REGISTRATE.<Block>block("industrial_iron_block", ModernBlock::new)
 		.transform(BuilderTransformers.palettesIronBlock())
 		.lang("Block of Industrial Iron")
 		.register();
 
-	public static final BlockEntry<Block> WEATHERED_IRON_BLOCK = REGISTRATE.block("weathered_iron_block", ModernBlock::new)
+	public static final BlockEntry<Block> WEATHERED_IRON_BLOCK = REGISTRATE.<Block>block("weathered_iron_block", ModernBlock::new)
 		.transform(BuilderTransformers.palettesIronBlock())
 		.lang("Block of Weathered Iron")
 		.register();
 
-	public static final BlockEntry<Block> BRASS_BLOCK = REGISTRATE.block("brass_block", ModernBlock::new)
+	public static final BlockEntry<Block> BRASS_BLOCK = REGISTRATE.<Block>block("brass_block", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.IRON_BLOCK)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW)
 			.requiresCorrectToolForDrops())
@@ -2272,7 +2221,7 @@ public class AllBlocks {
 			.lang("Block of Rose Quartz")
 			.register();
 
-	public static final BlockEntry<Block> ROSE_QUARTZ_TILES = REGISTRATE.block("rose_quartz_tiles", ModernBlock::new)
+	public static final BlockEntry<Block> ROSE_QUARTZ_TILES = REGISTRATE.<Block>block("rose_quartz_tiles", ModernBlock::new)
 		.initialProperties(() -> BlockTemplates.DEEPSLATE)
 		.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 			.requiresCorrectToolForDrops())
@@ -2281,7 +2230,7 @@ public class AllBlocks {
 		.register();
 
 	public static final BlockEntry<Block> SMALL_ROSE_QUARTZ_TILES =
-		REGISTRATE.block("small_rose_quartz_tiles", ModernBlock::new)
+		REGISTRATE.<Block>block("small_rose_quartz_tiles", ModernBlock::new)
 			.initialProperties(() -> BlockTemplates.DEEPSLATE)
 			.properties(p -> p.mapColor(MapColor.TERRACOTTA_PINK)
 				.requiresCorrectToolForDrops())
@@ -2290,17 +2239,11 @@ public class AllBlocks {
 			.register();
 
 	public static final CopperBlockSet COPPER_SHINGLES = new CopperBlockSet(REGISTRATE, "copper_shingles",
-		"copper_roof_top", CopperBlockSet.DEFAULT_VARIANTS, (c, p) -> {
-		p.stonecutting(DataIngredient.tag(CommonMetal.COPPER.ingots), RecipeCategory.BUILDING_BLOCKS,
-			c::get, 2);
-	}, (ws, block) -> connectedTextures(() -> new RoofBlockCTBehaviour(AllSpriteShifts.COPPER_SHINGLES.get(ws)))
+		"copper_roof_top", CopperBlockSet.DEFAULT_VARIANTS, (ws, block) -> connectedTextures(() -> new RoofBlockCTBehaviour(AllSpriteShifts.COPPER_SHINGLES.get(ws)))
 		.accept(block));
 
 	public static final CopperBlockSet COPPER_TILES =
-		new CopperBlockSet(REGISTRATE, "copper_tiles", "copper_roof_top", CopperBlockSet.DEFAULT_VARIANTS, (c, p) -> {
-			p.stonecutting(DataIngredient.tag(CommonMetal.COPPER.ingots), RecipeCategory.BUILDING_BLOCKS,
-				c::get, 2);
-		}, (ws, block) -> connectedTextures(() -> new RoofBlockCTBehaviour(AllSpriteShifts.COPPER_TILES.get(ws)))
+		new CopperBlockSet(REGISTRATE, "copper_tiles", "copper_roof_top", CopperBlockSet.DEFAULT_VARIANTS, (ws, block) -> connectedTextures(() -> new RoofBlockCTBehaviour(AllSpriteShifts.COPPER_TILES.get(ws)))
 			.accept(block));
 
 	// Load this class

@@ -54,6 +54,7 @@ import com.akashic.modern.neoforge.event.entity.player.PlayerEvent;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.neoforge.event.level.BlockEvent.BreakEvent;
 import com.akashic.modern.neoforge.event.level.BlockEvent.EntityPlaceEvent;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 @EventBusSubscriber
@@ -76,7 +77,7 @@ public class ExtendoGripItem extends ModernItem {
 
 	private static DamageSource lastActiveDamageSource;
 
-	public ExtendoGripItem(Properties properties) {
+	public ExtendoGripItem(ItemProperties properties) {
 		super(properties.durability(MAX_DAMAGE));
 	}
 

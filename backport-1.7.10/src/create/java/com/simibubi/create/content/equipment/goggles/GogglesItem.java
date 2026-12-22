@@ -16,6 +16,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.DispenserBlock;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class GogglesItem extends ModernItem implements Equipable {
@@ -25,7 +26,7 @@ public class GogglesItem extends ModernItem implements Equipable {
 		addIsWearingPredicate(player -> AllItems.GOGGLES.isIn(player.getItemBySlot(EquipmentSlot.HEAD)));
 	}
 
-	public GogglesItem(Properties properties) {
+	public GogglesItem(ItemProperties properties) {
 		super(properties);
 		DispenserBlock.registerBehavior(this, ArmorItem.DISPENSE_ITEM_BEHAVIOR);
 	}

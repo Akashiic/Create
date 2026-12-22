@@ -5,16 +5,12 @@ import static com.simibubi.create.foundation.advancement.CreateAdvancement.TaskT
 import static com.simibubi.create.foundation.advancement.CreateAdvancement.TaskType.SECRET;
 import static com.simibubi.create.foundation.advancement.CreateAdvancement.TaskType.SILENT;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
-import com.google.common.collect.Sets;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllFluids;
 import com.simibubi.create.AllItems;
@@ -23,15 +19,10 @@ import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.foundation.advancement.CreateAdvancement.Builder;
 
 import com.akashic.modern.advancements.Advancement;
-import com.akashic.modern.advancements.AdvancementHolder;
 import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.data.CachedOutput;
-import com.akashic.modern.data.DataProvider;
 import com.akashic.modern.data.PackOutput;
-import com.akashic.modern.data.PackOutput.PathProvider;
-import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
@@ -42,7 +33,7 @@ import com.akashic.modern.world.item.armortrim.TrimPattern;
 import com.akashic.modern.world.item.armortrim.TrimPatterns;
 import com.akashic.modern.world.level.block.Blocks;
 
-public class AllAdvancements implements DataProvider {
+public class AllAdvancements {
 
 	public static final List<CreateAdvancement> ENTRIES = new ArrayList<>();
 	public static final CreateAdvancement START = null,
@@ -691,33 +682,7 @@ public class AllAdvancements implements DataProvider {
 	private final PackOutput output;
 	private final CompletableFuture<HolderLookup.Provider> registries;
 
-	public AllAdvancements(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-		this.output = output;
-		this.registries = registries;
-	}
 
-	@Override
-	public CompletableFuture<?> run(CachedOutput cache) {
-		return this.registries.thenCompose(provider -> {
-			PathProvider pathProvider = output.createPathProvider(PackOutput.Target.DATA_PACK, "advancement");
-			List<CompletableFuture<?>> futures = new ArrayList<>();
-
-			Set<ResourceLocation> set = Sets.newHashSet();
-			Consumer<AdvancementHolder> consumer = (advancement) -> {
-				ResourceLocation id = advancement.id();
-				if (!set.add(id))
-					throw new IllegalStateException("Duplicate advancement " + id);
-				Path path = pathProvider.json(id);
-				LOGGER.info("Saving advancement {}", id);
-				futures.add(DataProvider.saveStable(cache, provider, Advancement.CODEC, advancement.value(), path));
-			};
-
-			for (CreateAdvancement advancement : ENTRIES)
-				advancement.save(consumer, provider);
-
-			return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
-		});
-	}
 
 	@Override
 	public String getName() {

@@ -52,6 +52,7 @@ import com.akashic.modern.world.phys.Vec3;
 
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
@@ -60,7 +61,7 @@ public class PackageItem extends ModernItem {
 
 	public PackageStyle style;
 
-	public PackageItem(Properties properties, PackageStyle style) {
+	public PackageItem(ItemProperties properties, PackageStyle style) {
 		super(properties);
 		this.style = style;
 		PackageStyles.ALL_BOXES.add(this);

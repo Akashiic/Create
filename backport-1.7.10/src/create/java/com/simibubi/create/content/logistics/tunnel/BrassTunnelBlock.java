@@ -9,7 +9,6 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
-import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

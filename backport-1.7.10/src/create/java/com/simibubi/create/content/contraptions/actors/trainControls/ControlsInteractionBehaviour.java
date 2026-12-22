@@ -11,7 +11,6 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.player.EntityPlayer;
 
-import cpw.mods.fml.relauncher.Side;
 
 public class ControlsInteractionBehaviour extends MovingInteractionBehaviour {
 

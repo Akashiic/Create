@@ -21,13 +21,14 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 @EventBusSubscriber
 public class MinecartCouplingItem extends ModernItem {
 
-	public MinecartCouplingItem(Properties p_i48487_1_) {
+	public MinecartCouplingItem(ItemProperties p_i48487_1_) {
 		super(p_i48487_1_);
 	}
 

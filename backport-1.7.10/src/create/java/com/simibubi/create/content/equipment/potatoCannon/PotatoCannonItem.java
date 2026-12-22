@@ -53,12 +53,13 @@ import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmPoseItem {
 	private static final Predicate<ItemStack> AMMO_PREDICATE = s ->
 		PotatoCannonProjectileType.getTypeForItem(GlobalRegistryAccess.getOrThrow(), s.getItem()).isPresent();
 
-	public PotatoCannonItem(Properties properties) {
+	public PotatoCannonItem(ItemProperties properties) {
 		super(properties);
 	}
 

@@ -10,7 +10,6 @@ import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import com.simibubi.create.content.trains.bogey.BogeyStyle.SizeRenderer;
 import com.simibubi.create.content.trains.bogey.StandardBogeyRenderer;
-import com.simibubi.create.content.trains.bogey.StandardBogeyVisual;
 
 import net.minecraft.util.ResourceLocation;
 

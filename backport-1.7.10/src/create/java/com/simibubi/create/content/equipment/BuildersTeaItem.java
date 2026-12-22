@@ -7,10 +7,11 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.UseAnim;
 import net.minecraft.world.World;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class BuildersTeaItem extends ModernItem {
-	public BuildersTeaItem(Properties properties) {
+	public BuildersTeaItem(ItemProperties properties) {
 		super(properties);
 	}
 

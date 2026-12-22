@@ -36,11 +36,12 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.levelgen.Heightmap;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class ChromaticCompoundItem extends ModernItem {
 
-	public ChromaticCompoundItem(Properties properties) {
+	public ChromaticCompoundItem(ItemProperties properties) {
 		super(properties);
 	}
 

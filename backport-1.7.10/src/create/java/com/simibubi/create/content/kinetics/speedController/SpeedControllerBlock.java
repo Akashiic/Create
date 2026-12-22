@@ -16,7 +16,6 @@ import net.createmod.catnip.placement.PlacementOffset;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.BlockItem;

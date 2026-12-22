@@ -18,7 +18,6 @@ import net.createmod.catnip.gui.element.GuiGameElement;
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.components.EditBox;
 import com.akashic.modern.core.BlockPos;
-import com.akashic.modern.nbt.NbtUtils;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.item.ItemStack;

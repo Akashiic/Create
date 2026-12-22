@@ -19,10 +19,11 @@ import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class LargeWaterWheelBlockItem extends BlockItem {
 
-	public LargeWaterWheelBlockItem(Block pBlock, Properties pProperties) {
+	public LargeWaterWheelBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

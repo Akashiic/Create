@@ -11,10 +11,11 @@ import com.akashic.modern.network.chat.Component;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.TooltipFlag;
 import net.minecraft.block.Block;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class RedstoneRequesterBlockItem extends LogisticallyLinkedBlockItem {
 
-	public RedstoneRequesterBlockItem(Block pBlock, Properties pProperties) {
+	public RedstoneRequesterBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

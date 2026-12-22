@@ -1,7 +1,5 @@
 package com.simibubi.create.foundation.item;
 
-import com.akashic.modern.core.registries.BuiltInRegistries;
-
 import javax.annotation.Nullable;
 
 import com.simibubi.create.api.registry.SimpleRegistry;

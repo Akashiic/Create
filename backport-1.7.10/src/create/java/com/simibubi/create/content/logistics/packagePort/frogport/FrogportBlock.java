@@ -14,7 +14,6 @@ import net.createmod.catnip.math.VecHelper;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

@@ -21,10 +21,11 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem {
 
-	public FactoryPanelBlockItem(Block pBlock, Properties pProperties) {
+	public FactoryPanelBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

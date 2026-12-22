@@ -4,7 +4,6 @@ import net.createmod.catnip.net.base.ClientboundPacketPayload;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
-import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.entity.Entity;
 import com.akashic.modern.world.phys.Vec3;

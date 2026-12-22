@@ -35,11 +35,12 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class LinkedControllerItem extends ModernItem implements MenuProvider {
 
-	public LinkedControllerItem(Properties properties) {
+	public LinkedControllerItem(ItemProperties properties) {
 		super(properties);
 	}
 

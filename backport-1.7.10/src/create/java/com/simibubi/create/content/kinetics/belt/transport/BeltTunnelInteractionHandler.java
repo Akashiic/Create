@@ -21,9 +21,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
-
-import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.world.item.ItemStacks;
+
 
 public class BeltTunnelInteractionHandler {
 

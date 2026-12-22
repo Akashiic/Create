@@ -1,19 +1,13 @@
 package com.simibubi.create.foundation.data;
 
-import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
-import com.simibubi.create.foundation.data.recipe.Mods;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
-import com.akashic.modern.core.Holder;
-import com.akashic.modern.data.tags.TagsProvider;
-import com.akashic.modern.data.tags.TagsProvider.TagAppender;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.TagBuilder;
@@ -60,26 +54,12 @@ public class TagGen {
 		};
 	}
 
-	public static <T extends TagAppender<?>> T addOptional(T appender, Mods mod, String id) {
-		appender.addOptional(mod.asResource(id));
-		return appender;
-	}
 
-	public static <T extends TagAppender<?>> T addOptional(T appender, Mods mod, List<String> ids) {
-		for (String id : ids) {
-			appender.addOptional(mod.asResource(id));
-		}
-		return appender;
-	}
 
 	public static class CreateTagsProvider<T> {
 		private final RegistrateTagsProvider<T> provider;
 		private final Function<T, ResourceKey<T>> keyExtractor;
 
-		public CreateTagsProvider(RegistrateTagsProvider<T> provider, Function<T, Holder.Reference<T>> refExtractor) {
-			this.provider = provider;
-			this.keyExtractor = refExtractor.andThen(Holder.Reference::key);
-		}
 
 		public CreateTagAppender<T> tag(TagKey<T> tag) {
 			TagBuilder tagbuilder = getOrCreateRawBuilder(tag);
@@ -91,27 +71,4 @@ public class TagGen {
 		}
 	}
 
-	public static class CreateTagAppender<T> extends TagsProvider.TagAppender<T> {
-
-		private final Function<T, ResourceKey<T>> keyExtractor;
-
-		public CreateTagAppender(TagBuilder pBuilder, Function<T, ResourceKey<T>> pKeyExtractor) {
-			super(pBuilder);
-			this.keyExtractor = pKeyExtractor;
-		}
-
-		public CreateTagAppender<T> add(T entry) {
-			this.add(this.keyExtractor.apply(entry));
-			return this;
-		}
-
-		@SafeVarargs
-		public final CreateTagAppender<T> add(T... entries) {
-			Stream.<T>of(entries)
-				.map(this.keyExtractor)
-				.forEach(this::add);
-			return this;
-		}
-
-	}
 }

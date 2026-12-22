@@ -1,22 +1,16 @@
 package com.simibubi.create.content.equipment.bell;
 
-import com.mojang.brigadier.StringReader;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import com.simibubi.create.foundation.particle.AirParticleData;
 import com.simibubi.create.foundation.particle.ICustomParticleDataWithSprite;
 
-import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.particle.EntityFX;
 import com.akashic.modern.client.particle.ParticleEngine;
 import com.akashic.modern.client.particle.SpriteSet;
 import com.akashic.modern.core.particles.ParticleOptions;
 import com.akashic.modern.core.particles.ParticleType;
-import com.akashic.modern.network.FriendlyByteBuf;
 
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
-import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

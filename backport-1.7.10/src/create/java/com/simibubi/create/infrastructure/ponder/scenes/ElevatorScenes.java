@@ -17,7 +17,6 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
-import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.level.block.Blocks;

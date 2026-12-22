@@ -8,9 +8,7 @@ import io.netty.buffer.ByteBuf;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.akashic.modern.world.entity.ai.attributes.Attributes;
 import com.akashic.modern.world.phys.AABB;
-import com.akashic.modern.world.phys.Vec3;
 
 import java.util.Set;
 

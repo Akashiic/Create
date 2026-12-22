@@ -11,7 +11,6 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
@@ -29,7 +28,6 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
-import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEntity>, ICogWheel {

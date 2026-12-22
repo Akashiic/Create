@@ -10,7 +10,6 @@ import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute
 
 import net.createmod.catnip.data.Pair;
 import com.akashic.modern.core.HolderLookup;
-import com.akashic.modern.core.component.DataComponents;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;

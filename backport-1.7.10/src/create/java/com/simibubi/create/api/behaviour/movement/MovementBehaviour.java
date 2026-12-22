@@ -4,13 +4,11 @@ import javax.annotation.Nullable;
 
 import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
-import com.simibubi.create.content.contraptions.render.ActorVisual;
 import com.simibubi.create.content.contraptions.render.ContraptionMatrices;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 
-import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.entity.item.EntityItem;

@@ -15,9 +15,10 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class PackageFilterItem extends FilterItem {
-	protected PackageFilterItem(Properties properties) {
+	protected PackageFilterItem(ItemProperties properties) {
 		super(properties);
 	}
 

@@ -6,7 +6,6 @@ import com.simibubi.create.foundation.networking.BlockEntityDataPacket;
 import io.netty.buffer.ByteBuf;
 
 import com.akashic.modern.core.BlockPos;
-import com.akashic.modern.network.FriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 
 public class RemoveBlockEntityPacket extends BlockEntityDataPacket<SyncedBlockEntity> {

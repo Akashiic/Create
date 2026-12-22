@@ -9,10 +9,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class PackagePortItem extends BlockItem {
 
-	public PackagePortItem(Block pBlock, Properties pProperties) {
+	public PackagePortItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

@@ -3,16 +3,12 @@ package com.simibubi.create.content.processing.recipe;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.google.common.base.Joiner;
-import com.simibubi.create.Create;
 import com.simibubi.create.api.data.recipe.DatagenMod;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe.Factory;
 import com.simibubi.create.foundation.data.SimpleDatagenIngredient;
 import com.simibubi.create.foundation.fluid.FluidHelper;
-import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
 import com.akashic.modern.core.NonNullList;
-import com.akashic.modern.data.recipes.RecipeOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.TagKey;
 import net.minecraft.item.Item;
@@ -106,18 +102,6 @@ public abstract class ProcessingRecipeBuilder<P extends ProcessingRecipeParams, 
 		return factory.create(params);
 	}
 
-	public void build(RecipeOutput consumer) {
-		R recipe = build();
-		IRecipeTypeInfo recipeType = recipe.getTypeInfo();
-		ResourceLocation typeId = recipeType.getId();
-		ResourceLocation id = recipeId.withPrefix(typeId.getPath() + "/");
-		var errors = recipe.validate();
-		if (!errors.isEmpty()) {
-			errors.add(recipe.getClass().getSimpleName() + "with id " + id + " failed validation:");
-			Create.LOGGER.warn(Joiner.on('\n').join(errors));
-		}
-		consumer.accept(id, recipe, null, recipeConditions.toArray(new ICondition[0]));
-	}
 
 	// Datagen shortcuts
 

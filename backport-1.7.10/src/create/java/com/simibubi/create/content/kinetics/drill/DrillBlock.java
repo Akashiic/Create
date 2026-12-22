@@ -18,7 +18,6 @@ import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;

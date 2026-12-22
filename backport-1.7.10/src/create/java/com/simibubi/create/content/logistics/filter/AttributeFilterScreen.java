@@ -3,7 +3,6 @@ package com.simibubi.create.content.logistics.filter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
@@ -28,7 +27,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import com.akashic.modern.network.chat.CommonComponents;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.MutableComponent;
-import com.akashic.modern.resources.ResourceKey;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.ItemStacks;

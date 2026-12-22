@@ -9,7 +9,6 @@ import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;

@@ -1,11 +1,9 @@
 package com.simibubi.create;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
@@ -15,9 +13,7 @@ import com.google.gson.JsonObject;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.data.CachedOutput;
 import com.akashic.modern.data.DataGenerator;
-import com.akashic.modern.data.DataProvider;
 import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.sounds.SoundEvent;
@@ -421,7 +417,7 @@ public class AllSoundEvents {
 //
 //	}
 
-	public static class SoundEntryProvider implements DataProvider {
+	public static class SoundEntryProvider {
 
 		private PackOutput output;
 
@@ -429,28 +425,12 @@ public class AllSoundEvents {
 			output = generator.getPackOutput();
 		}
 
-		@Override
-		public CompletableFuture<?> run(CachedOutput cache) {
-			return generate(output.getOutputFolder(), cache);
-		}
 
 		@Override
 		public String getName() {
 			return "Create's Custom Sounds";
 		}
 
-		public CompletableFuture<?> generate(Path path, CachedOutput cache) {
-			path = path.resolve("assets/create");
-			JsonObject json = new JsonObject();
-			ALL.entrySet()
-				.stream()
-				.sorted(Map.Entry.comparingByKey())
-				.forEach(entry -> {
-					entry.getValue()
-						.write(json);
-				});
-			return DataProvider.saveStable(cache, json, path.resolve("sounds.json"));
-		}
 
 	}
 

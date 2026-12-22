@@ -25,14 +25,12 @@ import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.MultiBufferSource.BufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
-import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.network.chat.Style;
 import com.akashic.modern.network.chat.TextColor;
 import com.akashic.modern.util.FormattedCharSink;
 import com.akashic.modern.util.StringDecomposer;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.state.BlockState;
-import com.akashic.modern.world.phys.AABB;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 

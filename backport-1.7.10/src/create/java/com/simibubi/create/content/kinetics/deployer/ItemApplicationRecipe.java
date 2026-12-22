@@ -5,8 +5,6 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
-
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;

@@ -25,13 +25,14 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.event.entity.player.AttackEntityEvent;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 import com.akashic.modern.world.level.block.BlockLogic;
 
 public class WrenchItem extends ModernItem {
 
-	public WrenchItem(Properties properties) {
+	public WrenchItem(ItemProperties properties) {
 		super(properties);
 	}
 

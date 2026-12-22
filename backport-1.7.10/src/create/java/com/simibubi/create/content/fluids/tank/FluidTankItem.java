@@ -23,10 +23,11 @@ import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.neoforge.fluids.FluidStack;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class FluidTankItem extends BlockItem {
 
-	public FluidTankItem(Block p_i48527_1_, Properties p_i48527_2_) {
+	public FluidTankItem(Block p_i48527_1_, ItemProperties p_i48527_2_) {
 		super(p_i48527_1_, p_i48527_2_);
 	}
 

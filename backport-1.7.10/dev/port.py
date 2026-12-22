@@ -156,6 +156,23 @@ IMPORTS = {
 # Chamadas que só servem para gerar os arquivos de dados, que o jar oficial já traz prontos.
 DATAGEN_CALLS = ['blockstate', 'loot', 'recipe', 'model', 'setData', 'addMiscData', 'visual', 'defaultModel',
                  'defaultBlockstate', 'defaultLoot', 'defaultLang']
+# Tipos que só existem durante a geração de dados. Todo método, construtor ou classe interna que os declara é retirado.
+DATAGEN_TYPES = ('CachedOutput|ConfiguredModel|DataGenContext|DataProvider|ModelFile|PackOutput|RecipeOutput|Registrate(?:Block'
+                 'LootTables|Blockstate|ItemModel|Recipe|Tags)\\w*|TagAppender')
+# Trocas que só valem para um arquivo.
+FILE_RULES = {
+    'com/simibubi/create/foundation/block/CopperBlockSet.java': [
+        # A receita do bloco principal vem dos dados já gerados.
+        (r'\n[ \t]*protected final NonNullBiConsumer<DataGenContext[^;]*;', ''),
+        (r'\n[ \t]*this\.mainBlockRecipe = mainBlockRecipe;', ''),
+        (r'\n\tpublic CopperBlockSet\([^)]*mainBlockRecipe\) \{[^}]*\}\n', ''),
+        (r'NonNullBiConsumer<DataGenContext<Block, \?>, RegistrateRecipeProvider> mainBlockRecipe, ', ''),
+        (r'variants, (?:mainBlockRecipe|NonNullBiConsumer\.noop\(\)), ', 'variants, '),
+    ],
+    'com/simibubi/create/AllBlocks.java': [
+        (r'(CopperBlockSet\.DEFAULT_VARIANTS), \(c, p\) -> \{[^}]*\}', r'\1'),
+    ],
+}
 # Arquivos que o port não usa.
 SKIPPED = re.compile(r"""
     com/simibubi/create/(?:
@@ -165,6 +182,7 @@ SKIPPED = re.compile(r"""
       | foundation/data/(?:recipe/(?!CommonMetal|Mods)|AssetLookup|BlockStateGen|CreateDatamap|DamageTypeTagGen
             |DirectionalAxis|ModelGen|RuntimeData|SimpleDatagen|SpecialBlockStateGen|VirtualFluid)
       | infrastructure/(?:data|gametest)/
+      | api/data/(?:TrainHatInfoProvider|recipe/)
       | content/.*Generator\.java$
       | content/.*Visual\.java$
       # Desenho instanciado do Flywheel; ver src/create/manual/dev/engine_room.
@@ -256,7 +274,12 @@ CODE = [
     # Blocos do jogo original usados só como fonte de dureza, som e cor.
     (r'\b(initialProperties\(\(\) -> |ofFullCopy\()Blocks\.', r'\1BlockTemplates.'),
     # Sobra de cadeias de datagen removidas.
-    (r'(?<=[;{}]\n)[ \t]*(?!(?:return|break|continue|yield)\b)\w+;\n', ''),
+    (r'(?<=[;{}]\n)[ \t]*(?!(?:return|break|continue|yield)\b)[a-z]\w*;\n', ''),
+    (r'(\)\n[ \t]*)(?!(?:return|break|continue|yield)\b)[a-z]\w*;\n', r'\1{}\n'),
+    # O tipo do bloco registrado é o declarado, e não o da classe da camada.
+    (r'\b(REGISTRATE|registrate|r|reg)(\s*\.)(block|item)(?=\((?:[^()]|\([^()]*\))*?, Modern(Block|Item)::new\))',
+     r'\1\2<\4>\3'),
+    (r'\.transform\(BracketGenerator\.itemModel\([^)]*\)\)', '.build()'),
     (r'\bStateDefinition<[^<>]*>', 'StateDefinition'),
     (r'\bprotected ((?:ItemInteractionResult useItemOn|boolean isPathfindable|InteractionResult useWithoutItem)\()',
      r'public \1'),
@@ -342,6 +365,39 @@ def strip_datagen(source):
     return source
 
 
+def strip_datagen_members(source):
+    """Tira os membros cuja declaração menciona um tipo da geração de dados."""
+    source = re.sub(r' implements DataProvider(?= \{)', '', source)
+    prefix = r'\n(?:[ \t]*(?:/\*\*(?:(?!\*/)[\s\S])*\*/|@\w+(?:\([^)\n]*\))?)[ \t]*\n)*[ \t]+'
+    method = re.compile(prefix + r'(?!return\b|else\b|new\b)(?:[\w@][\w.<>\[\]?,& ]*?[ \t]+)?\w+\((?P<args>[^;{}=]*?)\)(?:\s*throws [\w, ]+)?\s*[{;]')
+    nested = re.compile(prefix + r'(?:\w+ )*class (?P<args>[^{;]*)\{')
+    for pattern in (method, nested):
+        pos = 0
+        while m := pattern.search(source, pos):
+            header = m.group(0)
+            named = re.search(rf'\b(?:{DATAGEN_TYPES})\b[^,()]*\s\w+\s*(?:,|$)', m.group('args')) if pattern is method \
+                else re.search(rf'\b(?:{DATAGEN_TYPES})\b', m.group('args'))
+            returned = pattern is method and re.search(rf'\b(?:{DATAGEN_TYPES})\b[^(]*\(', header.split('*/')[-1])
+            if '->' in header or not (named or returned):
+                pos = m.end() - 1
+                continue
+            end = closing(source, m.end() - 1) if header.endswith('{') else m.end() - 1
+            source = source[:m.start()] + source[end + 1:]
+            pos = m.start()
+    return source
+
+
+def drop_unused(imports, body):
+    """Tira os imports que o código restante não usa mais."""
+    kept = []
+    for line in imports.splitlines(True):
+        m = re.match(r'import (?:static )?[\w.]+\.(\w+);', line)
+        if m and not re.search(rf'\b{m.group(1)}\b', body):
+            continue
+        kept.append(line)
+    return ''.join(kept)
+
+
 def strip_visuals(source):
     """Tira os métodos e classes internas que só servem ao desenho instanciado do Flywheel."""
     pattern = (r'\n(?:[ \t]*(?:/\*\*(?:(?!\*/)[\s\S])*\*/|@\w+(?:\([^)]*\))?)[ \t]*\n)*[ \t]*(?:public |default |@Nullable )*'
@@ -364,9 +420,16 @@ def split_extended(body, imports):
     return body
 
 
-def port(source):
+def port(source, path=''):
     missing, renames, extra = [], {}, set()
     source = strip_visuals(strip_datagen(source))
+    for pattern, new in FILE_RULES.get(path, []):
+        source = re.sub(pattern, new, source)
+    source = strip_datagen_members(source)
+    first = re.search(r'^import ', source, re.M)
+    if first:
+        cut = [m for m in re.finditer(r'^import .*\n', source, re.M)][-1].end()
+        source = drop_unused(source[:cut], source[cut:]) + source[cut:]
 
     def on_import(m):
         static, fqn = m.group(1) or '', m.group(2)
@@ -413,7 +476,11 @@ def port(source):
         body = re.sub(rf'(?<![\w.]){old}\b(?!\s*\()|(?<=new ){old}\b', new, body)
     for pattern, new in CODE:
         body = re.sub(pattern, new, body, flags=re.M)
+    # Item.Properties chega por herança nas subclasses de Item; na camada ela é uma classe solta.
+    if re.search(r'\bclass \w+[^{;]*? extends \w*Item\b', body) and not re.search(r'^import .*\.Properties;', imports, re.M):
+        body = re.sub(r'(?<![\w.])Properties\b(?!\s*\{)', 'ItemProperties', body)
     needs = {
+        'ItemProperties': 'com.akashic.modern.world.item.ItemProperties',
         'ItemStacks': 'com.akashic.modern.world.item.ItemStacks',
         'LevelExt': 'com.akashic.modern.ext.LevelExt',
         'InventoryExt': 'com.akashic.modern.ext.InventoryExt',
@@ -422,7 +489,7 @@ def port(source):
         'Shapes': 'com.akashic.modern.world.phys.shapes.Shapes',
     }
     for name, fqn in needs.items():
-        if re.search(rf'\b{name}\.', body) and fqn not in imports:
+        if re.search(rf'\b{name}\b' if name == 'ItemProperties' else rf'\b{name}\.', body) and fqn not in imports:
             extra.add(f'import {fqn};\n')
     lines = [l for l in imports.splitlines(True)]
     seen, kept = set(), []
@@ -457,7 +524,7 @@ def main():
         if (MANUAL / folder / f.name).exists():
             target.unlink(missing_ok=True)
             continue
-        text, absent = port(source)
+        text, absent = port(source, f'{folder}/{f.name}')
         for a in absent:
             missing[a].append(f.stem)
         if args.check:

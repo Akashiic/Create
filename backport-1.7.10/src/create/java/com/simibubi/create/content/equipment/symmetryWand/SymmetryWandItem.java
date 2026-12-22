@@ -49,12 +49,13 @@ import com.akashic.modern.neoforge.common.util.BlockSnapshot;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.ext.InventoryExt;
 import com.akashic.modern.ext.LevelExt;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 import com.akashic.modern.world.level.block.BlockLogic;
 
 public class SymmetryWandItem extends ModernItem {
 
-	public SymmetryWandItem(Properties properties) {
+	public SymmetryWandItem(ItemProperties properties) {
 		super(properties);
 	}
 

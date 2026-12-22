@@ -40,7 +40,6 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 
-import java.util.Objects;
 
 @EventBusSubscriber(value = Side.CLIENT)
 public class EjectorTargetHandler {

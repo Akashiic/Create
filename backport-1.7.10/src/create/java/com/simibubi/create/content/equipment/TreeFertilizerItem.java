@@ -14,11 +14,12 @@ import com.akashic.modern.world.level.block.BonemealableBlock;
 import com.akashic.modern.world.level.block.MangrovePropaguleBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class TreeFertilizerItem extends ModernItem {
 
-	public TreeFertilizerItem(Properties properties) {
+	public TreeFertilizerItem(ItemProperties properties) {
 		super(properties);
 	}
 

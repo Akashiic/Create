@@ -6,7 +6,6 @@ import com.mojang.serialization.MapCodec;
 
 import javax.annotation.Nullable;
 
-import com.mojang.serialization.Codec;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
 
 import com.akashic.modern.core.BlockPos;

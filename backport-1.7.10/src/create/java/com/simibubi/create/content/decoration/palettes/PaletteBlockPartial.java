@@ -9,14 +9,10 @@ import com.simibubi.create.Create;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
-import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonnullType;
 
 import net.createmod.catnip.lang.Lang;
-import com.akashic.modern.data.recipes.RecipeCategory;
-import com.akashic.modern.data.recipes.ShapedRecipeBuilder;
-import com.akashic.modern.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.ItemTags;
@@ -28,9 +24,8 @@ import com.akashic.modern.world.level.block.SlabBlock;
 import com.akashic.modern.world.level.block.StairBlock;
 import com.akashic.modern.world.level.block.WallBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
-
-import com.akashic.modern.neoforge.client.model.generators.ModelFile;
 import com.akashic.modern.world.level.block.ModernBlock;
+
 
 public abstract class PaletteBlockPartial<B extends ModernBlock> {
 
@@ -93,11 +88,7 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 
 	protected abstract B createBlock(Supplier<? extends Block> block);
 
-	protected abstract void createRecipes(AllPaletteStoneTypes type, BlockEntry<? extends Block> patternBlock,
-										  DataGenContext<Block, ? extends Block> c, RegistrateRecipeProvider p);
 
-	protected abstract void generateBlockState(DataGenContext<Block, B> ctx, RegistrateBlockstateProvider prov,
-											   String variantName, PaletteBlockPattern pattern, Supplier<? extends Block> block);
 
 	private static class Stairs extends PaletteBlockPartial<StairBlock> {
 
@@ -110,11 +101,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 			return new StairBlock(block.get().defaultBlockState(), Properties.ofFullCopy(block.get()));
 		}
 
-		@Override
-		protected void generateBlockState(DataGenContext<Block, StairBlock> ctx, RegistrateBlockstateProvider prov,
-										  String variantName, PaletteBlockPattern pattern, Supplier<? extends Block> block) {
-			prov.stairsBlock(ctx.get(), getTexture(variantName, pattern, 0));
-		}
 
 		@Override
 		protected Iterable<TagKey<Block>> getBlockTags() {
@@ -126,13 +112,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 			return Arrays.asList(ItemTags.STAIRS);
 		}
 
-		@Override
-		protected void createRecipes(AllPaletteStoneTypes type, BlockEntry<? extends Block> patternBlock,
-									 DataGenContext<Block, ? extends Block> c, RegistrateRecipeProvider p) {
-			RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
-			p.stairs(DataIngredient.items(patternBlock.get()), category, c::get, c.getName(), false);
-			p.stonecutting(DataIngredient.tag(type.materialTag), category, c::get, 1);
-		}
 
 	}
 
@@ -155,29 +134,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 			return false;
 		}
 
-		@Override
-		protected void generateBlockState(DataGenContext<Block, SlabBlock> ctx, RegistrateBlockstateProvider prov,
-										  String variantName, PaletteBlockPattern pattern, Supplier<? extends Block> block) {
-			String name = ctx.getName();
-			ResourceLocation mainTexture = getTexture(variantName, pattern, 0);
-			ResourceLocation sideTexture = customSide ? getTexture(variantName, pattern, 1) : mainTexture;
-
-			ModelFile bottom = prov.models()
-				.slab(name, sideTexture, mainTexture, mainTexture);
-			ModelFile top = prov.models()
-				.slabTop(name + "_top", sideTexture, mainTexture, mainTexture);
-			ModelFile doubleSlab;
-
-			if (customSide) {
-				doubleSlab = prov.models()
-					.cubeColumn(name + "_double", sideTexture, mainTexture);
-			} else {
-				doubleSlab = prov.models()
-					.getExistingFile(prov.modLoc(pattern.createName(variantName)));
-			}
-
-			prov.slabBlock(ctx.get(), bottom, top, doubleSlab);
-		}
 
 		@Override
 		protected Iterable<TagKey<Block>> getBlockTags() {
@@ -189,19 +145,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 			return Arrays.asList(ItemTags.SLABS);
 		}
 
-		@Override
-		protected void createRecipes(AllPaletteStoneTypes type, BlockEntry<? extends Block> patternBlock,
-									 DataGenContext<Block, ? extends Block> c, RegistrateRecipeProvider p) {
-			RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
-			p.slab(DataIngredient.items(patternBlock.get()), category, c::get, c.getName(), false);
-			p.stonecutting(DataIngredient.tag(type.materialTag), category, c::get, 2);
-			DataIngredient ingredient = DataIngredient.items(c.get());
-			ShapelessRecipeBuilder.shapeless(category, patternBlock.get())
-				.requires(ingredient.toVanilla())
-				.requires(ingredient.toVanilla())
-				.unlockedBy("has_" + c.getName(), ingredient.getCriterion(p))
-				.save(p, Create.ID + ":" + c.getName() + "_recycling");
-		}
 
 		@Override
 		protected BlockBuilder<SlabBlock, CreateRegistrate> transformBlock(
@@ -229,11 +172,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 			return super.transformItem(builder, variantName, pattern);
 		}
 
-		@Override
-		protected void generateBlockState(DataGenContext<Block, WallBlock> ctx, RegistrateBlockstateProvider prov,
-										  String variantName, PaletteBlockPattern pattern, Supplier<? extends Block> block) {
-			prov.wallBlock(ctx.get(), pattern.createName(variantName), getTexture(variantName, pattern, 0));
-		}
 
 		@Override
 		protected Iterable<TagKey<Block>> getBlockTags() {
@@ -245,19 +183,6 @@ public abstract class PaletteBlockPartial<B extends ModernBlock> {
 			return Arrays.asList(ItemTags.WALLS);
 		}
 
-		@Override
-		protected void createRecipes(AllPaletteStoneTypes type, BlockEntry<? extends Block> patternBlock,
-									 DataGenContext<Block, ? extends Block> c, RegistrateRecipeProvider p) {
-			RecipeCategory category = RecipeCategory.BUILDING_BLOCKS;
-			p.stonecutting(DataIngredient.tag(type.materialTag), category, c::get, 1);
-			DataIngredient ingredient = DataIngredient.items(patternBlock.get());
-			ShapedRecipeBuilder.shaped(category, c.get(), 6)
-				.pattern("XXX")
-				.pattern("XXX")
-				.define('X', ingredient.toVanilla())
-				.unlockedBy("has_" + p.safeName(ingredient), ingredient.getCriterion(p))
-				.save(p, p.safeId(c.get()));
-		}
 
 	}
 

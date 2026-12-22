@@ -14,7 +14,6 @@ import com.akashic.modern.core.Direction.AxisDirection;
 import net.minecraft.world.WorldServer;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

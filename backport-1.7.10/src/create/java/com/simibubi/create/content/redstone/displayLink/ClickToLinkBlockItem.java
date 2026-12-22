@@ -37,10 +37,11 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 
 @EventBusSubscriber
 public abstract class ClickToLinkBlockItem extends BlockItem {
-	public ClickToLinkBlockItem(Block pBlock, Properties pProperties) {
+	public ClickToLinkBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

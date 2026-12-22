@@ -19,11 +19,12 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class SchematicAndQuillItem extends ModernItem {
 
-	public SchematicAndQuillItem(Properties properties) {
+	public SchematicAndQuillItem(ItemProperties properties) {
 		super(properties);
 	}
 

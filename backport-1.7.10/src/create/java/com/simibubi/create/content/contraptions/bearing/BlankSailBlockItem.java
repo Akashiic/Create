@@ -8,9 +8,10 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.block.Block;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class BlankSailBlockItem extends BlockItem {
-	public BlankSailBlockItem(Block block, Properties properties) {
+	public BlankSailBlockItem(Block block, ItemProperties properties) {
 		super(block, properties);
 	}
 

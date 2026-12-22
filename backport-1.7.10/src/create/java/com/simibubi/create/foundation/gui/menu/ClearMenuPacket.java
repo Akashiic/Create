@@ -8,6 +8,7 @@ import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 public enum ClearMenuPacket implements ServerboundPacketPayload {
+	INSTANCE;
 
 	public static final StreamCodec<ByteBuf, ClearMenuPacket> STREAM_CODEC = StreamCodec.unit(INSTANCE);
 

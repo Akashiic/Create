@@ -4,11 +4,12 @@ import com.simibubi.create.AllDataComponents;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class SequencedAssemblyItem extends ModernItem {
 
-	public SequencedAssemblyItem(Properties p_i48487_1_) {
+	public SequencedAssemblyItem(ItemProperties p_i48487_1_) {
 		super(p_i48487_1_.stacksTo(1));
 	}
 

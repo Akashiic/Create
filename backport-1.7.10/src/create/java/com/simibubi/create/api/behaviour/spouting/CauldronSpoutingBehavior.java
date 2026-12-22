@@ -19,6 +19,7 @@ import com.akashic.modern.neoforge.fluids.FluidStack;
  * to {@link #CAULDRON_INFO} to allow spouts to fill empty cauldrons with their fluids.
  */
 public enum CauldronSpoutingBehavior implements BlockSpoutingBehaviour {
+	INSTANCE;
 
 	public static final SimpleRegistry<Fluid, CauldronInfo> CAULDRON_INFO = Util.make(() -> {
 		SimpleRegistry<Fluid, CauldronInfo> registry = SimpleRegistry.create();

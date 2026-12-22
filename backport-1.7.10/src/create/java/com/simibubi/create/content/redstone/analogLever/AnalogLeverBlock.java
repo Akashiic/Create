@@ -15,7 +15,6 @@ import com.akashic.modern.core.particles.DustParticleOptions;
 import com.akashic.modern.sounds.SoundEvents;
 import com.akashic.modern.sounds.SoundSource;
 import java.util.Random;
-import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.IBlockAccess;

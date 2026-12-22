@@ -13,10 +13,11 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class MetalScaffoldingBlockItem extends ScaffoldingBlockItem {
 
-	public MetalScaffoldingBlockItem(Block pBlock, Properties pProperties) {
+	public MetalScaffoldingBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

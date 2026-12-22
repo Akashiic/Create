@@ -39,12 +39,13 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 public class ScheduleItem extends ModernItem implements MenuProvider, SupportsItemCopying {
 
-	public ScheduleItem(Properties pProperties) {
+	public ScheduleItem(ItemProperties pProperties) {
 		super(pProperties);
 	}
 

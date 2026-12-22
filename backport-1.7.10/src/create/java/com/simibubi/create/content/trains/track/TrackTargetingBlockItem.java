@@ -58,7 +58,7 @@ public class TrackTargetingBlockItem extends BlockItem {
 		return (b, p) -> new TrackTargetingBlockItem(b, p, type);
 	}
 
-	public TrackTargetingBlockItem(Block pBlock, Properties pProperties, EdgePointType<?> type) {
+	public TrackTargetingBlockItem(Block pBlock, ItemProperties pProperties, EdgePointType<?> type) {
 		super(pBlock, pProperties);
 		this.type = type;
 	}

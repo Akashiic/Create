@@ -31,15 +31,16 @@ import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.SpawnerBlockEntity;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemProperties;
 public class BlazeBurnerBlockItem extends BlockItem {
 
 	private final boolean capturedBlaze;
 
-	public static BlazeBurnerBlockItem empty(Properties properties) {
+	public static BlazeBurnerBlockItem empty(ItemProperties properties) {
 		return new BlazeBurnerBlockItem(AllBlocks.BLAZE_BURNER.get(), properties, false);
 	}
 
-	public static BlazeBurnerBlockItem withBlaze(Block block, Properties properties) {
+	public static BlazeBurnerBlockItem withBlaze(Block block, ItemProperties properties) {
 		return new BlazeBurnerBlockItem(block, properties, true);
 	}
 
@@ -50,7 +51,7 @@ public class BlazeBurnerBlockItem extends BlockItem {
 		super.registerBlocks(p_195946_1_, p_195946_2_);
 	}
 
-	private BlazeBurnerBlockItem(Block block, Properties properties, boolean capturedBlaze) {
+	private BlazeBurnerBlockItem(Block block, ItemProperties properties, boolean capturedBlaze) {
 		super(block, properties);
 		this.capturedBlaze = capturedBlaze;
 	}

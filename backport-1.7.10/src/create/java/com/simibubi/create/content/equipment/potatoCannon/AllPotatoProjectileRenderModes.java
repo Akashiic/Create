@@ -36,6 +36,7 @@ public class AllPotatoProjectileRenderModes {
 	}
 
 	public enum Billboard implements PotatoProjectileRenderMode {
+		INSTANCE;
 
 
 		@Override
@@ -56,6 +57,7 @@ public class AllPotatoProjectileRenderModes {
 	}
 
 	public enum Tumble implements PotatoProjectileRenderMode {
+		INSTANCE;
 
 
 		@Override

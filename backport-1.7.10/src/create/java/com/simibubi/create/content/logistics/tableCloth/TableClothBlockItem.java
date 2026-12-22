@@ -12,10 +12,11 @@ import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.TooltipFlag;
 import net.minecraft.block.Block;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class TableClothBlockItem extends BlockItem {
 
-	public TableClothBlockItem(Block pBlock, Properties pProperties) {
+	public TableClothBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

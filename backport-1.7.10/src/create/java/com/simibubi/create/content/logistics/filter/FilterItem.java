@@ -29,23 +29,24 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 public abstract class FilterItem extends ModernItem implements MenuProvider, SupportsItemCopying {
-	public static ListFilterItem regular(Properties properties) {
+	public static ListFilterItem regular(ItemProperties properties) {
 		return new ListFilterItem(properties);
 	}
 
-	public static AttributeFilterItem attribute(Properties properties) {
+	public static AttributeFilterItem attribute(ItemProperties properties) {
 		return new AttributeFilterItem(properties);
 	}
 
-	public static PackageFilterItem address(Properties properties) {
+	public static PackageFilterItem address(ItemProperties properties) {
 		return new PackageFilterItem(properties);
 	}
 
-	protected FilterItem(Properties properties) {
+	protected FilterItem(ItemProperties properties) {
 		super(properties);
 	}
 

@@ -19,10 +19,11 @@ import com.akashic.modern.world.level.block.BaseRailBlock;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.RailShape;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class CartAssemblerBlockItem extends BlockItem {
 
-	public CartAssemblerBlockItem(Block block, Properties properties) {
+	public CartAssemblerBlockItem(Block block, ItemProperties properties) {
 		super(block, properties);
 	}
 

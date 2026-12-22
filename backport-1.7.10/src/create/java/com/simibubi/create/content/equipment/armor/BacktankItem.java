@@ -24,6 +24,7 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.Enchantments;
 import net.minecraft.block.Block;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class BacktankItem extends BaseArmorItem {
 	public static final EquipmentSlot SLOT = EquipmentSlot.CHEST;
@@ -32,7 +33,7 @@ public class BacktankItem extends BaseArmorItem {
 
 	private final Supplier<BacktankBlockItem> blockItem;
 
-	public BacktankItem(Holder<ArmorMaterial> material, Properties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
+	public BacktankItem(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
 		super(material, TYPE, properties, textureLoc);
 		this.blockItem = placeable;
 	}
@@ -92,7 +93,7 @@ public class BacktankItem extends BaseArmorItem {
 	public static class BacktankBlockItem extends BlockItem {
 		private final Supplier<Item> actualItem;
 
-		public BacktankBlockItem(Block block, Supplier<Item> actualItem, Properties properties) {
+		public BacktankBlockItem(Block block, Supplier<Item> actualItem, ItemProperties properties) {
 			super(block, properties);
 			this.actualItem = actualItem;
 		}
@@ -108,7 +109,7 @@ public class BacktankItem extends BaseArmorItem {
 	}
 
 	public static class Layered extends BacktankItem implements LayeredArmorItem {
-		public Layered(Holder<ArmorMaterial> material, Properties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
+		public Layered(Holder<ArmorMaterial> material, ItemProperties properties, ResourceLocation textureLoc, Supplier<BacktankBlockItem> placeable) {
 			super(material, properties, textureLoc, placeable);
 		}
 

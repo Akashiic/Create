@@ -11,11 +11,9 @@ import com.simibubi.create.foundation.block.IBE;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.LecternBlock;

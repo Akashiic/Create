@@ -39,10 +39,11 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
 import com.akashic.modern.neoforge.common.ItemAbilities;
 import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
 
-	public SandPaperItem(Properties properties) {
+	public SandPaperItem(ItemProperties properties) {
 		super(properties.durability(8));
 	}
 

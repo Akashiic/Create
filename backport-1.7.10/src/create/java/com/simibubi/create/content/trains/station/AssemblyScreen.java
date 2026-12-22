@@ -3,7 +3,6 @@ package com.simibubi.create.content.trains.station;
 import java.lang.ref.WeakReference;
 import java.util.List;
 
-import com.simibubi.create.AllPackets;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.contraptions.AssemblyException;
 import com.simibubi.create.content.trains.entity.Carriage;

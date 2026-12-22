@@ -15,11 +15,9 @@ import com.simibubi.create.foundation.block.connected.HorizontalCTBehaviour;
 import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.WindowGen;
-import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import com.akashic.modern.client.renderer.RenderType;
-import com.akashic.modern.data.recipes.RecipeCategory;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.world.item.Items;

@@ -17,10 +17,11 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class VerticalGearboxItem extends BlockItem {
 
-	public VerticalGearboxItem(Properties builder) {
+	public VerticalGearboxItem(ItemProperties builder) {
 		super(AllBlocks.GEARBOX.get(), builder);
 	}
 

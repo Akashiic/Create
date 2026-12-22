@@ -22,10 +22,11 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class AttributeFilterItem extends FilterItem {
-	protected AttributeFilterItem(Properties properties) {
+	protected AttributeFilterItem(ItemProperties properties) {
 		super(properties);
 	}
 

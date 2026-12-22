@@ -5,7 +5,6 @@ import com.simibubi.create.foundation.block.IBE;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;

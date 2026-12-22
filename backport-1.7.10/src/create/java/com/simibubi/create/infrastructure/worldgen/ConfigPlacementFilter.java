@@ -1,6 +1,5 @@
 package com.simibubi.create.infrastructure.worldgen;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 

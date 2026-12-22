@@ -3,10 +3,11 @@ package com.simibubi.create.content.legacy;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class RefinedRadianceItem extends NoGravMagicalDohickyItem {
 
-	public RefinedRadianceItem(Properties properties) {
+	public RefinedRadianceItem(ItemProperties properties) {
 		super(properties);
 	}
 

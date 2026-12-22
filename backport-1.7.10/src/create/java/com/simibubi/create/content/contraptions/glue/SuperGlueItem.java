@@ -22,6 +22,7 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
@@ -44,7 +45,7 @@ public class SuperGlueItem extends ModernItem {
 			event.setUseBlock(TriState.FALSE);
 	}
 
-	public SuperGlueItem(Properties properties) {
+	public SuperGlueItem(ItemProperties properties) {
 		super(properties);
 	}
 

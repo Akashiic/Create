@@ -2,8 +2,6 @@ package com.simibubi.create.content.kinetics.deployer;
 
 import java.util.UUID;
 
-import net.minecraft.nbt.NBTTagCompound;
-
 import org.apache.commons.lang3.tuple.MutablePair;
 
 import com.simibubi.create.AllItems;

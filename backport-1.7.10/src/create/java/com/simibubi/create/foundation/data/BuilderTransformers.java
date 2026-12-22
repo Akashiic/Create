@@ -7,23 +7,18 @@ import static com.simibubi.create.foundation.data.CreateRegistrate.connectedText
 import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllTags.AllBlockTags;
 import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
 import com.simibubi.create.content.contraptions.behaviour.TrapdoorMovingInteraction;
-import com.simibubi.create.content.contraptions.piston.MechanicalPistonGenerator;
-import com.simibubi.create.content.decoration.MetalScaffoldingBlock;
 import com.simibubi.create.content.decoration.MetalScaffoldingBlockItem;
 import com.simibubi.create.content.decoration.MetalScaffoldingCTBehaviour;
 import com.simibubi.create.content.decoration.copycat.CopycatBlock;
@@ -38,11 +33,9 @@ import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheel
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.box.PackageStyles.PackageStyle;
-import com.simibubi.create.content.logistics.packager.PackagerGenerator;
 import com.simibubi.create.content.logistics.tableCloth.TableClothBlockItem;
 import com.simibubi.create.content.logistics.tableCloth.TableClothModel;
 import com.simibubi.create.content.logistics.tunnel.BeltTunnelBlock;
-import com.simibubi.create.content.logistics.tunnel.BeltTunnelBlock.Shape;
 import com.simibubi.create.content.logistics.tunnel.BeltTunnelItem;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import com.simibubi.create.content.trains.bogey.StandardBogeyBlock;
@@ -59,11 +52,8 @@ import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import com.akashic.modern.client.renderer.RenderType;
-import com.akashic.modern.core.Direction.Axis;
 import com.akashic.modern.core.Direction.AxisDirection;
 import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.data.recipes.RecipeCategory;
-import com.akashic.modern.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import com.akashic.modern.tags.ItemTags;
@@ -76,23 +66,11 @@ import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.SoundType;
 import com.akashic.modern.world.level.block.TrapDoorBlock;
 import com.akashic.modern.world.level.block.state.BlockBehaviour;
-import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.PistonType;
 import com.akashic.modern.world.level.material.MapColor;
-import com.akashic.modern.world.level.storage.loot.LootPool;
-import com.akashic.modern.world.level.storage.loot.LootTable;
-import com.akashic.modern.world.level.storage.loot.LootTable.Builder;
-import com.akashic.modern.world.level.storage.loot.entries.LootItem;
-import com.akashic.modern.world.level.storage.loot.functions.CopyComponentsFunction;
-import com.akashic.modern.world.level.storage.loot.predicates.ExplosionCondition;
-import com.akashic.modern.world.level.storage.loot.predicates.LootItemCondition;
-import com.akashic.modern.world.level.storage.loot.providers.number.ConstantValue;
-
-import com.akashic.modern.neoforge.client.model.generators.ConfiguredModel;
-import com.akashic.modern.neoforge.client.model.generators.ModelFile;
-import com.akashic.modern.neoforge.common.Tags;
 import com.akashic.modern.world.level.block.BlockTemplates;
 import com.akashic.modern.world.level.block.ModernBlock;
+
 
 @SuppressWarnings("removal") // addLayer is staying... for now
 public class BuilderTransformers {

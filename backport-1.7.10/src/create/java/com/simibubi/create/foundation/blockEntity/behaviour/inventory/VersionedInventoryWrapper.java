@@ -4,7 +4,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
-import com.akashic.modern.neoforge.items.ItemHandlerHelper;
 import com.akashic.modern.world.item.ItemStacks;
 
 public class VersionedInventoryWrapper implements IItemHandlerModifiable {

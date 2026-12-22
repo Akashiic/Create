@@ -13,10 +13,11 @@ import com.akashic.modern.world.item.context.BlockPlaceContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class RedstoneContactItem extends BlockItem {
 
-	public RedstoneContactItem(Block pBlock, Properties pProperties) {
+	public RedstoneContactItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

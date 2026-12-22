@@ -21,9 +21,8 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
-
-import com.akashic.modern.neoforge.common.NeoForgeMod;
 import com.akashic.modern.world.level.block.BlockLogic;
+
 
 public class GirderPlacementHelper implements IPlacementHelper {
 

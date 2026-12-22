@@ -39,7 +39,6 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.capabilities.Capabilities;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.ItemHandlerHelper;
-import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.BlockLogic;
 

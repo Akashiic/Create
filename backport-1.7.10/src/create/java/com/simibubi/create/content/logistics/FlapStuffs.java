@@ -1,18 +1,10 @@
 package com.simibubi.create.content.logistics;
 
-import java.util.function.Consumer;
-
 import org.joml.Matrix4f;
-import org.joml.Matrix4fc;
 
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 import com.akashic.modern.blaze3d.vertex.VertexConsumer;
 
-import dev.engine_room.flywheel.api.instance.Instance;
-import dev.engine_room.flywheel.api.instance.InstancerProvider;
-import dev.engine_room.flywheel.api.model.Model;
-import dev.engine_room.flywheel.lib.instance.InstanceTypes;
-import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import dev.engine_room.flywheel.lib.transform.Translate;
 import net.createmod.catnip.render.SuperByteBuffer;

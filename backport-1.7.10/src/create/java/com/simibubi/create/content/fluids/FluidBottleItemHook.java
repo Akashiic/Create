@@ -18,12 +18,13 @@ import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 @EventBusSubscriber
 public class FluidBottleItemHook extends ModernItem {
 
-	private FluidBottleItemHook(Properties p) {
+	private FluidBottleItemHook(ItemProperties p) {
 		super(p);
 	}
 

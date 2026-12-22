@@ -4,7 +4,6 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import com.simibubi.create.AllDataComponents;
-import com.simibubi.create.AllPackets;
 
 import net.createmod.catnip.platform.CatnipServices;
 

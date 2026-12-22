@@ -29,7 +29,6 @@ import com.simibubi.create.content.equipment.armor.CardboardArmorItem;
 import com.simibubi.create.content.equipment.armor.CardboardArmorStealthOverlay;
 import com.simibubi.create.content.equipment.armor.DivingBootsItem;
 import com.simibubi.create.content.equipment.armor.DivingHelmetItem;
-import com.simibubi.create.content.equipment.armor.TrimmableArmorModelGenerator;
 import com.simibubi.create.content.equipment.blueprint.BlueprintItem;
 import com.simibubi.create.content.equipment.extendoGrip.ExtendoGripItem;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
@@ -69,7 +68,6 @@ import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.TagDependentIngredientItem;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.Registries;
@@ -108,7 +106,7 @@ public class AllItems {
 		CRAFTER_SLOT_COVER = ingredient("crafter_slot_cover"), ELECTRON_TUBE = ingredient("electron_tube"),
 		TRANSMITTER = ingredient("transmitter"), PULP = ingredient("pulp");
 
-	public static final ItemEntry<Item> CARDBOARD = REGISTRATE.item("cardboard", ModernItem::new)
+	public static final ItemEntry<Item> CARDBOARD = REGISTRATE.<Item>item("cardboard", ModernItem::new)
 		.tag(AllItemTags.CARDBOARD_PLATES.tag, PLATES.tag)
 		.burnTime(1000)
 		.register();
@@ -120,24 +118,24 @@ public class AllItems {
 
 	public static final ItemEntry<Item> PRECISION_MECHANISM = ingredient("precision_mechanism");
 
-	public static final ItemEntry<Item> BLAZE_CAKE_BASE = REGISTRATE.item("blaze_cake_base", ModernItem::new)
+	public static final ItemEntry<Item> BLAZE_CAKE_BASE = REGISTRATE.<Item>item("blaze_cake_base", ModernItem::new)
 		.tag(AllItemTags.UPRIGHT_ON_BELT.tag)
 		.register();
 
-	public static final ItemEntry<Item> BLAZE_CAKE = REGISTRATE.item("blaze_cake", ModernItem::new)
+	public static final ItemEntry<Item> BLAZE_CAKE = REGISTRATE.<Item>item("blaze_cake", ModernItem::new)
 		.tag(AllItemTags.UPRIGHT_ON_BELT.tag)
 		.dataMap(CreateDataMaps.SUPERHEATED_BLAZE_BURNER_FUELS, new BlazeBurnerFuel(3200))
 		.burnTime(6400)
 		.register();
 
 	public static final ItemEntry<Item> CREATIVE_BLAZE_CAKE =
-		REGISTRATE.item("creative_blaze_cake", ModernItem::new)
+		REGISTRATE.<Item>item("creative_blaze_cake", ModernItem::new)
 			.properties(p -> p.rarity(Rarity.EPIC))
 			.tag(AllItemTags.UPRIGHT_ON_BELT.tag)
 			.burnTime(Integer.MAX_VALUE)
 			.register();
 
-	public static final ItemEntry<Item> BAR_OF_CHOCOLATE = REGISTRATE.item("bar_of_chocolate", ModernItem::new)
+	public static final ItemEntry<Item> BAR_OF_CHOCOLATE = REGISTRATE.<Item>item("bar_of_chocolate", ModernItem::new)
 		.tag(Items.FOODS, AllItemTags.FOODS_CHOCOLATE.tag)
 		.properties(p -> p.food(new FoodProperties.Builder().nutrition(6)
 			.saturationModifier(0.3F)
@@ -145,21 +143,21 @@ public class AllItems {
 		.lang("Bar of Chocolate")
 		.register();
 
-	public static final ItemEntry<Item> SWEET_ROLL = REGISTRATE.item("sweet_roll", ModernItem::new)
+	public static final ItemEntry<Item> SWEET_ROLL = REGISTRATE.<Item>item("sweet_roll", ModernItem::new)
 		.tag(Items.FOODS)
 		.properties(p -> p.food(new FoodProperties.Builder().nutrition(6)
 			.saturationModifier(0.8F)
 			.build()))
 		.register();
 
-	public static final ItemEntry<Item> CHOCOLATE_BERRIES = REGISTRATE.item("chocolate_glazed_berries", ModernItem::new)
+	public static final ItemEntry<Item> CHOCOLATE_BERRIES = REGISTRATE.<Item>item("chocolate_glazed_berries", ModernItem::new)
 		.tag(Items.FOODS, Items.FOODS_BERRY)
 		.properties(p -> p.food(new FoodProperties.Builder().nutrition(7)
 			.saturationModifier(0.8F)
 			.build()))
 		.register();
 
-	public static final ItemEntry<Item> HONEYED_APPLE = REGISTRATE.item("honeyed_apple", ModernItem::new)
+	public static final ItemEntry<Item> HONEYED_APPLE = REGISTRATE.<Item>item("honeyed_apple", ModernItem::new)
 		.tag(Items.FOODS, Items.FOODS_FRUIT)
 		.properties(p -> p.food(new FoodProperties.Builder().nutrition(8)
 			.saturationModifier(0.8F)
@@ -441,7 +439,7 @@ public class AllItems {
 			ItemBuilder<PackageItem, CreateRegistrate> packageItem = BuilderTransformers.packageItem(style);
 
 			if (rareCreated && style.rare() || normalCreated && !style.rare())
-				packageItem;
+				{}
 
 			rareCreated |= style.rare();
 			normalCreated |= !style.rare();
@@ -470,7 +468,7 @@ public class AllItems {
 
 	// Schematics
 
-	public static final ItemEntry<Item> EMPTY_SCHEMATIC = REGISTRATE.item("empty_schematic", ModernItem::new)
+	public static final ItemEntry<Item> EMPTY_SCHEMATIC = REGISTRATE.<Item>item("empty_schematic", ModernItem::new)
 		.properties(p -> p.stacksTo(1))
 		.register();
 
@@ -486,7 +484,7 @@ public class AllItems {
 	// Shortcuts
 
 	private static ItemEntry<Item> ingredient(String name) {
-		return REGISTRATE.item(name, ModernItem::new)
+		return REGISTRATE.<Item>item(name, ModernItem::new)
 			.register();
 	}
 
@@ -502,7 +500,7 @@ public class AllItems {
 
 	@SafeVarargs
 	private static ItemEntry<Item> taggedIngredient(String name, TagKey<Item>... tags) {
-		return REGISTRATE.item(name, ModernItem::new)
+		return REGISTRATE.<Item>item(name, ModernItem::new)
 			.tag(tags)
 			.register();
 	}

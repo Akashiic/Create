@@ -3,12 +3,8 @@ package com.simibubi.create.foundation.advancement;
 import java.util.LinkedList;
 import java.util.List;
 
-import com.simibubi.create.Create;
-
-import com.akashic.modern.advancements.CriterionTrigger;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
-import com.akashic.modern.neoforge.registries.DeferredRegister;
 
 public class AllTriggers {
 

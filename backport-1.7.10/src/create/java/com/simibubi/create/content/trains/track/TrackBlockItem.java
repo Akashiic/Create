@@ -34,11 +34,12 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 
 @EventBusSubscriber(Side.CLIENT)
 public class TrackBlockItem extends BlockItem {
 
-	public TrackBlockItem(Block pBlock, Properties pProperties) {
+	public TrackBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

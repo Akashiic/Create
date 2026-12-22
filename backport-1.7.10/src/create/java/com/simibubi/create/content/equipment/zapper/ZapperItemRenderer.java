@@ -10,8 +10,6 @@ import com.simibubi.create.foundation.item.render.PartialItemModelRenderer;
 import net.minecraft.client.Minecraft;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.resources.model.BakedModel;
-import com.akashic.modern.core.registries.BuiltInRegistries;
-import com.akashic.modern.nbt.NbtUtils;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;

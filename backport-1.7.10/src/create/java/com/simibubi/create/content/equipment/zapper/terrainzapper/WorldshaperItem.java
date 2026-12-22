@@ -24,10 +24,11 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class WorldshaperItem extends ZapperItem {
 
-	public WorldshaperItem(Properties properties) {
+	public WorldshaperItem(ItemProperties properties) {
 		super(properties);
 	}
 

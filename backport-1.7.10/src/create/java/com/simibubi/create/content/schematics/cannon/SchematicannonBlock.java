@@ -8,9 +8,7 @@ import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.item.ItemHelper;
 
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.util.Mth;
-import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;

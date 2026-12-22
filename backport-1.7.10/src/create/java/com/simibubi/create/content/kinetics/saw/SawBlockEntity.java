@@ -53,7 +53,6 @@ import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.crafting.StonecutterRecipe;
 import com.akashic.modern.world.level.block.BambooStalkBlock;
 import net.minecraft.block.Block;
-import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.CactusBlock;
 import com.akashic.modern.world.level.block.ChorusPlantBlock;
 import com.akashic.modern.world.level.block.KelpBlock;

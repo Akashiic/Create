@@ -43,11 +43,12 @@ import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public abstract class ZapperItem extends ModernItem implements CustomArmPoseItem {
 
-	public ZapperItem(Properties properties) {
+	public ZapperItem(ItemProperties properties) {
 		super(properties.stacksTo(1));
 	}
 

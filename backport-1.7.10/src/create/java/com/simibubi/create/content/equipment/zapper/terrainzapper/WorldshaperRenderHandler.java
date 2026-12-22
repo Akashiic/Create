@@ -8,13 +8,10 @@ import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSpecialTextures;
 
-import net.createmod.catnip.nbt.NBTHelper;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.core.BlockPos;
-import net.minecraft.nbt.NBTTagCompound;
-import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.ClipContext.Block;

@@ -14,7 +14,6 @@ import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.content.trains.bogey.BogeySizes.BogeySize;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import net.createmod.catnip.platform.CatnipServices;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.core.particles.ParticleOptions;

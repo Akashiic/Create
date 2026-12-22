@@ -11,10 +11,11 @@ import com.akashic.modern.world.phys.AABB;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class DisplayLinkBlockItem extends ClickToLinkBlockItem {
 
-	public DisplayLinkBlockItem(Block pBlock, Properties pProperties) {
+	public DisplayLinkBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

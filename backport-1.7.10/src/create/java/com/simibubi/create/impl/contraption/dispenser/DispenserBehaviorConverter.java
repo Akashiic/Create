@@ -35,6 +35,7 @@ import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 import com.akashic.modern.world.item.ItemStacks;
 
 public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, MountedDispenseBehavior> {
+	INSTANCE;
 
 	@Override
 	@Nullable

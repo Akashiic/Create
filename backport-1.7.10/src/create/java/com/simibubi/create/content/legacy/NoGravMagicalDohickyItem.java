@@ -9,11 +9,12 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
 
 public class NoGravMagicalDohickyItem extends ModernItem {
 
-	public NoGravMagicalDohickyItem(Properties p_i48487_1_) {
+	public NoGravMagicalDohickyItem(ItemProperties p_i48487_1_) {
 		super(p_i48487_1_);
 	}
 

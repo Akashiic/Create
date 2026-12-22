@@ -35,12 +35,13 @@ import net.minecraft.world.World;
 
 import com.akashic.modern.neoforge.common.crafting.CompoundIngredient;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
 public class BlueprintItem extends ModernItem {
 
-	public BlueprintItem(Properties properties) {
+	public BlueprintItem(ItemProperties properties) {
 		super(properties);
 	}
 

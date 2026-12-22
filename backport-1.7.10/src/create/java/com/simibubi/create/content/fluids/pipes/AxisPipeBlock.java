@@ -21,7 +21,6 @@ import com.akashic.modern.network.protocol.game.DebugPackets;
 import net.minecraft.world.WorldServer;
 import java.util.Random;
 import com.akashic.modern.world.InteractionHand;
-import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.ItemInteractionResult;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;

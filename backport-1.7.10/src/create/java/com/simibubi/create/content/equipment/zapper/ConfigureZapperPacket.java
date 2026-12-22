@@ -2,7 +2,6 @@ package com.simibubi.create.content.equipment.zapper;
 
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 
-import com.akashic.modern.network.FriendlyByteBuf;
 import net.minecraft.entity.player.EntityPlayerMP;
 import com.akashic.modern.world.InteractionHand;
 import net.minecraft.item.ItemStack;

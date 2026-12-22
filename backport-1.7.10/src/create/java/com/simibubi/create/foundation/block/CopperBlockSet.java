@@ -4,7 +4,6 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.Supplier;
 
 import org.apache.commons.lang3.ArrayUtils;
@@ -12,19 +11,13 @@ import org.apache.commons.lang3.ArrayUtils;
 import com.simibubi.create.foundation.data.TagGen;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.builders.BlockBuilder;
-import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.lang.Lang;
-import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import com.akashic.modern.data.recipes.RecipeCategory;
-import com.akashic.modern.data.recipes.ShapelessRecipeBuilder;
-import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
-import com.akashic.modern.world.item.Items;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.SlabBlock;
@@ -33,9 +26,8 @@ import com.akashic.modern.world.level.block.WeatheringCopper.WeatherState;
 import com.akashic.modern.world.level.block.WeatheringCopperFullBlock;
 import com.akashic.modern.world.level.block.WeatheringCopperSlabBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
-
-import com.akashic.modern.neoforge.client.model.generators.ModelProvider;
 import com.akashic.modern.world.level.block.ModernBlock;
+
 
 public class CopperBlockSet {
 	protected static final WeatherState[] WEATHER_STATES = WeatherState.values();
@@ -57,33 +49,27 @@ public class CopperBlockSet {
 	protected final String generalDirectory; // Leave empty for root folder
 	protected final Variant<?>[] variants;
 	protected final Map<Variant<?>, BlockEntry<?>[]> entries = new HashMap<>();
-	protected final NonNullBiConsumer<DataGenContext<Block, ?>, RegistrateRecipeProvider> mainBlockRecipe;
 	protected final String endTextureName;
 	protected final NonNullBiConsumer<WeatherState, Block> onRegister;
 
 	public CopperBlockSet(AbstractRegistrate<?> registrate, String name, String endTextureName, Variant<?>[] variants) {
-		this(registrate, name, endTextureName, variants, NonNullBiConsumer.noop(), "copper/", NonNullBiConsumer.noop());
+		this(registrate, name, endTextureName, variants, "copper/", NonNullBiConsumer.noop());
 	}
 
 	public CopperBlockSet(AbstractRegistrate<?> registrate, String name, String endTextureName, Variant<?>[] variants, String generalDirectory) {
-		this(registrate, name, endTextureName, variants, NonNullBiConsumer.noop(), generalDirectory, NonNullBiConsumer.noop());
+		this(registrate, name, endTextureName, variants, generalDirectory, NonNullBiConsumer.noop());
 	}
 
-	public CopperBlockSet(AbstractRegistrate<?> registrate, String name, String endTextureName, Variant<?>[] variants, NonNullBiConsumer<DataGenContext<Block, ?>, RegistrateRecipeProvider> mainBlockRecipe) {
-		this(registrate, name, endTextureName, variants, mainBlockRecipe, "copper/", NonNullBiConsumer.noop());
-	}
-
-	public CopperBlockSet(AbstractRegistrate<?> registrate, String name, String endTextureName, Variant<?>[] variants, NonNullBiConsumer<DataGenContext<Block, ?>, RegistrateRecipeProvider> mainBlockRecipe, NonNullBiConsumer<WeatherState, Block> onRegister) {
-		this(registrate, name, endTextureName, variants, mainBlockRecipe, "copper/", onRegister);
+	public CopperBlockSet(AbstractRegistrate<?> registrate, String name, String endTextureName, Variant<?>[] variants, NonNullBiConsumer<WeatherState, Block> onRegister) {
+		this(registrate, name, endTextureName, variants, "copper/", onRegister);
 	}
 
 	public CopperBlockSet(AbstractRegistrate<?> registrate, String name, String endTextureName, Variant<?>[] variants,
-						  NonNullBiConsumer<DataGenContext<Block, ?>, RegistrateRecipeProvider> mainBlockRecipe, String generalDirectory, NonNullBiConsumer<WeatherState, Block> onRegister) {
+						  String generalDirectory, NonNullBiConsumer<WeatherState, Block> onRegister) {
 		this.name = name;
 		this.generalDirectory = generalDirectory;
 		this.endTextureName = endTextureName;
 		this.variants = variants;
-		this.mainBlockRecipe = mainBlockRecipe;
 		this.onRegister = onRegister;
 
 		for (boolean waxed : Iterate.falseAndTrue) {
@@ -188,15 +174,8 @@ public class CopperBlockSet {
 
 		NonNullFunction<Properties, T> getFactory(CopperBlockSet blocks, WeatherState state, boolean waxed);
 
-		default void generateLootTable(RegistrateBlockLootTables lootTable, T block, CopperBlockSet blocks,
-									   WeatherState state, boolean waxed) {
-			lootTable.dropSelf(block);
-		}
 
-		void generateRecipes(BlockEntry<?> blockVariant, DataGenContext<Block, T> ctx, RegistrateRecipeProvider prov);
 
-		void generateBlockState(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov, CopperBlockSet blocks,
-								WeatherState state, boolean waxed);
 	}
 
 	public static class BlockVariant implements Variant<Block> {
@@ -219,31 +198,7 @@ public class CopperBlockSet {
 			}
 		}
 
-		@Override
-		public void generateBlockState(DataGenContext<Block, Block> ctx, RegistrateBlockstateProvider prov,
-									   CopperBlockSet blocks, WeatherState state, boolean waxed) {
-			Block block = ctx.get();
-			String path = RegisteredObjectsHelper.getKeyOrThrow(block)
-				.getPath();
-			String baseLoc = ModelProvider.BLOCK_FOLDER + "/" + blocks.generalDirectory + getWeatherStatePrefix(state);
 
-			ResourceLocation texture = prov.modLoc(baseLoc + blocks.getName());
-			if (Objects.equals(blocks.getName(), blocks.getEndTextureName())) {
-				// End texture and base texture are equal, so we should use cube_all.
-				prov.simpleBlock(block, prov.models().cubeAll(path, texture));
-			} else {
-				// End texture and base texture aren't equal, so we should use cube_column.
-				ResourceLocation endTexture = prov.modLoc(baseLoc + blocks.getEndTextureName());
-				prov.simpleBlock(block, prov.models()
-					.cubeColumn(path, texture, endTexture));
-			}
-
-		}
-
-		@Override
-		public void generateRecipes(BlockEntry<?> blockVariant, DataGenContext<Block, Block> ctx,
-									RegistrateRecipeProvider prov) {
-		}
 
 	}
 
@@ -268,30 +223,8 @@ public class CopperBlockSet {
 			}
 		}
 
-		@Override
-		public void generateLootTable(RegistrateBlockLootTables lootTable, SlabBlock block, CopperBlockSet blocks,
-									  WeatherState state, boolean waxed) {
-			lootTable.add(block, lootTable.createSlabItemTable(block));
-		}
 
-		@Override
-		public void generateBlockState(DataGenContext<Block, SlabBlock> ctx, RegistrateBlockstateProvider prov,
-									   CopperBlockSet blocks, WeatherState state, boolean waxed) {
-			ResourceLocation fullModel =
-				prov.modLoc(ModelProvider.BLOCK_FOLDER + "/" + getWeatherStatePrefix(state) + blocks.getName());
 
-			String baseLoc = ModelProvider.BLOCK_FOLDER + "/" + blocks.generalDirectory + getWeatherStatePrefix(state);
-			ResourceLocation texture = prov.modLoc(baseLoc + blocks.getName());
-			ResourceLocation endTexture = prov.modLoc(baseLoc + blocks.getEndTextureName());
-
-			prov.slabBlock(ctx.get(), fullModel, texture, endTexture, endTexture);
-		}
-
-		@Override
-		public void generateRecipes(BlockEntry<?> blockVariant, DataGenContext<Block, SlabBlock> ctx,
-									RegistrateRecipeProvider prov) {
-			prov.slab(DataIngredient.items(blockVariant.get()), RecipeCategory.BUILDING_BLOCKS, ctx::get, null, true);
-		}
 	}
 
 	public static class StairVariant implements Variant<StairBlock> {
@@ -322,19 +255,6 @@ public class CopperBlockSet {
 			}
 		}
 
-		@Override
-		public void generateBlockState(DataGenContext<Block, StairBlock> ctx, RegistrateBlockstateProvider prov,
-									   CopperBlockSet blocks, WeatherState state, boolean waxed) {
-			String baseLoc = ModelProvider.BLOCK_FOLDER + "/" + blocks.generalDirectory + getWeatherStatePrefix(state);
-			ResourceLocation texture = prov.modLoc(baseLoc + blocks.getName());
-			ResourceLocation endTexture = prov.modLoc(baseLoc + blocks.getEndTextureName());
-			prov.stairsBlock(ctx.get(), texture, endTexture, endTexture);
-		}
 
-		@Override
-		public void generateRecipes(BlockEntry<?> blockVariant, DataGenContext<Block, StairBlock> ctx,
-									RegistrateRecipeProvider prov) {
-			prov.stairs(DataIngredient.items(blockVariant.get()), RecipeCategory.BUILDING_BLOCKS, ctx::get, null, true);
-		}
 	}
 }

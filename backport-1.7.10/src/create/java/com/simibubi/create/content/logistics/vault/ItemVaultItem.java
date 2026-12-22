@@ -24,10 +24,11 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class ItemVaultItem extends BlockItem {
 
-	public ItemVaultItem(Block p_i48527_1_, Properties p_i48527_2_) {
+	public ItemVaultItem(Block p_i48527_1_, ItemProperties p_i48527_2_) {
 		super(p_i48527_1_, p_i48527_2_);
 	}
 

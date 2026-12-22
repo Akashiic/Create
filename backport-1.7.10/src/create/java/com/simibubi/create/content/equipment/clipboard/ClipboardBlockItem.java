@@ -23,10 +23,11 @@ import com.akashic.modern.world.level.block.state.BlockState;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class ClipboardBlockItem extends BlockItem implements SupportsItemCopying {
 
-	public ClipboardBlockItem(Block pBlock, Properties pProperties) {
+	public ClipboardBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

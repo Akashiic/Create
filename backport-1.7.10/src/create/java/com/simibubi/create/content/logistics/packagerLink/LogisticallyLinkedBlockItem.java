@@ -28,10 +28,11 @@ import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class LogisticallyLinkedBlockItem extends BlockItem {
 
-	public LogisticallyLinkedBlockItem(Block pBlock, Properties pProperties) {
+	public LogisticallyLinkedBlockItem(Block pBlock, ItemProperties pProperties) {
 		super(pBlock, pProperties);
 	}
 

@@ -34,6 +34,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.TooltipFlag;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.World;
+import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ModernItem;
 
@@ -110,7 +111,7 @@ public class ShoppingListItem extends ModernItem {
 		}
 	}
 
-	public ShoppingListItem(Properties pProperties) {
+	public ShoppingListItem(ItemProperties pProperties) {
 		super(pProperties);
 	}
 

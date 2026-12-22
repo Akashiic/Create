@@ -11,12 +11,10 @@ import com.akashic.modern.client.renderer.item.ItemProperties;
 import com.akashic.modern.network.codec.StreamCodec;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.util.StringRepresentable;
-import net.minecraft.item.Item;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import com.akashic.modern.neoforge.client.model.generators.ItemModelBuilder;
-import com.akashic.modern.neoforge.client.model.generators.ModelFile.UncheckedModelFile;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class ClipboardOverrides {
 
@@ -46,16 +44,5 @@ public class ClipboardOverrides {
 		);
 	}
 
-	public static ItemModelBuilder addOverrideModels(DataGenContext<Item, ClipboardBlockItem> c,
-		RegistrateItemModelProvider p) {
-		ItemModelBuilder builder = p.generated(c::get);
-		for (ClipboardType type : ClipboardType.values()) {
-			int i = type.ordinal();
-			builder.override()
-					.predicate(ClipboardType.ID, i)
-					.end();
-		}
-		return builder;
-	}
 
 }

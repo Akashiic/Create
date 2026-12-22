@@ -3,7 +3,6 @@ package com.simibubi.create.content.kinetics.crank;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.AllSoundEvents;
-import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;

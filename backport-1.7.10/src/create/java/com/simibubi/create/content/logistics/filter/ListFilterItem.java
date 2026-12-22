@@ -19,9 +19,10 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.component.ItemContainerContents;
 
 import com.akashic.modern.neoforge.items.ItemStackHandler;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class ListFilterItem extends FilterItem {
-	protected ListFilterItem(Properties properties) {
+	protected ListFilterItem(ItemProperties properties) {
 		super(properties);
 	}
 

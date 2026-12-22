@@ -11,11 +11,12 @@ import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
+import com.akashic.modern.world.item.ItemProperties;
 
 @EventBusSubscriber
 public class FunnelItem extends BlockItem {
 
-	public FunnelItem(Block p_i48527_1_, Properties p_i48527_2_) {
+	public FunnelItem(Block p_i48527_1_, ItemProperties p_i48527_2_) {
 		super(p_i48527_1_, p_i48527_2_);
 	}
 

@@ -15,10 +15,11 @@ import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
+import com.akashic.modern.world.item.ItemProperties;
 
 public class AssemblyOperatorBlockItem extends BlockItem {
 
-	public AssemblyOperatorBlockItem(Block block, Properties builder) {
+	public AssemblyOperatorBlockItem(Block block, ItemProperties builder) {
 		super(block, builder);
 	}
 

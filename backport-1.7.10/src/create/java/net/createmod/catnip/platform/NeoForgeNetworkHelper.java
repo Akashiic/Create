@@ -4,7 +4,6 @@ import net.createmod.catnip.net.base.CatnipPacketRegistry;
 import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.createmod.catnip.net.base.ServerboundPacketPayload;
 import net.createmod.catnip.platform.services.NetworkHelper;
-import net.minecraft.client.entity.EntityClientPlayerMP;
 import com.akashic.modern.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
