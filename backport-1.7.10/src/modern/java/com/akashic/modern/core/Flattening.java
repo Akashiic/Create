@@ -196,6 +196,41 @@ public final class Flattening {
         return itemNames = found;
     }
 
+    private static Map<Block, Map<String, Target>> blockNames;
+
+    private static synchronized Map<Block, Map<String, Target>> blockNames() {
+        if (blockNames != null) return blockNames;
+        Map<Block, Map<String, Target>> found = new IdentityHashMap<>();
+        for (String name : BLOCKS.keySet()) for (Target t : blockTargets(name)) {
+            Block block = findBlock(t.id);
+            if (block == null) continue;
+            found.computeIfAbsent(block, b -> new LinkedHashMap<>())
+                .put(name, t);
+            break;
+        }
+        return blockNames = found;
+    }
+
+    /** Nome moderno de um bloco do 1.7.10 que está na tabela, ou {@code null}. */
+    public static String blockName(BlockState state) {
+        int kind = kindOf(state.getBlock(), state.getMeta());
+        for (Map.Entry<String, Target> e : blockNames().getOrDefault(state.getBlock(), Map.of())
+            .entrySet()) if (e.getValue()
+                .accepts(kind)) return e.getKey();
+        return null;
+    }
+
+    /** O bloco moderno {@code name} virado como {@code state} está; {@code null} se não há equivalente instalado. */
+    public static BlockState blockLike(String name, BlockState state) {
+        for (Target t : blockTargets(name)) {
+            Block block = findBlock(t.id);
+            if (block == null) continue;
+            int side = state.getMeta() - kindOf(state.getBlock(), state.getMeta());
+            return BlockState.of(block, t.whole() ? state.getMeta() : t.meta | side);
+        }
+        return null;
+    }
+
     /** Nomes que têm entrada nas tabelas. */
     private static Set<String> tableNames() {
         Set<String> names = new LinkedHashSet<>(ITEMS.keySet());

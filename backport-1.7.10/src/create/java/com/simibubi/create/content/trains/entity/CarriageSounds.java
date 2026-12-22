@@ -3,7 +3,6 @@ package com.simibubi.create.content.trains.entity;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.AllSoundEvents.SoundEntry;
 import com.simibubi.create.content.trains.entity.Carriage.DimensionalCarriageEntity;
-import com.simibubi.create.foundation.mixin.accessor.GuiAccessor;
 
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.animation.LerpedFloat.Chaser;
@@ -271,7 +270,7 @@ public class CarriageSounds {
 	}
 
 	static class LoopingSound extends AbstractTickableSoundInstance {
-		private static final SubtitleOverlay OVERLAY = ((GuiAccessor) Minecraft.getMinecraft().gui).create$getSubtitleOverlay();
+		private static final SubtitleOverlay OVERLAY = Minecraft.getMinecraft().gui().getSubtitleOverlay();
 
 		private final boolean repeatSubtitle;
 		private final WeighedSoundEvents weighedSoundEvents = this.resolve(Minecraft.getMinecraft().getSoundManager());

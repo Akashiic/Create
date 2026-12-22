@@ -7,6 +7,10 @@ import java.util.UUID;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import com.akashic.modern.nbt.NbtOps;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Dynamic;
 
 /** Métodos do jogo moderno acrescentados a {@link NBTTagCompound}. */
 public interface CompoundTagExt {
@@ -130,4 +134,12 @@ public interface CompoundTagExt {
         }
         return self;
     }
+
+    Codec<NBTTagCompound> CODEC = Codec.PASSTHROUGH.comapFlatMap(
+        value -> value.convert(NbtOps.INSTANCE)
+            .getValue() instanceof NBTTagCompound tag
+                // Pode ser a mesma da entrada, e quem lê costuma mudá-la.
+                ? DataResult.success((NBTTagCompound) tag.copy())
+                : DataResult.error(() -> "Not a compound tag: " + value),
+        tag -> new Dynamic<>(NbtOps.INSTANCE, tag.copy()));
 }

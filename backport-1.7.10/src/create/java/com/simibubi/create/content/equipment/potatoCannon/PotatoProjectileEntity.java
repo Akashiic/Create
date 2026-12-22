@@ -64,7 +64,7 @@ public class PotatoProjectileEntity extends ModernHurtingProjectile implements I
 
 	public void setItem(ItemStack stack) {
 		this.stack = stack;
-		type = PotatoCannonProjectileType.getTypeForItem(level().registryAccess(), stack.getItem())
+		type = PotatoCannonProjectileType.getTypeForItem(stack.getItem())
 			.orElseGet(() -> level().registryAccess()
 				.registryOrThrow(CreateRegistries.POTATO_PROJECTILE_TYPE)
 				.getHolderOrThrow(AllPotatoProjectileTypes.FALLBACK))

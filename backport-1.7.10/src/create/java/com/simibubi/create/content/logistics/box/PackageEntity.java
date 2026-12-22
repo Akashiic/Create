@@ -377,7 +377,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 			ItemStack itemstack = contents.getStackInSlot(i);
 
 			if (itemstack.getItem() instanceof ItemMonsterPlacer sei) {
-				EntityType<?> entitytype = sei.getType(itemstack);
+				EntityType<?> entitytype = EntityType.ofEgg(itemstack);
 				Entity entity =
 					entitytype.spawn(level, itemstack, null, blockPosition(), MobSpawnType.SPAWN_EGG, false, false);
 				if (entity != null)
@@ -394,14 +394,14 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	@Override
 	public void readAdditionalSaveData(NBTTagCompound compound) {
 		super.readAdditionalSaveData(compound);
-		box = ItemStacks.parseOptional(level().registryAccess(), compound.getCompound("Box"));
+		box = ItemStacks.parseOptional(compound.getCompound("Box"));
 		refreshDimensions();
 	}
 
 	@Override
 	public void addAdditionalSaveData(NBTTagCompound compound) {
 		super.addAdditionalSaveData(compound);
-		compound.put("Box", box.saveOptional(level().registryAccess()));
+		compound.put("Box", box.saveOptional());
 	}
 
 	@Override

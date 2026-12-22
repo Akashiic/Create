@@ -84,6 +84,7 @@ public class ModernKinds implements IClassTransformer {
         BlockChain ChainBlock
         BlockChorusFlower ChorusFlowerBlock
         BlockChorusPlant ChorusPlantBlock
+        BlockComposter ComposterBlock
         BlockDirtPath DirtPathBlock
         BlockLantern LanternBlock
         BlockMossCarpet WoolCarpetBlock

@@ -22,7 +22,7 @@ public abstract class BlockEntityDataPacket<BE extends SyncedBlockEntity> implem
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		TileEntity blockEntity = player.clientLevel.getBlockEntity(pos);
+		TileEntity blockEntity = ((net.minecraft.client.multiplayer.WorldClient) player.worldObj).getBlockEntity(pos);
 
 		if (blockEntity instanceof SyncedBlockEntity) {
 			handlePacket((BE) blockEntity);

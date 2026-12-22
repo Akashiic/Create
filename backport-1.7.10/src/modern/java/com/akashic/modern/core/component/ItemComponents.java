@@ -137,6 +137,17 @@ public final class ItemComponents {
         return builder.build();
     }
 
+    /** Só os dados de fábrica do item. */
+    public static DataComponentMap prototype(ItemStack stack) {
+        DataComponentMap.Builder builder = DataComponentMap.builder();
+        for (DataComponentType<?> type : types(stack)) copyNormal(stack, type, builder);
+        return builder.build();
+    }
+
+    private static <T> void copyNormal(ItemStack stack, DataComponentType<T> type, DataComponentMap.Builder builder) {
+        builder.set(type, normal(stack, type));
+    }
+
     private static <T> void copy(ItemStack stack, DataComponentType<T> type, DataComponentMap.Builder builder) {
         builder.set(type, get(stack, type));
     }

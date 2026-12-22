@@ -26,7 +26,7 @@ public record LimbSwingUpdatePacket(int entityId, Vec3 position, float limbSwing
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void handle(EntityClientPlayerMP player) {
-		Entity entity = player.clientLevel.getEntity(entityId);
+		Entity entity = ((net.minecraft.client.multiplayer.WorldClient) player.worldObj).getEntity(entityId);
 		if (entity == null)
 			return;
 		NBTTagCompound data = entity.getPersistentData();

@@ -13,6 +13,7 @@ import net.minecraft.client.gui.FontRenderer;
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
+import com.akashic.modern.ext.FontExt;
 
 public class ClientFontHelper {
 
@@ -77,7 +78,7 @@ public class ClientFontHelper {
 		} else {
 			MultiBufferSource.BufferSource irendertypebuffer$impl = graphics.bufferSource();
 			int i = font.drawInBatch(p_228078_1_, p_228078_2_, p_228078_3_, p_228078_4_, p_228078_6_, p_228078_5_,
-				irendertypebuffer$impl, FontRenderer.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+				irendertypebuffer$impl, FontExt.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
 			irendertypebuffer$impl.endBatch();
 			return i;
 		}

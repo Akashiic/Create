@@ -3,18 +3,21 @@ package com.akashic.modern.client.gui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiIngame;
+import net.minecraft.util.ResourceLocation;
 
+import com.akashic.modern.blaze3d.systems.RenderSystem;
 import com.akashic.modern.client.gui.components.SubtitleOverlay;
 import com.akashic.modern.network.chat.Component;
 
 /** O HUD do jogo moderno sobre o {@link GuiIngame} do 1.7.10. */
-public final class Gui {
+public class Gui {
 
-    public static final Gui INSTANCE = new Gui();
+    public static final Gui INSTANCE = new Gui(Minecraft.getMinecraft());
 
     private final SubtitleOverlay subtitles = new SubtitleOverlay();
 
-    private Gui() {}
+    /** Para quem herda só para usar os desenhos do HUD. */
+    protected Gui(Minecraft minecraft) {}
 
     private static GuiIngame hud() {
         return Minecraft.getMinecraft().ingameGUI;
@@ -40,5 +43,19 @@ public final class Gui {
 
     public SubtitleOverlay getSubtitleOverlay() {
         return subtitles;
+    }
+
+    /** Cobre a tela inteira com uma textura. */
+    protected void renderTextureOverlay(GuiGraphics graphics, ResourceLocation texture, float alpha) {
+        int width = graphics.guiWidth(), height = graphics.guiHeight();
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.enableBlend();
+        graphics.setColor(1, 1, 1, alpha);
+        graphics.blit(texture, 0, 0, -90, 0, 0, width, height, width, height);
+        RenderSystem.disableBlend();
+        RenderSystem.depthMask(true);
+        RenderSystem.enableDepthTest();
+        graphics.setColor(1, 1, 1, 1);
     }
 }

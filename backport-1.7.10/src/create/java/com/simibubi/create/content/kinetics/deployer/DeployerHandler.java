@@ -71,7 +71,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 
 import com.akashic.modern.neoforge.common.CommonHooks;
-import com.akashic.modern.neoforge.common.extensions.IBaseRailBlockExtension;
+import com.akashic.modern.world.level.block.kind.BaseRailBlock;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
@@ -336,7 +336,7 @@ public class DeployerHandler {
 		InteractionResult onItemUse = stack.useOn(itemusecontext);
 		if (onItemUse.consumesAction()) {
 			if (item instanceof BlockItem bi
-				&& (bi.getBlock() instanceof IBaseRailBlockExtension || bi.getBlock() instanceof ITrackBlock))
+				&& (bi.getBlock() instanceof com.akashic.modern.world.level.block.kind.BaseRailBlock || bi.getBlock() instanceof ITrackBlock))
 				player.placedTracks = true;
 			return;
 		}

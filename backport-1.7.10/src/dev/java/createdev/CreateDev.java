@@ -1,5 +1,7 @@
 package createdev;
 
+import net.minecraft.server.MinecraftServer;
+
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -26,16 +28,24 @@ public class CreateDev {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        if (PROVAS) ProvaBlocos.rodar();
-        // ClientScene só pode ser carregada no cliente.
+        if (PROVAS) {
+            ProvaBlocos.rodar();
+            ProvaPocoes.rodar();
+        }
+        // As cenas só podem ser carregadas no cliente.
         if (Boolean.getBoolean("createdev.scene") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ClientScene());
+        if (Boolean.getBoolean("createdev.screens") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ScreenScene());
     }
 
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
+        if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
     }
 }

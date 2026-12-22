@@ -413,7 +413,7 @@ public class TrackPlacement {
 				int foundPavement = 0;
 
 				InventoryPlayer inv = player.getInventory();
-				int size = inv.items.size();
+				int size = inv.items().size();
 				for (int j = 0; j <= size + 1; j++) {
 					int i = j;
 					boolean offhand = j == size + 1;
@@ -424,7 +424,7 @@ public class TrackPlacement {
 					else if (j == inv.currentItem)
 						continue;
 
-					ItemStack stackInSlot = (offhand ? inv.offhand : inv.items).get(i);
+					ItemStack stackInSlot = (offhand ? inv.offhand() : inv.items()).get(i);
 					boolean isTrack = AllTags.AllBlockTags.TRACKS.matches(stackInSlot) && stackInSlot.is(stack.getItem());
 					if (!isTrack && (!shouldPave || offhandItem.getItem() != stackInSlot.getItem()))
 						continue;
@@ -631,7 +631,7 @@ public class TrackPlacement {
 			return;
 
 		extraTipWarmup = restoreWarmup;
-		boolean maxTurns = Minecraft.getMinecraft().gameSettings.keySprint.isDown();
+		boolean maxTurns = Minecraft.getMinecraft().gameSettings.keyBindSprint.isDown();
 		PlacementInfo info = tryConnect(level, player, pos, hitState, stack, false, maxTurns);
 		if (extraTipWarmup < 20)
 			extraTipWarmup++;

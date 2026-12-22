@@ -53,6 +53,7 @@ import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.ext.LivingEntityExt;
 import com.akashic.modern.world.item.ItemProperties;
 
@@ -71,7 +72,7 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 			return null;
 		}
 
-		return PotatoCannonProjectileType.getTypeForItem(player.level().registryAccess(), ammoStack.getItem())
+		return PotatoCannonProjectileType.getTypeForItem(ammoStack.getItem())
 			.map(r -> new Ammo(ammoStack, r.value()))
 			.orElse(null);
 	}
@@ -181,12 +182,10 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 		}
 		ItemStack ammoStack = ammo.stack();
 		PotatoCannonProjectileType type = ammo.type();
-
-		HolderLookup.Provider registries = context.registries();
 		if (registries == null)
 			return;
 
-		HolderLookup<Enchantment> lookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
+		HolderLookup<Enchantment> lookup = RegistryAccess.GLOBAL.lookupOrThrow(Registries.ENCHANTMENT);
 		int power = stack.getEnchantmentLevel(lookup.getOrThrow(Enchantments.POWER));
 		int punch = stack.getEnchantmentLevel(lookup.getOrThrow(Enchantments.PUNCH));
 		final float additionalDamageMult = 1 + power * .2f;

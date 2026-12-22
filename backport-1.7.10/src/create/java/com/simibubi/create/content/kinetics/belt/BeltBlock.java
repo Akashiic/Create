@@ -72,7 +72,6 @@ import com.akashic.modern.world.level.block.state.properties.BlockStatePropertie
 import com.akashic.modern.world.level.block.state.properties.BooleanProperty;
 import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 import com.akashic.modern.world.level.block.state.properties.Property;
-import com.akashic.modern.world.level.levelgen.DebugLevelSource;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.level.pathfinder.PathComputationType;
@@ -411,9 +410,6 @@ public class BeltBlock extends HorizontalKineticBlock
 
 	public static void initBelt(World world, BlockPos pos) {
 		if (world.isRemote)
-			return;
-		if (world instanceof WorldServer && ((WorldServer) world).getChunkSource()
-			.getGenerator() instanceof DebugLevelSource)
 			return;
 
 		BlockState state = world.getBlockState(pos);

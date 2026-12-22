@@ -21,3 +21,9 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Tab nos comandos | O cliente completa várias palavras | O servidor completa uma palavra por vez, incluindo o bloco e a entidade mirados | É como o chat do 1.7.10 funciona |
 | `/create fixLighting` | Liga o desenho experimental de luz do NeoForge e redesenha o mundo | Só redesenha o mundo, e a resposta diz isso | Esse desenho não existe no 1.7.10 |
 | Tamanho de um comando digitado | 256 letras | 100 letras | Limite do chat do 1.7.10. Afeta `/create clone` com números grandes e aspas longas em `replaceInCommandBlocks` |
+| Encantamentos Capacity e Potato Recovery | O jogo guarda o nome | Têm número, escolhido na primeira vez e guardado em `config/create-ids.cfg`; precisa ser o mesmo no servidor e nos clientes | O 1.7.10 só conhece encantamentos por número |
+| Custo dos encantamentos na bigorna | `anvil_cost` do arquivo de dados | A raridade decide, como em todo encantamento do 1.7.10 | A bigorna do 1.7.10 não consulta o encantamento |
+| Quando os arquivos de dados são lidos | Ao abrir cada mundo e com `/reload` | Uma vez, no fim do carregamento do jogo | As receitas e o dicionário de minérios do 1.7.10 também são de antes do mundo |
+| Entrada da composteira por máquinas | Inventário do jogo | Inventário do port sobre a composteira do Et Futurum | O do Et Futurum muda o bloco só de alguém perguntar se um item cabe |
+| Blocos do Create numa explosão de TNT | Desde a 1.20, a TNT não destrói nenhum item dos blocos que quebra | Cada item sobra com chance de um para a força da explosão, como nos blocos do 1.7.10 | O 1.7.10 não diz ao bloco o que explodiu, e a perda vale para todos os blocos do jogo |
+| Sorteio das tabelas de saque | Cada tabela tem uma sequência própria, tirada da semente do mundo | Usa o sorteio comum do mundo, com as mesmas chances | O 1.7.10 não guarda sequências; a chance de cada item é igual |

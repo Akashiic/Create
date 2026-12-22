@@ -15,6 +15,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 
 import com.akashic.modern.blaze3d.platform.GlStateManager;
+import com.akashic.modern.blaze3d.shaders.FogShape;
 import com.akashic.modern.blaze3d.vertex.Tesselator;
 import com.akashic.modern.blaze3d.vertex.VertexSorting;
 
@@ -57,6 +58,9 @@ public final class RenderSystem {
     // Textura e cor
 
     public static void setShader(Supplier<?> shader) {}
+
+    /** A névoa do 1.7.10 só tem um formato. */
+    public static void setShaderFogShape(FogShape shape) {}
 
     public static void setShaderTexture(int unit, ResourceLocation location) {
         if (unit != 0) return;

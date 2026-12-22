@@ -173,7 +173,7 @@ public class TrackBlockItem extends BlockItem {
 			return;
 		if (!AllTags.AllBlockTags.TRACKS.matches(stack))
 			return;
-		if (Minecraft.getMinecraft().gameSettings.keySprint.isDown())
+		if (Minecraft.getMinecraft().gameSettings.keyBindSprint.isDown())
 			CatnipServices.NETWORK.sendToServer(new PlaceExtendedCurvePacket(event.getHand() == InteractionHand.MAIN_HAND, true));
 	}
 

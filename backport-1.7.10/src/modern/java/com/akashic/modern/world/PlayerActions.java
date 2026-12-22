@@ -1,5 +1,6 @@
 package com.akashic.modern.world;
 
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -13,7 +14,8 @@ public interface PlayerActions {
 
     void displayClientMessage(EntityPlayer player, Component message, boolean actionBar);
 
-    boolean openMenu(EntityPlayerMP player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra);
+    /** @return o número da janela aberta, se abriu */
+    OptionalInt openMenu(EntityPlayerMP player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra);
 
     default double blockReach(EntityPlayer player) {
         return player.capabilities.isCreativeMode ? 5 : 4.5;
@@ -37,7 +39,7 @@ public interface PlayerActions {
             }
 
             @Override
-            public boolean openMenu(EntityPlayerMP player, MenuProvider provider,
+            public OptionalInt openMenu(EntityPlayerMP player, MenuProvider provider,
                 Consumer<RegistryFriendlyByteBuf> extra) {
                 throw new IllegalStateException("As telas do port ainda não foram ligadas");
             }

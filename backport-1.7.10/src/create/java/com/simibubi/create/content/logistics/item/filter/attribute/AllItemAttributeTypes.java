@@ -32,7 +32,7 @@ import com.akashic.modern.world.item.crafting.SingleRecipeInput;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import net.minecraft.world.World;
 import com.akashic.modern.world.level.block.ComposterBlock;
-import com.akashic.modern.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.tileentity.TileEntityFurnace;
 
 import com.akashic.modern.neoforge.capabilities.Capabilities;
 
@@ -53,7 +53,7 @@ public class AllItemAttributeTypes {
 			EquipmentSlot.Type type = equipable != null ? equipable.getEquipmentSlot().getType() : EquipmentSlot.MAINHAND.getType();
 			return type != EquipmentSlot.Type.HAND;
 		}),
-		FURNACE_FUEL = singleton("furnace_fuel", AbstractFurnaceBlockEntity::isFuel),
+		FURNACE_FUEL = singleton("furnace_fuel", TileEntityFurnace::isItemFuel),
 		WASHABLE = singleton("washable", AllFanProcessingTypes.SPLASHING::canProcess),
 		HAUNTABLE = singleton("hauntable", AllFanProcessingTypes.HAUNTING::canProcess),
 		CRUSHABLE = singleton("crushable", (s, w) -> testRecipe(s, w, AllRecipeTypes.CRUSHING.getType())

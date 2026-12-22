@@ -14,6 +14,11 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
 
     protected NonNullList<ItemStack> stacks;
 
+    /** As próprias pilhas, sem avisar de mudanças nelas. */
+    public NonNullList<ItemStack> getStacks() {
+        return stacks;
+    }
+
     public ItemStackHandler() {
         this(1);
     }
@@ -135,4 +140,9 @@ public class ItemStackHandler implements IItemHandler, IItemHandlerModifiable, I
     protected void onLoad() {}
 
     protected void onContentsChanged(int slot) {}
+
+    /** Os espaços de verdade, para quem limpa ou copia todos de uma vez. No Create isto é um acesso por mixin. */
+    public NonNullList<ItemStack> create$getStacks() {
+        return stacks;
+    }
 }
