@@ -456,3 +456,18 @@ lily_pad minecraft:waterlily
 enchanting_table minecraft:enchanting_table
 end_portal minecraft:end_portal
 white_banner etfuturum:banner
+# Os que nem o 1.7.10 nem o Et Futurum têm e que registramos por conta própria. A alga do pacote TEOF vem antes da nossa.
+kelp allthemodiumlegacy:kelp_plant
+dried_kelp_block allthemodiumlegacy:dried_kelp_block create:dried_kelp_block
+dripstone_block create:dripstone_block
+lightning_rod create:lightning_rod
+tube_coral create:tube_coral
+dead_tube_coral create:dead_tube_coral
+brain_coral create:brain_coral
+dead_brain_coral create:dead_brain_coral
+bubble_coral create:bubble_coral
+dead_bubble_coral create:dead_bubble_coral
+fire_coral create:fire_coral
+dead_fire_coral create:dead_fire_coral
+horn_coral create:horn_coral
+dead_horn_coral create:dead_horn_coral

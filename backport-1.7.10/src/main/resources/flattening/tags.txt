@@ -102,11 +102,11 @@ block combination_step_sound_blocks = #wool_carpets moss_carpet snow nether_spro
 block inside_step_sound_blocks = powder_snow sculk_vein glow_lichen lily_pad small_amethyst_bud pink_petals
 
 # Ferramentas
-block mineable/pickaxe = tool:pickaxe
-block mineable/axe = tool:axe
+block mineable/pickaxe = tool:pickaxe bell lightning_rod dripstone_block dead_tube_coral dead_brain_coral dead_bubble_coral dead_fire_coral dead_horn_coral
+block mineable/axe = tool:axe campfire soul_campfire lectern scaffolding
 block mineable/shovel = tool:shovel
-block mineable/hoe = tool:hoe
-block needs_stone_tool = level:1
+block mineable/hoe = tool:hoe dried_kelp_block
+block needs_stone_tool = level:1 lightning_rod
 block needs_iron_tool = level:2
 block needs_diamond_tool = level:3
 block incorrect_for_wooden_tool = #needs_diamond_tool #needs_iron_tool #needs_stone_tool

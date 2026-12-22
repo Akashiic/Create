@@ -88,6 +88,7 @@ public final class ProvaFluidos {
         ticks++;
         if (ticks == 1) {
             ProvaVizinhos.rodar();
+            ProvaAusentes.rodar();
             recarregado();
             baldeNoItem();
             montar();

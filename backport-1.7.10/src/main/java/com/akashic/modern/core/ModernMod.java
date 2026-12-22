@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.client.assets.ModernAssetPack;
 import com.akashic.modern.client.assets.ModernSounds;
 import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.compat.nei.NeiTooltips;
@@ -27,6 +28,7 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
+import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
@@ -43,17 +45,24 @@ import cpw.mods.fml.relauncher.Side;
     modid = "create",
     name = "Create",
     useMetadata = true,
-    dependencies = "required-after:gtnhlib;required-after:endlessids;after:etfuturum;after:neostates")
+    dependencies = "required-after:gtnhlib;required-after:endlessids;after:etfuturum;after:neostates;after:allthemodiumlegacy")
 public class ModernMod {
 
     public static final String CONTENT = "com.simibubi.create.port.CreateEntry";
 
     private static final Logger LOGGER = LogManager.getLogger("Create");
 
-    /** O Et Futurum junta os pedidos de sons nesta fase e baixa tudo na seguinte. */
+    /** O Et Futurum junta os pedidos de sons e texturas nesta fase e baixa tudo na seguinte. */
+    @Mod.EventHandler
+    public void missingMappings(FMLMissingMappingsEvent event) {
+        AbsentBlocks.remap(event);
+    }
+
     @Mod.EventHandler
     public void construct(FMLConstructionEvent event) {
-        if (event.getSide() == Side.CLIENT) ModernSounds.request();
+        if (event.getSide() != Side.CLIENT) return;
+        ModernSounds.request();
+        ModernAssetPack.request();
     }
 
     @Mod.EventHandler
@@ -73,6 +82,7 @@ public class ModernMod {
         MenuNetwork.init();
         LegacyBuckets.install();
         LayerNetwork.init();
+        AbsentBlocks.register();
 
         ((Runnable) Class.forName(CONTENT)
             .getDeclaredConstructor()

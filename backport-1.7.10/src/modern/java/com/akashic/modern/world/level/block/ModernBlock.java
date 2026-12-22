@@ -225,7 +225,7 @@ public class ModernBlock extends Block {
     }
 
     public FluidState getFluidState(BlockState state) {
-        return FluidState.EMPTY;
+        return state.isWaterlogged() ? Fluids.WATER.getSource(false) : FluidState.EMPTY;
     }
 
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, World level,
