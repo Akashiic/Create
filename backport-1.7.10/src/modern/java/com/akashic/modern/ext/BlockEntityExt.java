@@ -21,9 +21,9 @@ public interface BlockEntityExt {
         return (TileEntity) this;
     }
 
-    /** Tipo no registro moderno, ou {@code null} para entidades que não são do port. */
+    /** Tipo no registro moderno, ou {@code null} para as entidades que nem o port nem o Create distinguem. */
     default BlockEntityType<?> getType() {
-        return null;
+        return BlockEntityType.ofLegacy(be());
     }
 
     default World getLevel() {

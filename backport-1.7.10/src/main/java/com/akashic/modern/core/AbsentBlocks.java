@@ -8,27 +8,46 @@ import java.util.function.UnaryOperator;
 
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.village.MerchantRecipe;
+import net.minecraft.world.World;
 
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.event.entity.ProjectileImpactEvent;
 import com.akashic.modern.neoforge.registries.Registrar;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.BlockItem;
 import com.akashic.modern.world.item.BurnTimes;
 import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.ModernItem;
+import com.akashic.modern.world.item.ScaffoldingBlockItem;
+import com.akashic.modern.world.level.block.BellBlock;
+import com.akashic.modern.world.level.block.BlockTemplates;
+import com.akashic.modern.world.level.block.CampfireBlock;
 import com.akashic.modern.world.level.block.CoralPlantBlock;
+import com.akashic.modern.world.level.block.LecternBlock;
 import com.akashic.modern.world.level.block.LightningRodBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
+import com.akashic.modern.world.level.block.ScaffoldingBlock;
 import com.akashic.modern.world.level.block.SoundType;
+import com.akashic.modern.world.level.block.entity.BlockEntityType;
+import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.MapColor;
 import com.akashic.modern.world.level.material.PushReaction;
+import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.HitResult;
 
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.common.registry.VillagerRegistry;
 
 /**
  * Blocos e itens do jogo moderno de que o Create precisa e que nem o 1.7.10 nem o Et Futurum têm. A tabela
@@ -39,6 +58,10 @@ public final class AbsentBlocks {
 
     /** Mod do pacote TEOF que já tem a alga e os derivados dela; quando está instalado, valem os dele. */
     private static final String KELP_MOD = "allthemodiumlegacy";
+
+    /** Profissão do ferreiro no 1.7.10. */
+    private static final int BLACKSMITH = 3;
+    private static final float BELL_TRADE_CHANCE = 0.4F;
 
     private static final List<ModernBlock> BLOCKS = new ArrayList<>();
 
@@ -69,7 +92,45 @@ public final class AbsentBlocks {
         coral("bubble_coral", MapColor.COLOR_PURPLE);
         coral("fire_coral", MapColor.COLOR_RED);
         coral("horn_coral", MapColor.COLOR_YELLOW);
+        BlockEntityType.CAMPFIRE.addValidBlocks(
+            campfire("campfire", MapColor.PODZOL, 15, true, 1),
+            campfire("soul_campfire", MapColor.PODZOL, 10, false, 2));
+        BlockEntityType.BELL.addValidBlocks(
+            block(
+                "bell",
+                BellBlock::new,
+                p -> p.mapColor(MapColor.GOLD)
+                    .forceSolidOn()
+                    .requiresCorrectToolForDrops()
+                    .strength(5)
+                    .sound(SoundType.ANVIL)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY),
+                CreativeTabs.tabDecorations));
+        Block lectern = block(
+            "lectern",
+            LecternBlock::new,
+            p -> p.mapColor(MapColor.WOOD)
+                .ignitedByLava()
+                .strength(2.5F)
+                .sound(SoundType.WOOD)
+                .noOcclusion(),
+            CreativeTabs.tabRedstone);
+        BlockEntityType.LECTERN.addValidBlocks(lectern);
+        Blocks.fire.setFireInfo(lectern, 30, 20);
+        BurnTimes.set(Item.getItemFromBlock(lectern), 300);
+        Block scaffolding = block(
+            "scaffolding",
+            ScaffoldingBlock::new,
+            p -> Properties.ofFullCopy(BlockTemplates.SCAFFOLDING)
+                .noOcclusion(),
+            CreativeTabs.tabDecorations,
+            ScaffoldingBlockItem::new);
+        Blocks.fire.setFireInfo(scaffolding, 60, 60);
+        BurnTimes.set(Item.getItemFromBlock(scaffolding), 50);
         BLOCKS.forEach(ModernBlock::finishRegistration);
+        sellBells(Flattening.block("bell"));
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AbsentBlocks::onProjectileImpact);
     }
 
     /** Num mundo salvo sem o mod da alga, a nossa alga seca vira a dele quando ele chega. */
@@ -105,6 +166,40 @@ public final class AbsentBlocks {
                     .build()));
         food.setCreativeTab(CreativeTabs.tabFood);
         Registrar.register(Registries.ITEM, name("dried_kelp"), food);
+    }
+
+    private static Block campfire(String name, net.minecraft.block.material.MapColor color, int light, boolean sparks,
+        int damage) {
+        return block(
+            name,
+            p -> new CampfireBlock(sparks, damage, p),
+            p -> p.mapColor(color)
+                .strength(2)
+                .sound(SoundType.WOOD)
+                .lightLevel(state -> state.getValue(CampfireBlock.LIT) ? light : 0)
+                .noOcclusion()
+                .ignitedByLava(),
+            CreativeTabs.tabDecorations);
+    }
+
+    /**
+     * O sino não tem receita: no jogo moderno vem das vilas e de quem trabalha metal nelas, por 36 esmeraldas. As vilas do
+     * 1.7.10 não têm sino, então aqui sobra o ferreiro.
+     */
+    private static void sellBells(Block bell) {
+        VillagerRegistry.instance()
+            .registerVillageTradeHandler(BLACKSMITH, (villager, trades, random) -> {
+                if (random.nextFloat() < BELL_TRADE_CHANCE)
+                    trades.add(new MerchantRecipe(new ItemStack(Items.emerald, 36), new ItemStack(bell)));
+            });
+    }
+
+    /** Conta ao bloco acertado, como o jogo moderno faz. */
+    private static void onProjectileImpact(ProjectileImpactEvent event) {
+        if (!(event.getRayTraceResult() instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
+        World level = ((Entity) event.getProjectile()).worldObj;
+        BlockState state = level.getBlockState(hit.getBlockPos());
+        if (state.getBlock() instanceof ModernBlock block) block.onProjectileHit(level, state, hit, event.getProjectile());
     }
 
     private static void coral(String name, net.minecraft.block.material.MapColor color) {

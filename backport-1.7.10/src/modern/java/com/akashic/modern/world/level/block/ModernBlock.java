@@ -51,6 +51,7 @@ import com.akashic.modern.world.ItemInteractionResult;
 import com.akashic.modern.world.entity.EntityType;
 import com.akashic.modern.world.item.DyeColor;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.entity.projectile.Projectile;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.level.EmptyBlockGetter;
 import com.akashic.modern.world.level.block.state.BlockState;
@@ -335,6 +336,9 @@ public class ModernBlock extends Block {
     }
 
     public void attack(BlockState state, World level, BlockPos pos, EntityPlayer player) {}
+
+    /** Um projétil acertou o bloco. O que ele faz ao acertar acontece depois. */
+    public void onProjectileHit(World level, BlockState state, BlockHitResult hit, Projectile projectile) {}
 
     public void entityInside(BlockState state, World level, BlockPos pos, Entity entity) {}
 

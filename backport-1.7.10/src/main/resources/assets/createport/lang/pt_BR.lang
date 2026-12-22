@@ -18,3 +18,5 @@ block.create.dead_fire_coral.name=Coral de Fogo Morto
 block.create.horn_coral.name=Coral de Chifre
 block.create.dead_horn_coral.name=Coral de Chifre Morto
 item.create.dried_kelp.name=Algas Secas
+lectern.take_book=Pegar Livro
+container.lectern=Atril

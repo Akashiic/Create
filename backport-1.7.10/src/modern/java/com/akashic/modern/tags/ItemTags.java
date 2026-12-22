@@ -8,6 +8,7 @@ import com.akashic.modern.core.registries.Registries;
 public final class ItemTags {
 
     public static final TagKey<Item> AXES = tag("axes");
+    public static final TagKey<Item> LECTERN_BOOKS = tag("lectern_books");
     public static final TagKey<Item> BEACON_PAYMENT_ITEMS = tag("beacon_payment_items");
     public static final TagKey<Item> BOW_ENCHANTABLE = tag("enchantable/bow");
     public static final TagKey<Item> BUTTONS = tag("buttons");

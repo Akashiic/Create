@@ -18,3 +18,5 @@ block.create.dead_fire_coral.name=Dead Fire Coral
 block.create.horn_coral.name=Horn Coral
 block.create.dead_horn_coral.name=Dead Horn Coral
 item.create.dried_kelp.name=Dried Kelp
+lectern.take_book=Take Book
+container.lectern=Lectern

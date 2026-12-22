@@ -1,16 +1,25 @@
 package com.akashic.modern.world.level.block.entity;
 
+import java.util.HashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityCommandBlock;
+import net.minecraft.tileentity.TileEntityEnchantmentTable;
+import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.IBlockAccess;
 
 import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -19,6 +28,59 @@ import com.akashic.modern.world.level.block.state.BlockState;
  * então as do port são gravadas e recriadas por aqui.
  */
 public class BlockEntityType<T extends TileEntity> {
+
+    /** As das classes do 1.7.10, que não sabem o próprio tipo. */
+    private static final Map<Class<?>, BlockEntityType<?>> LEGACY = new HashMap<>();
+
+    // As que o port traz. Os blocos entram depois, quando são registrados.
+    public static final BlockEntityType<CampfireBlockEntity> CAMPFIRE = own("campfire", CampfireBlockEntity::new);
+    public static final BlockEntityType<BellBlockEntity> BELL = own("bell", BellBlockEntity::new);
+    public static final BlockEntityType<LecternBlockEntity> LECTERN = own("lectern", LecternBlockEntity::new);
+
+    // As do 1.7.10 que o Create distingue pelo tipo.
+    public static final BlockEntityType<TileEntitySign> SIGN = legacy(
+        "sign",
+        TileEntitySign.class,
+        TileEntitySign::new,
+        Blocks.standing_sign,
+        Blocks.wall_sign);
+    public static final BlockEntityType<TileEntityCommandBlock> COMMAND_BLOCK = legacy(
+        "command_block",
+        TileEntityCommandBlock.class,
+        TileEntityCommandBlock::new,
+        Blocks.command_block);
+    public static final BlockEntityType<TileEntityEnchantmentTable> ENCHANTING_TABLE = legacy(
+        "enchanting_table",
+        TileEntityEnchantmentTable.class,
+        TileEntityEnchantmentTable::new,
+        Blocks.enchanting_table);
+
+    private static <T extends TileEntity> BlockEntityType<T> own(String name, BlockEntitySupplier<T> factory) {
+        return Registry
+            .register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(name), new BlockEntityType<>(factory, Set.of()));
+    }
+
+    private static <T extends TileEntity> BlockEntityType<T> legacy(String name, Class<T> type, Supplier<T> factory,
+        Block... blocks) {
+        BlockEntityType<T> made = new BlockEntityType<>((pos, state) -> {
+            T be = factory.get();
+            be.xCoord = pos.getX();
+            be.yCoord = pos.getY();
+            be.zCoord = pos.getZ();
+            return be;
+        }, Set.of(blocks));
+        LEGACY.put(type, made);
+        return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(name), made);
+    }
+
+    /** O tipo de uma entidade que não é do port, ou {@code null} se ninguém pergunta por ele. */
+    public static BlockEntityType<?> ofLegacy(TileEntity be) {
+        for (Class<?> c = be.getClass(); c != TileEntity.class && c != null; c = c.getSuperclass()) {
+            BlockEntityType<?> type = LEGACY.get(c);
+            if (type != null) return type;
+        }
+        return null;
+    }
 
     @FunctionalInterface
     public interface BlockEntitySupplier<T extends TileEntity> {
@@ -54,6 +116,11 @@ public class BlockEntityType<T extends TileEntity> {
 
     public boolean isValid(BlockState state) {
         return validBlocks.contains(state.getBlock());
+    }
+
+    /** Acrescenta blocos que usam este tipo. */
+    public void addValidBlocks(Block... blocks) {
+        validBlocks.addAll(List.of(blocks));
     }
 
     public Set<Block> getValidBlocks() {
@@ -103,7 +170,7 @@ public class BlockEntityType<T extends TileEntity> {
         }
 
         public static <T extends TileEntity> Builder<T> of(BlockEntitySupplier<? extends T> factory, Block... blocks) {
-            return new Builder<>(factory, new LinkedHashSet<>(java.util.List.of(blocks)));
+            return new Builder<>(factory, new LinkedHashSet<>(List.of(blocks)));
         }
 
         public BlockEntityType<T> build(Object dataType) {

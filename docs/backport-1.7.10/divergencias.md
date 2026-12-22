@@ -35,3 +35,9 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Experiência na fornalha | É da receita | É do item que sai; se outra receita já dava experiência por ele, esse valor fica | O 1.7.10 guarda a experiência pelo resultado. Os ventiladores e outras máquinas não são afetados |
 | Alto-forno e defumador | Têm lista própria de receitas | As do Create entram nos blocos do Et Futurum; as dos outros mods são as que esse mod aproveita da fornalha | O 1.7.10 não tem os dois blocos |
 | Peças de mergulho de netherita na ferraria | Pedem o molde de netherita | Pedem só a peça de cobre e a barra de netherita, como tudo na bancada de ferraria do Et Futurum | O molde não existe no 1.7.10 |
+| Fogueira, sino, atril, andaime, para-raios, corais e espeleotema | São do jogo | São do port, registrados como `create:`; o que se faz com eles é igual | Nem o 1.7.10 nem o Et Futurum os têm |
+| Textura desses blocos | Vem com o jogo | O Et Futurum baixa o jar da 1.21.1 da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, ficam sem textura | Não podem ir no nosso jar |
+| Alga seca | É do jogo | É a do mod All the Modium do pacote; sem esse mod, o port traz a sua. Um mundo que tinha a do port passa a usar a do mod | Evita duas algas no mesmo jogo |
+| Receitas da fogueira | Lista própria | As do Create, mais tudo o que o defumador assa, em 30 segundos | O 1.7.10 não tem fogueira; no jogo moderno as duas listas são iguais |
+| Origem do sino | Vilas e troca por 36 esmeraldas | Só a troca, com quatro em cada dez ferreiros | As vilas do 1.7.10 não têm sino |
+| Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |

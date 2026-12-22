@@ -471,3 +471,8 @@ fire_coral create:fire_coral
 dead_fire_coral create:dead_fire_coral
 horn_coral create:horn_coral
 dead_horn_coral create:dead_horn_coral
+campfire create:campfire
+soul_campfire create:soul_campfire
+bell create:bell
+lectern create:lectern
+scaffolding create:scaffolding

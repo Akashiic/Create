@@ -322,3 +322,4 @@ item c:tools/bow = bow class:net.minecraft.item.ItemBow
 item c:tools/fishing_rod = fishing_rod class:net.minecraft.item.ItemFishingRod
 item c:tools/igniter = flint_and_steel class:net.minecraft.item.ItemFlintAndSteel
 item c:enchantables = #enchantable/durability #enchantable/equippable
+item lectern_books = writable_book written_book
