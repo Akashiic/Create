@@ -24,6 +24,7 @@ public final class EntityTypeRegistry extends MappedRegistry<EntityType<?>> {
 
     public EntityTypeRegistry() {
         super(Registries.ENTITY_TYPE);
+        EntityType.bootstrap();
         LegacyEntityTypes.vanilla()
             .forEach((name, type) -> super.add(new ResourceLocation(name), type));
     }

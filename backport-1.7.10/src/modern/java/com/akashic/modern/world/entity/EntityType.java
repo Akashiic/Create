@@ -97,6 +97,12 @@ public final class EntityType<T extends Entity> implements EntityTypeTest<Entity
         this.dimensions = dimensions;
     }
 
+    /**
+     * Só carrega esta classe. A tabela do 1.7.10 cria tipos e as constantes daqui saem dela, então esta classe tem de
+     * começar a carregar primeiro.
+     */
+    static void bootstrap() {}
+
     /** Tipo de uma entidade qualquer, também as do jogo e as de outros mods. */
     @SuppressWarnings("unchecked")
     public static <T extends Entity> EntityType<T> of(T entity) {
