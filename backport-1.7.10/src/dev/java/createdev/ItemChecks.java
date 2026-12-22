@@ -50,6 +50,7 @@ final class ItemChecks {
         armor(world);
         useEffects(world);
         copper(world);
+        WorkstationChecks.run(world, new Tester(world));
         Prova.resumo("itens");
     }
 
