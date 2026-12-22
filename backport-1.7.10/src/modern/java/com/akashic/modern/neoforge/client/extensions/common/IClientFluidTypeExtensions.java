@@ -1,6 +1,8 @@
 package com.akashic.modern.neoforge.client.extensions.common;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.multiplayer.WorldClient;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.IBlockAccess;
@@ -14,6 +16,7 @@ import com.akashic.modern.client.renderer.FogRenderer.FogMode;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.FluidType;
+import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.material.FluidState;
 
 /** Aparência de um fluido: texturas, cor e névoa de quem está dentro dele. */
@@ -125,6 +128,35 @@ public interface IClientFluidTypeExtensions {
         public ResourceLocation getFlowingTexture() {
             IIcon flowing = fluid.getFlowingIcon();
             return flowing == null ? getStillTexture() : name(flowing);
+        }
+
+        // No mundo quem manda é o bloco: o Et Futurum, por exemplo, troca a textura e a cor da água só nele.
+
+        @Override
+        public int getTintColor(FluidState state, IBlockAccess level, BlockPos pos) {
+            Block block = state.createLegacyBlock()
+                .getBlock();
+            return block == Blocks.air ? getTintColor()
+                : opaque(block.colorMultiplier(level, pos.getX(), pos.getY(), pos.getZ()));
+        }
+
+        @Override
+        public ResourceLocation getStillTexture(FluidState state, IBlockAccess level, BlockPos pos) {
+            IIcon icon = blockIcon(state, 1);
+            return icon == null ? getStillTexture() : name(icon);
+        }
+
+        @Override
+        public ResourceLocation getFlowingTexture(FluidState state, IBlockAccess level, BlockPos pos) {
+            IIcon icon = blockIcon(state, 2);
+            return icon == null ? getFlowingTexture() : name(icon);
+        }
+
+        private static IIcon blockIcon(FluidState state, int side) {
+            BlockState block = state.createLegacyBlock();
+            return block.isAir() ? null
+                : block.getBlock()
+                    .getIcon(side, block.getMeta());
         }
     }
 }

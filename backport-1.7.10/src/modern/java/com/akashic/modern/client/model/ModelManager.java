@@ -114,6 +114,7 @@ public final class ModelManager {
 
     /** Modelo do item, já escolhido pela pilha; {@code null} se for um item plano, que o próprio 1.7.10 desenha. */
     public BakedModel getItemModel(ItemStack stack) {
+        if (stack.isEmpty()) return null;
         BakedModel swapped = swappedItems.get(stack.getItem());
         if (swapped != null) return swapped.resolve(stack);
         String id = itemModelId(stack.getItem());
