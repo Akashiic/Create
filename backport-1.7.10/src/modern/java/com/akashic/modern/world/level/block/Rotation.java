@@ -11,9 +11,9 @@ public enum Rotation implements StringRepresentable {
     CLOCKWISE_180,
     COUNTERCLOCKWISE_90;
 
+    private static final String[] NAMES = { "none", "clockwise_90", "180", "counterclockwise_90" };
     public static final Codec<Rotation> CODEC = StringRepresentable.fromEnum(Rotation::values);
 
-    private static final String[] NAMES = { "none", "clockwise_90", "180", "counterclockwise_90" };
 
     @Override
     public String getSerializedName() {

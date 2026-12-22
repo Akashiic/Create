@@ -37,6 +37,13 @@ import com.tterrag.registrate.util.nullness.NonNullSupplier;
  */
 public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
+    private static final List<AbstractRegistrate<?>> INSTANCES = new ArrayList<>();
+
+    /** Todos os registradores criados até agora, para registrar o que cada um declarou. */
+    public static List<AbstractRegistrate<?>> instances() {
+        return List.copyOf(INSTANCES);
+    }
+
     private static final class Registration<R, T extends R> {
 
         final NonNullSupplier<? extends T> creator;
@@ -57,6 +64,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
     protected AbstractRegistrate(String modid) {
         this.modid = modid;
+        INSTANCES.add(this);
     }
 
     @SuppressWarnings("unchecked")

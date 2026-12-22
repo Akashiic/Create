@@ -1,0 +1,64 @@
+package com.akashic.modern.core;
+
+import net.minecraft.block.Block;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.world.level.block.ModernBlock;
+import com.tterrag.registrate.AbstractRegistrate;
+import com.tterrag.registrate.util.entry.RegistryEntry;
+
+import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.relauncher.Side;
+
+/**
+ * Ponto de entrada do mod no 1.7.10. Prepara a camada de compatibilidade, chama o conteúdo e registra o que ele
+ * declarou. A camada não conhece o Create: quem o liga é a classe {@link #CONTENT}, um {@link Runnable}.
+ */
+@Mod(
+    modid = "create",
+    name = "Create",
+    useMetadata = true,
+    dependencies = "required-after:gtnhlib;required-after:endlessids;after:etfuturum;after:neostates")
+public class ModernMod {
+
+    public static final String CONTENT = "com.simibubi.create.port.CreateEntry";
+
+    private static final Logger LOGGER = LogManager.getLogger("Create");
+
+    @Mod.EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
+        try {
+            load(event);
+        } catch (Throwable e) {
+            // O Log4j do 1.7.10 quebra ao descrever uma pilha com classes de coremod e esconderia o erro de verdade.
+            e.printStackTrace();
+            throw new IllegalStateException("O Create não carregou: " + e);
+        }
+    }
+
+    private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException {
+        boolean client = event.getSide() == Side.CLIENT;
+        if (client) ModernClient.preInit();
+
+        ((Runnable) Class.forName(CONTENT)
+            .getDeclaredConstructor()
+            .newInstance()).run();
+        int blocks = 0;
+        for (AbstractRegistrate<?> registrate : AbstractRegistrate.instances()) {
+            registrate.registerAll();
+            for (RegistryEntry<Block, Block> entry : registrate.getAll(Registries.BLOCK))
+                if (entry.get() instanceof ModernBlock block) {
+                    block.finishRegistration();
+                    blocks++;
+                }
+        }
+        LOGGER.info("{} blocos registrados", blocks);
+
+        if (client) ModernClient.registerItemRenderers();
+    }
+}

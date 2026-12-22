@@ -10,9 +10,9 @@ public enum Mirror implements StringRepresentable {
     LEFT_RIGHT,
     FRONT_BACK;
 
+    private static final String[] NAMES = { "none", "left_right", "front_back" };
     public static final Codec<Mirror> CODEC = StringRepresentable.fromEnum(Mirror::values);
 
-    private static final String[] NAMES = { "none", "left_right", "front_back" };
 
     @Override
     public String getSerializedName() {

@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockPane;
+import net.minecraft.block.BlockWall;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -101,7 +102,9 @@ public class WallBlock extends ModernBlock implements SimpleWaterloggedBlock {
     private boolean connectsTo(IBlockAccess level, BlockPos pos, Direction side) {
         BlockPos other = pos.relative(side);
         BlockState state = level.getBlockState(other);
-        if (state.is(BlockTags.WALLS) || state.getBlock() instanceof IronBarsBlock
+        if (state.getBlock() instanceof WallBlock || state.getBlock() instanceof BlockWall
+            || state.is(BlockTags.WALLS)
+            || state.getBlock() instanceof IronBarsBlock
             || state.getBlock() instanceof BlockPane) return true;
         // Os portões de 1.7.10 guardam em 2 bits para onde olham; ligam-se pelos lados do batente.
         if (state.getBlock() instanceof BlockFenceGate) return Direction.from2DDataValue(state.getMeta() & 3)

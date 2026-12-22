@@ -12,6 +12,7 @@ import com.akashic.modern.world.phys.shapes.CollisionContext;
 import com.akashic.modern.world.phys.shapes.Shapes;
 import com.akashic.modern.world.phys.shapes.VoxelShape;
 import net.minecraft.block.BlockPane;
+import net.minecraft.block.BlockWall;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
@@ -76,6 +77,8 @@ public class IronBarsBlock extends CrossCollisionBlock {
 
     public final boolean attachsTo(BlockState state, boolean solidSide) {
         return !isExceptionForConnection(state) && solidSide || state.getBlock() instanceof IronBarsBlock
-            || state.getBlock() instanceof BlockPane || state.is(BlockTags.WALLS);
+            || state.getBlock() instanceof BlockPane || state.getBlock() instanceof WallBlock
+            || state.getBlock() instanceof BlockWall
+            || state.is(BlockTags.WALLS);
     }
 }
