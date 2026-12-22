@@ -47,6 +47,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.inventory.tooltip.TooltipComponent;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
 public interface ItemStackExt {
@@ -385,5 +386,10 @@ public interface ItemStackExt {
     /** Tira da pilha, menos para quem está no criativo. */
     default void consume(int amount, EntityLivingBase owner) {
         if (!(owner instanceof EntityPlayer p && p.capabilities.isCreativeMode)) stack().shrink(amount);
+    }
+
+    /** O desenho que o item põe na dica dele. Nenhum item do 1.7.10 tem um. */
+    default Optional<TooltipComponent> getTooltipImage() {
+        return Optional.empty();
     }
 }

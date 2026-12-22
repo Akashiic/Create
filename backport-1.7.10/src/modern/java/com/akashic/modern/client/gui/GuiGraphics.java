@@ -44,6 +44,9 @@ import com.akashic.modern.client.renderer.entity.ItemRenderer;
 import com.akashic.modern.client.renderer.texture.OverlayTexture;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.ext.FontExt;
+import com.akashic.modern.neoforge.client.ClientHooks;
+import com.akashic.modern.neoforge.client.event.RenderTooltipEvent;
+import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.network.chat.HoverEvent;
@@ -52,6 +55,7 @@ import com.akashic.modern.util.FormattedCharSequence;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.inventory.tooltip.TooltipComponent;
 import com.akashic.modern.world.item.ItemDisplayContext;
+import com.akashic.modern.world.item.ItemStacks;
 
 /**
  * Desenho 2D das telas e do HUD. Só vale entre {@link GuiFrame#begin} e {@link GuiFrame#end}, que preparam o OpenGL do
@@ -569,9 +573,7 @@ public class GuiGraphics {
     }
 
     public void renderTooltip(FontRenderer font, List<Component> lines, Optional<TooltipComponent> image, int x, int y) {
-        List<ClientTooltipComponent> parts = wrap(font, lines, x);
-        image.ifPresent(i -> parts.add(Math.min(1, parts.size()), ClientTooltipComponent.create(i)));
-        renderTooltipInternal(font, parts, x, y);
+        renderTooltipInternal(font, wrap(font, lines, x, image), x, y);
     }
 
     public void renderTooltip(FontRenderer font, Component text, int x, int y) {
@@ -579,13 +581,13 @@ public class GuiGraphics {
     }
 
     public void renderComponentTooltip(FontRenderer font, List<Component> lines, int x, int y) {
-        renderTooltipInternal(font, wrap(font, lines, x), x, y);
+        renderTooltipInternal(font, wrap(font, lines, x, Optional.empty()), x, y);
     }
 
     public void renderComponentTooltip(FontRenderer font, List<? extends FormattedText> lines, int x, int y,
         ItemStack stack) {
         tooltipStack = stack;
-        renderTooltipInternal(font, wrap(font, lines, x), x, y);
+        renderTooltipInternal(font, wrap(font, lines, x, Optional.empty()), x, y);
         tooltipStack = null;
     }
 
@@ -595,24 +597,31 @@ public class GuiGraphics {
         renderTooltipInternal(font, parts, x, y);
     }
 
-    /** Quebra as linhas que não caberiam na tela de nenhum dos lados do mouse. */
-    private List<ClientTooltipComponent> wrap(FontRenderer font, List<? extends FormattedText> lines, int mouseX) {
-        List<ClientTooltipComponent> parts = new ArrayList<>();
-        int width = 0;
-        for (FormattedText line : lines) width = Math.max(width, font.width(line));
-        int limit = 0;
-        if (mouseX + 12 + width + 4 > guiWidth() && mouseX - 16 - width < 4)
-            limit = mouseX > guiWidth() / 2 ? mouseX - 12 - 8 : guiWidth() - 16 - mouseX;
-        for (FormattedText line : lines) {
-            if (limit > 0 && font.width(line) > limit) for (FormattedCharSequence part : font.split(line, limit))
-                parts.add(ClientTooltipComponent.create(part));
-            else parts.add(ClientTooltipComponent.create(FormattedCharSequence.of(line)));
-        }
-        return parts;
+    private List<ClientTooltipComponent> wrap(FontRenderer font, List<? extends FormattedText> lines, int mouseX,
+        Optional<TooltipComponent> image) {
+        return ClientHooks
+            .gatherTooltipComponents(tooltipStack, lines, image, mouseX, guiWidth(), guiHeight(), font);
     }
 
     private void renderTooltipInternal(FontRenderer font, List<ClientTooltipComponent> parts, int mouseX, int mouseY) {
         if (parts.isEmpty()) return;
+        ItemStack stack = ItemStacks.wrap(tooltipStack);
+        RenderTooltipEvent.Pre before = new RenderTooltipEvent.Pre(
+            stack,
+            this,
+            mouseX,
+            mouseY,
+            guiWidth(),
+            guiHeight(),
+            font,
+            parts,
+            null);
+        NeoForge.EVENT_BUS.post(before);
+        if (before.isCanceled()) return;
+        mouseX = before.getX();
+        mouseY = before.getY();
+        font = before.getFont();
+
         int width = 0, height = parts.size() == 1 ? -2 : 0;
         for (ClientTooltipComponent part : parts) {
             width = Math.max(width, part.getWidth(font));
@@ -622,8 +631,30 @@ public class GuiGraphics {
         if (x + width > guiWidth()) x = Math.max(x - 24 - width, 4);
         if (y + height + 3 > guiHeight()) y = guiHeight() - height - 3;
 
+        RenderTooltipEvent.Color colors = new RenderTooltipEvent.Color(
+            stack,
+            this,
+            x,
+            y,
+            font,
+            TooltipRenderUtil.BACKGROUND,
+            TooltipRenderUtil.BORDER_TOP,
+            TooltipRenderUtil.BORDER_BOTTOM,
+            parts);
+        NeoForge.EVENT_BUS.post(colors);
+
         pose.pushPose();
-        TooltipRenderUtil.renderTooltipBackground(this, x, y, width, height, TOOLTIP_Z);
+        TooltipRenderUtil.renderTooltipBackground(
+            this,
+            x,
+            y,
+            width,
+            height,
+            TOOLTIP_Z,
+            colors.getBackgroundStart(),
+            colors.getBackgroundEnd(),
+            colors.getBorderStart(),
+            colors.getBorderEnd());
         pose.translate(0, 0, TOOLTIP_Z);
         int lineY = y;
         for (int i = 0; i < parts.size(); i++) {

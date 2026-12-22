@@ -6,7 +6,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
+import com.akashic.modern.client.gui.GuiHooks;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.world.inventory.MenuNetwork;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -44,6 +46,7 @@ public class ModernMod {
     private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException {
         boolean client = event.getSide() == Side.CLIENT;
         if (client) ModernClient.preInit();
+        MenuNetwork.init();
 
         ((Runnable) Class.forName(CONTENT)
             .getDeclaredConstructor()
@@ -59,6 +62,9 @@ public class ModernMod {
         }
         LOGGER.info("{} blocos registrados", blocks);
 
-        if (client) ModernClient.registerItemRenderers();
+        if (client) {
+            ModernClient.registerItemRenderers();
+            GuiHooks.init();
+        }
     }
 }
