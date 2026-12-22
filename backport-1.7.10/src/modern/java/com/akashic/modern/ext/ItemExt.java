@@ -19,6 +19,7 @@ import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.common.ItemAbilities;
 import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.sounds.SoundEvent;
@@ -118,8 +119,9 @@ public interface ItemExt extends ItemLike {
         return ((Item) this).doesSneakBypassUse(level, pos.getX(), pos.getY(), pos.getZ(), player);
     }
 
+    /** As ferramentas do 1.7.10 fazem o que as do mesmo tipo fazem no jogo moderno. */
     default boolean canPerformAction(ItemStack stack, ItemAbility ability) {
-        return false;
+        return ItemAbilities.legacyToolCan((Item) this, stack, ability);
     }
 
     /** Quem devolve o que sobrou é o jogo, que no 1.7.10 só conhece jogadores comendo. */
