@@ -42,6 +42,13 @@ public final class EventBus implements IEventBus {
     private static final EventPriority[] PRIORITIES = EventPriority.values();
     private static final Listener[] NONE = {};
 
+    /** Desvia um evento que o próprio mod dispara. Devolve {@code false} se for para entregar normalmente. */
+    @FunctionalInterface
+    public interface Route<T extends Event> {
+
+        boolean deliver(T event);
+    }
+
     private record Listener(Object owner, Consumer<Event> action, boolean receiveCanceled, String description) {}
 
     /** Ouvintes inscritos num tipo exato, e a lista pronta que junta os dos tipos acima dele. */
@@ -51,6 +58,7 @@ public final class EventBus implements IEventBus {
         final List<List<Listener>> own = new ArrayList<>();
         volatile Listener[][] byPhase;
         volatile Listener[] all;
+        volatile Route<Event> route;
 
         Listeners(Listeners parent) {
             this.parent = parent;
@@ -166,9 +174,20 @@ public final class EventBus implements IEventBus {
 
     // Entrega
 
+    /**
+     * Faz {@link #post(Event)} passar os eventos deste tipo exato por {@code route}, que os leva a outro barramento. Quem
+     * recebe de volta entrega por prioridade, com {@link #post(EventPriority, Event)}, que não é desviado.
+     */
+    @SuppressWarnings("unchecked")
+    public <T extends Event> void route(Class<T> type, Route<? super T> route) {
+        of(type).route = (Route<Event>) (Route<?>) route;
+    }
+
     @Override
     public <T extends Event> T post(T event) {
         Listeners listeners = of(event.getClass());
+        Route<Event> route = listeners.route;
+        if (route != null && route.deliver(event)) return event;
         Listener[] all = listeners.all;
         if (all == null) all = build(listeners)[PRIORITIES.length];
         deliver(event, all);
