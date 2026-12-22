@@ -18,9 +18,11 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandlerItem;
+import com.akashic.modern.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import com.akashic.modern.neoforge.items.IItemHandler;
 import com.akashic.modern.neoforge.items.wrapper.InvWrapper;
 import com.akashic.modern.neoforge.items.wrapper.SidedInvWrapper;
+import com.akashic.modern.world.item.BucketItem;
 import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -88,6 +90,7 @@ final class LegacyCapabilities {
         if (stack.getItem() instanceof IFluidContainerItem) return new LegacyFluidItem.Tank(stack);
         // No jogo moderno garrafas e poções não têm esta capacidade; o Create trata delas à parte.
         if (stack.getItem() == Items.glass_bottle || stack.getItem() == Items.potionitem) return null;
+        if (BucketItem.isPlain(stack.getItem()) || stack.getItem() == Items.milk_bucket) return new FluidBucketWrapper(stack);
         return FluidContainerRegistry.isContainer(stack) ? new LegacyFluidItem.Swapped(stack) : null;
     }
 }

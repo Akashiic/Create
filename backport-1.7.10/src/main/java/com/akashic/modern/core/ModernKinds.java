@@ -12,21 +12,20 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.ClassNode;
 
 /**
- * Faz os blocos do jogo responderem ao {@code instanceof} com o nome moderno: acrescenta à classe do 1.7.10 a interface
- * da camada que faz o papel da classe do 1.21. As interfaces só têm constantes e métodos prontos, então a classe não
- * ganha código nenhum. É uma tabela em vez de um mixin vazio para cada bloco.
+ * Faz os blocos e itens do jogo responderem ao {@code instanceof} com o nome moderno: acrescenta à classe do 1.7.10 a
+ * interface da camada que faz o papel da classe do 1.21. As interfaces só têm constantes e métodos prontos, então a
+ * classe não ganha código nenhum. É uma tabela em vez de um mixin vazio para cada classe.
  */
-public class BlockKinds implements IClassTransformer {
+public class ModernKinds implements IClassTransformer {
 
-    private static final String LAYER = "com/akashic/modern/world/level/block/";
-    private static final String GAME = "net.minecraft.block.";
-    private static final String ET_FUTURUM = "ganymedes01.etfuturum.blocks.";
+    private static final String BLOCKS = "com/akashic/modern/world/level/block/";
+    private static final String ITEMS = "com/akashic/modern/world/item/";
 
     /**
      * Uma linha por classe: o nome dela e os papéis que recebe. Os que começam com {@code kind/} são os que a camada
      * também tem como classe. Basta a classe mais alta, porque as filhas herdam.
      */
-    private static final Map<String, List<String>> KINDS = parse(GAME, """
+    private static final Map<String, List<String>> KINDS = parse("net.minecraft.block.", BLOCKS, """
         BlockAir AirBlock
         BlockAnvil AnvilBlock
         BlockBasePressurePlate BasePressurePlateBlock
@@ -39,6 +38,7 @@ public class BlockKinds implements IClassTransformer {
         BlockCocoa CocoaBlock
         BlockCommandBlock CommandBlock
         BlockCrops CropBlock
+        BlockDispenser DispenserBlock
         BlockDoor kind/DoorBlock
         BlockEnchantmentTable EnchantingTableBlock
         BlockFalling FallingBlock
@@ -71,9 +71,11 @@ public class BlockKinds implements IClassTransformer {
         BlockTorch WallTorchBlock
         BlockTrapDoor kind/TrapDoorBlock
         BlockWall kind/WallBlock
-        """, parse("net.minecraftforge.fluids.", """
+        """, parse("net.minecraftforge.fluids.", BLOCKS, """
         BlockFluidBase LiquidBlock
-        """, parse(ET_FUTURUM, """
+        """, parse("net.minecraft.item.", ITEMS, """
+        ItemBucket BucketItem
+        """, parse("ganymedes01.etfuturum.blocks.", BLOCKS, """
         BaseCaveVines GrowingPlantBlock
         BlockBamboo BambooStalkBlock
         BlockBanner AbstractBannerBlock
@@ -90,9 +92,10 @@ public class BlockKinds implements IClassTransformer {
         BlockSlime SlimeBlock
         BlockTwistingVines GrowingPlantBlock
         BlockWeepingVines GrowingPlantBlock
-        """, Map.of())));
+        """, Map.of()))));
 
-    private static Map<String, List<String>> parse(String owner, String table, Map<String, List<String>> others) {
+    private static Map<String, List<String>> parse(String owner, String layer, String table,
+        Map<String, List<String>> others) {
         Map<String, List<String>> kinds = new HashMap<>(others);
         table.lines()
             .map(line -> line.split(" "))
@@ -101,7 +104,7 @@ public class BlockKinds implements IClassTransformer {
                     owner + line[0],
                     Arrays.stream(line)
                         .skip(1)
-                        .map(LAYER::concat)
+                        .map(layer::concat)
                         .toList()));
         return kinds;
     }

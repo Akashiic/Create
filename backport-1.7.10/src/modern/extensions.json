@@ -29,5 +29,6 @@
   "net.minecraft.potion.PotionEffect": "com.akashic.modern.ext.MobEffectInstanceExt",
   "net.minecraft.entity.ai.attributes.IAttribute": "com.akashic.modern.ext.AttributeExt",
   "net.minecraft.entity.ai.attributes.IAttributeInstance": "com.akashic.modern.ext.AttributeInstanceExt",
-  "net.minecraft.entity.EntityLivingBase": "com.akashic.modern.ext.LivingEntityExt"
+  "net.minecraft.entity.EntityLivingBase": "com.akashic.modern.ext.LivingEntityExt",
+  "net.minecraft.dispenser.BehaviorProjectileDispense": "com.akashic.modern.ext.ProjectileDispenseExt"
 }

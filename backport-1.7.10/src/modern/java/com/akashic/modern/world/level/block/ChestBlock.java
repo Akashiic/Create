@@ -11,7 +11,7 @@ import com.akashic.modern.world.level.block.state.properties.DirectionProperty;
 import com.akashic.modern.world.level.block.state.properties.EnumProperty;
 
 /**
- * Baú. É interface para valer também nos do 1.7.10, que a recebem do {@code BlockKinds}. No 1.7.10 dois baús vizinhos
+ * Baú. É interface para valer também nos do 1.7.10, que a recebem do {@code ModernKinds}. No 1.7.10 dois baús vizinhos
  * formam um duplo sem gravar nada no estado, em que {@link #TYPE} é sempre {@link ChestType#SINGLE}. Quem precisa da
  * outra metade pergunta a {@link #typeAt}.
  */

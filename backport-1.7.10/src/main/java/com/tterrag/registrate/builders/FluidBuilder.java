@@ -15,6 +15,7 @@ import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.item.Items;
+import com.akashic.modern.world.item.ModernBucketItem;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.ModernLiquidBlock;
 import com.akashic.modern.world.level.material.MapColor;
@@ -146,6 +147,10 @@ public class FluidBuilder<T extends BaseFlowingFluid, P> extends AbstractBuilder
                 p -> p.mapColor(MapColor.WATER)
                     .strength(100)
                     .lightLevel(state -> type().getLightLevel()));
+    }
+
+    public ItemBuilder<ModernBucketItem, FluidBuilder<T, P>> bucket() {
+        return bucket(ModernBucketItem::new);
     }
 
     public <I extends Item> ItemBuilder<I, FluidBuilder<T, P>> bucket(

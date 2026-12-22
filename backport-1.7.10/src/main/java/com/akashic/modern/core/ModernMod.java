@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.ModernClient;
 import com.akashic.modern.core.registries.Registries;
+import com.akashic.modern.world.item.LegacyBuckets;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.tterrag.registrate.AbstractRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -44,6 +45,7 @@ public class ModernMod {
     private static void load(FMLPreInitializationEvent event) throws ReflectiveOperationException {
         boolean client = event.getSide() == Side.CLIENT;
         if (client) ModernClient.preInit();
+        LegacyBuckets.install();
 
         ((Runnable) Class.forName(CONTENT)
             .getDeclaredConstructor()
