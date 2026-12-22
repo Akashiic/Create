@@ -15,3 +15,22 @@ importa TextColor = com.akashic.modern.network.chat.TextColor
 troca \babilities\.setFlyingSpeed\(speed\) => player.setFlyingSpeed(speed)
 troca \bplayer\.connection\.send\(new ClientboundPlayerAbilitiesPacket\(abilities\)\) => player.onUpdateAbilities()
 remove net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket
+troca \bsourceConfig = data\.copy\(\); => sourceConfig = (NBTTagCompound) data.copy();
+# Block.getMaterial() do 1.7.10 é outra coisa: o do trilho ganha outro nome.
+troca \b(track|trackBlock)\.getMaterial\(\) => \1.getTrackMaterial()
+troca \bmaterial == getMaterial\(\) => material == getTrackMaterial()
+troca ^\tTrackMaterial getMaterial\(\); => \tTrackMaterial getTrackMaterial();
+troca (@Override\s+public TrackMaterial )getMaterial\(\) => \1getTrackMaterial()
+# O EntityPlayerMP do 1.7.10 tem um closeContainer que não avisa o cliente, e o stopUsingItem dele ainda solta o item.
+troca \.closeContainer\(\) => .closeScreen()
+troca \bplayer\.stopUsingItem\(\) => player.clearItemInUse()
+# A pilha vazia do 1.7.10 não tem item; no original ela tem o ar.
+troca return \(item\.hashCode\(\) \* 31\) \^ color; => return (java.util.Objects.hashCode(item) * 31) ^ color;
+# Uma montagem posta girada pela StructureTemplate guarda as posições sem girar, e o original cai ao quebrar a peça.
+troca (MechanicalCrafterBlockEntity controller = CrafterHelper\.getCrafter\(world, controllerPos1\);) => \1 if (controller == null) return;
+# O chunk do 1.7.10 guarda a posição em dois números.
+troca \bChunkPos chunkPos = event\.getChunk\(\)\s*\.getPos\(\); => ChunkPos chunkPos = new ChunkPos(event.getChunk().xPosition, event.getChunk().zPosition);
+# O conversor tira o provedor de registros dos argumentos; a interface do dado preso à entidade continua com ele.
+troca \bread\(IAttachmentHolder holder, NBTTagCompound tag\) => read(IAttachmentHolder holder, NBTTagCompound tag, com.akashic.modern.core.HolderLookup.Provider provider)
+troca \bNBTTagCompound write\(MinecartController attachment\) => NBTTagCompound write(MinecartController attachment, com.akashic.modern.core.HolderLookup.Provider provider)
+troca \.getSerializer\(\)\.read\(holder, tag\) => .getSerializer().read(holder, tag, provider)

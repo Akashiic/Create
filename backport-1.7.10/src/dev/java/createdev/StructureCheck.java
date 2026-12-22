@@ -8,7 +8,9 @@ import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -45,6 +47,8 @@ final class StructureCheck {
     private final WorldServer world;
     private final Map<String, Integer> unknown = new TreeMap<>(), lost = new TreeMap<>(), fallen = new TreeMap<>(),
         changed = new TreeMap<>();
+    private String removing = "";
+    private final Map<String, Set<String>> errors = new TreeMap<>();
 
     private StructureCheck(WorldServer world) {
         this.world = world;
@@ -77,13 +81,13 @@ final class StructureCheck {
                         for (Mirror mirror : new Mirror[] { Mirror.NONE, Mirror.LEFT_RIGHT })
                             compared += place(entry.getName(), template, rotation, mirror);
                     files++;
-                } catch (RuntimeException e) {
-                    say("arquivo com erro %s: %s", entry.getName(), e);
-                    e.printStackTrace(System.out);
+                } catch (Throwable e) {
+                    broken(entry.getName(), e);
                 }
             }
         }
         say("estruturas: %d arquivos, %d blocos conferidos no mundo", files, compared);
+        errors.forEach((error, where) -> say("erro em %s: %s", where, error));
         say("nomes sem bloco: %s", unknown);
         say("propriedades perdidas na leitura: %s", lost);
         say("blocos que caíram: %s", fallen);
@@ -149,13 +153,37 @@ final class StructureCheck {
         return again;
     }
 
+    /** Junta os erros iguais: o que importa é a causa e o primeiro método do Create na pilha. */
+    private void broken(String file, Throwable e) {
+        while (e.getCause() != null) e = e.getCause();
+        StringBuilder at = new StringBuilder();
+        for (StackTraceElement frame : e.getStackTrace()) if (frame.getClassName()
+            .startsWith("com.simibubi")) {
+                at.append(" em ")
+                    .append(frame);
+                break;
+            }
+        errors.computeIfAbsent(
+            String.valueOf(e)
+                .replaceAll("\\s+", " ") + at,
+            k -> new TreeSet<>())
+            .add(file.substring(file.lastIndexOf('/') + 1));
+    }
+
     private int place(String file, StructureTemplate template, Rotation rotation, Mirror mirror) {
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation)
             .setMirror(mirror)
             .setIgnoreEntities(true);
         Vec3i size = template.getSize(rotation);
         int reach = Math.max(size.getX(), size.getZ());
-        template.placeInWorld(world, AT, AT, settings, new Random(1), 2);
+        String turn = Boolean.getBoolean("createdev.turns") ? " " + rotation + " " + mirror : "";
+        try {
+            template.placeInWorld(world, AT, AT, settings, new Random(1), 2);
+        } catch (Throwable e) {
+            broken(file, e);
+            fill(reach, 0, size.getY(), Blocks.air);
+            return 0;
+        }
         int compared = 0;
         for (StructureBlockInfo info : StructureTemplateAccess.blocks(template)) {
             BlockPos pos = StructureTemplate.calculateRelativePosition(settings, info.pos())
@@ -165,19 +193,25 @@ final class StructureCheck {
                 .rotate(rotation), found = world.getBlockState(pos);
             compared++;
             if (found.getBlock() == Blocks.air && wanted.getBlock() != Blocks.air) fallen
-                .merge(name(wanted.getBlock()) + " em " + file, 1, Integer::sum);
+                .merge(name(wanted.getBlock()) + " em " + file + turn, 1, Integer::sum);
             else if (!wanted.equals(found)) changed.merge(
-                name(wanted.getBlock()) + ":" + wanted.getMeta() + "→" + name(found.getBlock()) + ":" + found.getMeta(),
+                name(wanted.getBlock()) + ":" + wanted.getMeta() + "→" + name(found.getBlock()) + ":" + found.getMeta()
+                    + (turn.isEmpty() ? "" : " em " + file + turn + " " + info.pos() + " " + wanted + " → " + found),
                 1,
                 Integer::sum);
         }
+        removing = file.substring(file.lastIndexOf('/') + 1) + turn;
         fill(reach, 0, size.getY(), Blocks.air);
         return compared;
     }
 
     private void fill(int reach, int from, int to, Block block) {
         for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) for (int y = to; y >= from; y--)
-            world.setBlock(AT.getX() + x, AT.getY() + y, AT.getZ() + z, block, 0, 2);
+            try {
+                world.setBlock(AT.getX() + x, AT.getY() + y, AT.getZ() + z, block, 0, 2);
+            } catch (Throwable e) {
+                broken("remoção de " + removing, e);
+            }
     }
 
     private static String name(Block block) {

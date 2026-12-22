@@ -91,8 +91,9 @@ public interface CompoundTagExt {
         return tag().getInteger(key);
     }
 
+    /** Um dado de outro tipo conta como ausente, como no jogo moderno; o getCompoundTag quebraria. */
     default NBTTagCompound getCompound(String key) {
-        return tag().getCompoundTag(key);
+        return tag().hasKey(key, 10) ? tag().getCompoundTag(key) : new NBTTagCompound();
     }
 
     default NBTTagList getList(String key, int type) {

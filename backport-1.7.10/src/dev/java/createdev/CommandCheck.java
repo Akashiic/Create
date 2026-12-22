@@ -32,6 +32,8 @@ import com.akashic.modern.commands.Commands;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 
+import cpw.mods.fml.common.FMLCommonHandler;
+
 /** Manda os comandos do Create pelo mesmo caminho do chat do 1.7.10 e confere a resposta e o que mudou no mundo. */
 final class CommandCheck {
 
@@ -141,6 +143,7 @@ final class CommandCheck {
         commandBlocks();
         errors();
         entities();
+        coupling();
         completions();
         say("comandos: %d certos, %d errados", passed, failed);
     }
@@ -240,6 +243,69 @@ final class CommandCheck {
         expect(operator, "/create train remove " + new UUID(7, 7), "No Train with id");
         pig.setDead();
         cart.setDead();
+    }
+
+    /** Dois carrinhos num trilho, acoplados pelo comando: o puxado segue o outro, e solto fica para trás. */
+    private void coupling() {
+        // Sem os chunks em volta, o jogo não move entidade nenhuma.
+        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) world.getChunkFromChunkCoords(x, z);
+        List<EntityMinecartEmpty> carts = carts();
+        if (Boolean.getBoolean("createdev.restarted")) {
+            tick(2);
+            check(carts.size() == 2, "carrinhos que voltaram do disco: " + carts.size());
+            if (carts.size() == 2) {
+                double gap = pull(carts.get(0), carts.get(1));
+                check(Math.abs(gap - 3) < 0.5, "acoplados depois de reiniciar, a " + gap + " blocos");
+                expect(operator, "/create coupling removeAll " + carts.get(0).getUniqueID(), "Removed 1 couplings");
+            }
+        }
+        carts.forEach(Entity::setDead);
+        for (int x = -15; x <= 15; x++) {
+            world.setBlock(x, Y - 1, 12, Blocks.stone, 0, 2);
+            world.setBlock(x, Y, 12, Blocks.rail, 1, 2);
+        }
+        EntityMinecartEmpty first = new EntityMinecartEmpty(world, -5.5, Y + 0.5, 12.5);
+        EntityMinecartEmpty second = new EntityMinecartEmpty(world, -8.5, Y + 0.5, 12.5);
+        world.spawnEntityInWorld(first);
+        world.spawnEntityInWorld(second);
+        tick(3);
+        String both = first.getUniqueID() + " " + second.getUniqueID();
+        expect(operator, "/create coupling remove " + both, "no Couplings Attached");
+        expect(operator, "/create coupling add " + both, "^$");
+        double gap = pull(first, second);
+        check(first.posX > -4 && Math.abs(gap - 3) < 0.5, "acoplado, o de trás segue a " + gap + " blocos, em x=" + first.posX);
+        expect(operator, "/create coupling remove " + both, "^$");
+        gap = pull(first, second);
+        check(gap > 3.5, "solto, o de trás ficou a " + gap + " blocos");
+        expect(operator, "/create coupling removeAll " + first.getUniqueID(), "no Couplings Attached");
+        first.setPosition(-5.5, Y + 0.5, 12.5);
+        second.setPosition(-8.5, Y + 0.5, 12.5);
+        first.motionX = second.motionX = 0;
+        expect(operator, "/create coupling add " + both, "^$");
+    }
+
+    private double pull(Entity first, Entity second) {
+        second.motionX = 0;
+        first.motionX = 0.3;
+        tick(20);
+        return first.posX - second.posX;
+    }
+
+    private List<EntityMinecartEmpty> carts() {
+        List<EntityMinecartEmpty> found = new ArrayList<>();
+        for (Object o : world.loadedEntityList) if (o instanceof EntityMinecartEmpty e && !e.isDead) found.add(e);
+        found.sort((a, b) -> Double.compare(b.posX, a.posX));
+        return found;
+    }
+
+    private void tick(int times) {
+        for (int i = 0; i < times; i++) {
+            FMLCommonHandler.instance()
+                .onPreWorldTick(world);
+            world.updateEntities();
+            FMLCommonHandler.instance()
+                .onPostWorldTick(world);
+        }
     }
 
     private void completions() {

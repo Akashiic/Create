@@ -887,6 +887,12 @@ public class ModernBlock extends Block {
         return direction != null && isFaceSturdy(state, level, pos, direction);
     }
 
+    /** Tocha, lanterna e afins só pedem apoio no meio do topo, como a viga de metal tem. */
+    @Override
+    public final boolean canPlaceTorchOnTop(World level, int x, int y, int z) {
+        return BlockLogic.canSupportCenter(level, new BlockPos(x, y, z), Direction.UP);
+    }
+
     public boolean isFaceSturdy(BlockState state, IBlockAccess level, BlockPos pos, Direction side) {
         return getBlockSupportShape(state, level, pos).isFaceFull(side);
     }

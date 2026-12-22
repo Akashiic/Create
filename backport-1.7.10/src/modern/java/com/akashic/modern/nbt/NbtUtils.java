@@ -21,7 +21,9 @@ public final class NbtUtils {
         return new NBTTagIntArray(new int[] { pos.getX(), pos.getY(), pos.getZ() });
     }
 
+    /** Vazio também quando a posição está no formato antigo, com X, Y e Z; o 1.7.10 quebraria ao ler outro tipo. */
     public static Optional<BlockPos> readBlockPos(NBTTagCompound tag, String key) {
+        if (!tag.hasKey(key, 11)) return Optional.empty();
         int[] v = tag.getIntArray(key);
         return v.length == 3 ? Optional.of(new BlockPos(v[0], v[1], v[2])) : Optional.empty();
     }

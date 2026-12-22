@@ -34,6 +34,7 @@ import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
 import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.damagesource.DamageType;
 import com.akashic.modern.world.damagesource.DamageTypes;
 import com.akashic.modern.world.effect.MobEffectRegistry;
@@ -96,6 +97,7 @@ public final class BuiltInRegistries {
     public static final Registry<DamageType> DAMAGE_TYPE = register(DamageTypes.createRegistry());
     public static final Registry<ParticleType<?>> PARTICLE_TYPE = register(
         new MappedRegistry<>(Registries.PARTICLE_TYPE));
+    public static final Registry<SoundEvent> SOUND_EVENT = register(new MappedRegistry<>(Registries.SOUND_EVENT));
     public static final Registry<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPE = register(
         new MappedRegistry<>(Registries.COMMAND_ARGUMENT_TYPE));
 

@@ -20,9 +20,15 @@ public interface BaseRailBlock extends BlockExt {
             : BlockStateProperties.RAIL_SHAPE;
     }
 
-    /** Só chega a ser chamado nos trilhos do 1.7.10 e de outros mods; o da camada tem o seu. */
+    /**
+     * Só chega a ser chamado nos trilhos do 1.7.10 e de outros mods; o da camada tem o seu. No moderno a resposta sai
+     * do estado, e o acoplamento do Create conta com isso: ele pergunta com a posição do bloco debaixo do trilho.
+     */
     default RailShape getRailDirection(BlockState state, IBlockAccess level, BlockPos pos, EntityMinecart cart) {
-        int shape = ((BlockRailBase) this).getBasicRailMetadata(level, cart, pos.getX(), pos.getY(), pos.getZ());
+        BlockRailBase rail = (BlockRailBase) this;
+        int shape = level.getBlock(pos.getX(), pos.getY(), pos.getZ()) == rail
+            ? rail.getBasicRailMetadata(level, cart, pos.getX(), pos.getY(), pos.getZ())
+            : rail.isPowered() ? state.getMeta() & 7 : state.getMeta();
         RailShape[] shapes = RailShape.values();
         return shape >= 0 && shape < shapes.length ? shapes[shape] : RailShape.NORTH_SOUTH;
     }
