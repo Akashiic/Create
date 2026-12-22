@@ -20,9 +20,9 @@ import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.entity.EntityEvent;
 import com.akashic.modern.neoforge.internal.Clicks;
 import com.akashic.modern.neoforge.internal.PlayerEyes;
-import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.entity.EntityDimensions;
 import com.akashic.modern.world.entity.Pose;
+import com.akashic.modern.world.item.Hands;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -151,7 +151,7 @@ public abstract class PlayerMixin extends EntityLivingBase implements PlayerEyes
             remap = false))
     private boolean create$askToInteract(EventBus bus, Event event, Operation<Boolean> original,
         @Share("click") LocalRef<Clicks.Click> click) {
-        click.set(Clicks.begin(InteractionHand.MAIN_HAND, null));
+        click.set(Clicks.begin(Hands.acting((EntityPlayer) (Object) this), null));
         try {
             return original.call(bus, event);
         } finally {
@@ -166,7 +166,7 @@ public abstract class PlayerMixin extends EntityLivingBase implements PlayerEyes
         Clicks.Click click = shared.get();
         if (click == null || !click.isCanceled()) return original;
         if (click.getResult()
-            .shouldSwing()) ((EntityPlayer) (Object) this).swing(InteractionHand.MAIN_HAND, !worldObj.isRemote);
+            .shouldSwing()) ((EntityPlayer) (Object) this).swing(click.getHand(), !worldObj.isRemote);
         return click.getResult()
             .consumesAction();
     }

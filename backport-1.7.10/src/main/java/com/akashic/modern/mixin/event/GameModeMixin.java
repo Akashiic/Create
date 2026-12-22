@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.internal.Clicks;
 import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -35,8 +36,9 @@ public abstract class GameModeMixin {
         int z, int side, World world, Operation<PlayerInteractEvent> original,
         @Local(argsOnly = true, ordinal = 0) float hitX, @Local(argsOnly = true, ordinal = 1) float hitY,
         @Local(argsOnly = true, ordinal = 2) float hitZ, @Share("click") LocalRef<Clicks.Click> shared) {
+        InteractionHand hand = Hands.acting(player);
         Clicks.Click click = Clicks.begin(
-            InteractionHand.MAIN_HAND,
+            hand,
             new BlockHitResult(
                 new Vec3(x + hitX, y + hitY, z + hitZ),
                 Clicks.face(side),
@@ -50,7 +52,7 @@ public abstract class GameModeMixin {
             Clicks.end();
         }
         if (click.isCanceled() && click.getResult()
-            .shouldSwing()) player.swing(InteractionHand.MAIN_HAND, true);
+            .shouldSwing()) player.swing(hand, true);
         return event;
     }
 

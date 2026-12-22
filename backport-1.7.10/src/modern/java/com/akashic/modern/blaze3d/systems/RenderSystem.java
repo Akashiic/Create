@@ -15,6 +15,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 
 import com.akashic.modern.blaze3d.platform.GlStateManager;
+import com.akashic.modern.blaze3d.shaders.FogShape;
 import com.akashic.modern.blaze3d.vertex.Tesselator;
 import com.akashic.modern.blaze3d.vertex.VertexSorting;
 
@@ -218,6 +219,20 @@ public final class RenderSystem {
     public static void clearColor(float r, float g, float b, float a) {
         GL11.glClearColor(r, g, b, a);
     }
+
+    /** No jogo moderno a neblina é sempre uma reta entre duas distâncias. */
+    public static void setShaderFogStart(float distance) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_START, distance);
+    }
+
+    public static void setShaderFogEnd(float distance) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_END, distance);
+    }
+
+    /** O 1.7.10 não separa a distância na horizontal da vertical. */
+    public static void setShaderFogShape(FogShape shape) {}
 
     public static void lineWidth(float width) {
         GL11.glLineWidth(width);
