@@ -17,6 +17,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.effect.MobEffects;
 import com.akashic.modern.world.entity.EquipmentSlot;
@@ -36,6 +37,9 @@ public interface LivingEntityExt extends EntityExt {
     private EntityLivingBase living() {
         return (EntityLivingBase) this;
     }
+
+    /** Sons de cair de pouca e de muita altura. */
+    record Fallsounds(SoundEvent small, SoundEvent big) {}
 
     static AttributeSupplier.Builder createLivingAttributes() {
         return AttributeSupplier.builder()

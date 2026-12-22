@@ -1,0 +1,79 @@
+# Entidades do jogo moderno que existem no 1.7.10 ou no Et Futurum:
+#   nome moderno | nomes no EntityList (o primeiro cria; "-" não está lá) | grupo | largura | altura | extras
+# Extras: eye=altura dos olhos, fire=imune a fogo, p=onde fica quem monta (altura, ou x,y,z), v=quanto desce ao montar,
+# range e every=alcance e intervalo de rastreio, #tag=tag do jogo em que está.
+# Os nomes repetidos são variantes da mesma classe; quem as separa é a classe LegacyEntityTypes.
+item Item,etfuturum.fireproof_item misc 0.25 0.25 eye=0.2125 range=6 every=20
+experience_orb XPOrb misc 0.5 0.5 range=6 every=20
+leash_knot LeashKnot misc 0.375 0.5 eye=0.0625 range=10 every=max
+painting Painting misc 0.5 0.5 range=10 every=max
+arrow Arrow,etfuturum.tipped_arrow misc 0.5 0.5 eye=0.13 range=4 every=20
+snowball Snowball misc 0.25 0.25 range=4 every=10
+fireball Fireball misc 1 1 range=4 every=10
+small_fireball SmallFireball misc 0.3125 0.3125 range=4 every=10
+ender_pearl ThrownEnderpearl misc 0.25 0.25 range=4 every=10
+eye_of_ender EyeOfEnderSignal misc 0.25 0.25 range=4 every=4
+potion ThrownPotion,etfuturum.lingering_potion misc 0.25 0.25 range=4 every=10
+area_effect_cloud etfuturum.lingering_effect misc 6 0.5 fire range=10 every=max
+experience_bottle ThrownExpBottle misc 0.25 0.25 range=4 every=10
+item_frame ItemFrame misc 0.5 0.5 eye=0.0 range=10 every=max
+wither_skull WitherSkull misc 0.3125 0.3125 range=4 every=10
+shulker_bullet etfuturum.shulker_candy misc 0.3125 0.3125 range=8
+tnt PrimedTnt misc 0.98 0.98 eye=0.15 fire range=10 every=10
+falling_block FallingSand misc 0.98 0.98 range=10 every=20
+firework_rocket FireworksRocketEntity misc 0.25 0.25 range=4 every=10
+boat Boat,etfuturum.new_boat misc 1.375 0.5625 eye=0.5625 range=10
+chest_boat etfuturum.chest_boat misc 1.375 0.5625 eye=0.5625 range=10
+minecart MinecartRideable misc 0.98 0.7 p=0.1875 range=8
+chest_minecart MinecartChest misc 0.98 0.7 p=0.1875 range=8
+furnace_minecart MinecartFurnace misc 0.98 0.7 p=0.1875 range=8
+tnt_minecart MinecartTNT misc 0.98 0.7 p=0.1875 range=8
+hopper_minecart MinecartHopper misc 0.98 0.7 p=0.1875 range=8
+spawner_minecart MinecartSpawner misc 0.98 0.7 p=0.1875 range=8
+command_block_minecart MinecartCommandBlock misc 0.98 0.7 p=0.1875 range=8
+armor_stand etfuturum.wooden_armorstand misc 0.5 1.975 eye=1.7775 range=10
+creeper Creeper monster 0.6 1.7 range=8
+skeleton Skeleton monster 0.6 1.99 eye=1.74 v=0.7 range=8
+wither_skeleton Skeleton monster 0.7 2.4 eye=2.1 fire v=0.875 range=8
+stray etfuturum.stray monster 0.6 1.99 eye=1.74 v=0.7 range=8
+spider Spider monster 1.4 0.9 eye=0.65 p=0.765 range=8 #arthropod
+giant Giant monster 3.6 12 eye=10.44 v=3.75 range=10
+zombie Zombie monster 0.6 1.95 eye=1.74 p=2.0125 v=0.7 range=8
+zombie_villager Zombie,etfuturum.villager_zombie monster 0.6 1.95 eye=1.74 p=2.125 v=0.7 range=8
+husk etfuturum.husk monster 0.6 1.95 eye=1.74 p=2.075 v=0.7 range=8
+slime Slime monster 0.52 0.52 eye=0.325 range=10
+ghast Ghast monster 4 4 eye=2.6 fire p=4.0625 v=-0.5 range=10
+zombified_piglin PigZombie monster 0.6 1.95 eye=1.79 fire p=2.0 v=0.7 range=8
+enderman Enderman monster 0.6 2.9 eye=2.55 p=2.80625 range=8
+cave_spider CaveSpider monster 0.7 0.5 eye=0.45 range=8 #arthropod
+silverfish Silverfish monster 0.4 0.3 eye=0.13 p=0.2375 range=8 #arthropod
+endermite etfuturum.endermite monster 0.4 0.3 eye=0.13 p=0.2375 range=8 #arthropod
+shulker etfuturum.shulker monster 1 1 eye=0.5 fire range=10
+blaze Blaze monster 0.6 1.8 fire range=8
+magma_cube LavaSlime monster 0.52 0.52 eye=0.325 fire range=8
+ender_dragon EnderDragon,etfuturum.ender_dragon monster 16 8 fire p=3.0 range=10
+wither WitherBoss monster 0.9 3.5 fire range=10
+bat Bat ambient 0.5 0.9 eye=0.45 range=5
+witch Witch monster 0.6 1.95 eye=1.62 p=2.2625 range=8
+pig Pig creature 0.9 0.9 p=0.86875 range=10
+sheep Sheep creature 0.9 1.3 eye=1.235 p=1.2375 range=10
+cow Cow creature 0.9 1.4 eye=1.3 p=1.36875 range=10
+chicken Chicken creature 0.4 0.7 eye=0.644 p=0.0,0.7,-0.1 range=10
+rabbit etfuturum.rabbit creature 0.4 0.5 range=8
+squid Squid water_creature 0.8 0.8 eye=0.4 range=8
+wolf Wolf creature 0.6 0.85 eye=0.68 p=0.0,0.81875,-0.0625 range=10
+mooshroom MushroomCow,etfuturum.brown_mooshroom creature 0.9 1.4 eye=1.3 p=1.36875 range=10
+snow_golem SnowMan,etfuturum.snow_golem misc 0.7 1.9 eye=1.7 range=8
+ocelot Ozelot creature 0.6 0.7 p=0.6375 range=10
+cat Ozelot creature 0.6 0.7 eye=0.35 p=0.5125 range=8
+iron_golem VillagerGolem misc 1.4 2.7 range=10
+horse EntityHorse creature 1.3964844 1.6 eye=1.52 p=1.44375 range=10
+donkey EntityHorse creature 1.3964844 1.5 eye=1.425 p=1.1125 range=10
+mule EntityHorse creature 1.3964844 1.6 eye=1.52 p=1.2125 range=8
+zombie_horse EntityHorse creature 1.3964844 1.6 eye=1.52 p=1.31875 range=10
+skeleton_horse EntityHorse creature 1.3964844 1.6 eye=1.52 p=1.31875 range=10
+villager Villager misc 0.6 1.95 eye=1.62 range=10
+end_crystal EnderCrystal,etfuturum.end_crystal misc 2 2 fire range=16 every=max
+player - misc 0.6 1.8 eye=1.62 v=0.6 range=32 every=2
+fishing_bobber - misc 0.25 0.25 range=4 every=5
+lightning_bolt - misc 0 0 range=16 every=max

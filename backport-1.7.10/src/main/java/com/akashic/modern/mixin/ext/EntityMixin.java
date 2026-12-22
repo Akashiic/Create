@@ -1,11 +1,140 @@
 package com.akashic.modern.mixin.ext;
 
+import java.util.UUID;
+
 import net.minecraft.entity.Entity;
+import net.minecraft.nbt.NBTTagCompound;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.akashic.modern.ext.EntityExt;
+import com.akashic.modern.world.level.block.state.BlockState;
+import com.akashic.modern.world.phys.Vec3;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
-/** Acrescenta {@link EntityExt} à classe do jogo. */
+/** Acrescenta {@link EntityExt} à classe do jogo e guarda o que ela precisa lembrar. */
 @Mixin(Entity.class)
-public abstract class EntityMixin implements EntityExt {}
+public abstract class EntityMixin implements EntityExt {
+
+    @Shadow
+    private int fire;
+
+    @Shadow
+    protected UUID entityUniqueID;
+
+    @Shadow
+    public double motionX;
+
+    @Shadow
+    public double motionY;
+
+    @Shadow
+    public double motionZ;
+
+    @Shadow
+    public float fallDistance;
+
+    @Unique
+    private int create$boardingCooldown;
+
+    @Unique
+    private boolean create$silent;
+
+    @Unique
+    private boolean create$noGravity;
+
+    /** Freio do bloco em que a entidade está presa, válido só para o próximo movimento. */
+    @Unique
+    private Vec3 create$stuck;
+
+    @Override
+    public int getRemainingFireTicks() {
+        return fire;
+    }
+
+    @Override
+    public void setRemainingFireTicks(int ticks) {
+        fire = ticks;
+    }
+
+    @Override
+    public void setUUID(UUID id) {
+        entityUniqueID = id;
+    }
+
+    @Override
+    public int port$boardingCooldown() {
+        return create$boardingCooldown;
+    }
+
+    @Override
+    public void port$setBoardingCooldown(int ticks) {
+        create$boardingCooldown = ticks;
+    }
+
+    @Override
+    public boolean isSilent() {
+        return create$silent;
+    }
+
+    @Override
+    public void setSilent(boolean silent) {
+        create$silent = silent;
+    }
+
+    @Override
+    public boolean isNoGravity() {
+        return create$noGravity;
+    }
+
+    @Override
+    public void setNoGravity(boolean value) {
+        create$noGravity = value;
+    }
+
+    @Override
+    public void makeStuckInBlock(BlockState state, Vec3 speed) {
+        fallDistance = 0;
+        create$stuck = speed;
+    }
+
+    @Inject(method = "onEntityUpdate", at = @At("HEAD"))
+    private void create$countDown(CallbackInfo ci) {
+        if (create$boardingCooldown > 0 && ((Entity) (Object) this).ridingEntity == null) create$boardingCooldown--;
+    }
+
+    @Inject(method = "playSound", at = @At("HEAD"), cancellable = true)
+    private void create$silence(String name, float volume, float pitch, CallbackInfo ci) {
+        if (create$silent) ci.cancel();
+    }
+
+    @WrapMethod(method = "moveEntity")
+    private void create$slowDown(double x, double y, double z, Operation<Void> original) {
+        Vec3 stuck = create$stuck;
+        if (stuck == null || ((Entity) (Object) this).noClip) {
+            original.call(x, y, z);
+            return;
+        }
+        create$stuck = null;
+        motionX = motionY = motionZ = 0;
+        original.call(x * stuck.x, y * stuck.y, z * stuck.z);
+    }
+
+    @Inject(method = "writeToNBT", at = @At("RETURN"))
+    private void create$write(NBTTagCompound tag, CallbackInfo ci) {
+        if (create$silent) tag.setBoolean("Silent", true);
+        if (create$noGravity) tag.setBoolean("NoGravity", true);
+    }
+
+    @Inject(method = "readFromNBT", at = @At("RETURN"))
+    private void create$read(NBTTagCompound tag, CallbackInfo ci) {
+        create$silent = tag.getBoolean("Silent");
+        create$noGravity = tag.getBoolean("NoGravity");
+    }
+}
