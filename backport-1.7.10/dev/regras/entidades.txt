@@ -84,5 +84,18 @@ troca \.yHeadRot\b => .rotationYawHead
 troca \.yBodyRotO\b => .prevRenderYawOffset
 troca \.yBodyRot\b => .renderYawOffset
 troca \.swinging\b => .isSwingInProgress
-troca \.walkDistO\b => .prevDistanceWalkedModified
-troca \.walkDist\b => .distanceWalkedModified
+troca \bwalkDistO\b => prevDistanceWalkedModified
+troca \bwalkDist\b => distanceWalkedModified
+
+# Carrinhos
+net.minecraft.world.entity.vehicle.AbstractMinecart.Type = com.akashic.modern.ext.MinecartExt.Type
+com.simibubi.create.foundation.mixin.accessor.MinecartFurnaceAccessor = com.akashic.modern.ext.MinecartFurnaceExt
+troca \bMinecartFurnaceAccessor\b => MinecartFurnaceExt
+troca \bEntityMinecart\.createMinecart\( => MinecartExt.createMinecart(
+importa MinecartExt = com.akashic.modern.ext.MinecartExt
+troca \bcart\.getMinecartType\(\) => MinecartExt.Type.of(cart)
+troca \.xPush\b => .pushX
+troca \.zPush\b => .pushZ
+# Nos carrinhos e no jogador do cliente estes campos não contam dos pés; nas entidades do port contam.
+troca \b(riding|player)\.prevPosY\b => \1.getPreviousY()
+troca \bcart\.lastTickPosY\b => cart.getLastTickY()

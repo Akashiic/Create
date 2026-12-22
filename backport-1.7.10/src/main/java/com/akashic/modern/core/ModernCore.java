@@ -38,6 +38,8 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ResourceLocationMixin",
                 "ext.FluidMixin",
                 "ext.ItemMixin",
+                "ext.MinecartFurnaceMixin",
+                "ext.MinecartMixin",
                 "ext.PotionEntityMixin",
                 "ext.SignMixin",
                 "ext.DamageSourceMixin",
@@ -99,6 +101,9 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "entity.LevelMixin",
                 "entity.EntityTrackerEntryMixin",
                 "entity.EntityListMixin",
+                "entity.RailUsersMixin",
+                "entity.RailMixin",
+                "entity.MinecartMixin",
                 "entity.PistonMixin"));
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(

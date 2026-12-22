@@ -25,6 +25,7 @@ public class CreateDev {
                 .register(new LegacyBlockScene());
         if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
+        if (Boolean.getBoolean("createdev.rails")) RailCheck.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
     }
@@ -115,5 +116,6 @@ public class CreateDev {
         if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.entities") && event.getSide()
             .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
+        if (Boolean.getBoolean("createdev.rails")) RailCheck.run(MinecraftServer.getServer().worldServers[0]);
     }
 }

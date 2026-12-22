@@ -215,6 +215,16 @@ public interface EntityExt extends IAttachmentHolder {
         return entity().posZ;
     }
 
+    /** Altura dos pés no tick anterior. {@code prevPosY} conta dos olhos no jogador do cliente e do meio nos carrinhos. */
+    default double getPreviousY() {
+        return entity().prevPosY - (entity().posY - getY());
+    }
+
+    /** O mesmo para o {@code lastTickPosY}, que é o que o desenho usa. */
+    default double getLastTickY() {
+        return entity().lastTickPosY - (entity().posY - getY());
+    }
+
     default double getX(double fraction) {
         return entity().posX + entity().width * fraction;
     }
