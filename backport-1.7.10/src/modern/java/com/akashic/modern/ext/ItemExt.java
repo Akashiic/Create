@@ -8,6 +8,16 @@ import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.ItemLike;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.core.HolderLookup;
+import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 
 /** Métodos do jogo moderno acrescentados a {@link Item}. */
 public interface ItemExt extends ItemLike {
@@ -51,5 +61,45 @@ public interface ItemExt extends ItemLike {
 
     default boolean hasCraftingRemainingItem(ItemStack stack) {
         return ((Item) this).hasContainerItem(stack);
+    }
+
+    default boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return enchantment.value()
+            .canEnchant(stack);
+    }
+
+    default int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
+        return stack.getEnchantments()
+            .getLevel(enchantment);
+    }
+
+    default ItemEnchantments getAllEnchantments(ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
+        return stack.getEnchantments();
+    }
+
+    default boolean isEnchantable(ItemStack stack) {
+        return ((Item) this).isItemTool(stack);
+    }
+
+    default int getEnchantmentValue(ItemStack stack) {
+        return ((Item) this).getItemEnchantability(stack);
+    }
+
+    default boolean isValidRepairItem(ItemStack stack, ItemStack material) {
+        return ((Item) this).getIsRepairable(stack, material);
+    }
+
+    /** @return {@code null} se não for comida */
+    default FoodProperties getFoodProperties(ItemStack stack, EntityLivingBase eater) {
+        return stack.get(DataComponents.FOOD);
+    }
+
+    /** Se quem segura o item agachado ainda usa o bloco em que clicou. */
+    default boolean doesSneakBypassUse(ItemStack stack, World level, BlockPos pos, EntityPlayer player) {
+        return ((Item) this).doesSneakBypassUse(level, pos.getX(), pos.getY(), pos.getZ(), player);
+    }
+
+    default boolean canPerformAction(ItemStack stack, ItemAbility ability) {
+        return false;
     }
 }

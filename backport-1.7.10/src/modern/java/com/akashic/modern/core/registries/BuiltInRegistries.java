@@ -18,6 +18,9 @@ import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.CreativeModeTab;
+import com.akashic.modern.world.item.CreativeModeTabRegistry;
 import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
 import com.akashic.modern.world.item.enchantment.Enchantment;
@@ -60,6 +63,9 @@ public final class BuiltInRegistries {
             ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
 
+    public static final Registry<ArmorMaterial> ARMOR_MATERIAL = register(
+        new MappedRegistry<>(Registries.ARMOR_MATERIAL));
+    public static final Registry<CreativeModeTab> CREATIVE_MODE_TAB = register(new CreativeModeTabRegistry());
     public static final Registry<Potion> MOB_EFFECT = register(new MobEffectRegistry());
     public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
 

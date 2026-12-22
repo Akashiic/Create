@@ -11,6 +11,10 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.world.item.crafting.RecipeSerializer;
 import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.ArmorMaterial;
+import com.akashic.modern.world.item.CreativeModeTab;
+import com.akashic.modern.world.item.armortrim.TrimMaterial;
+import com.akashic.modern.world.item.armortrim.TrimPattern;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
@@ -36,6 +40,10 @@ public final class Registries {
     public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
     public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
 
+    public static final ResourceKey<Registry<ArmorMaterial>> ARMOR_MATERIAL = key("armor_material");
+    public static final ResourceKey<Registry<TrimMaterial>> TRIM_MATERIAL = key("trim_material");
+    public static final ResourceKey<Registry<TrimPattern>> TRIM_PATTERN = key("trim_pattern");
+    public static final ResourceKey<Registry<CreativeModeTab>> CREATIVE_MODE_TAB = key("creative_mode_tab");
     public static final ResourceKey<Registry<Enchantment>> ENCHANTMENT = key("enchantment");
     public static final ResourceKey<Registry<RecipeType<?>>> RECIPE_TYPE = key("recipe_type");
     public static final ResourceKey<Registry<RecipeSerializer<?>>> RECIPE_SERIALIZER = key("recipe_serializer");

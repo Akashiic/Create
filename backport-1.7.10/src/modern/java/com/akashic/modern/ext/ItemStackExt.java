@@ -37,6 +37,15 @@ import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import java.util.function.Consumer;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import com.akashic.modern.core.BlockPos;
+import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.world.entity.EquipmentSlot;
+import com.akashic.modern.world.food.FoodProperties;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
 public interface ItemStackExt {
@@ -304,15 +313,67 @@ public interface ItemStackExt {
     }
 
     default ItemEnchantments getAllEnchantments(HolderLookup.RegistryLookup<Enchantment> lookup) {
-        return getEnchantments();
+        return isEmpty() ? ItemEnchantments.EMPTY
+            : stack().getItem()
+                .getAllEnchantments(stack(), lookup);
     }
 
     default int getEnchantmentLevel(Holder<Enchantment> enchantment) {
-        return getEnchantments().getLevel(enchantment);
+        return isEmpty() ? 0
+            : stack().getItem()
+                .getEnchantmentLevel(stack(), enchantment);
     }
 
     /** Encanta o item. Num livro o encantamento fica guardado, para ser passado adiante. */
     default void enchant(Holder<Enchantment> enchantment, int level) {
         EnchantmentHelper.updateEnchantments(stack(), e -> e.upgrade(enchantment, level));
+    }
+
+    default boolean supportsEnchantment(Holder<Enchantment> enchantment) {
+        return !isEmpty() && stack().getItem()
+            .supportsEnchantment(stack(), enchantment);
+    }
+
+    default boolean isEnchantable() {
+        return !isEmpty() && !isEnchanted()
+            && stack().getItem()
+                .isEnchantable(stack());
+    }
+
+    default boolean canPerformAction(ItemAbility ability) {
+        return !isEmpty() && stack().getItem()
+            .canPerformAction(stack(), ability);
+    }
+
+    default boolean doesSneakBypassUse(World level, BlockPos pos, EntityPlayer player) {
+        return isEmpty() || stack().getItem()
+            .doesSneakBypassUse(stack(), level, pos, player);
+    }
+
+    default FoodProperties getFoodProperties(EntityLivingBase eater) {
+        return isEmpty() ? null
+            : stack().getItem()
+                .getFoodProperties(stack(), eater);
+    }
+
+    /** Gasta o item. Quem está no criativo não gasta, e um item que chega ao fim quebra. */
+    default void hurtAndBreak(int amount, EntityLivingBase owner, EquipmentSlot slot) {
+        stack().damageItem(amount, owner);
+    }
+
+    /** @param onBreak chamado se o item quebrar; {@code owner} pode ser {@code null} */
+    default void hurtAndBreak(int amount, WorldServer level, EntityLivingBase owner, Consumer<Item> onBreak) {
+        ItemStack stack = stack();
+        if (!stack.isItemStackDamageable() || owner instanceof EntityPlayer p && p.capabilities.isCreativeMode) return;
+        Item item = stack.getItem();
+        if (!stack.attemptDamageItem(amount, level.rand)) return;
+        stack.shrink(1);
+        stack.setItemDamage(0);
+        onBreak.accept(item);
+    }
+
+    /** Tira da pilha, menos para quem está no criativo. */
+    default void consume(int amount, EntityLivingBase owner) {
+        if (!(owner instanceof EntityPlayer p && p.capabilities.isCreativeMode)) stack().shrink(amount);
     }
 }

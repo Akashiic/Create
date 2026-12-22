@@ -12,6 +12,8 @@ import com.akashic.modern.util.ExtraCodecs;
 import com.akashic.modern.util.Unit;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.item.JukeboxPlayable;
+import com.akashic.modern.world.item.armortrim.ArmorTrim;
+import com.akashic.modern.world.item.component.ItemAttributeModifiers;
 import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.component.DyedItemColor;
 import com.akashic.modern.world.item.component.FireworkExplosion;
@@ -118,6 +120,13 @@ public final class DataComponents {
         SeededContainerLoot.CODEC,
         null);
 
+    public static final DataComponentType<ItemAttributeModifiers> ATTRIBUTE_MODIFIERS = register(
+        "attribute_modifiers",
+        ItemAttributeModifiers.CODEC,
+        ItemAttributeModifiers.STREAM_CODEC);
+    /** O 1.7.10 não desenha enfeites de armadura; o dado só fica guardado no item. */
+    public static final DataComponentType<ArmorTrim> TRIM = register("trim", ArmorTrim.CODEC, ArmorTrim.STREAM_CODEC);
+
     static {
         LegacyItemData.install();
     }
@@ -131,12 +140,6 @@ public final class DataComponents {
             .networkSynchronized(streamCodec)
             .build();
         BuiltInRegistries.DATA_COMPONENT_TYPE.add(new ResourceLocation(name), type);
-        return type;
-    }
-
-    /** Liga um tipo ao lugar em que o 1.7.10 guarda o dado. Chame logo depois de criar o tipo. */
-    static <T> DataComponentType<T> bridge(DataComponentType<T> type, ItemComponents.Bridge<T> bridge) {
-        ItemComponents.bridge(type, bridge);
         return type;
     }
 
