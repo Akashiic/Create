@@ -8,9 +8,8 @@ import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.tileentity.TileEntity;
-import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
-public abstract class ColoredOverlayBlockEntityRenderer<T extends ModernBlockEntity> extends SafeBlockEntityRenderer<T> {
+public abstract class ColoredOverlayBlockEntityRenderer<T extends TileEntity> extends SafeBlockEntityRenderer<T> {
 
 	public ColoredOverlayBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
 	}

@@ -24,10 +24,9 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 
 import com.akashic.modern.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 
-public class CreateBlockEntityBuilder<T extends ModernBlockEntity, P> extends BlockEntityBuilder<T, P> {
+public class CreateBlockEntityBuilder<T extends TileEntity, P> extends BlockEntityBuilder<T, P> {
 
 	@Nullable
 	private NonNullSupplier<SimpleBlockEntityVisualizer.Factory<T>> visualFactory;

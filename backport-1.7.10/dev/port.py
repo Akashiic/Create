@@ -199,6 +199,8 @@ MC = r'(\bMinecraft\.getMinecraft\(\)\s*\.\s*|\b(?:mc|MC|minecraft)\s*\.\s*)'
 # Trocas dentro do código, depois dos nomes de classe.
 CODE = [
     (r'\bResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
+    # A classe da camada só guarda as cores; o tipo delas é o do 1.7.10.
+    (r'(?<![\w.])MapColor\b(?!\.|;)', 'net.minecraft.block.material.MapColor'),
     (r'\bResourceLocation\.(?:parse|tryParse|withDefaultNamespace)\(', 'new ResourceLocation('),
     (r'\.isClientSide\(\)', '.isRemote'),
     (r'\.isClientSide\b', '.isRemote'),
@@ -295,11 +297,36 @@ CODE = [
 ]
 
 
-# Cada frente de trabalho acrescenta os seus nomes em dev/regras/<frente>.txt ("nome moderno = nome do 1.7.10", com
-# pacote), para que duas frentes não mexam nas mesmas linhas deste arquivo.
+# Classes da camada que as trocas acima fazem aparecer no código e que precisam de import.
+NEEDS = {
+    'ItemProperties': 'com.akashic.modern.world.item.ItemProperties',
+    'ItemStacks': 'com.akashic.modern.world.item.ItemStacks',
+    'LevelExt': 'com.akashic.modern.ext.LevelExt',
+    'InventoryExt': 'com.akashic.modern.ext.InventoryExt',
+    'BlockTemplates': 'com.akashic.modern.world.level.block.BlockTemplates',
+    'BlockLogic': 'com.akashic.modern.world.level.block.BlockLogic',
+    'Shapes': 'com.akashic.modern.world.phys.shapes.Shapes',
+}
+
+
+# Cada frente de trabalho acrescenta as suas regras em dev/regras/<frente>.txt, para que duas frentes não mexam nas
+# mesmas linhas deste arquivo. O formato está em dev/regras/LEIA-ME.txt.
 for rules in sorted((pathlib.Path(__file__).resolve().parent / 'regras').glob('*.txt')):
-    for line in rules.read_text().splitlines():
-        if line.strip() and not line.startswith('#'):
+    for line in rules.read_text('utf-8').splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        if line.startswith('troca '):
+            pattern, new = line[len('troca '):].split(' => ', 1)
+            CODE.append((pattern, new.strip()))
+        elif line.startswith('herda '):
+            modern, layer = (part.strip() for part in line[len('herda '):].split('=', 1))
+            EXTENDED[modern.rsplit('.', 1)[1]] = (layer.rsplit('.', 1)[1], layer)
+        elif line.startswith('remove '):
+            DROPPED.add(line[len('remove '):].strip())
+        elif line.startswith('importa '):
+            name, fqn = (part.strip() for part in line[len('importa '):].split('=', 1))
+            NEEDS[name] = fqn
+        else:
             modern, legacy = (part.strip() for part in line.split('=', 1))
             CLASSES[modern] = legacy
 
@@ -413,7 +440,8 @@ def split_extended(body, imports):
     for name, (new, fqn) in EXTENDED.items():
         if not re.search(rf'^import net\.minecraft\..*\.{name};', imports, re.M):
             continue
-        body = re.sub(rf'(\b(?:class|record)\b[^{{;]*?\bextends\s+){name}\b(?!\.)', rf'\1{new}', body)
+        # O "extends" da própria classe, e não o de um parâmetro de tipo dela.
+        body = re.sub(rf'(\b(?:class|record)\s+\w+(?:<(?:[^<>{{]|<[^<>{{]*>)*>)?\s+extends\s+){name}\b(?!\.)', rf'\1{new}', body)
         if name != 'BlockEntity':
             body = re.sub(rf'(?<![\w.]){name}::new\b', f'{new}::new', body)
             body = re.sub(rf'\bnew {name}\(', f'new {new}(', body)
@@ -479,16 +507,7 @@ def port(source, path=''):
     # Item.Properties chega por herança nas subclasses de Item; na camada ela é uma classe solta.
     if re.search(r'\bclass \w+[^{;]*? extends \w*Item\b', body) and not re.search(r'^import .*\.Properties;', imports, re.M):
         body = re.sub(r'(?<![\w.])Properties\b(?!\s*\{)', 'ItemProperties', body)
-    needs = {
-        'ItemProperties': 'com.akashic.modern.world.item.ItemProperties',
-        'ItemStacks': 'com.akashic.modern.world.item.ItemStacks',
-        'LevelExt': 'com.akashic.modern.ext.LevelExt',
-        'InventoryExt': 'com.akashic.modern.ext.InventoryExt',
-        'BlockTemplates': 'com.akashic.modern.world.level.block.BlockTemplates',
-        'BlockLogic': 'com.akashic.modern.world.level.block.BlockLogic',
-        'Shapes': 'com.akashic.modern.world.phys.shapes.Shapes',
-    }
-    for name, fqn in needs.items():
+    for name, fqn in NEEDS.items():
         if re.search(rf'\b{name}\b' if name == 'ItemProperties' else rf'\b{name}\.', body) and fqn not in imports:
             extra.add(f'import {fqn};\n')
     lines = [l for l in imports.splitlines(True)]

@@ -1,1 +1,12 @@
-# Uma linha por classe: nome.moderno.Classe = nome.do.1710.Classe
+# Regras de conversão de cada frente, uma por linha. O dev/port.py lê todos os .txt desta pasta. Formas:
+#
+# nome.moderno.Classe = nome.do.1710.Classe
+#     A classe tem outro nome no 1.7.10, ou fica melhor em uma classe da camada com outro nome ou lugar.
+# herda nome.moderno.Classe = com.akashic.modern.Outra
+#     Onde o código herda da classe ou constrói uma, usa Outra; nas referências continua a do 1.7.10.
+# troca <expressão regular> => <texto novo>
+#     Troca dentro do código, depois dos nomes de classe. Vale \\1 no texto novo.
+# importa Nome = com.akashic.modern.Nome
+#     Põe o import quando o código passa a usar "Nome." por causa de uma troca.
+# remove nome.moderno.Classe
+#     Some com o import, quando uma troca tirou o único uso.

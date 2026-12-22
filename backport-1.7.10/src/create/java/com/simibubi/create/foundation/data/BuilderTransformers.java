@@ -176,7 +176,7 @@ public class BuilderTransformers {
 	}
 
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> ladder(String name,
-																					   Supplier<DataIngredient> ingredient, MapColor color) {
+																					   Supplier<DataIngredient> ingredient, net.minecraft.block.material.MapColor color) {
 		return b -> b.initialProperties(() -> BlockTemplates.LADDER)
 			.properties(p -> p.mapColor(color))
 			.addLayer(() -> RenderType::cutout)
@@ -188,7 +188,7 @@ public class BuilderTransformers {
 	}
 
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> scaffold(String name,
-																						 Supplier<DataIngredient> ingredient, MapColor color, CTSpriteShiftEntry scaffoldShift,
+																						 Supplier<DataIngredient> ingredient, net.minecraft.block.material.MapColor color, CTSpriteShiftEntry scaffoldShift,
 																						 CTSpriteShiftEntry scaffoldInsideShift, CTSpriteShiftEntry casingShift) {
 		return b -> b.initialProperties(() -> BlockTemplates.SCAFFOLDING)
 			.properties(p -> p.sound(SoundType.COPPER)

@@ -24,10 +24,9 @@ import com.akashic.modern.world.level.block.SlabBlock;
 import com.akashic.modern.world.level.block.StairBlock;
 import com.akashic.modern.world.level.block.WallBlock;
 import com.akashic.modern.world.level.block.ModernBlock.Properties;
-import com.akashic.modern.world.level.block.ModernBlock;
 
 
-public abstract class PaletteBlockPartial<B extends ModernBlock> {
+public abstract class PaletteBlockPartial<B extends Block> {
 
 	public static final PaletteBlockPartial<StairBlock> STAIR = new Stairs();
 	public static final PaletteBlockPartial<SlabBlock> SLAB = new Slab(false);

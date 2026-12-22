@@ -64,7 +64,7 @@ public class WindowGen {
 
 	public static BlockBuilder<WindowBlock, CreateRegistrate> randomisedWindowBlock(String name,
 																					Supplier<? extends ItemLike> ingredient, Supplier<Supplier<RenderType>> renderType, boolean translucent,
-																					Supplier<MapColor> color) {
+																					Supplier<net.minecraft.block.material.MapColor> color) {
 		ResourceLocation end_texture = Create.asResource(palettesDir() + name + "_end");
 		ResourceLocation side_texture = Create.asResource(palettesDir() + name);
 		Function<Integer, ResourceLocation> ends = i -> Create.asResource(palettesDir() + name + "_" + i + "_end");
@@ -75,7 +75,7 @@ public class WindowGen {
 
 	public static BlockEntry<WindowBlock> customWindowBlock(String name, Supplier<? extends ItemLike> ingredient,
 															Supplier<CTSpriteShiftEntry> ct, Supplier<Supplier<RenderType>> renderType, boolean translucent,
-															Supplier<MapColor> color) {
+															Supplier<net.minecraft.block.material.MapColor> color) {
 		NonNullFunction<String, ResourceLocation> end_texture = n -> Create.asResource(palettesDir() + name + "_end");
 		NonNullFunction<String, ResourceLocation> side_texture = n -> Create.asResource(palettesDir() + n);
 		return windowBlock(name, ingredient, ct, renderType, translucent, end_texture, side_texture, color).register();
@@ -96,7 +96,7 @@ public class WindowGen {
 																		  Supplier<? extends ItemLike> ingredient, Supplier<CTSpriteShiftEntry> ct,
 																		  Supplier<Supplier<RenderType>> renderType, boolean translucent,
 																		  NonNullFunction<String, ResourceLocation> endTexture, NonNullFunction<String, ResourceLocation> sideTexture,
-																		  Supplier<MapColor> color) {
+																		  Supplier<net.minecraft.block.material.MapColor> color) {
 		return REGISTRATE.block(name, p -> new WindowBlock(p, translucent))
 			.onRegister(ct == null ? $ -> {
 			} : connectedTextures(() -> new HorizontalCTBehaviour(ct.get())))

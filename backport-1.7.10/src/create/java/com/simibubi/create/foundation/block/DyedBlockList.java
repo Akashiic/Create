@@ -9,9 +9,8 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 
 import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.block.Block;
-import com.akashic.modern.world.level.block.ModernBlock;
 
-public class DyedBlockList<T extends ModernBlock> implements Iterable<BlockEntry<T>> {
+public class DyedBlockList<T extends Block> implements Iterable<BlockEntry<T>> {
 
 	private static final int COLOR_AMOUNT = DyeColor.values().length;
 

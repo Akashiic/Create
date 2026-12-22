@@ -14,9 +14,8 @@ import com.akashic.modern.world.level.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.Vec3;
-import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
-public abstract class SafeBlockEntityRenderer<T extends ModernBlockEntity> implements BlockEntityRenderer<T> {
+public abstract class SafeBlockEntityRenderer<T extends TileEntity> implements BlockEntityRenderer<T> {
 	@Override
 	public final void render(T be, float partialTicks, PoseStack ms, MultiBufferSource bufferSource, int light,
 		int overlay) {

@@ -20,7 +20,7 @@ public class MetalBarsGen {
 
 
 	public static BlockEntry<IronBarsBlock> createBars(String name, boolean specialEdge,
-													   Supplier<DataIngredient> ingredient, MapColor color) {
+													   Supplier<DataIngredient> ingredient, net.minecraft.block.material.MapColor color) {
 		return Create.registrate().block(name + "_bars", IronBarsBlock::new)
 			.addLayer(() -> RenderType::cutoutMipped)
 			.initialProperties(() -> BlockTemplates.IRON_BARS)

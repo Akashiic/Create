@@ -27,7 +27,6 @@ import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.IFluidTank;
 import com.akashic.modern.neoforge.fluids.capability.IFluidHandler;
-import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class ConnectivityHandler {
 
@@ -400,7 +399,7 @@ public class ConnectivityHandler {
 		return null;
 	}
 
-	private static class SearchCache<T extends ModernBlockEntity & IMultiBlockEntityContainer> {
+	private static class SearchCache<T extends TileEntity & IMultiBlockEntityContainer> {
 		Map<BlockPos, Optional<T>> controllerMap;
 
 		public SearchCache() {
