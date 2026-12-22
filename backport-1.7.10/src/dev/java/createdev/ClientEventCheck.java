@@ -1,6 +1,9 @@
 package createdev;
 
 import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -17,6 +20,8 @@ import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -54,9 +59,11 @@ import com.akashic.modern.server.packs.resources.ClientResourceManager;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.phys.Vec3;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -271,6 +278,7 @@ public class ClientEventCheck extends EventScript {
         input();
         useBlocks();
         useItems();
+        if (Loader.isModLoaded("backhand")) offhand();
         attack();
         pick();
         entities();
@@ -492,6 +500,7 @@ public class ClientEventCheck extends EventScript {
     }
 
     private void useItems() {
+        List<InteractionHand> hands = new ArrayList<>();
         Sides[] item = new Sides[1];
         Probe<?>[] p = new Probe<?>[2];
         step(10, () -> {
@@ -503,7 +512,7 @@ public class ClientEventCheck extends EventScript {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
             });
-            p[1] = probe(PlayerInteractEvent.RightClickEmpty.class, e -> {});
+            p[1] = probe(PlayerInteractEvent.RightClickEmpty.class, e -> hands.add(e.getHand()));
         });
         click(RIGHT);
         step(10, () -> {
@@ -515,9 +524,70 @@ public class ClientEventCheck extends EventScript {
         });
         click(RIGHT);
         step(2, () -> {
-            same("clique direito vazio", 1, p[1].calls);
+            same(
+                "clique direito vazio, por mão",
+                Loader.isModLoaded("backhand") ? List.of(InteractionHand.MAIN_HAND, InteractionHand.OFF_HAND)
+                    : List.of(InteractionHand.MAIN_HAND),
+                hands);
             same("de mão vazia não há item", NONE, item[0].toString());
             for (Probe<?> probe : p) probe.close();
+        });
+    }
+
+    /** Com o Backhand: um graveto na principal, que não faz nada, e uma pérola na segunda. */
+    private void offhand() {
+        Probe<?>[] p = new Probe<?>[2];
+        List<String> asked = Collections.synchronizedList(new ArrayList<>());
+        boolean[] cancel = { true };
+        step(10, () -> {
+            hold(new ItemStack(Items.stick));
+            doOnServer(() -> {
+                Hands.get()
+                    .setOffhand(serverPlayer(), new ItemStack(Items.ender_pearl));
+                serverPlayer().inventoryContainer.detectAndSendChanges();
+            });
+            look(0, UP);
+        });
+        step(2, () -> {
+            check("pérola na segunda mão", mc.thePlayer.getOffhandItem()
+                .getItem() == Items.ender_pearl);
+            p[0] = probe(PlayerInteractEvent.RightClickItem.class, e -> {
+                EntityPlayer player = e.getEntity();
+                asked.add(
+                    (e.getLevel().isRemote ? "cliente " : "servidor ") + e.getHand()
+                        + " "
+                        + e.getItemStack()
+                            .getItem()
+                            .getUnlocalizedName()
+                        + (player.getMainHandItem()
+                            .getItem() == Items.stick ? "" : ", mas a principal mudou"));
+                if (cancel[0] && e.getHand() == InteractionHand.OFF_HAND) {
+                    e.setCanceled(true);
+                    e.setCancellationResult(InteractionResult.SUCCESS);
+                }
+            });
+            p[1] = probe(InputEvent.InteractionKeyMappingTriggered.class, e -> asked.add("tecla " + e.getHand()));
+        });
+        click(RIGHT);
+        step(5, () -> {
+            asked.removeIf(line -> line.startsWith("servidor MAIN_HAND"));
+            check(
+                "ordem das duas mãos: " + asked,
+                asked.size() == 5 && asked.subList(0, 4)
+                    .equals(
+                        List.of("tecla MAIN_HAND", "cliente MAIN_HAND item.stick", "tecla OFF_HAND",
+                            "cliente OFF_HAND item.enderPearl"))
+                    && asked.get(4)
+                        .equals("servidor OFF_HAND item.enderPearl"));
+            check("a pérola não foi jogada", mc.theWorld.getLoadedEntityList()
+                .stream()
+                .noneMatch(o -> o instanceof EntityEnderPearl));
+            for (Probe<?> probe : p) probe.close();
+            doOnServer(() -> {
+                Hands.get()
+                    .setOffhand(serverPlayer(), null);
+                serverPlayer().inventoryContainer.detectAndSendChanges();
+            });
         });
     }
 
