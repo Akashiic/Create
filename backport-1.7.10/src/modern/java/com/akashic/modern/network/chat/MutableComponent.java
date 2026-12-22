@@ -87,6 +87,10 @@ public class MutableComponent implements Component {
         return new MutableComponent(contents);
     }
 
+    Contents contents() {
+        return contents;
+    }
+
     /** Chave de tradução, ou {@code null} se o texto for literal. */
     public String getKey() {
         return contents instanceof Translatable t ? t.key : null;

@@ -140,4 +140,13 @@ public interface Registry<T> extends IdMap<T> {
             }
         };
     }
+
+    /** Nome que quer dizer "nada" neste registro. Só o de itens tem. */
+    default ResourceLocation getDefaultKey() {
+        return null;
+    }
+
+    default boolean containsValue(T value) {
+        return getKey(value) != null;
+    }
 }

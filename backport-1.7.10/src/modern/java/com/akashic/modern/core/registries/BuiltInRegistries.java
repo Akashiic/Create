@@ -12,9 +12,14 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 
+import com.akashic.modern.core.Flattening;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentRegistry;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
 import java.util.List;
@@ -24,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class BuiltInRegistries {
 
     public static final Registry<Block> BLOCK = new Legacy<>(Registries.BLOCK, Block.blockRegistry);
-    public static final Registry<Item> ITEM = new Legacy<>(Registries.ITEM, Item.itemRegistry);
+    public static final Registry<Item> ITEM = new Items();
     public static final Registry<Fluid> FLUID = new Fluids();
     public static final Registry<BlockEntityType<?>> BLOCK_ENTITY_TYPE = new MappedRegistry<>(
         Registries.BLOCK_ENTITY_TYPE);
@@ -39,10 +44,16 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<Enchantment> ENCHANTMENT = EnchantmentRegistry.INSTANCE;
+    public static final Registry<RecipeType<?>> RECIPE_TYPE = new MappedRegistry<>(Registries.RECIPE_TYPE);
+    public static final Registry<RecipeSerializer<?>> RECIPE_SERIALIZER = new MappedRegistry<>(
+        Registries.RECIPE_SERIALIZER);
+
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE)) register(r);
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE,
+            ENCHANTMENT, RECIPE_TYPE, RECIPE_SERIALIZER)) register(r);
     }
 
     private BuiltInRegistries() {}
@@ -63,7 +74,7 @@ public final class BuiltInRegistries {
     }
 
     /** Vista de um registro do 1.7.10. */
-    private static final class Legacy<T> implements Registry<T> {
+    private static class Legacy<T> implements Registry<T> {
 
         private final ResourceKey<Registry<T>> key;
         private final RegistryNamespaced registry;
@@ -123,6 +134,56 @@ public final class BuiltInRegistries {
         @Override
         public void add(ResourceLocation name, T value) {
             throw new UnsupportedOperationException("Registre " + name + " pelo GameRegistry");
+        }
+    }
+
+    /**
+     * Itens pelo nome moderno. Um nome que no 1.7.10 é um item com certo metadata vira um {@link Flattening.FlatItem}.
+     * Percorrer o registro continua dando os itens do 1.7.10.
+     */
+    private static final class Items extends Legacy<Item> {
+
+        private static final ResourceLocation AIR = new ResourceLocation("air");
+
+        Items() {
+            super(Registries.ITEM, Item.itemRegistry);
+        }
+
+        @Override
+        public ResourceLocation getKey(Item value) {
+            return value == null ? AIR : Flattening.modernName(value);
+        }
+
+        @Override
+        public ResourceLocation getDefaultKey() {
+            return AIR;
+        }
+
+        @Override
+        public Item get(ResourceLocation name) {
+            return Flattening.findItem(name);
+        }
+
+        @Override
+        public boolean containsKey(ResourceLocation name) {
+            return get(name) != null;
+        }
+
+        @Override
+        public int getId(Item value) {
+            return Flattening.itemId(value);
+        }
+
+        @Override
+        public Item byId(int id) {
+            return Flattening.itemById(id);
+        }
+
+        @Override
+        public Set<ResourceLocation> keySet() {
+            Set<ResourceLocation> names = new LinkedHashSet<>();
+            for (Item item : this) names.add(getKey(item));
+            return names;
         }
     }
 

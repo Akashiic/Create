@@ -7,6 +7,9 @@ import net.minecraftforge.fluids.Fluid;
 
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.crafting.RecipeSerializer;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.core.component.DataComponentType;
 import net.minecraft.world.World;
@@ -24,6 +27,10 @@ public final class Registries {
 
     public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
     public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
+
+    public static final ResourceKey<Registry<Enchantment>> ENCHANTMENT = key("enchantment");
+    public static final ResourceKey<Registry<RecipeType<?>>> RECIPE_TYPE = key("recipe_type");
+    public static final ResourceKey<Registry<RecipeSerializer<?>>> RECIPE_SERIALIZER = key("recipe_serializer");
 
     private Registries() {}
 
