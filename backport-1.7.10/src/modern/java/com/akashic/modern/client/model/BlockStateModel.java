@@ -147,7 +147,7 @@ final class BlockStateModel {
         @Override
         public List<BakedQuad> getQuads(BlockState state, Direction side, Random rand, ModelData data,
             RenderType type) {
-            if (random) return models.get(Math.abs((int) rand.nextLong()) % models.size())
+            if (random) return models.get(Math.max(0, Math.abs((int) rand.nextLong()) % models.size()))
                 .getQuads(state, side, rand, data, type);
             List<BakedQuad> all = new ArrayList<>();
             long seed = rand.nextLong();

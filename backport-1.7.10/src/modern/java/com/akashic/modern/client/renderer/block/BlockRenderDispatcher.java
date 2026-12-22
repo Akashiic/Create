@@ -12,7 +12,6 @@ import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.core.BlockPos;
-import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.world.level.block.state.BlockState;
 
 /** Modelos de bloco para quem os desenha fora do chunk. */
@@ -34,7 +33,7 @@ public class BlockRenderDispatcher {
 
     public TextureAtlasSprite getTexture(BlockState state, IBlockAccess level, BlockPos pos) {
         BakedModel model = getBlockModel(state);
-        return model.getParticleIcon(model.getModelData(level, pos, state, ModelData.EMPTY));
+        return model.getParticleIcon(model.getModelData(level, pos, state, level.getModelData(pos)));
     }
 
     public void renderSingleBlock(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light,

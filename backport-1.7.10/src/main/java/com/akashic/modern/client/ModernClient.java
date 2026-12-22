@@ -16,6 +16,7 @@ import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.client.renderer.entity.EntityRenderers;
 import com.akashic.modern.client.sounds.ClientSoundPlayer;
+import com.akashic.modern.neoforge.internal.ClientBridge;
 import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.world.entity.ModernEntity;
 import com.akashic.modern.world.entity.ModernLivingEntity;
@@ -50,6 +51,7 @@ public final class ModernClient {
 
     /** Chame depois de registrar todos os itens. */
     public static void registerItemRenderers() {
+        ClientBridge.registerExtensions();
         for (Object o : Item.itemRegistry) {
             Item item = (Item) o;
             if (ModelManager.itemModelId(item)

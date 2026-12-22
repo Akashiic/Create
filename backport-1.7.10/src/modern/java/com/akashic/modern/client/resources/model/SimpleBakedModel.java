@@ -41,7 +41,8 @@ public class SimpleBakedModel implements BakedModel {
 
     private SimpleBakedModel(Builder b) {
         parts = List.copyOf(b.parts.values());
-        usesDefaultLayer = b.parts.containsKey(ChunkLayer.DEFAULT);
+        // Um modelo sem faces também tem camada: quem o embrulha pode desenhar outra coisa no lugar, como as camuflagens.
+        usesDefaultLayer = parts.isEmpty() || b.parts.containsKey(ChunkLayer.DEFAULT);
         fixedTypes = ChunkRenderTypeSet.of(
             parts.stream()
                 .filter(p -> p.layer != ChunkLayer.DEFAULT)

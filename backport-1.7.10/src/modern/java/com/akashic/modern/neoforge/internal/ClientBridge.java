@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
+import net.minecraft.item.Item;
 import net.minecraftforge.client.event.DrawBlockHighlightEvent;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.MouseEvent;
@@ -20,6 +21,8 @@ import com.akashic.modern.neoforge.client.event.RegisterClientReloadListenersEve
 import com.akashic.modern.neoforge.client.event.RegisterKeyMappingsEvent;
 import com.akashic.modern.neoforge.client.event.RenderFrameEvent;
 import com.akashic.modern.neoforge.client.event.TextureAtlasStitchedEvent;
+import com.akashic.modern.neoforge.client.extensions.common.IClientItemExtensions;
+import com.akashic.modern.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforged.fml.ModLoader;
 import com.akashic.modern.server.packs.resources.ClientResourceManager;
@@ -98,6 +101,15 @@ public final class ClientBridge {
         public void texturesStitched(TextureStitchEvent.Post event) {
             ModLoader.postEvent(new TextureAtlasStitchedEvent(event.map));
         }
+    }
+
+    /**
+     * Pergunta a cada item quem o desenha, já com todos registrados. Precisa vir antes da primeira carga dos modelos,
+     * porque é aqui que as peças soltas dos itens desenhados por código são pedidas.
+     */
+    public static void registerExtensions() {
+        for (Object item : Item.itemRegistry) IClientItemExtensions.of((Item) item);
+        ModLoader.postEvent(new RegisterClientExtensionsEvent());
     }
 
     /** Teclas e comandos, antes da preparação dos mods, como no jogo moderno. */
