@@ -13,6 +13,7 @@ import com.akashic.modern.client.renderer.ChunkLayer;
 import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
+import com.akashic.modern.client.renderer.block.model.ItemOverrides;
 import com.akashic.modern.client.renderer.block.model.ItemTransforms;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.neoforge.client.ChunkRenderTypeSet;
@@ -35,6 +36,7 @@ public class SimpleBakedModel implements BakedModel {
     private final boolean usesDefaultLayer;
     private final boolean ambientOcclusion;
     private final boolean blockLight;
+    private final boolean gui3d;
     private final TextureAtlasSprite particle;
     private final ItemTransforms transforms;
     private final Override override;
@@ -50,15 +52,31 @@ public class SimpleBakedModel implements BakedModel {
                 .toList());
         ambientOcclusion = b.ambientOcclusion;
         blockLight = b.blockLight;
+        gui3d = b.gui3d;
         particle = b.particle;
         transforms = b.transforms;
         override = b.override;
     }
 
+    /** Para modelos montados por código, todos na camada do bloco. */
+    public SimpleBakedModel(List<BakedQuad> unculled, Map<Direction, List<BakedQuad>> culled, boolean ambientOcclusion,
+        boolean blockLight, boolean gui3d, TextureAtlasSprite particle, ItemTransforms transforms,
+        ItemOverrides overrides) {
+        this(
+            new Builder().quads(unculled, culled)
+                .ambientOcclusion(ambientOcclusion)
+                .blockLight(blockLight)
+                .gui3d(gui3d)
+                .particle(particle)
+                .transforms(transforms));
+    }
+
     @java.lang.Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, Random random, ModelData data,
         RenderType type) {
-        if (parts.size() == 1) return matches(parts.get(0), state, type) ? quads(parts.get(0), side) : List.of();
+        // Sem um bloco não há camada com que comparar, e o jogo moderno entrega tudo.
+        if (parts.size() == 1)
+            return state == null || matches(parts.get(0), state, type) ? quads(parts.get(0), side) : List.of();
         List<BakedQuad> all = new ArrayList<>();
         for (Part part : parts) if (matches(part, state, type)) all.addAll(quads(part, side));
         return all;
@@ -89,7 +107,7 @@ public class SimpleBakedModel implements BakedModel {
 
     @java.lang.Override
     public boolean isGui3d() {
-        return true;
+        return gui3d;
     }
 
     @java.lang.Override
@@ -118,6 +136,7 @@ public class SimpleBakedModel implements BakedModel {
         private final Map<ChunkLayer, Part> parts = new EnumMap<>(ChunkLayer.class);
         boolean ambientOcclusion = true;
         boolean blockLight = true;
+        boolean gui3d = true;
         TextureAtlasSprite particle;
         ItemTransforms transforms = ItemTransforms.NO_TRANSFORMS;
         Override override;
@@ -129,6 +148,11 @@ public class SimpleBakedModel implements BakedModel {
             (cull == null ? part.unculled : part.culled.computeIfAbsent(cull, d -> new ArrayList<>())).add(quad);
         }
 
+        Builder quads(List<BakedQuad> unculled, Map<Direction, List<BakedQuad>> culled) {
+            parts.put(ChunkLayer.DEFAULT, new Part(ChunkLayer.DEFAULT, unculled, culled));
+            return this;
+        }
+
         public Builder ambientOcclusion(boolean v) {
             ambientOcclusion = v;
             return this;
@@ -136,6 +160,12 @@ public class SimpleBakedModel implements BakedModel {
 
         public Builder blockLight(boolean v) {
             blockLight = v;
+            return this;
+        }
+
+        /** Falso para os itens planos. */
+        public Builder gui3d(boolean v) {
+            gui3d = v;
             return this;
         }
 
