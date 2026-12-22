@@ -20,6 +20,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 import com.akashic.modern.commands.synchronization.ArgumentTypeInfo;
 import com.akashic.modern.core.Aliases;
 import com.akashic.modern.core.Flattening;
+import com.akashic.modern.core.LegacyNames;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.WritableRegistry;
@@ -221,13 +222,13 @@ public final class BuiltInRegistries {
         @SuppressWarnings("unchecked")
         public T get(ResourceLocation name) {
             // O registro de blocos responde ar para nomes desconhecidos.
-            ResourceLocation found = resolve(name);
-            return registry.containsKey(found.toString()) ? (T) registry.getObject(found.toString()) : null;
+            String found = LegacyNames.find(registry, resolve(name).toString());
+            return found == null ? null : (T) registry.getObject(found);
         }
 
         @Override
         public boolean containsKey(ResourceLocation name) {
-            return registry.containsKey(resolve(name).toString());
+            return LegacyNames.find(registry, resolve(name).toString()) != null;
         }
 
         @Override
@@ -260,7 +261,7 @@ public final class BuiltInRegistries {
         }
 
         private ResourceLocation resolve(ResourceLocation name) {
-            return aliases.resolve(name, n -> registry.containsKey(n.toString()));
+            return aliases.resolve(name, n -> LegacyNames.find(registry, n.toString()) != null);
         }
 
         @Override
@@ -314,7 +315,11 @@ public final class BuiltInRegistries {
         @Override
         public Set<ResourceLocation> keySet() {
             Set<ResourceLocation> names = new LinkedHashSet<>();
-            for (Item item : this) names.add(getKey(item));
+            for (Item item : this) {
+                // O nome do 1.7.10 para um item que hoje são vários não existe no jogo moderno.
+                List<ResourceLocation> parts = Flattening.partNames(item);
+                names.addAll(parts.isEmpty() ? List.of(getKey(item)) : parts);
+            }
             return names;
         }
     }

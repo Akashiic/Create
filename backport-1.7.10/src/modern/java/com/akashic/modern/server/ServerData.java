@@ -8,6 +8,7 @@ import com.akashic.modern.server.packs.DataFiles;
 import com.akashic.modern.server.packs.PackType;
 import com.akashic.modern.tags.OreTags;
 import com.akashic.modern.tags.TagLoader;
+import com.akashic.modern.world.item.CreativeModeTabs;
 import com.akashic.modern.world.item.crafting.RecipeLoader;
 import com.akashic.modern.world.level.storage.loot.LootLoader;
 
@@ -34,5 +35,6 @@ public final class ServerData {
         DataMapLoader.load();
         RecipeLoader.load();
         LootLoader.load();
+        CreativeModeTabs.rebuild();
     }
 }

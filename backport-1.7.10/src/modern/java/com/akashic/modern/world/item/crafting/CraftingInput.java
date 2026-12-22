@@ -127,6 +127,16 @@ public class CraftingInput implements RecipeInput {
         return legacy;
     }
 
+    /** Como {@link #asLegacy}, com a grade começando mais para dentro; {@code null} se não cabe em 3 por 3. */
+    InventoryCrafting asLegacy(int left, int top) {
+        if (left == 0 && top == 0) return asLegacy();
+        if (left + width > 3 || top + height > 3) return null;
+        InventoryCrafting grid = grid(3, 3);
+        for (int i = 0; i < items.size(); i++)
+            grid.setInventorySlotContents(left + i % width + (top + i / width) * 3, ItemStacks.unwrap(items.get(i)));
+        return grid;
+    }
+
     /** Os itens juntos numa grade de 3 por 3, para receitas em que a posição não importa; {@code null} se não cabem. */
     InventoryCrafting asCompactLegacy() {
         if (ingredientCount > 9) return null;

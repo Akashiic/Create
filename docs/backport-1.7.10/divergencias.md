@@ -27,16 +27,16 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Entrada da composteira por máquinas | Inventário do jogo | Inventário do port sobre a composteira do Et Futurum | O do Et Futurum muda o bloco só de alguém perguntar se um item cabe |
 | Blocos do Create numa explosão de TNT | Desde a 1.20, a TNT não destrói nenhum item dos blocos que quebra | Cada item sobra com chance de um para a força da explosão, como nos blocos do 1.7.10 | O 1.7.10 não diz ao bloco o que explodiu, e a perda vale para todos os blocos do jogo |
 | Sorteio das tabelas de saque | Cada tabela tem uma sequência própria, tirada da semente do mundo | Usa o sorteio comum do mundo, com as mesmas chances | O 1.7.10 não guarda sequências; a chance de cada item é igual |
+| Receitas dos outros mods | Cada uma tem nome próprio | As da bancada e da fornalha do 1.7.10 ganham um nome `legacy:` tirado do item que fazem ou gastam | O 1.7.10 não dá nome às receitas. O nome só muda se a lista de mods mudar |
+| Experiência na fornalha | É da receita | É do item que sai; se outra receita já dava experiência por ele, esse valor fica | O 1.7.10 guarda a experiência pelo resultado. Os ventiladores e outras máquinas não são afetados |
+| Alto-forno e defumador | Têm lista própria de receitas | As do Create entram nos blocos do Et Futurum; as dos outros mods são as que esse mod aproveita da fornalha | O 1.7.10 não tem os dois blocos |
+| Equipamento de netherita na ferraria | Pede também o molde de melhoria | Não pede o molde; os outros dois itens são os mesmos | O molde não existe no 1.7.10 |
+| Serra com madeiras de outros mods | Reconhece tronco, tábua e o resto pelo nome do item | Além do nome, usa o dicionário de minérios e a bancada: tronco vira 6 tábuas, tábua vira escada ou 2 lajes | No 1.7.10 as madeiras de um mod são metadata de um item só, sem nome próprio |
 | Legendas dos sons | Aparecem no canto da tela, se ligadas | Não aparecem | O 1.7.10 não tem legendas |
 | Sons do jogo moderno | Vêm com o jogo | O Et Futurum os baixa da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, toca o som mais parecido do 1.7.10 | O 1.7.10 não os tem e não podem ir no nosso jar |
 | Variação de um som sorteado | Todos os jogadores por perto ouvem a mesma | Cada cliente sorteia a sua | O motor de som do 1.7.10 sorteia sozinho |
 | Amontoado de entidades vivas do port | Limite pela regra `maxEntityCramming` | Sempre 24, o valor normal da regra | O 1.7.10 não tem a regra |
-| Receitas dos outros mods | Cada uma tem nome próprio | As da bancada e da fornalha do 1.7.10 ganham um nome `legacy:` tirado do item que fazem ou gastam | O 1.7.10 não dá nome às receitas. O nome só muda se a lista de mods mudar |
-| Experiência na fornalha | É da receita | É do item que sai; se outra receita já dava experiência por ele, esse valor fica | O 1.7.10 guarda a experiência pelo resultado. Os ventiladores e outras máquinas não são afetados |
-| Alto-forno e defumador | Têm lista própria de receitas | As do Create entram nos blocos do Et Futurum; as dos outros mods são as que esse mod aproveita da fornalha | O 1.7.10 não tem os dois blocos |
-| Peças de mergulho de netherita na ferraria | Pedem o molde de netherita | Pedem só a peça de cobre e a barra de netherita, como tudo na bancada de ferraria do Et Futurum | O molde não existe no 1.7.10 |
 | Tique do jogador no servidor | Uma vez por tique do servidor | Acompanha os pacotes de movimento do cliente, que manda um por tique | É onde o 1.7.10 atualiza o jogador |
-| `/create fixLighting` | Recalcula a luz dos chunks | Só redesenha os chunks no cliente | A luz do 1.7.10 é outra |
 | Evento de chunk carregado, `isNewChunk` | O jogo sabe se o chunk acabou de ser gerado | Deduzido pelo terreno ainda não povoado | O 1.7.10 não diz |
 | Clique em bloco vindo de outro mod | Traz o ponto exato | Centro da face, quando o clique não veio da mira do jogador | O evento do Forge do 1.7.10 não tem o ponto |
 | Jogador dentro da caixa de papelão | Levanta quando cabe | Continua baixo sob um teto de um bloco | O 1.7.10 não tem a pose agachada forçada |
