@@ -60,6 +60,7 @@ public class CreateDev {
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
+        if (Boolean.getBoolean("createdev.virtuais")) VirtualWorldCheck.run(MinecraftServer.getServer());
         if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
     }
 }

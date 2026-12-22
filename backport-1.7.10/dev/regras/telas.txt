@@ -125,3 +125,10 @@ troca \n\tstatic <T> [^\n]*\n\t\treturn \w+\(codec, RegistryOps\.create\(NbtOps\
 troca \bbuffer\.readCollection\(size -> new NBTTagList\(\), COMPOUND_AS_TAG\) => ListTagExt.of(buffer.readList(COMPOUND_AS_TAG))
 troca \bbuffer\.writeCollection\(value, COMPOUND_AS_TAG\) => buffer.writeCollection(value.asList(), COMPOUND_AS_TAG)
 importa ListTagExt = com.akashic.modern.ext.ListTagExt
+
+# Mundos virtuais: ver src/create/manual/net/createmod/catnip/levelWrappers
+troca \bextends WrappedLevel implements ServerLevelAccessor\b => extends WrappedLevel
+remove net.minecraft.world.level.ServerLevelAccessor
+troca \bLightLayer(?= \w+[,)]) => net.minecraft.world.EnumSkyBlock
+troca \n\t@Override // For particle collision\n[^\n]*getChunkForCollisions\([^\n]*\n[^\n]*\n\t\}\n => 
+troca \bbonemealableBlock\.performBonemeal\(world, world\.rand, BlockPos\.ZERO\.above\(10\),\s*withStage\(state, 1\)\) => bonemealableBlock.func_149853_b(world, world.rand, 0, 10, 0)

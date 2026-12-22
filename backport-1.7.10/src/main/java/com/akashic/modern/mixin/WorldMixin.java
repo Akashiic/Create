@@ -3,8 +3,11 @@ package com.akashic.modern.mixin;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.storage.ISaveHandler;
+import net.minecraft.world.storage.MapStorage;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -13,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.NeighborUpdates;
+import com.akashic.modern.world.level.virtual.VirtualLevel;
+import com.akashic.modern.world.level.virtual.VirtualSaveHandler;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,6 +27,21 @@ import com.akashic.modern.world.level.block.LevelEvent;
 /** Depois de cada mudança de bloco, avisa os vizinhos sobre a forma nova, como faz o jogo moderno. */
 @Mixin(World.class)
 public abstract class WorldMixin {
+
+    @Shadow
+    int[] lightUpdateBlockList;
+
+    /** O jogo guarda um só armazém para todos os mundos, e um mundo virtual não pode tomar o lugar do de verdade. */
+    @Inject(method = "getMapStorage", at = @At("HEAD"), cancellable = true, remap = false)
+    private void create$ownStorage(ISaveHandler handler, CallbackInfoReturnable<MapStorage> cir) {
+        if (handler instanceof VirtualSaveHandler) cir.setReturnValue(new MapStorage(null));
+    }
+
+    /** São 128 KB por mundo, que um mundo virtual não usa. */
+    @Inject(method = "<init>*", at = @At("RETURN"))
+    private void create$freeLightBuffer(CallbackInfo ci) {
+        if ((Object) this instanceof VirtualLevel) lightUpdateBlockList = null;
+    }
 
     @Inject(method = "markAndNotifyBlock", at = @At("TAIL"), remap = false)
     private void create$updateShapes(int x, int y, int z, Chunk chunk, Block oldBlock, Block newBlock, int flags,

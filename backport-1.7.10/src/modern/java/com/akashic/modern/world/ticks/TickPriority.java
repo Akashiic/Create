@@ -20,4 +20,10 @@ public enum TickPriority {
     public int getValue() {
         return value;
     }
+
+    /** O nível mais próximo de {@code value}. */
+    public static TickPriority byValue(int value) {
+        for (TickPriority priority : values()) if (priority.value >= value) return priority;
+        return EXTREMELY_LOW;
+    }
 }

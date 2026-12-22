@@ -155,6 +155,10 @@ public interface LevelExt {
         return pos.getY() < 0 || pos.getY() >= self().getHeight();
     }
 
+    default boolean isOutsideBuildHeight(int y) {
+        return y < 0 || y >= self().getHeight();
+    }
+
     default long getGameTime() {
         return self().getTotalWorldTime();
     }
