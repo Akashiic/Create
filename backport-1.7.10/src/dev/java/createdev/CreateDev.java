@@ -24,6 +24,8 @@ public class CreateDev {
                 .bus()
                 .register(new LegacyBlockScene());
         if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
+        if (Boolean.getBoolean("createdev.ponder") && event.getSide()
+            .isClient()) PonderScreens.registerConfigs();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
@@ -60,6 +62,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ScreenScene());
+        if (Boolean.getBoolean("createdev.ponder") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new PonderScreens());
         if (Boolean.getBoolean("createdev.telasdocreate") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
