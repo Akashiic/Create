@@ -15,6 +15,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 import com.akashic.modern.core.MappedRegistry;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.material.FlowingTwin;
 import com.akashic.modern.core.component.DataComponentType;
@@ -40,10 +41,12 @@ public final class BuiltInRegistries {
         }
     };
 
+    public static final Registry<Potion> POTION = new MappedRegistry<>(Registries.POTION);
+
     private static final Map<ResourceLocation, Registry<?>> ALL = new ConcurrentHashMap<>();
 
     static {
-        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE)) register(r);
+        for (Registry<?> r : List.of(BLOCK, ITEM, FLUID, BLOCK_ENTITY_TYPE, DATA_COMPONENT_TYPE, POTION)) register(r);
     }
 
     private BuiltInRegistries() {}

@@ -45,6 +45,7 @@ wheat minecraft:wheat
 charcoal minecraft:coal@1
 coal minecraft:coal@0
 potion minecraft:potion
+splash_potion minecraft:potion@16384/16384/32767
 milk_bucket minecraft:milk_bucket
 firework_rocket minecraft:fireworks
 firework_star minecraft:firework_charge
