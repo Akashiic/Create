@@ -9,16 +9,26 @@ import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.block.Block;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.entity.Entity;
+import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 
+import com.akashic.modern.client.gui.screens.inventory.MenuAccess;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.fluids.BaseFlowingFluid;
 import com.akashic.modern.neoforge.registries.DeferredHolder;
+import com.akashic.modern.neoforge.registries.RegisterEvent;
 import com.akashic.modern.neoforge.registries.Registrar;
+import com.akashic.modern.neoforged.bus.api.EventPriority;
+import com.akashic.modern.neoforged.bus.api.IEventBus;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.MobCategory;
+import com.akashic.modern.world.item.CreativeModeTab;
 import com.akashic.modern.world.item.ItemProperties;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.tterrag.registrate.builders.BlockBuilder;
@@ -26,8 +36,10 @@ import com.tterrag.registrate.builders.BlockEntityBuilder;
 import com.tterrag.registrate.builders.BlockEntityBuilder.BlockEntityFactory;
 import com.tterrag.registrate.builders.Builder;
 import com.tterrag.registrate.builders.BuilderCallback;
+import com.tterrag.registrate.builders.EntityBuilder;
 import com.tterrag.registrate.builders.FluidBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
+import com.tterrag.registrate.builders.MenuBuilder;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -174,22 +186,57 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
             callback -> FluidBuilder.create(this, self(), name, callback, stillTexture, flowingTexture, typeFactory));
     }
 
+    public <T extends Entity> EntityBuilder<T, S> entity(String name, EntityType.EntityFactory<T> factory,
+        MobCategory classification) {
+        return entity(self(), name, factory, classification);
+    }
+
+    public <T extends Entity, P> EntityBuilder<T, P> entity(P parent, String name, EntityType.EntityFactory<T> factory,
+        MobCategory classification) {
+        return entry(name, callback -> EntityBuilder.create(this, parent, name, callback, factory, classification));
+    }
+
+    public <T extends Container, SC extends GuiScreen & MenuAccess<T>> MenuBuilder<T, SC, S> menu(String name,
+        MenuBuilder.ForgeMenuFactory<T> factory, NonNullSupplier<MenuBuilder.ScreenFactory<T, SC>> screenFactory) {
+        return entry(name, callback -> new MenuBuilder<>(this, self(), name, callback, factory, screenFactory));
+    }
+
+    /** Aba em que os itens declarados a seguir entram sozinhos. O Create monta as abas dele por conta própria. */
+    public S defaultCreativeTab(ResourceKey<CreativeModeTab> tab) {
+        if (tab != null) throw new UnsupportedOperationException("Ponha o item na aba pelo gerador dela: " + tab);
+        return self();
+    }
+
     // Registro
 
-    /** Cria e registra tudo o que foi declarado. Chame uma vez, no preInit do mod. */
+    /** Registra cada tipo de objeto quando chegar a vez dele no carregamento. */
+    public S registerEventListeners(IEventBus bus) {
+        bus.addListener(RegisterEvent.class, event -> registerEntries(event.getRegistryKey()));
+        bus.addListener(EventPriority.LOWEST, RegisterEvent.class, event -> finish(event.getRegistryKey()));
+        return self();
+    }
+
+    /** Cria e registra tudo o que foi declarado, sem esperar os eventos. Chame uma vez, no preInit do mod. */
     public void registerAll() {
         // Blocos líquidos precisam dos fluidos; itens e entidades de bloco precisam dos blocos.
         Set<ResourceKey<?>> order = new java.util.LinkedHashSet<>(
             List.of(Registries.FLUID, Registries.BLOCK, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE));
         order.addAll(registrations.keySet());
         order.addAll(afterRegistry.keySet());
-        for (ResourceKey<?> type : order) registerType(type);
+        for (ResourceKey<?> type : order) {
+            registerEntries(type);
+            finish(type);
+        }
     }
 
-    private void registerType(ResourceKey<?> type) {
+    private void registerEntries(ResourceKey<?> type) {
         for (Registration<?, ?> r : registrations.getOrDefault(type, Map.of())
             .values()) register(type, r);
         finished.add(type);
+    }
+
+    /** Chamado quando todos os mods já registraram os objetos deste tipo. */
+    private void finish(ResourceKey<?> type) {
         Map<String, List<NonNullConsumer<?>>> unused = callbacks.remove(type);
         if (unused != null && !unused.isEmpty())
             throw new IllegalStateException("Declarações sem register() em " + type.location() + ": " + unused.keySet());
