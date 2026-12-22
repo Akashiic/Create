@@ -63,7 +63,7 @@ public final class Enchantment {
     }
 
     public boolean canEnchant(ItemStack stack) {
-        return legacy.canApply(stack);
+        return EnchantmentRules.canEnchant(this, stack);
     }
 
     public static boolean areCompatible(Holder<Enchantment> a, Holder<Enchantment> b) {

@@ -35,6 +35,7 @@ public class SimpleBakedModel implements BakedModel {
     private final boolean usesDefaultLayer;
     private final boolean ambientOcclusion;
     private final boolean blockLight;
+    private final boolean gui3d;
     private final TextureAtlasSprite particle;
     private final ItemTransforms transforms;
     private final Override override;
@@ -49,6 +50,7 @@ public class SimpleBakedModel implements BakedModel {
                 .toList());
         ambientOcclusion = b.ambientOcclusion;
         blockLight = b.blockLight;
+        gui3d = b.gui3d;
         particle = b.particle;
         transforms = b.transforms;
         override = b.override;
@@ -88,7 +90,7 @@ public class SimpleBakedModel implements BakedModel {
 
     @java.lang.Override
     public boolean isGui3d() {
-        return true;
+        return gui3d;
     }
 
     @java.lang.Override
@@ -117,6 +119,7 @@ public class SimpleBakedModel implements BakedModel {
         private final Map<ChunkLayer, Part> parts = new EnumMap<>(ChunkLayer.class);
         boolean ambientOcclusion = true;
         boolean blockLight = true;
+        boolean gui3d = true;
         TextureAtlasSprite particle;
         ItemTransforms transforms = ItemTransforms.NO_TRANSFORMS;
         Override override;
@@ -135,6 +138,12 @@ public class SimpleBakedModel implements BakedModel {
 
         public Builder blockLight(boolean v) {
             blockLight = v;
+            return this;
+        }
+
+        /** Falso para os itens planos. */
+        public Builder gui3d(boolean v) {
+            gui3d = v;
             return this;
         }
 

@@ -58,6 +58,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new CreateScreens());
+        if (Boolean.getBoolean("createdev.items") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new ItemScene());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()
@@ -67,7 +71,10 @@ public class CreateDev {
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
         if (NETWORK) NetworkProbe.serverStarted();
-        if (Boolean.getBoolean("createdev.data")) DataCheck.run();
+        if (Boolean.getBoolean("createdev.data")) {
+            DataCheck.run();
+            ItemChecks.run();
+        }
         if (EVENTS && event.getSide()
             .isServer()) EventCheck.run(MinecraftServer.getServer());
     }

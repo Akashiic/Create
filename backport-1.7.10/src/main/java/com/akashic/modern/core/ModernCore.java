@@ -80,7 +80,13 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "event.ServerConnectionMixin",
                 "advancement.StatisticsFileMixin",
                 "advancement.StatFileWriterMixin",
-                "advancement.ServerPlayerMixin"));
+                "advancement.ServerPlayerMixin",
+                "item.EnchantmentMixin",
+                "item.EnchantingTableMixin",
+                "item.EnchantmentHelperMixin",
+                "item.PreviousEquipmentAccessor",
+                "item.UseEffectsMixin",
+                "item.WornAttributesMixin"));
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(
                 List.of(
@@ -116,7 +122,9 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                     "ext.RenderMixin",
                     "ext.ScreenMixin",
                     "ext.TextureManagerMixin",
-                    "ext.TextureMapMixin"));
+                    "ext.TextureMapMixin",
+                    "item.DurabilityBarMixin",
+                    "item.EquipAnimationMixin"));
         return mixins;
     }
 

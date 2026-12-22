@@ -58,3 +58,10 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Textos em árabe e hebraico nas telas | Reordenados da direita para a esquerda | Na ordem em que foram escritos | O 1.7.10 só reordena no desenho próprio dele |
 | Narrador e mão principal esquerda | Existem | Não existem; a mão é sempre a direita | O 1.7.10 não tem |
 | Dicas de tecla do NEI | Não existem | Não aparecem nos espaços das telas do Create; o resto do NEI funciona | A dica é desenhada por nós, com o texto que o NEI entrega |
+| Resistência da armadura (`toughness`) | Reduz o efeito dos golpes fortes | Não existe; o dano segue a conta do 1.7.10, 4% por ponto de armadura | O 1.7.10 não tem esse atributo |
+| Enfeites de armadura (`trim`) | Desenhados sobre a armadura | Não aparecem | O 1.7.10 não tem a mesa de ferraria nova nem os enfeites |
+| Velocidade de ataque das armas | Tempo de recarga entre golpes | Não há recarga | O combate do 1.7.10 não tem esse atributo |
+| Proteção na dica da armadura | "+2 de armadura" na dica | Só aparece na barra de armadura do jogador | A proteção do 1.7.10 não é um atributo |
+| Som de vestir armadura | Em qualquer jeito de vestir | Só ao vestir com o botão direito | O inventário do 1.7.10 não avisa quando algo é vestido |
+| Encantamentos que só o jogo moderno tem | Maldições, Passos Profundos e outros | Não existem; Remendo e Passos Gélidos funcionam se o Et Futurum estiver instalado | O 1.7.10 não tem esses encantamentos |
+| Espinhos e outros na mesa de encantar | A mesa só os oferece a parte dos itens que os aceitam | Igual nos itens do Create; os outros itens seguem o 1.7.10 | A regra do 1.7.10 é por classe de item |

@@ -305,6 +305,7 @@ SKIPPED = re.compile(r"""
       | content/decoration/copycat/SpecialCopycatPanelBlockState
       # Mundos de versões antigas do Create em jogos mais novos.
       | infrastructure/RemapHelper
+      | foundation/virtualWorld/Virtual(?:Chunk\w*|LevelEntityGetter)
       | foundation/utility/DataFixerHelper
     )
   | net/createmod/catnip/levelWrappers/

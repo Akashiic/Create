@@ -1,5 +1,6 @@
 package createdev;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -114,6 +115,14 @@ public class SampleEntry implements Runnable {
         .simpleItem()
         .register();
 
+    static {
+        for (String name : List.of("copper_shingles", "exposed_copper_shingles", "waxed_exposed_copper_shingles"))
+            REGISTRATE.block(name, ModernBlock::new)
+                .initialProperties(() -> BlockTemplates.ANDESITE)
+                .simpleItem()
+                .register();
+    }
+
     /** Criar a classe já declara os blocos. */
     @Override
     public void run() {
@@ -124,6 +133,8 @@ public class SampleEntry implements Runnable {
                 e -> e.getId()
                     .getResourcePath())
             .collect(Collectors.toSet());
+        blocks.addAll(TestItems.register(REGISTRATE));
         StubItems.register(REGISTRATE, blocks);
+        TestItems.registerTab();
     }
 }

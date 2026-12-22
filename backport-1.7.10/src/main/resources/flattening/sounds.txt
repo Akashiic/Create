@@ -108,6 +108,9 @@ block.netherite_block.place dig.stone
 block.netherite_block.hit step.stone
 block.netherite_block.step step.stone
 block.netherite_block.fall step.stone
+item.axe.scrape dig.stone
+item.axe.wax_off dig.stone
+item.honeycomb.wax_on mob.slime.small
 block.copper.break dig.stone
 block.copper.place dig.stone
 block.copper.hit step.stone

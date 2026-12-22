@@ -12,6 +12,7 @@ public final class LevelEvent {
     public static final int LAVA_FIZZ = 1501;
     public static final int PARTICLES_SHOOT_SMOKE = 2000;
     public static final int PARTICLES_DESTROY_BLOCK = 2001;
+    public static final int PARTICLES_AND_SOUND_WAX_ON = 3003;
     public static final int PARTICLES_WAX_OFF = 3004;
     public static final int PARTICLES_SCRAPE = 3005;
 

@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.UnaryOperator;
@@ -28,6 +29,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.resources.model.BakedModel;
 import com.akashic.modern.client.resources.model.SimpleBakedModel;
+import com.akashic.modern.world.item.CreativeModeTabs;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.google.gson.JsonElement;
@@ -56,6 +58,7 @@ public final class ModelManager {
     private final Map<Block, UnaryOperator<BakedModel>> blockWrappers = new HashMap<>();
 
     private Map<String, UnbakedModel> unbaked = Map.of();
+    private final Map<Item, Optional<UnbakedModel>> itemModels = new ConcurrentHashMap<>();
     private Map<Block, BlockStateModel> blockStates = Map.of();
     private Map<String, TextureAtlasSprite> sprites = Map.of();
     private final Map<Key, BakedModel> baked = new ConcurrentHashMap<>();
@@ -101,18 +104,32 @@ public final class ModelManager {
         return model;
     }
 
-    /** Modelo do item, já escolhido pela pilha; {@code null} se for um item plano, que o próprio 1.7.10 desenha. */
+    /** Modelo do item, já escolhido pela pilha; {@code null} se o item não tiver modelo do port. */
     public BakedModel getItemModel(ItemStack stack) {
         String id = itemModelId(stack.getItem());
-        UnbakedModel model = unbaked.get(id);
-        if (model == null || model.isGenerated()) return null;
+        if (!unbaked.containsKey(id)) return null;
         return bake(id, ModelRotation.NONE).resolve(stack);
     }
 
-    /** Texturas de um item plano, da camada de baixo para a de cima. */
-    public List<String> getItemLayers(Item item) {
-        UnbakedModel model = load(itemModelId(item));
-        return model != null && model.isGenerated() ? model.layers() : List.of();
+    /**
+     * Textura do item para quem ainda pede um ícone ao 1.7.10: as migalhas de quem come ou quebra uma ferramenta e o
+     * desenho feito por outros mods. {@code null} se o item não tiver modelo do port.
+     */
+    public String getItemTexture(Item item) {
+        return itemModel(item).map(UnbakedModel::particle)
+            .orElse(null);
+    }
+
+    /** Verdadeiro se o item é uma figura plana, e não um objeto com volume. */
+    public boolean isFlatItem(Item item) {
+        return itemModel(item).map(UnbakedModel::isFlat)
+            .orElse(false);
+    }
+
+    private Optional<UnbakedModel> itemModel(Item item) {
+        // Na primeira vez nem os arquivos podem ser lidos; os ícones dos itens são pedidos depois dos modelos.
+        if (unbaked.isEmpty()) return Optional.empty();
+        return itemModels.computeIfAbsent(item, i -> Optional.ofNullable(load(itemModelId(i))));
     }
 
     public static String itemModelId(Item item) {
@@ -185,6 +202,7 @@ public final class ModelManager {
         if (event.map.getTextureType() != 0) return;
         long start = System.nanoTime();
         unbaked = new HashMap<>();
+        itemModels.clear();
         blockStates = new HashMap<>();
         Set<String> wanted = new HashSet<>(extraModels);
         for (Object o : Block.blockRegistry) {
@@ -233,6 +251,7 @@ public final class ModelManager {
         byState.clear();
         missing = null;
         generation++;
+        CreativeModeTabs.modelsLoaded();
     }
 
     private UnbakedModel load(String id) {
