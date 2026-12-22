@@ -20,7 +20,7 @@ import com.akashic.modern.blaze3d.vertex.Tesselator;
 import net.createmod.ponder.api.level.PonderLevel;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleRenderType;
 import com.akashic.modern.client.renderer.GameRenderer;
 import com.akashic.modern.client.renderer.LightTexture;
@@ -28,8 +28,8 @@ import com.akashic.modern.client.renderer.MultiBufferSource;
 
 public class PonderWorldParticles {
 
-	private final Map<ParticleRenderType, Queue<EntityFX>> byType = Maps.newIdentityHashMap();
-	private final Queue<EntityFX> queue = Queues.newArrayDeque();
+	private final Map<ParticleRenderType, Queue<Particle>> byType = Maps.newIdentityHashMap();
+	private final Queue<Particle> queue = Queues.newArrayDeque();
 
 	PonderLevel world;
 
@@ -37,14 +37,14 @@ public class PonderWorldParticles {
 		this.world = world;
 	}
 
-	public void addParticle(EntityFX p) {
+	public void addParticle(Particle p) {
 		this.queue.add(p);
 	}
 
 	public void tick() {
 		this.byType.forEach((p_228347_1_, p_228347_2_) -> this.tickParticleList(p_228347_2_));
 
-		EntityFX particle;
+		Particle particle;
 		if (queue.isEmpty())
 			return;
 		while ((particle = this.queue.poll()) != null)
@@ -52,13 +52,13 @@ public class PonderWorldParticles {
 				.add(particle);
 	}
 
-	private void tickParticleList(Collection<EntityFX> p_187240_1_) {
+	private void tickParticleList(Collection<Particle> p_187240_1_) {
 		if (p_187240_1_.isEmpty())
 			return;
 
-		Iterator<EntityFX> iterator = p_187240_1_.iterator();
+		Iterator<Particle> iterator = p_187240_1_.iterator();
 		while (iterator.hasNext()) {
-			EntityFX particle = iterator.next();
+			Particle particle = iterator.next();
 			particle.tick();
 			if (!particle.isAlive())
 				iterator.remove();
@@ -79,7 +79,7 @@ public class PonderWorldParticles {
 		for (ParticleRenderType iparticlerendertype : this.byType.keySet()) {
 			if (iparticlerendertype == ParticleRenderType.NO_RENDER)
 				continue;
-			Iterable<EntityFX> iterable = this.byType.get(iparticlerendertype);
+			Iterable<Particle> iterable = this.byType.get(iparticlerendertype);
 			if (iterable != null) {
 				RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 				RenderSystem.setShader(GameRenderer::getParticleShader);
@@ -88,7 +88,7 @@ public class PonderWorldParticles {
 				BufferBuilder bufferBuilder = iparticlerendertype.begin(tesselator, mc.getTextureManager());
 
 				if (bufferBuilder != null) {
-					for (EntityFX particle : iterable)
+					for (Particle particle : iterable)
 						particle.render(bufferBuilder, renderInfo, pt);
 
 					MeshData meshData = bufferBuilder.build();

@@ -199,6 +199,8 @@ def reobf = { target, source, name ->
         exceptorCfg = base.exceptorCfg
         recompMcJar = base.recompMcJar
         referenceClasspath.from base.referenceClasspath
+        // Os nomes que os mixins citam e o jogo tem com outro nome.
+        extraSrgFiles.from base.extraSrgFiles
         archiveBaseName = name
     }
 }

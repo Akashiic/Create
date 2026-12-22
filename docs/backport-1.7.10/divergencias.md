@@ -47,3 +47,5 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Etapas do desenho do mundo | Avisa em cada etapa | Só depois das partículas, que é a única usada pelo Create; a chuva já foi desenhada | O 1.7.10 desenha em outra ordem |
 | Roda do mouse na horizontal | Existe | Não existe | O mouse do 1.7.10 não a informa |
 | Braço ao atacar | Balança depois da ação | Balança antes | Ordem do 1.7.10 |
+| Desenho das partículas do jogo base | Arquivos do 1.21.1 em `textures/particle` | Recortes da folha de partículas do 1.7.10; as almas vêm do Et Futurum e, sem ele, são recoloridas da chama; a fumaça de fogueira e a bolha estourando têm desenho próprio | O 1.7.10 não tem esses arquivos, e os do Minecraft não podem ir no port. Movimento, cor, tamanho e duração são os do 1.21.1 |
+| Partículas criadas pelo jogo 1.7.10 ou por outros mods | Seguem o motor do 1.21.1 | Continuam no motor antigo, ao lado do novo | Trocar o motor quebraria os outros mods; só as que o Create cria usam o comportamento novo |

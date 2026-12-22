@@ -44,5 +44,6 @@
   "net.minecraft.client.multiplayer.PlayerControllerMP": "com.akashic.modern.ext.GameModeExt",
   "net.minecraft.network.NetHandlerPlayServer": "com.akashic.modern.ext.ServerConnectionExt",
   "net.minecraft.client.renderer.texture.TextureManager": "com.akashic.modern.ext.TextureManagerExt",
-  "net.minecraft.entity.projectile.EntityPotion": "com.akashic.modern.ext.PotionEntityExt"
+  "net.minecraft.entity.projectile.EntityPotion": "com.akashic.modern.ext.PotionEntityExt",
+  "net.minecraft.client.particle.EffectRenderer": "com.akashic.modern.ext.ParticleEngineExt"
 }

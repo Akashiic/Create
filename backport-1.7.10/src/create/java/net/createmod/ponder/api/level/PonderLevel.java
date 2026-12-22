@@ -25,7 +25,7 @@ import net.createmod.ponder.foundation.PonderWorldParticles;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
@@ -241,7 +241,7 @@ public class PonderLevel extends SchematicLevel {
 	}
 
 	@Nullable
-	private <T extends ParticleOptions> EntityFX makeParticle(T data, double x, double y, double z, double mx, double my,
+	private <T extends ParticleOptions> Particle makeParticle(T data, double x, double y, double z, double mx, double my,
 															  double mz) {
 		return CatnipClientServices.CLIENT_HOOKS.createParticleFromData(data, asClientWorld.get(), x, y, z, mx, my, mz);
 	}
@@ -251,7 +251,7 @@ public class PonderLevel extends SchematicLevel {
 		return super.setBlock(pos, arg1, arg2);
 	}
 
-	public void addParticle(@Nullable EntityFX p) {
+	public void addParticle(@Nullable Particle p) {
 		if (p != null)
 			particles.addParticle(p);
 	}

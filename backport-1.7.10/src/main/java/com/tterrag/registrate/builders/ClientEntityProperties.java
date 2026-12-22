@@ -9,16 +9,15 @@ import com.akashic.modern.world.entity.EntityType;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
-/** Parte do construtor de entidades que só existe no cliente. */
+/** A parte do registro de entidades que só existe no cliente. */
 final class ClientEntityProperties {
 
     private ClientEntityProperties() {}
 
+    @SuppressWarnings("unchecked")
     static <T extends Entity> void setRenderer(EntityType<T> type,
         NonNullSupplier<NonNullFunction<EntityRendererProvider.Context, EntityRenderer<? super T>>> renderer) {
-        EntityRenderers.register(
-            type,
-            context -> renderer.get()
-                .apply(context));
+        EntityRenderers.<T>register(type, context -> (EntityRenderer<T>) renderer.get()
+            .apply(context));
     }
 }

@@ -15,7 +15,10 @@ import com.akashic.modern.client.model.ItemModelRenderer;
 import com.akashic.modern.client.model.ModelManager;
 import com.akashic.modern.client.renderer.blockentity.BlockEntityRenderers;
 import com.akashic.modern.client.renderer.entity.EntityRenderers;
+import com.akashic.modern.client.particle.ClientParticleSpawner;
+import com.akashic.modern.client.particle.ParticleEngine;
 import com.akashic.modern.client.sounds.ClientSoundPlayer;
+import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.sounds.SoundPlayer;
 import com.akashic.modern.world.entity.ModernEntity;
 import com.akashic.modern.world.entity.ModernLivingEntity;
@@ -44,6 +47,8 @@ public final class ModernClient {
         BlockEntityRenderers.init();
         EntityRenderers.init(ModernEntity.class, ModernLivingEntity.class);
         SoundPlayer.install(new ClientSoundPlayer());
+        ParticleSpawner.install(new ClientParticleSpawner());
+        MinecraftForge.EVENT_BUS.register(ParticleEngine.INSTANCE);
         AngelicaBounds.init();
         MinecraftForge.EVENT_BUS.register(ModelManager.INSTANCE);
     }

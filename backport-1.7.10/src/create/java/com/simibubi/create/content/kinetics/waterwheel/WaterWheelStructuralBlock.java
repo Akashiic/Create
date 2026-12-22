@@ -167,12 +167,12 @@ public class WaterWheelStructuralBlock extends DirectionalBlock implements IWren
 	public static class RenderProperties implements IClientBlockExtensions, MultiPosDestructionHandler {
 
 		@Override
-		public boolean addDestroyEffects(BlockState state, World World, BlockPos pos, ParticleEngine manager) {
+		public boolean addDestroyEffects(BlockState state, World World, BlockPos pos, net.minecraft.client.particle.EffectRenderer manager) {
 			return true;
 		}
 
 		@Override
-		public boolean addHitEffects(BlockState state, World level, HitResult target, ParticleEngine manager) {
+		public boolean addHitEffects(BlockState state, World level, HitResult target, net.minecraft.client.particle.EffectRenderer manager) {
 			if (target instanceof BlockHitResult bhr) {
 				BlockPos targetPos = bhr.getBlockPos();
 				WaterWheelStructuralBlock waterWheelStructuralBlock = AllBlocks.WATER_WHEEL_STRUCTURAL.get();

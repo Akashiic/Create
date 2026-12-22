@@ -15,7 +15,7 @@ import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
-import cpw.mods.fml.relauncher.FMLLaunchHandler;
+import cpw.mods.fml.common.FMLCommonHandler;
 
 public class EntityBuilder<T extends Entity, P>
     extends AbstractBuilder<EntityType<?>, EntityType<T>, P, EntityBuilder<T, P>> {
@@ -47,7 +47,9 @@ public class EntityBuilder<T extends Entity, P>
 
     public EntityBuilder<T, P> renderer(
         NonNullSupplier<NonNullFunction<EntityRendererProvider.Context, EntityRenderer<? super T>>> renderer) {
-        if (FMLLaunchHandler.side()
+        // As classes de renderizador só existem no cliente.
+        if (FMLCommonHandler.instance()
+            .getSide()
             .isClient()) onRegister(type -> ClientEntityProperties.setRenderer(type, renderer));
         return this;
     }

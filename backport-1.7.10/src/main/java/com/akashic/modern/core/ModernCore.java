@@ -112,6 +112,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                     "ext.MinecraftMixin",
                     "ext.ModelBoxMixin",
                     "ext.OptionsMixin",
+                    "ext.ParticleEngineMixin",
                     "ext.RenderMixin",
                     "ext.ScreenMixin",
                     "ext.TextureManagerMixin"));

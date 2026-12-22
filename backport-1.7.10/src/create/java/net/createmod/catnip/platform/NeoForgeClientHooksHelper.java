@@ -20,14 +20,13 @@ import net.createmod.catnip.platform.services.ModClientHooksHelper;
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
 import net.createmod.catnip.render.ShadedBlockSbbBuilder;
 import net.createmod.catnip.theme.Color;
-import net.createmod.ponder.mixin.client.accessor.ParticleEngineAccessor;
 import net.createmod.ponder.render.NeoForgeShadedBlockSbbBuilder;
 import net.createmod.ponder.render.VirtualRenderHelper;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.renderer.LightTexture;
 import com.akashic.modern.client.renderer.MultiBufferSource;
@@ -52,7 +51,7 @@ import com.akashic.modern.neoforge.client.RenderTypeHelper;
 import com.akashic.modern.neoforge.client.model.data.ModelData;
 
 public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
-	private final Map<ResourceLocation, ParticleProvider<?>> particleProviders = ((ParticleEngineAccessor) Minecraft.getMinecraft().effectRenderer).ponder$getProviders();
+	private final Map<ResourceLocation, ParticleProvider<?>> particleProviders = com.akashic.modern.client.particle.ParticleEngine.INSTANCE.providers();
 
 	@Override
 	public Locale getCurrentLocale() {
@@ -62,7 +61,7 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 	@Override
 	@Nullable
 	@SuppressWarnings("unchecked")
-	public <T extends ParticleOptions> EntityFX createParticleFromData(T data, WorldClient level, double x, double y,
+	public <T extends ParticleOptions> Particle createParticleFromData(T data, WorldClient level, double x, double y,
 																	   double z, double mx, double my, double mz) {
 		ResourceLocation key = RegisteredObjectsHelper.getKeyOrThrow(data.getType());
 		ParticleProvider<T> particleProvider = (ParticleProvider<T>) particleProviders.get(key);
