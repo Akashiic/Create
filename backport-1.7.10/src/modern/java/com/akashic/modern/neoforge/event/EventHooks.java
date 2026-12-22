@@ -1,5 +1,8 @@
 package com.akashic.modern.neoforge.event;
 
+import com.akashic.modern.world.entity.Pose;
+import com.akashic.modern.world.entity.EntityDimensions;
+import com.akashic.modern.neoforge.event.entity.EntityEvent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -47,5 +50,12 @@ public final class EventHooks {
     public static EntityTeleportEvent.ChorusFruit onChorusFruitTeleport(EntityLivingBase entity, double targetX,
         double targetY, double targetZ) {
         return NeoForge.EVENT_BUS.post(new EntityTeleportEvent.ChorusFruit(entity, targetX, targetY, targetZ));
+    }
+
+    /** Pergunta aos ouvintes que tamanho a entidade deve ter. */
+    public static EntityDimensions getEntitySizeForge(Entity entity, Pose pose, EntityDimensions old,
+        EntityDimensions size) {
+        return NeoForge.EVENT_BUS.post(new EntityEvent.Size(entity, pose, old == null ? size : old, size))
+            .getNewSize();
     }
 }

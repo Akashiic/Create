@@ -1,5 +1,18 @@
 package com.akashic.modern.ext;
 
+import com.google.common.collect.Iterables;
+import net.minecraft.entity.DataWatcher;
+import com.akashic.modern.world.entity.EntityType;
+import net.minecraft.util.MathHelper;
+import net.minecraftforge.common.IShearable;
+import net.minecraft.entity.monster.EntitySnowman;
+import java.util.Random;
+import com.akashic.modern.world.entity.WalkAnimationState;
+import com.akashic.modern.core.particles.ParticleTypes;
+import com.akashic.modern.core.particles.ItemParticleOption;
+import com.akashic.modern.util.Mth;
+import com.akashic.modern.core.BlockPos;
+import net.minecraft.entity.EntityCreature;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
@@ -316,8 +329,27 @@ public interface LivingEntityExt extends EntityExt {
         return living().isOnLadder();
     }
 
+    /** Se está planando. O 1.7.10 não tem élitros; o Et Futurum guarda isto no mesmo bit que o jogo moderno. */
     default boolean isFallFlying() {
-        return false;
+        return (((EntityLivingBase) this).getDataWatcher()
+            .getWatchableObjectByte(0) & FALL_FLYING) != 0;
+    }
+
+    default void startFallFlying() {
+        DataWatcher data = ((EntityLivingBase) this).getDataWatcher();
+        data.updateObject(0, (byte) (data.getWatchableObjectByte(0) | FALL_FLYING));
+    }
+
+    int FALL_FLYING = 1 << 7;
+
+    /** Se está tentando pular. */
+    default boolean port$isJumping() {
+        throw new AssertionError();
+    }
+
+    /** As mãos e a armadura. */
+    default Iterable<ItemStack> getAllSlots() {
+        return Iterables.concat(getHandSlots(), getArmorSlots());
     }
 
     default boolean isVisuallySwimming() {
@@ -351,5 +383,81 @@ public interface LivingEntityExt extends EntityExt {
 
     default boolean canDrownInFluidType(FluidType type) {
         return !living().canBreatheUnderwater() && type.canDrownIn(living());
+    }
+
+    /**
+     * Teleporta para o chão mais próximo abaixo do ponto dado, se couber lá e não houver líquido.
+     *
+     * @return se teleportou; quando não, a entidade fica onde estava
+     */
+    default boolean randomTeleport(double x, double y, double z, boolean particles) {
+        EntityLivingBase self = (EntityLivingBase) this;
+        World level = self.worldObj;
+        Vec3 start = self.position();
+        BlockPos feet = BlockPos.containing(x, y, z);
+        if (!level.hasChunkAt(feet)) return false;
+        double ground = y;
+        while (feet.getY() > level.getMinBuildHeight() && !level.getBlockState(feet.below())
+            .blocksMotion()) {
+            feet = feet.below();
+            ground--;
+        }
+        if (feet.getY() <= level.getMinBuildHeight()) return false;
+        self.moveAndSync(x, ground, z);
+        if (!level.noCollision(self) || level.isAnyLiquid(self.boundingBox)) {
+            self.moveAndSync(start.x, start.y, start.z);
+            return false;
+        }
+        if (particles) level.setEntityState(self, TELEPORT_EVENT);
+        if (self instanceof EntityCreature walker) walker.getNavigator()
+            .clearPathEntity();
+        return true;
+    }
+
+    /** Aviso do servidor para o cliente soltar o rastro roxo de um teleporte. */
+    byte TELEPORT_EVENT = 46;
+
+    /** Migalhas do item saindo da boca. */
+    default void create$callSpawnItemParticles(ItemStack stack, int count) {
+        EntityLivingBase self = (EntityLivingBase) this;
+        Random random = self.getRandom();
+        float pitch = -self.rotationPitch * Mth.DEG_TO_RAD;
+        float yaw = -self.rotationYaw * Mth.DEG_TO_RAD;
+        for (int i = 0; i < count; i++) {
+            Vec3 motion = new Vec3((random.nextFloat() - 0.5) * 0.1, Math.random() * 0.1 + 0.1, 0).xRot(pitch)
+                .yRot(yaw);
+            Vec3 mouth = new Vec3((random.nextFloat() - 0.5) * 0.3, -random.nextFloat() * 0.6 - 0.3, 0.6).xRot(pitch)
+                .yRot(yaw)
+                .add(self.getX(), self.getEyeY(), self.getZ());
+            self.worldObj.addParticle(
+                new ItemParticleOption(ParticleTypes.ITEM, stack),
+                mouth.x,
+                mouth.y,
+                mouth.z,
+                motion.x,
+                motion.y + 0.05,
+                motion.z);
+        }
+    }
+
+    default WalkAnimationState walkAnimation() {
+        return new WalkAnimationState((EntityLivingBase) this);
+    }
+
+    /** O boneco de neve do 1.7.10 sempre tem abóbora; o do Et Futurum pode perder a dele na tesoura. */
+    static boolean hasPumpkin(EntitySnowman golem) {
+        return !(golem instanceof IShearable shearable) || shearable.isShearable(
+            null,
+            golem.worldObj,
+            MathHelper.floor_double(golem.posX),
+            MathHelper.floor_double(golem.posY),
+            MathHelper.floor_double(golem.posZ));
+    }
+
+    /** A raposa só existe quando outro mod a traz. */
+    static boolean isFox(EntityLivingBase entity) {
+        return EntityType.getKey(entity.getType())
+            .getPath()
+            .equals("fox");
     }
 }

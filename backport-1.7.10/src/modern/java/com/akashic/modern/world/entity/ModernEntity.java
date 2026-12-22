@@ -17,6 +17,7 @@ import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.akashic.modern.neoforge.event.EventHooks;
 import com.akashic.modern.network.syncher.EntityDataAccessor;
 import com.akashic.modern.network.syncher.SynchedEntityData;
 import com.akashic.modern.world.InteractionHand;
@@ -261,7 +262,8 @@ public abstract class ModernEntity extends Entity implements PortEntity {
     }
 
     public void refreshDimensions() {
-        state.setDimensions(getDimensions(getPose()));
+        Pose pose = getPose();
+        state.setDimensions(EventHooks.getEntitySizeForge(this, pose, state.dimensions(), getDimensions(pose)));
         setPos(posX, posY, posZ);
     }
 

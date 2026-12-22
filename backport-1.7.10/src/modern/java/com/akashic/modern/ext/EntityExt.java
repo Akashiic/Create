@@ -1,5 +1,11 @@
 package com.akashic.modern.ext;
 
+import com.akashic.modern.core.RegistryAccess;
+import com.akashic.modern.world.item.ItemStacks;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.entity.ai.EntityMinecartMobSpawner;
+import net.minecraft.entity.EntityMinecartCommandBlock;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -213,6 +219,16 @@ public interface EntityExt extends IAttachmentHolder {
 
     default double getZ() {
         return entity().posZ;
+    }
+
+    /** Altura dos pés no tick anterior. {@code prevPosY} conta dos olhos no jogador do cliente e do meio nos carrinhos. */
+    default double getPreviousY() {
+        return entity().prevPosY - (entity().posY - getY());
+    }
+
+    /** O mesmo para o {@code lastTickPosY}, que é o que o desenho usa. */
+    default double getLastTickY() {
+        return entity().lastTickPosY - (entity().posY - getY());
     }
 
     default double getX(double fraction) {
@@ -982,5 +998,53 @@ public interface EntityExt extends IAttachmentHolder {
     /** Muda o identificador, que no 1.7.10 é um campo protegido; veja o mixin. */
     default void setUUID(UUID id) {
         throw new AssertionError();
+    }
+
+    /** Machuca por uma queda, como se a entidade tivesse acabado de tocar o chão. */
+    default boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        throw new AssertionError();
+    }
+
+    /** Muda de lugar e de rotação de uma vez, sem que o desenho mostre o caminho. */
+    default void absMoveTo(double x, double y, double z, float yaw, float pitch) {
+        absMoveTo(x, y, z);
+        absRotateTo(yaw, pitch);
+    }
+
+    default boolean isInvulnerable() {
+        return entity().isEntityInvulnerable();
+    }
+
+    default void setInvulnerable(boolean value) {
+        throw new AssertionError();
+    }
+
+    /** Se só um operador pode criar esta entidade com dados prontos, porque ela executa ou cria outras coisas. */
+    default boolean onlyOpCanSetNbt() {
+        Entity e = entity();
+        return e instanceof EntityMinecartCommandBlock || e instanceof EntityMinecartMobSpawner
+            || e instanceof EntityFallingBlock;
+    }
+
+    default NBTTagCompound serializeNBT() {
+        return serializeNBT(null);
+    }
+
+    default void deserializeNBT(NBTTagCompound tag) {
+        load(tag);
+    }
+
+    /** O item que o botão do meio do mouse dá. */
+    default ItemStack getPickedResult(HitResult target) {
+        return ItemStacks.wrap(entity().getPickedResult(new MovingObjectPosition(entity())));
+    }
+
+    /** Impede que um portal pegue a entidade de novo logo em seguida. */
+    default void setPortalCooldown() {
+        entity().timeUntilPortal = entity().getPortalCooldown();
+    }
+
+    default RegistryAccess registryAccess() {
+        return level().registryAccess();
     }
 }

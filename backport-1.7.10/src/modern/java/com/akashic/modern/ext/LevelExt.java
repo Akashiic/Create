@@ -1,5 +1,6 @@
 package com.akashic.modern.ext;
 
+import com.akashic.modern.world.entity.EntityType;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
@@ -261,6 +262,11 @@ public interface LevelExt {
 
     default List<Entity> getEntities(Entity except, AABB box, Predicate<? super Entity> filter) {
         return self().getEntitiesWithinAABBExcludingEntity(except, box.toLegacy(), filter::test);
+    }
+
+    @SuppressWarnings("unchecked")
+    default <T extends Entity> List<T> getEntities(EntityType<T> type, AABB box, Predicate<? super T> filter) {
+        return (List<T>) getEntities((Entity) null, box, e -> e.getType() == type && filter.test((T) e));
     }
 
     default <T extends Entity> List<T> getEntitiesOfClass(Class<T> type, AABB box) {

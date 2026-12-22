@@ -202,7 +202,8 @@ public class RailState {
             RailState other = neighbor(connection);
             if (other == null) continue;
             other.removeSoftConnections();
-            if (other.canConnectTo(this) && !other.connectsTo(this)) other.connectTo(this);
+            // Também quando já estavam ligados: o vizinho pode ter de subir até este.
+            if (other.canConnectTo(this)) other.connectTo(this);
         }
         return this;
     }
