@@ -1,9 +1,9 @@
 package com.akashic.modern.world.item;
 
+import net.minecraft.block.Block;
+
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.item.crafting.Ingredient;
-
-import net.minecraft.block.Block;
 
 /** Material de uma ferramenta. */
 public interface Tier {
