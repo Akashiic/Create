@@ -63,7 +63,7 @@ Há também defeitos do próprio original (listados nas seções de armadilhas d
 
 ## Decisões para antes do plano
 
-1. **Assets.** O código é MIT. `src/main/resources/assets/` (texturas, modelos, sons, idiomas) é "All Rights Reserved" da equipe do Create, e o jar do port não pode redistribuí-los sem permissão. Caminhos: ler os arquivos do jar oficial do Create, pedir autorização ou criar arte própria. O jar oficial 6.0.10 no Modrinth contém todos os 2.451 arquivos de assets do fork, e só duas texturas diferem, o que torna o primeiro caminho tecnicamente viável. Isto é uma leitura da licença, não parecer jurídico.
+1. **Assets.** O código é MIT. `src/main/resources/assets/` (texturas, modelos, sons, idiomas) é "All Rights Reserved" da equipe do Create, e o jar do port não pode redistribuí-los sem permissão. Caminhos: ler os arquivos do jar oficial do Create, pedir autorização ou criar arte própria. O jar oficial 6.0.10 no Modrinth contém todos os 2.451 arquivos de assets do fork, e só duas texturas diferem, o que torna o primeiro caminho tecnicamente viável. Isto é uma leitura da licença, não parecer jurídico. **Decidido por Gabriel em 22/12/2026: ler do jar oficial.** O port não inclui esses arquivos no próprio jar.
 2. **Dependência do ambiente.** Recomendação: Java 21, com EndlessIDs, GTNHLib, UniMixins e lwjgl3ify obrigatórios. O mod não funcionaria em um 1.7.10 comum.
 3. **Itens vanilla ausentes.** Recomendação: o próprio port registrar o mínimo que falta, começando pela alga seca, em vez de trocar as receitas.
 
