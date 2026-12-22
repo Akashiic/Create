@@ -31,8 +31,9 @@ import com.akashic.modern.world.phys.Vec3;
 
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
+import com.akashic.modern.world.entity.ModernEntity;
 
-public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
+public class SeatEntity extends ModernEntity implements IEntityWithComplexSpawn {
 	public SeatEntity(EntityType<?> entityType, World level) {
 		super(entityType, level);
 	}

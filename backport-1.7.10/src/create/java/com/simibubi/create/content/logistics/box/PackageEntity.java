@@ -245,7 +245,7 @@ public class PackageEntity extends EntityLivingBase implements IEntityWithComple
 	}
 
 	@Override
-	public boolean canBeCollidedWith() {
+	public boolean isSolidForOthers() {
 		return false;
 	}
 

@@ -11,6 +11,7 @@ import net.minecraft.util.DamageSource;
 import com.akashic.modern.world.damagesource.DamageType;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
+import com.akashic.modern.world.damagesource.ModernDamageSource;
 
 public class CreateDamageSources {
 	public static DamageSource crush(World level) {
@@ -51,16 +52,16 @@ public class CreateDamageSources {
 
 	private static DamageSource source(ResourceKey<DamageType> key, World level) {
 		Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
-		return new DamageSource(registry.getHolderOrThrow(key));
+		return new ModernDamageSource(registry.getHolderOrThrow(key));
 	}
 
 	private static DamageSource source(ResourceKey<DamageType> key, World level, @Nullable Entity entity) {
 		Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
-		return new DamageSource(registry.getHolderOrThrow(key), entity);
+		return new ModernDamageSource(registry.getHolderOrThrow(key), entity);
 	}
 
 	private static DamageSource source(ResourceKey<DamageType> key, World level, @Nullable Entity causingEntity, @Nullable Entity directEntity) {
 		Registry<DamageType> registry = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
-		return new DamageSource(registry.getHolderOrThrow(key), causingEntity, directEntity);
+		return new ModernDamageSource(registry.getHolderOrThrow(key), causingEntity, directEntity);
 	}
 }
