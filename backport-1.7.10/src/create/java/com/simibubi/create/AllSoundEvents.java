@@ -13,8 +13,6 @@ import com.google.gson.JsonObject;
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.core.registries.Registries;
-import com.akashic.modern.data.DataGenerator;
-import com.akashic.modern.data.PackOutput;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundEvents;
@@ -397,10 +395,6 @@ public class AllSoundEvents {
 				consumer.accept(entry.getSubtitleKey(), entry.getSubtitle());
 	}
 
-	public static SoundEntryProvider provider(DataGenerator generator) {
-		return new SoundEntryProvider(generator);
-	}
-
 	public static void playItemPickup(EntityPlayer player) {
 		player.level()
 			.playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .2f,
@@ -417,22 +411,6 @@ public class AllSoundEvents {
 //
 //	}
 
-	public static class SoundEntryProvider {
-
-		private PackOutput output;
-
-		public SoundEntryProvider(DataGenerator generator) {
-			output = generator.getPackOutput();
-		}
-
-
-		@Override
-		public String getName() {
-			return "Create's Custom Sounds";
-		}
-
-
-	}
 
 	public record ConfiguredSoundEvent(Supplier<SoundEvent> event, float volume, float pitch) {}
 

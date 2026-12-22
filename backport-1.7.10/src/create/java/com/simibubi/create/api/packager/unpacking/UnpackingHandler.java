@@ -21,7 +21,6 @@ import com.akashic.modern.world.level.block.state.BlockState;
  * This interface is <strong>experimental</strong> as it is for a new feature. It may be revised or relocated,
  * but will likely not change very much.
  */
-@Experimental
 public interface UnpackingHandler {
 	SimpleRegistry<Block, UnpackingHandler> REGISTRY = SimpleRegistry.create();
 

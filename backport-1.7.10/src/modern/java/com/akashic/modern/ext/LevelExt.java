@@ -9,6 +9,7 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
@@ -26,6 +27,7 @@ import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.core.particles.ParticleOptions;
+import com.akashic.modern.core.particles.ParticlePacket;
 import com.akashic.modern.core.particles.ParticleSpawner;
 import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.sounds.SoundEvent;
@@ -43,6 +45,7 @@ import com.akashic.modern.world.level.block.LiquidBlock;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.dimension.DimensionType;
+import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.WaterBridge;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -93,19 +96,21 @@ public interface LevelExt {
 
     default boolean setBlock(BlockPos pos, BlockState state, int flags) {
         World world = self();
-        boolean waterChanged = false;
-        if (state.getBlock() instanceof ModernBlock modern && modern.getStateDefinition().isWaterloggable()) {
-            waterChanged = WaterBridge.get().isWaterlogged(world, pos) != state.isWaterlogged();
-        }
         BeehiveBlock.beforePlacing(world, pos, state);
         boolean changed = ModernBlock.withFlags(
             flags,
             () -> keepsBlockEntity(world, pos, state)
                 ? world.setBlockMetadataWithNotify(pos.getX(), pos.getY(), pos.getZ(), state.getMeta(), flags)
                 : world.setBlock(pos.getX(), pos.getY(), pos.getZ(), blockToPlace(state), state.getMeta(), flags));
-        // A água só pode ser gravada depois do bloco, porque a NeoStates confere se ele a aceita.
-        if (waterChanged && !world.isRemote) WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
-        return changed || waterChanged;
+        // A água só pode ser gravada depois do bloco: a NeoStates confere se ele a aceita, e o alaga sozinha quando ele
+        // entra no lugar de uma fonte, mesmo que o estado peça um bloco seco.
+        if (!(state.getBlock() instanceof ModernBlock modern) || !modern.getStateDefinition().isWaterloggable()
+            || world.getBlock(pos.getX(), pos.getY(), pos.getZ()) != modern
+            || WaterBridge.get().isWaterlogged(world, pos) == state.isWaterlogged()) return changed;
+        WaterBridge.get().setWaterlogged(world, pos, state.isWaterlogged());
+        if (!changed && (flags & UPDATE_NEIGHBORS) != 0)
+            world.notifyBlockChange(pos.getX(), pos.getY(), pos.getZ(), modern);
+        return true;
     }
 
     /**
@@ -132,11 +137,18 @@ public interface LevelExt {
     }
 
     default boolean removeBlock(BlockPos pos, boolean isMoving) {
-        return setBlock(pos, BlockState.of(Blocks.air), UPDATE_ALL | (isMoving ? UPDATE_MOVE_BY_PISTON : 0));
+        return setBlock(
+            pos,
+            self().getFluidState(pos).createLegacyBlock(),
+            UPDATE_ALL | (isMoving ? UPDATE_MOVE_BY_PISTON : 0));
     }
 
     default boolean destroyBlock(BlockPos pos, boolean drop) {
-        return self().func_147480_a(pos.getX(), pos.getY(), pos.getZ(), drop);
+        FluidState fluid = self().getFluidState(pos);
+        boolean destroyed = self().func_147480_a(pos.getX(), pos.getY(), pos.getZ(), drop);
+        // A água que estava dentro do bloco fica.
+        if (destroyed && !fluid.isEmpty()) setBlock(pos, fluid.createLegacyBlock(), UPDATE_ALL);
+        return destroyed;
     }
 
     default void setBlockEntity(TileEntity be) {
@@ -153,6 +165,10 @@ public interface LevelExt {
 
     default boolean isOutsideBuildHeight(BlockPos pos) {
         return pos.getY() < 0 || pos.getY() >= self().getHeight();
+    }
+
+    default boolean isOutsideBuildHeight(int y) {
+        return y < 0 || y >= self().getHeight();
     }
 
     default long getGameTime() {
@@ -437,28 +453,48 @@ public interface LevelExt {
     }
 
     default void addParticle(ParticleOptions particle, double x, double y, double z, double vx, double vy, double vz) {
-        ParticleSpawner.get().add(self(), particle, false, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, false, false, x, y, z, vx, vy, vz);
     }
 
     default void addParticle(ParticleOptions particle, boolean force, double x, double y, double z, double vx,
         double vy, double vz) {
-        ParticleSpawner.get().add(self(), particle, force, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, force, false, x, y, z, vx, vy, vz);
     }
 
     default void addAlwaysVisibleParticle(ParticleOptions particle, double x, double y, double z, double vx, double vy,
         double vz) {
-        ParticleSpawner.get().add(self(), particle, true, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, false, true, x, y, z, vx, vy, vz);
     }
 
     default void addAlwaysVisibleParticle(ParticleOptions particle, boolean force, double x, double y, double z,
         double vx, double vy, double vz) {
-        ParticleSpawner.get().add(self(), particle, true, x, y, z, vx, vy, vz);
+        ParticleSpawner.get()
+            .add(self(), particle, force, true, x, y, z, vx, vy, vz);
     }
 
-    /** Manda as partículas do servidor para quem está por perto. */
+    /**
+     * Manda as partículas do servidor para quem está a até 32 blocos.
+     *
+     * @param count quantas, espalhadas ao acaso; zero manda uma só, e então a distância é a velocidade dela
+     * @return quantos jogadores as receberam
+     */
     default int sendParticles(ParticleOptions particle, double x, double y, double z, int count, double dx, double dy,
         double dz, double speed) {
-        return ParticleSpawner.get().send((WorldServer) self(), particle, x, y, z, count, dx, dy, dz, speed);
+        ParticlePacket packet = new ParticlePacket(particle, false, x, y, z, count, dx, dy, dz, speed);
+        int sent = 0;
+        for (EntityPlayer player : players())
+            if (player instanceof EntityPlayerMP receiver && packet.sendTo(receiver)) sent++;
+        return sent;
+    }
+
+    /** Manda as partículas para um jogador só. Forçadas, chegam a até 512 blocos. */
+    default boolean sendParticles(EntityPlayerMP player, ParticleOptions particle, boolean force, double x, double y,
+        double z, int count, double dx, double dy, double dz, double speed) {
+        return player.worldObj == self()
+            && new ParticlePacket(particle, force, x, y, z, count, dx, dy, dz, speed).sendTo(player);
     }
 
     default void playSound(EntityPlayer except, BlockPos pos, SoundEvent sound, SoundSource source, float volume,

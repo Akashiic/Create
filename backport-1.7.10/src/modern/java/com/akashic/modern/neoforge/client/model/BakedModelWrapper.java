@@ -85,6 +85,8 @@ public abstract class BakedModelWrapper<T extends BakedModel> implements BakedMo
 
     @Override
     public BakedModel resolve(ItemStack stack) {
-        return originalModel.resolve(stack);
+        // Quando a pilha não pede outro modelo quem vale é este, e não o original.
+        BakedModel resolved = originalModel.resolve(stack);
+        return resolved == originalModel ? this : resolved;
     }
 }

@@ -3,8 +3,12 @@ package com.akashic.modern.mixin.ext;
 import java.util.UUID;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.DamageSource;
 
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -12,11 +16,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.ext.EntityExt;
+import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.Vec3;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 /** Acrescenta {@link EntityExt} à classe do jogo e guarda o que ela precisa lembrar. */
 @Mixin(Entity.class)
@@ -44,6 +51,9 @@ public abstract class EntityMixin implements EntityExt {
     private int create$boardingCooldown;
 
     @Unique
+    private NBTTagList create$savedPassengers;
+
+    @Unique
     private boolean create$silent;
 
     @Unique
@@ -66,6 +76,16 @@ public abstract class EntityMixin implements EntityExt {
     @Override
     public void setUUID(UUID id) {
         entityUniqueID = id;
+    }
+
+    @Override
+    public NBTTagList port$savedPassengers() {
+        return create$savedPassengers;
+    }
+
+    @Override
+    public void port$setSavedPassengers(NBTTagList saved) {
+        create$savedPassengers = saved;
     }
 
     @Override
@@ -96,6 +116,42 @@ public abstract class EntityMixin implements EntityExt {
     @Override
     public void setNoGravity(boolean value) {
         create$noGravity = value;
+    }
+
+    @Shadow
+    protected abstract void fall(float distance);
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        Entity self = (Entity) (Object) this;
+        float before = self instanceof EntityLivingBase living ? living.getHealth() : 0;
+        fall(distance > 3 ? 3 + (distance - 3) * multiplier : distance);
+        return self instanceof EntityLivingBase living && living.getHealth() < before;
+    }
+
+    /** Nos blocos do port, quem decide se a queda machuca é o bloco. */
+    @WrapOperation(
+        method = "updateFallState",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;fall(F)V"))
+    private void create$landOn(Entity self, float distance, Operation<Void> original) {
+        BlockPos pos = self.getOnPosLegacy();
+        BlockState state = self.worldObj.getBlockState(pos);
+        if (state.getBlock() instanceof ModernBlock block) block.fallOn(self.worldObj, state, pos, self, distance);
+        else original.call(self, distance);
+    }
+
+    /** O segundo zero é o de quem bateu no chão ou no teto; o primeiro é o da teia. */
+    @WrapOperation(
+        method = "moveEntity",
+        at = @At(
+            value = "FIELD",
+            target = "Lnet/minecraft/entity/Entity;motionY:D",
+            opcode = Opcodes.PUTFIELD,
+            ordinal = 1))
+    private void create$bounce(Entity self, double zero, Operation<Void> original) {
+        if (self.worldObj.getBlockState(self.getOnPosLegacy())
+            .getBlock() instanceof ModernBlock block) block.updateEntityAfterFallOn(self.worldObj, self);
+        else original.call(self, zero);
     }
 
     @Override

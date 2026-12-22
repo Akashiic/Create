@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.particle.ICustomParticleDataWithSprite;
 
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleEngine;
 import com.akashic.modern.client.particle.SpriteSet;
 import com.akashic.modern.core.particles.ParticleOptions;
@@ -14,7 +14,7 @@ import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.codec.StreamCodec;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-public abstract class BasicParticleData<T extends EntityFX> implements ParticleOptions, ICustomParticleDataWithSprite<BasicParticleData<T>> {
+public abstract class BasicParticleData<T extends Particle> implements ParticleOptions, ICustomParticleDataWithSprite<BasicParticleData<T>> {
 
 	public BasicParticleData() {
 	}
@@ -29,8 +29,8 @@ public abstract class BasicParticleData<T extends EntityFX> implements ParticleO
 		return MapCodec.unit(this);
 	}
 
-	public interface IBasicParticleFactory<U extends EntityFX> {
-		U makeParticle(WorldClient worldIn, double x, double y, double z, double vx, double vy, double vz, SpriteSet sprite);
+	public interface IBasicParticleFactory<U extends Particle> {
+		U makeParticle(net.minecraft.world.World worldIn, double x, double y, double z, double vx, double vy, double vz, SpriteSet sprite);
 	}
 
 	@SideOnly(Side.CLIENT)

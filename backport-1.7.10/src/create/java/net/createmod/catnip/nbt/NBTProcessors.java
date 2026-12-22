@@ -2,13 +2,11 @@ package net.createmod.catnip.nbt;
 
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 
 import javax.annotation.Nullable;
 
-import net.createmod.catnip.codecs.CatnipCodecUtils;
 import net.createmod.catnip.components.ComponentProcessors;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.core.registries.BuiltInRegistries;
@@ -18,7 +16,6 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.tags.BlockTags;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
-import com.akashic.modern.world.level.block.entity.SignText;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -35,22 +32,7 @@ public final class NBTProcessors {
 	}
 
 	// Triggered by block tag, not BE type
-	private static final UnaryOperator<NBTTagCompound> signProcessor = data -> {
-		for (String key : List.of("front_text", "back_text")) {
-			SignText text = CatnipCodecUtils.decode(SignText.DIRECT_CODEC, data.getCompound(key))
-				.orElse(null);
-
-			if (text != null) {
-				for (Component component : text.getMessages(false)) {
-					if (textComponentHasClickEvent(component))
-						return null;
-				}
-			}
-		}
-		if (data.contains("front_item") || data.contains("back_item"))
-			return null; // "Amendments" compat: sign data contains itemstacks
-		return data;
-	};
+	private static final UnaryOperator<NBTTagCompound> signProcessor = data -> data;
 
 	public static UnaryOperator<NBTTagCompound> itemProcessor(String tagKey) {
 		return data -> {

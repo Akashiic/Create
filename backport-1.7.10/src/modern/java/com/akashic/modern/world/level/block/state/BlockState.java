@@ -136,6 +136,11 @@ public final class BlockState implements StateHolder<Block, BlockState> {
         return meta;
     }
 
+    /** O mesmo bloco com outro metadata, sem mexer na água dentro dele. */
+    public BlockState withMeta(int meta) {
+        return definition == null ? of(block, meta) : definition.get(meta, waterlogged);
+    }
+
     public boolean isWaterlogged() {
         return waterlogged;
     }
@@ -422,8 +427,8 @@ public final class BlockState implements StateHolder<Block, BlockState> {
     }
 
     public void spawnAfterBreak(WorldServer level, BlockPos pos, ItemStack tool, boolean experience) {
-        if (block instanceof ModernBlock modern) {
-            modern.spawnAfterBreak(this, level, pos, tool, experience);
+        if (block instanceof ModernBlock m) {
+            m.spawnAfterBreak(this, level, pos, tool, experience);
             return;
         }
         if (!experience) return;

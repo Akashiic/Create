@@ -5,7 +5,6 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
 import com.akashic.modern.core.HolderLookup;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -30,10 +29,6 @@ public class AbstractComputerBehaviour extends BlockEntityBehaviour {
 	public void write(NBTTagCompound nbt, boolean clientPacket) {
 		nbt.putBoolean("HasAttachedComputer", hasAttachedComputer);
 		super.write(nbt, clientPacket);
-	}
-
-	public IPeripheral getPeripheralCapability() {
-		return null;
 	}
 
 	public void removePeripheral() {}

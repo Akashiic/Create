@@ -432,6 +432,12 @@ public interface ItemStackExt {
                 .getEatingSound();
     }
 
+    default SoundEvent getDrinkingSound() {
+        return isEmpty() ? SoundEvents.GENERIC_DRINK
+            : stack().getItem()
+                .getDrinkingSound();
+    }
+
     /** O desenho que o item põe na dica dele. Nenhum item do 1.7.10 tem um. */
     default Optional<TooltipComponent> getTooltipImage() {
         return Optional.empty();
@@ -444,11 +450,5 @@ public interface ItemStackExt {
             Component.literal((String) line)
                 .withStyle(lines.isEmpty() ? stack().getRarity().rarityColor : EnumChatFormatting.GRAY));
         return lines;
-    }
-
-    default SoundEvent getDrinkingSound() {
-        return isEmpty() ? SoundEvents.GENERIC_DRINK
-            : stack().getItem()
-                .getDrinkingSound();
     }
 }

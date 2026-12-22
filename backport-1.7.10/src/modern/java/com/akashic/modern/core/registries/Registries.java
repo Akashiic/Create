@@ -30,6 +30,8 @@ import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.levelgen.feature.ConfiguredFeature;
 import com.akashic.modern.world.level.levelgen.feature.Feature;
+import com.akashic.modern.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.akashic.modern.world.level.saveddata.maps.MapDecorationType;
 import com.akashic.modern.world.level.levelgen.placement.PlacedFeature;
 import com.akashic.modern.world.level.levelgen.placement.PlacementModifierType;
 
@@ -75,6 +77,11 @@ public final class Registries {
 
     public static final ResourceKey<Registry<ArgumentTypeInfo<?, ?>>> COMMAND_ARGUMENT_TYPE = key(
         "command_argument_type");
+
+    public static final ResourceKey<Registry<Object>> TRIGGER_TYPE = key("trigger_type");
+    public static final ResourceKey<Registry<StructureProcessorType<?>>> STRUCTURE_PROCESSOR = key(
+        "worldgen/structure_processor");
+    public static final ResourceKey<Registry<MapDecorationType>> MAP_DECORATION_TYPE = key("map_decoration_type");
 
     private Registries() {}
 

@@ -31,6 +31,11 @@ public class SectionPos extends Vec3i {
         return new SectionPos(x(packed), y(packed), z(packed));
     }
 
+    /** O bloco do meio. */
+    public BlockPos center() {
+        return new BlockPos((getX() << 4) + 8, (getY() << 4) + 8, (getZ() << 4) + 8);
+    }
+
     public static int blockToSectionCoord(int v) {
         return v >> 4;
     }

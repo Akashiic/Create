@@ -26,6 +26,7 @@ import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.damagesource.DamageSources;
+import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
@@ -338,6 +339,7 @@ public abstract class ModernLivingEntity extends EntityLivingBase implements Por
     }
 
     /** Se é este lado do jogo que decide a posição. */
+    @Override
     public boolean isControlledByLocalInstance() {
         return getControllingPassenger() instanceof EntityPlayer player ? player.isLocalPlayer() : !worldObj.isRemote;
     }
@@ -392,24 +394,31 @@ public abstract class ModernLivingEntity extends EntityLivingBase implements Por
         setRemoved(reason);
     }
 
+    @Override
     public final void setRemoved(RemovalReason reason) {
         state.removed(reason);
         super.setDead();
+    }
+
+    @Override
+    public final boolean isRemoved() {
+        return isDead || state.removalReason() != null;
     }
 
     public final RemovalReason getRemovalReason() {
         return state.removalReason();
     }
 
+    /** O {@code kill()} do jogo moderno, com o nome que a conversão dá a ele. */
     @Override
-    public void kill() {
-        // O jogo chama isto quando a entidade cai do mundo, e o moderno tem um método só para esse caso.
-        if (!state.belowWorld) hurt(DamageSource.outOfWorld, Float.MAX_VALUE);
+    public void killEntity() {
+        hurt(DamageSource.outOfWorld, Float.MAX_VALUE);
     }
 
+    /** O jogo chama isto quando a entidade cai do mundo, e o moderno tem um método só para esse caso. */
     @Override
-    public final void killEntity() {
-        kill();
+    public final void kill() {
+        if (!state.belowWorld) killEntity();
     }
 
     @Override
@@ -469,21 +478,10 @@ public abstract class ModernLivingEntity extends EntityLivingBase implements Por
 
     @Override
     public final boolean interactFirst(EntityPlayer player) {
-        InteractionHand hand = InteractionHand.MAIN_HAND;
-        Vec3 clicked = port$clickedPoint(player);
-        InteractionResult at = interactAt(player, clicked, hand);
-        return at.consumesAction() || interact(player, hand).consumesAction();
-    }
-
-    /** O 1.7.10 não manda onde o clique acertou, então cada lado refaz a conta pelo olhar do jogador. */
-    private Vec3 port$clickedPoint(EntityPlayer player) {
-        Vec3 from = player.getEyePosition();
-        Vec3 to = from.add(
-            player.getLookAngle()
-                .scale(8));
-        return getBoundingBoxAABB().clip(from, to)
-            .orElse(position())
-            .subtract(position());
+        InteractionHand hand = Hands.acting(player);
+        InteractionResult result = interact(player, hand);
+        if (result.shouldSwing()) player.swing(hand, !worldObj.isRemote);
+        return result.consumesAction();
     }
 
     @Override
@@ -719,8 +717,10 @@ public abstract class ModernLivingEntity extends EntityLivingBase implements Por
     }
 
     /** Manda um pacote só para um jogador que acabou de começar a ver a entidade. */
+    @Override
     public void startSeenByPlayer(EntityPlayerMP player) {}
 
+    @Override
     public void stopSeenByPlayer(EntityPlayerMP player) {}
 
     // Movimento de quem é vivo

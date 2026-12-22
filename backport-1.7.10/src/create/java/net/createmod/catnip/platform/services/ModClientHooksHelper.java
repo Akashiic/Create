@@ -17,7 +17,7 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.renderer.ItemBlockRenderTypes;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
@@ -37,7 +37,7 @@ public interface ModClientHooksHelper {
 	Locale getCurrentLocale();
 
 	@Nullable
-	<T extends ParticleOptions> EntityFX createParticleFromData(T data, WorldClient level, double x, double y, double z,
+	<T extends ParticleOptions> Particle createParticleFromData(T data, net.minecraft.world.World level, double x, double y, double z,
 																double mx, double my, double mz);
 
 	Minecraft getMinecraftFromScreen(GuiScreen screen);

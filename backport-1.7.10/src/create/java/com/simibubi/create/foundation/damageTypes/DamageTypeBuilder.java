@@ -1,8 +1,6 @@
 package com.simibubi.create.foundation.damageTypes;
 
 import com.akashic.modern.resources.ResourceKey;
-import com.akashic.modern.world.damagesource.CombatEntry;
-import com.akashic.modern.world.damagesource.CombatTracker;
 import com.akashic.modern.world.damagesource.DamageEffects;
 import com.akashic.modern.world.damagesource.DamageScaling;
 import net.minecraft.util.DamageSource;

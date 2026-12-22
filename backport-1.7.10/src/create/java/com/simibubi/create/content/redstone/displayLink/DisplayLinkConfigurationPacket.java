@@ -48,7 +48,7 @@ public class DisplayLinkConfigurationPacket extends BlockEntityConfigurationPack
 
 		if (be.activeSource == null || be.activeSource != source) {
 			be.activeSource = source;
-			be.setSourceConfig(configData.copy());
+			be.setSourceConfig((NBTTagCompound) configData.copy());
 		} else {
 			be.getSourceConfig()
 				.merge(configData);

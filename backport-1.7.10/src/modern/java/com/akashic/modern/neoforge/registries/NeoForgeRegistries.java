@@ -7,9 +7,11 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.neoforge.attachment.AttachmentType;
+import com.akashic.modern.neoforge.common.crafting.IngredientType;
 import com.akashic.modern.neoforge.common.world.BiomeModifier;
 import com.akashic.modern.neoforge.fluids.crafting.FluidIngredientType;
 import com.akashic.modern.neoforge.fluids.crafting.FluidIngredientTypes;
+import com.akashic.modern.network.syncher.EntityDataSerializer;
 import com.akashic.modern.resources.ResourceKey;
 
 /** Registros que o NeoForge acrescenta aos do jogo. */
@@ -37,6 +39,9 @@ public final class NeoForgeRegistries {
             "fluid_ingredient_type");
         public static final ResourceKey<Registry<IngredientType<?>>> INGREDIENT_TYPES = IngredientType.REGISTRY;
         public static final ResourceKey<Registry<BiomeModifier>> BIOME_MODIFIERS = Registries.BIOME_MODIFIER;
+
+        /** Os dados sincronizados de entidade do port usam um registro só, o do jogo. */
+        public static final ResourceKey<Registry<EntityDataSerializer<?>>> ENTITY_DATA_SERIALIZERS = Registries.ENTITY_DATA_SERIALIZER;
 
         private Keys() {}
 

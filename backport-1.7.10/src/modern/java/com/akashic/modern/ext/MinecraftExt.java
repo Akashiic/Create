@@ -47,6 +47,11 @@ public interface MinecraftExt {
         throw new AssertionError();
     }
 
+    /** Ticks até o próximo soco no ar valer. Implementado no mixin. */
+    default void setMissTime(int ticks) {
+        throw new AssertionError();
+    }
+
     default SoundManager getSoundManager() {
         return SoundManager.of(((Minecraft) this).getSoundHandler());
     }

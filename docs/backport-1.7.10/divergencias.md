@@ -36,6 +36,28 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Sons do jogo moderno | Vêm com o jogo | O Et Futurum os baixa da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, toca o som mais parecido do 1.7.10 | O 1.7.10 não os tem e não podem ir no nosso jar |
 | Variação de um som sorteado | Todos os jogadores por perto ouvem a mesma | Cada cliente sorteia a sua | O motor de som do 1.7.10 sorteia sozinho |
 | Amontoado de entidades vivas do port | Limite pela regra `maxEntityCramming` | Sempre 24, o valor normal da regra | O 1.7.10 não tem a regra |
+| Tique do jogador no servidor | Uma vez por tique do servidor | Acompanha os pacotes de movimento do cliente, que manda um por tique | É onde o 1.7.10 atualiza o jogador |
+| Evento de chunk carregado, `isNewChunk` | O jogo sabe se o chunk acabou de ser gerado | Deduzido pelo terreno ainda não povoado | O 1.7.10 não diz |
+| Clique em bloco vindo de outro mod | Traz o ponto exato | Centro da face, quando o clique não veio da mira do jogador | O evento do Forge do 1.7.10 não tem o ponto |
+| Jogador dentro da caixa de papelão | Levanta quando cabe | Continua baixo sob um teto de um bloco | O 1.7.10 não tem a pose agachada forçada |
+| Ar ao sair da água | Volta aos poucos | Volta de uma vez | Igual a todo o 1.7.10 |
+| Experiência de quem morre | Cai no fim da animação da morte, por outro caminho | Cai no tique 20 da morte | Momento em que o 1.7.10 a solta |
+| Neblina mudada por um mod | Vale sempre que um valor muda | Vale só quando o ouvinte cancela o evento, como pede a documentação do NeoForge | O evento do 1.7.10 não separa os dois casos |
+| Formato da neblina | Esfera ou cilindro | Um formato só | A placa de vídeo decide no 1.7.10 |
+| Etapas do desenho do mundo | Avisa em cada etapa | Só depois das partículas, que é a única usada pelo Create; a chuva já foi desenhada | O 1.7.10 desenha em outra ordem |
+| Roda do mouse na horizontal | Existe | Não existe | O mouse do 1.7.10 não a informa |
+| Braço ao atacar | Balança depois da ação | Balança antes | Ordem do 1.7.10 |
+| Desenho das partículas do jogo base | Arquivos do 1.21.1 em `textures/particle` | Recortes da folha de partículas do 1.7.10; as almas vêm do Et Futurum e, sem ele, são recoloridas da chama; a fumaça de fogueira e a bolha estourando têm desenho próprio | O 1.7.10 não tem esses arquivos, e os do Minecraft não podem ir no port. Movimento, cor, tamanho e duração são os do 1.21.1 |
+| Partículas criadas pelo jogo 1.7.10 ou por outros mods | Seguem o motor do 1.21.1 | Continuam no motor antigo, ao lado do novo | Trocar o motor quebraria os outros mods; só as que o Create cria usam o comportamento novo |
+| Fundo das telas | O mundo aparece borrado atrás | Só escurecido | O 1.7.10 não tem o desfoque |
+| Botões e barras das telas do jogo | Aparência do jogo moderno | Aparência do 1.7.10, inclusive nas telas do Create que usam os botões do jogo | Mesma aparência do resto do jogo; as texturas modernas são da Mojang |
+| Botão do Create no menu e na pausa | Ao lado de uma linha de botões que o jogador escolhe na configuração | Igual, com as linhas que existem nos menus do 1.7.10 | Os menus têm botões diferentes |
+| Cores de texto no chat | Qualquer cor | As 16 cores do 1.7.10, a mais próxima. Nas telas, dicas e no HUD vale qualquer cor | O chat do 1.7.10 guarda a cor como um código |
+| Clicar em um texto para copiar | Copia | Põe o texto na linha de digitar do chat | O chat do 1.7.10 não tem essa ação |
+| Teclas combinadas com Shift, Ctrl ou Alt | Podem ser escolhidas nos controles | Uma tecla só | Os controles do 1.7.10 não têm combinações |
+| Textos em árabe e hebraico nas telas | Reordenados da direita para a esquerda | Na ordem em que foram escritos | O 1.7.10 só reordena no desenho próprio dele |
+| Narrador e mão principal esquerda | Existem | Não existem; a mão é sempre a direita | O 1.7.10 não tem |
+| Dicas de tecla do NEI | Não existem | Não aparecem nos espaços das telas do Create; o resto do NEI funciona | A dica é desenhada por nós, com o texto que o NEI entrega |
 | Resistência da armadura (`toughness`) | Reduz o efeito dos golpes fortes | Não existe; o dano segue a conta do 1.7.10, 4% por ponto de armadura | O 1.7.10 não tem esse atributo |
 | Enfeites de armadura (`trim`) | Desenhados sobre a armadura | Não aparecem | O 1.7.10 não tem a mesa de ferraria nova nem os enfeites |
 | Velocidade de ataque das armas | Tempo de recarga entre golpes | Não há recarga | O combate do 1.7.10 não tem esse atributo |
@@ -43,5 +65,29 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Som de vestir armadura | Em qualquer jeito de vestir | Só ao vestir com o botão direito | O inventário do 1.7.10 não avisa quando algo é vestido |
 | Encantamentos que só o jogo moderno tem | Maldições, Passos Profundos e outros | Não existem; Remendo e Passos Gélidos funcionam se o Et Futurum estiver instalado | O 1.7.10 não tem esses encantamentos |
 | Espinhos e outros na mesa de encantar | A mesa só os oferece a parte dos itens que os aceitam | Igual nos itens do Create; os outros itens seguem o 1.7.10 | A regra do 1.7.10 é por classe de item |
-| Peças de mergulho de netherita na ferraria | Pedem o molde de netherita | Pedem só a peça de cobre e a barra de netherita, como tudo na bancada de ferraria do Et Futurum | O molde não existe no 1.7.10 |
 | Brilho de encantado | Desenho e velocidade do jogo moderno | Igual ao de qualquer item encantado do 1.7.10, nos itens e nas armaduras do Create | Um brilho diferente destoaria dos outros itens do modpack |
+| Quem vai montado em veículos do jogo base | O veículo grava todos os passageiros | Só os veículos e passageiros do port seguem essa regra; um porco em um carrinho comum continua gravado como o 1.7.10 faz | Mudar os do jogo base mexeria com os outros mods |
+| Bichos montados depois de abrir o mundo | Já aparecem montados | Montam no primeiro tick do veículo, antes de alguém ver | O 1.7.10 lê as entidades antes de os blocos em volta existirem |
+| Fogueira, sino, atril, andaime, para-raios, corais e espeleotema | São do jogo | São do port, registrados como `create:`; o que se faz com eles é igual | Nem o 1.7.10 nem o Et Futurum os têm |
+| Textura desses blocos | Vem com o jogo | O Et Futurum baixa o jar da 1.21.1 da Mojang na primeira vez que o jogo abre. Sem ele ou sem internet, ficam sem textura | Não podem ir no nosso jar |
+| Alga seca | É do jogo | É a do mod All the Modium do pacote; sem esse mod, o port traz a sua. Um mundo que tinha a do port passa a usar a do mod | Evita duas algas no mesmo jogo |
+| Receitas da fogueira | Lista própria | As do Create, mais tudo o que o defumador assa, em 30 segundos | O 1.7.10 não tem fogueira; no jogo moderno as duas listas são iguais |
+| Origem do sino | Vilas e troca por 36 esmeraldas | Só a troca, com quatro em cada dez ferreiros | As vilas do 1.7.10 não têm sino |
+| Acender e apagar a fogueira | Também funciona agachado | Só em pé | O 1.7.10 não pergunta ao bloco quando se usa um item agachado |
+| Versão dos pacotes | Cliente e servidor comparam a versão da rede de cada mod | Comparam a versão do mod | É o que o FML do 1.7.10 confere ao entrar |
+| Pacotes grandes | O jogo aceita até 1 MB do cliente e divide os maiores | Os que passam do limite do 1.7.10 vão em partes e são montados antes de chegar ao Create | O 1.7.10 aceita menos de 32 KB do cliente |
+| Objetos de registro nos pacotes | Vão pelo número | Blocos, itens, fluidos, efeitos e encantamentos vão pelo número; os outros vão pelo nome | O 1.7.10 só combina entre cliente e servidor os números de blocos e itens |
+| Funis e canos de outros mods | Usam as capabilities do NeoForge | As máquinas também aparecem como inventário e tanque do 1.7.10. O que um cano devolve e não cabe mais na máquina fica guardado nela, sai primeiro na próxima retirada e cai no chão ao quebrar | O inventário do 1.7.10 entrega a pilha de verdade, sem simular antes |
+| Altura dos carrinhos | Em cima de um trilho, os pés do carrinho ficam em 0,0625 bloco | Ficam em 0,15, que é a altura do carrinho do 1.7.10; o que o Create monta em cima sobe junto |
+| Água dentro de blocos | É do jogo | Quem guarda é a NeoStates. Sem ela o port abre, mas nenhum bloco fica alagado | O 1.7.10 não tem isso |
+| Água que sai de um bloco alagado | A forma dos dois blocos vizinhos é somada para saber se tapa a passagem | Tapa só se um dos dois fecha a face sozinho | É como a NeoStates pergunta; só muda quando dois blocos parciais se completam |
+| Portal do outro lado dos trilhos | O jogo procura o portal a até 16 blocos no Nether e 128 no mundo normal | É o mesmo em que um jogador sairia no 1.7.10, que procura a até 128 blocos nos dois | Trem e jogador têm de sair no mesmo lugar |
+| Origem dos corais | Recifes do oceano quente | Pequenos grupos no fundo raso dos mares que não congelam, em cerca de um a cada 16 chunks | O 1.7.10 não tem o oceano quente, e o fertilizante de árvore precisa deles |
+| Duração e lista das poções | As do 1.21.1 | As do 1.7.10 e dos mods, com a duração que este mundo dá | Poção de item e poção de fluido têm de ser a mesma |
+| Receitas do misturador para poções | As do suporte da 1.21.1 | As que o suporte deste mundo aceita, inclusive de mods | Mesma regra do original, com outro suporte |
+| Garrafa de água arremessável | É um item próprio | É a poção arremessável comum, sem efeito | O 1.7.10 guarda as duas no mesmo item |
+| Placas | Dois lados | Um lado, com 15 letras por linha | É a placa do 1.7.10 |
+| Mel nas colmeias | De 0 a 5 | Só vazia ou cheia | É como o Et Futurum guarda |
+| Instrumentos do bloco musical | Os 16 e as cabeças | Os que o bloco musical deste mundo toca | O som vem do próprio bloco |
+| Nadar deitado nos fluidos | Existe | Quem cai no mel ou no chocolate nada em pé | O 1.7.10 não tem essa pose |
+| Ovo de tartaruga, âncora de renascimento, velas, pepino-do-mar, blocos e leques de coral | O Create os cita em listas de blocos | Não existem; nada do Create precisa deles para ser feito | Nem o 1.7.10 nem o Et Futurum os têm |

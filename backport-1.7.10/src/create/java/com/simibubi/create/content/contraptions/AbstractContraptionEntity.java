@@ -418,8 +418,8 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 			living.lerpHeadTo(0, 0);
 			living.setYRot(angle);
 			living.setXRot(0);
-			living.yBodyRot = angle;
-			living.yHeadRot = angle;
+			living.renderYawOffset = angle;
+			living.rotationYawHead = angle;
 		} else
 			living.setYRot(angle);
 	}

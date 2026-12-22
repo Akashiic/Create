@@ -66,6 +66,7 @@ import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec2;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ItemStacks;
+import net.minecraft.entity.EntityLivingBase;
 
 public class PonderScene {
 
@@ -263,9 +264,9 @@ public class PonderScene {
 		PoseStack ms = graphics.pose();
 		ms.pushPose();
 		Minecraft mc = Minecraft.getMinecraft();
-		Entity prevRVE = mc.renderViewEntity;
+		EntityLivingBase prevRVE = mc.renderViewEntity;
 
-		mc.renderViewEntity = this.renderViewEntity;
+		mc.renderViewEntity = (EntityLivingBase) this.renderViewEntity;
 		forEachVisible(PonderSceneElement.class, e -> e.renderFirst(world, buffer, graphics, pt));
 		mc.renderViewEntity = prevRVE;
 

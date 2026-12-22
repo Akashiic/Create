@@ -2,10 +2,6 @@ package com.simibubi.create;
 
 import com.akashic.modern.blaze3d.platform.GlStateManager;
 import com.akashic.modern.blaze3d.systems.RenderSystem;
-import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.ftb.FTBIntegration;
-import com.simibubi.create.compat.pojav.PojavChecker;
-import com.simibubi.create.compat.sodium.SodiumCompat;
 import com.simibubi.create.content.contraptions.glue.SuperGlueSelectionHandler;
 import com.simibubi.create.content.contraptions.render.ContraptionEntityRenderer;
 import com.simibubi.create.content.decoration.encasing.CasingConnectivity;
@@ -23,7 +19,6 @@ import com.simibubi.create.foundation.ClientResourceReloadListener;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsClient;
 import com.simibubi.create.foundation.model.ModelSwapper;
 import com.simibubi.create.foundation.ponder.CreatePonderPlugin;
-import com.simibubi.create.foundation.render.AllInstanceTypes;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import com.simibubi.create.infrastructure.gui.CreateMainMenuScreen;
 
@@ -74,19 +69,15 @@ public class CreateClient {
 	public static void onCtorClient(IEventBus modEventBus) {
 		IEventBus neoEventBus = NeoForge.EVENT_BUS;
 
-		modEventBus.addListener(CreateClient::clientInit);
-		modEventBus.addListener(AllParticleTypes::registerFactories);
+		com.simibubi.create.port.Steps.run("CreateClient::clientInit", () -> modEventBus.addListener(CreateClient::clientInit));
+		com.simibubi.create.port.Steps.run("AllParticleTypes::registerFactories", () -> modEventBus.addListener(AllParticleTypes::registerFactories));
 
-		AllInstanceTypes.init();
 
-		MODEL_SWAPPER.registerListeners(modEventBus);
+		com.simibubi.create.port.Steps.run("MODEL_SWAPPER.registerListeners", () -> MODEL_SWAPPER.registerListeners(modEventBus));
 
-		ZAPPER_RENDER_HANDLER.registerListeners(neoEventBus);
-		POTATO_CANNON_RENDER_HANDLER.registerListeners(neoEventBus);
+		com.simibubi.create.port.Steps.run("ZAPPER_RENDER_HANDLER.registerListeners", () -> ZAPPER_RENDER_HANDLER.registerListeners(neoEventBus));
+		com.simibubi.create.port.Steps.run("POTATO_CANNON_RENDER_HANDLER.registerListeners", () -> POTATO_CANNON_RENDER_HANDLER.registerListeners(neoEventBus));
 
-		Mods.FTBLIBRARY.executeIfInstalled(() -> () -> FTBIntegration.init(modEventBus, neoEventBus));
-		Mods.SODIUM.executeIfInstalled(() -> () -> SodiumCompat.init(modEventBus, neoEventBus));
-		PojavChecker.init();
 	}
 
 	public static void clientInit(final FMLClientSetupEvent event) {
@@ -98,20 +89,20 @@ public class CreateClient {
 		//BUFFER_CACHE.registerCompartment(ContraptionRenderInfo.CONTRAPTION, 20);
 		//BUFFER_CACHE.registerCompartment(WorldSectionElement.DOC_WORLD_SECTION, 20);
 
-		SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.PARTIAL);
-		SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.DIRECTIONAL_PARTIAL);
-		SuperByteBufferCache.getInstance().registerCompartment(KineticBlockEntityRenderer.KINETIC_BLOCK);
-		SuperByteBufferCache.getInstance().registerCompartment(WaterWheelRenderer.WATER_WHEEL);
-		SuperByteBufferCache.getInstance().registerCompartment(ContraptionEntityRenderer.CONTRAPTION, 20);
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.PARTIAL));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(CachedBuffers.DIRECTIONAL_PARTIAL));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(KineticBlockEntityRenderer.KINETIC_BLOCK));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(WaterWheelRenderer.WATER_WHEEL));
+		com.simibubi.create.port.Steps.run("SuperByteBufferCache.getInstance", () -> SuperByteBufferCache.getInstance().registerCompartment(ContraptionEntityRenderer.CONTRAPTION, 20));
 
-		AllPartialModels.init();
+		com.simibubi.create.port.Steps.run("AllPartialModels.init", () -> AllPartialModels.init());
 
 
 		//AllPonderTags.register();
 		//PonderIndex.register();
-		PonderIndex.addPlugin(new CreatePonderPlugin());
+		com.simibubi.create.port.Steps.run("PonderIndex.addPlugin", () -> PonderIndex.addPlugin(new CreatePonderPlugin()));
 
-		setupConfigUIBackground();
+		com.simibubi.create.port.Steps.run("setupConfigUIBackground", () -> setupConfigUIBackground());
 	}
 
 	private static void setupConfigUIBackground() {

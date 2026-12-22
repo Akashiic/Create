@@ -101,7 +101,7 @@ public interface VertexConsumer {
                 quad.getDirection()
                     .getStepZ());
             pose.transformNormal((byte) packed / 127F, (byte) (packed >> 8) / 127F, (byte) (packed >> 16) / 127F, n);
-            int c = readExistingColor ? quad.getVertices()[i * BakedQuad.STRIDE + BakedQuad.COLOR] : -1;
+            int c = readExistingColor ? quad.color(i) : -1;
             float shade = brightness[i];
             int own = quad.light(i), light = lights[i];
             addVertex(p.x, p.y, p.z)
@@ -137,8 +137,13 @@ public interface VertexConsumer {
                 (byte) (packed >> 8) / 127F,
                 (byte) (packed >> 16) / 127F,
                 n);
-            int own = quad.light(i);
-            addVertex(p.x, p.y, p.z).setColor(r, g, b, a)
+            int own = quad.light(i), c = quad.color(i);
+            addVertex(p.x, p.y, p.z)
+                .setColor(
+                    (c & 255) / 255F * r,
+                    (c >> 8 & 255) / 255F * g,
+                    (c >> 16 & 255) / 255F * b,
+                    (c >>> 24) / 255F * a)
                 .setUv(quad.u(i), quad.v(i))
                 .setOverlay(overlay)
                 .setUv2(Math.max(light & 0xFFFF, own & 0xFFFF), Math.max(light >>> 16, own >>> 16))

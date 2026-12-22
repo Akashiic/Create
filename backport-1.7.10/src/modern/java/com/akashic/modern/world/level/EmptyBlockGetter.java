@@ -8,11 +8,11 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.util.ForgeDirection;
 
 /** Mundo só com ar, para perguntar a forma de um bloco fora de contexto. */
-public final class EmptyBlockGetter implements IBlockAccess {
+public class EmptyBlockGetter implements IBlockAccess {
 
     public static final EmptyBlockGetter INSTANCE = new EmptyBlockGetter();
 
-    private EmptyBlockGetter() {}
+    protected EmptyBlockGetter() {}
 
     @Override
     public Block getBlock(int x, int y, int z) {

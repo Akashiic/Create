@@ -11,7 +11,7 @@ import com.akashic.modern.blaze3d.vertex.VertexFormat;
 import net.createmod.ponder.enums.PonderSpecialTextures;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.particle.ParticleRenderType;
 import com.akashic.modern.client.renderer.LightTexture;
@@ -20,7 +20,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.util.Mth;
 import com.akashic.modern.world.phys.Vec3;
 
-public class CubeParticle extends EntityFX {
+public class CubeParticle extends Particle {
 
 	public static final Vec3[] CUBE = {
 		// TOP
@@ -68,7 +68,7 @@ public class CubeParticle extends EntityFX {
 	protected float scale;
 	protected boolean hot;
 
-	public CubeParticle(WorldClient world, double x, double y, double z, double motionX, double motionY, double motionZ) {
+	public CubeParticle(net.minecraft.world.World world, double x, double y, double z, double motionX, double motionY, double motionZ) {
 		super(world, x, y, z);
 		this.xd = motionX;
 		this.yd = motionY;
@@ -151,7 +151,7 @@ public class CubeParticle extends EntityFX {
 	public static class Factory implements ParticleProvider<CubeParticleData> {
 
 		@Override
-		public EntityFX createParticle(CubeParticleData data, WorldClient world, double x, double y, double z, double motionX,
+		public Particle createParticle(CubeParticleData data, net.minecraft.world.World world, double x, double y, double z, double motionX,
 			double motionY, double motionZ) {
 			CubeParticle particle = new CubeParticle(world, x, y, z, motionX, motionY, motionZ);
 			particle.setColor(data.r, data.g, data.b);

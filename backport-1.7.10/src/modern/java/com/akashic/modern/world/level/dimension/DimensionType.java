@@ -4,7 +4,7 @@ import net.minecraft.world.WorldProvider;
 
 /** Regras de uma dimensão. */
 public record DimensionType(boolean ultraWarm, boolean natural, boolean hasSkyLight, boolean hasCeiling, int minY,
-    int height, int logicalHeight) {
+    int height, int logicalHeight, float ambientLight) {
 
     public static DimensionType of(WorldProvider provider) {
         return new DimensionType(
@@ -14,6 +14,8 @@ public record DimensionType(boolean ultraWarm, boolean natural, boolean hasSkyLi
             provider.isHellWorld,
             0,
             provider.getHeight(),
-            provider.getActualHeight());
+            provider.getActualHeight(),
+            // É o que o WorldProviderHell usa para montar a tabela de brilho.
+            provider.isHellWorld ? 0.1F : 0);
     }
 }

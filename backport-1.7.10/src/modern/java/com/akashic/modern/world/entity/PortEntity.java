@@ -3,6 +3,7 @@ package com.akashic.modern.world.entity;
 import java.util.List;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayerMP;
 
 import com.akashic.modern.network.syncher.SyncedDataHolder;
 import com.akashic.modern.network.syncher.SynchedEntityData;
@@ -30,11 +31,20 @@ public interface PortEntity extends TypedEntity, SyncedDataHolder, IEntityAdditi
 
     void port$lerpMotion(double x, double y, double z);
 
+    void setRemoved(Entity.RemovalReason reason);
+
     void onClientRemoval();
 
     void onAddedToLevel();
 
     void onRemovedFromLevel();
+
+    /** Se é este lado do jogo que decide a posição. */
+    boolean isControlledByLocalInstance();
+
+    void startSeenByPlayer(EntityPlayerMP player);
+
+    void stopSeenByPlayer(EntityPlayerMP player);
 
     boolean ignoreExplosion(net.minecraft.world.Explosion explosion);
 

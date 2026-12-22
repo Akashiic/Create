@@ -238,7 +238,7 @@ public class BlockMovementChecksImpl {
 			return true;
 		if (block instanceof com.akashic.modern.world.level.block.kind.DiodeBlock)
 			return true;
-		if (block instanceof RedStoneWireBlock)
+		if (block instanceof net.minecraft.block.BlockRedstoneWire)
 			return true;
 		if (block instanceof WoolCarpetBlock)
 			return true;
@@ -280,7 +280,7 @@ public class BlockMovementChecksImpl {
 			return direction == Direction.DOWN;
 		if (block instanceof com.akashic.modern.world.level.block.kind.DiodeBlock)
 			return direction == Direction.DOWN;
-		if (block instanceof RedStoneWireBlock)
+		if (block instanceof net.minecraft.block.BlockRedstoneWire)
 			return direction == Direction.DOWN;
 		if (block instanceof WoolCarpetBlock)
 			return direction == Direction.DOWN;

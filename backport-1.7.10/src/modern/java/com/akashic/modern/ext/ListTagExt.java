@@ -16,6 +16,17 @@ import net.minecraft.nbt.NBTTagString;
 /** Métodos do jogo moderno acrescentados a {@link NBTTagList}. */
 public interface ListTagExt extends Iterable<NBTBase> {
 
+    static NBTTagList of(List<? extends NBTBase> tags) {
+        NBTTagList list = new NBTTagList();
+        for (NBTBase tag : tags) list.add(tag);
+        return list;
+    }
+
+    /** Os itens da própria lista, e não uma cópia. */
+    default List<NBTBase> asList() {
+        return values();
+    }
+
     private List<NBTBase> values() {
         return ((ListAccess) this).modern$values();
     }

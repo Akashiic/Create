@@ -4,6 +4,18 @@ import com.akashic.modern.world.phys.AABB;
 
 public final class Shapes {
 
+    @FunctionalInterface
+    public interface DoubleLineConsumer extends VoxelShape.Shapes3D {
+
+        void consume(double x1, double y1, double z1, double x2, double y2, double z2);
+
+        @Override
+        default void accept(double x1, double y1, double z1, double x2, double y2, double z2) {
+            consume(x1, y1, z1, x2, y2, z2);
+        }
+    }
+
+
     private static final VoxelShape EMPTY = new VoxelShape(new double[] { 0 }, new double[] { 0 }, new double[] { 0 },
         new boolean[0]);
     private static final VoxelShape BLOCK = create(0, 0, 0, 1, 1, 1);

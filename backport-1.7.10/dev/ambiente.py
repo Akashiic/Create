@@ -61,7 +61,10 @@ def libraries(dev):
                 continue
             path = maven_path(name)
             url = lib.get('downloads', {}).get('artifact', {}).get('url')
-            jobs.append((dev / 'cliente/lib' / path, ([url] if url else []) + [m + path for m in MAVENS]))
+            # O Maven Central às vezes recusa por excesso de acessos (429); o mesmo arquivo está nos espelhos.
+            central = 'https://repo1.maven.org/maven2/'
+            real = url.removeprefix(central) if url and url.startswith(central) else path
+            jobs.append((dev / 'cliente/lib' / path, ([url] if url else []) + [m + real for m in MAVENS if m + real != url]))
             classpath.append(f'lib/{path}')
     # O servidor diz no próprio manifesto de que precisa.
     patches = next((pack / 'libraries').glob('lwjgl3ify-*-forgePatches.jar'))

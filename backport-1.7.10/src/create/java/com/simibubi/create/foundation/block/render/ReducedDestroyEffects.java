@@ -16,7 +16,7 @@ import com.akashic.modern.neoforge.client.extensions.common.IClientBlockExtensio
 public class ReducedDestroyEffects implements IClientBlockExtensions {
 
 	@Override
-	public boolean addDestroyEffects(BlockState state, World worldIn, BlockPos pos, ParticleEngine manager) {
+	public boolean addDestroyEffects(BlockState state, World worldIn, BlockPos pos, net.minecraft.client.particle.EffectRenderer manager) {
 		if (!(worldIn instanceof WorldClient world))
 			return true;
 		VoxelShape voxelshape = state.getShape(world, pos);

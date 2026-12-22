@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -17,6 +18,7 @@ import net.minecraft.client.resources.data.IMetadataSerializer;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.network.chat.MutableComponent;
+import com.akashic.modern.server.packs.resources.ListsFiles;
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -27,7 +29,7 @@ import com.google.gson.JsonParser;
  * a pasta das texturas, os arquivos de idioma e o sounds.json. Fica abaixo dos pacotes do jogador, que por isso podem
  * trocar qualquer arquivo usando o caminho do 1.7.10.
  */
-public class OfficialAssetPack implements IResourcePack {
+public class OfficialAssetPack implements IResourcePack, ListsFiles {
 
     /** O 1.7.10 separa as linhas do arquivo de idioma; isto guarda o lugar de uma quebra dentro do texto. */
     public static final char NEWLINE = MutableComponent.NEWLINE;
@@ -38,10 +40,7 @@ public class OfficialAssetPack implements IResourcePack {
     public OfficialAssetPack(OfficialJar jar) {
         this.jar = jar;
         ImmutableSet.Builder<String> found = ImmutableSet.builder();
-        for (String name : jar.list("assets/")) {
-            String domain = name.split("/", 3)[1];
-            if (!domain.equals("minecraft")) found.add(domain);
-        }
+        for (String name : jar.list("assets/")) found.add(name.split("/", 3)[1]);
         domains = found.build();
     }
 
@@ -104,6 +103,11 @@ public class OfficialAssetPack implements IResourcePack {
                 .append('\n');
         }
         return out.toString();
+    }
+
+    @Override
+    public List<String> listFiles(String prefix) {
+        return jar.list(prefix);
     }
 
     @Override

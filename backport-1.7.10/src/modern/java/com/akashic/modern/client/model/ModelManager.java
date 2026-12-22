@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.UnaryOperator;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
@@ -28,8 +27,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.resources.model.BakedModel;
+import com.akashic.modern.client.resources.model.ModelResourceLocation;
 import com.akashic.modern.client.resources.model.SimpleBakedModel;
 import com.akashic.modern.world.item.CreativeModeTabs;
+import com.akashic.modern.neoforge.client.event.ModelEvent;
+import com.akashic.modern.neoforged.fml.ModLoader;
 import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.google.gson.JsonElement;
@@ -54,14 +56,17 @@ public final class ModelManager {
     private record Key(String id, ModelRotation rotation) {}
 
     private final Set<String> extraModels = new HashSet<>();
-    private final Map<Block, UnaryOperator<BakedModel>> blockWrappers = new HashMap<>();
+    private final Set<String> extraSprites = ConcurrentHashMap.newKeySet();
 
+    private Set<String> standalone = Set.of();
     private Map<String, UnbakedModel> unbaked = Map.of();
     private final Map<Item, Optional<UnbakedModel>> itemModels = new ConcurrentHashMap<>();
     private Map<Block, BlockStateModel> blockStates = Map.of();
     private Map<String, TextureAtlasSprite> sprites = Map.of();
     private final Map<Key, BakedModel> baked = new ConcurrentHashMap<>();
     private final Map<BlockState, BakedModel> byState = new ConcurrentHashMap<>();
+    private final Map<Item, BakedModel> swappedItems = new ConcurrentHashMap<>();
+    private final Map<String, BakedModel> swappedStandalone = new ConcurrentHashMap<>();
     private volatile BakedModel missing;
     private int generation;
 
@@ -72,9 +77,9 @@ public final class ModelManager {
         extraModels.add(ModelIds.normalize(id));
     }
 
-    /** Envolve o modelo de todos os estados de um bloco, por exemplo para texturas conectadas. */
-    public void wrap(Block block, UnaryOperator<BakedModel> wrapper) {
-        blockWrappers.merge(block, wrapper, (a, b) -> m -> b.apply(a.apply(m)));
+    /** Pede uma textura que nenhum modelo cita, como as conectadas. Precisa vir antes de o atlas ser montado. */
+    public void requireSprite(String texture) {
+        extraSprites.add(ModelIds.sprite(texture));
     }
 
     /** Muda a cada recarga. Quem guarda dados derivados dos modelos compara para saber quando jogá-los fora. */
@@ -82,24 +87,38 @@ public final class ModelManager {
         return generation;
     }
 
+    /** Um modelo solto, pelo arquivo. */
     public BakedModel getModel(String id) {
-        return bake(ModelIds.normalize(id), ModelRotation.NONE);
+        String name = ModelIds.normalize(id);
+        BakedModel swapped = swappedStandalone.get(name);
+        return swapped != null ? swapped : bake(name, ModelRotation.NONE);
+    }
+
+    public BakedModel getModel(ModelResourceLocation name) {
+        BakedModel model = new ModelMap(this).get(name);
+        return model != null ? model : missing();
     }
 
     public BakedModel getModel(BlockState state) {
         BakedModel found = byState.get(state);
         if (found != null) return found;
         BlockStateModel states = blockStates.get(state.getBlock());
-        if (states == null) return missing();
+        if (states == null) {
+            if (state.getBlock() instanceof ModernBlock || state.isAir()) return missing();
+            BakedModel legacy = new LegacyBlockModel(state);
+            byState.put(state, legacy);
+            return legacy;
+        }
         BakedModel model = states.resolve(state, this::bake, missing());
-        UnaryOperator<BakedModel> wrapper = blockWrappers.get(state.getBlock());
-        if (wrapper != null) model = wrapper.apply(model);
-        byState.put(state, model);
-        return model;
+        // Se alguém trocou o modelo enquanto este era montado em outra thread, vale o dele.
+        BakedModel earlier = byState.putIfAbsent(state, model);
+        return earlier != null ? earlier : model;
     }
 
     /** Modelo do item, já escolhido pela pilha; {@code null} se o item não tiver modelo do port. */
     public BakedModel getItemModel(ItemStack stack) {
+        BakedModel swapped = swappedItems.get(stack.getItem());
+        if (swapped != null) return swapped.resolve(stack);
         String id = itemModelId(stack.getItem());
         if (!unbaked.containsKey(id)) return null;
         return bake(id, ModelRotation.NONE).resolve(stack);
@@ -124,6 +143,33 @@ public final class ModelManager {
         // Na primeira vez nem os arquivos podem ser lidos; os ícones dos itens são pedidos depois dos modelos.
         if (unbaked.isEmpty()) return Optional.empty();
         return itemModels.computeIfAbsent(item, i -> Optional.ofNullable(load(itemModelId(i))));
+    }
+
+    /** Modelo do item antes de olhar a pilha. */
+    BakedModel getItemModel(Item item) {
+        BakedModel swapped = swappedItems.get(item);
+        return swapped != null ? swapped : bake(itemModelId(item), ModelRotation.NONE);
+    }
+
+    /** Verdadeiro se o item é desenhado com um modelo do port, mesmo que o arquivo dele falte. */
+    static boolean hasItemModel(Item item) {
+        return itemModelId(item).startsWith("create:");
+    }
+
+    Set<String> standaloneModels() {
+        return standalone;
+    }
+
+    void swap(BlockState state, BakedModel model) {
+        byState.put(state, model);
+    }
+
+    void swap(Item item, BakedModel model) {
+        swappedItems.put(item, model);
+    }
+
+    void swap(ResourceLocation standalone, BakedModel model) {
+        swappedStandalone.put(standalone.toString(), model);
     }
 
     public static String itemModelId(Item item) {
@@ -181,10 +227,12 @@ public final class ModelManager {
                 .entrySet())
                 match &= ItemPredicates.get(e.getKey(), stack) >= e.getValue()
                     .getAsDouble();
-            if (match) return getModel(
-                overrides.get(i)
-                    .get("model")
-                    .getAsString());
+            if (match) return bake(
+                ModelIds.normalize(
+                    overrides.get(i)
+                        .get("model")
+                        .getAsString()),
+                ModelRotation.NONE);
         }
         return null;
     }
@@ -195,23 +243,28 @@ public final class ModelManager {
     public void beforeStitch(TextureStitchEvent.Pre event) {
         if (event.map.getTextureType() != 0) return;
         long start = System.nanoTime();
+        ModelIds.reload();
         unbaked = new HashMap<>();
         itemModels.clear();
         blockStates = new HashMap<>();
-        Set<String> wanted = new HashSet<>(extraModels);
+        Set<ModelResourceLocation> additional = new HashSet<>();
+        ModLoader.postEvent(new ModelEvent.RegisterAdditional(additional));
+        standalone = new HashSet<>(extraModels);
+        for (ModelResourceLocation name : additional) standalone.add(
+            name.id()
+                .toString());
+        Set<String> wanted = new HashSet<>(standalone);
         for (Object o : Block.blockRegistry) {
             if (!(o instanceof ModernBlock block)) continue;
             ResourceLocation name = new ResourceLocation(Block.blockRegistry.getNameForObject(block));
-            JsonObject json = readJson(
-                new ResourceLocation(name.getResourceDomain(), "blockstates/" + name.getResourcePath() + ".json"));
+            JsonObject json = readOwnOrModern(name.getResourceDomain(), "blockstates/" + name.getResourcePath() + ".json");
             if (json == null) continue;
             BlockStateModel states = new BlockStateModel(json);
             blockStates.put(block, states);
             states.collectModels(wanted);
         }
         for (Object o : Item.itemRegistry) {
-            String id = itemModelId((Item) o);
-            if (id.startsWith("create:")) wanted.add(id);
+            if (hasItemModel((Item) o)) wanted.add(itemModelId((Item) o));
         }
         Deque<String> queue = new ArrayDeque<>(wanted);
         while (!queue.isEmpty()) {
@@ -225,7 +278,7 @@ public final class ModelManager {
                     o.get("model")
                         .getAsString()));
         }
-        Set<String> textures = new HashSet<>();
+        Set<String> textures = new HashSet<>(extraSprites);
         for (UnbakedModel m : unbaked.values()) m.collectTextures(textures);
         Map<String, TextureAtlasSprite> found = new HashMap<>();
         for (String t : textures) found.put(t, (TextureAtlasSprite) event.map.registerIcon(t));
@@ -238,14 +291,31 @@ public final class ModelManager {
             (System.nanoTime() - start) / 1_000_000);
     }
 
-    @SubscribeEvent
+    /** Vem antes do aviso de que o atlas está pronto, na ordem do jogo moderno. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public void afterStitch(TextureStitchEvent.Post event) {
         if (event.map.getTextureType() != 0) return;
         baked.clear();
         byState.clear();
+        swappedItems.clear();
+        swappedStandalone.clear();
+        LegacyBlockModel.clearCache();
         missing = null;
         generation++;
         CreativeModeTabs.modelsLoaded();
+        // Na primeira vez, antes de os mods terminarem de carregar, o 1.7.10 ainda não acha os arquivos.
+        if (nothingRead()) return;
+        ModLoader.postEvent(new ModelEvent.ModifyBakingResult(new ModelMap(this)));
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public void afterEverything(TextureStitchEvent.Post event) {
+        if (event.map.getTextureType() == 0 && !nothingRead())
+            ModLoader.postEvent(new ModelEvent.BakingCompleted(this, new ModelMap(this)));
+    }
+
+    private boolean nothingRead() {
+        return unbaked.isEmpty() && blockStates.isEmpty();
     }
 
     private UnbakedModel load(String id) {
@@ -275,10 +345,25 @@ public final class ModelManager {
 
     private static JsonObject readModel(String id) {
         ResourceLocation loc = new ResourceLocation(id);
-        if (loc.getResourceDomain()
-            .equals("minecraft"))
-            return readJson(new ResourceLocation("create", VANILLA_MODELS + loc.getResourcePath() + ".json"));
-        return readJson(new ResourceLocation(loc.getResourceDomain(), "models/" + loc.getResourcePath() + ".json"));
+        String file = loc.getResourcePath() + ".json";
+        if (!loc.getResourceDomain()
+            .equals("minecraft")) return readOwnOrModern(loc.getResourceDomain(), "models/" + file);
+        ResourceLocation ours = new ResourceLocation("create", VANILLA_MODELS + file);
+        return readJson(exists(ours) ? ours : new ResourceLocation(ModelIds.MODERN, "models/" + file));
+    }
+
+    /** Os blocos do jogo moderno que registramos por conta própria só têm arquivos no jar dele. */
+    private static JsonObject readOwnOrModern(String domain, String file) {
+        ResourceLocation own = new ResourceLocation(domain, file), modern = new ResourceLocation(ModelIds.MODERN, file);
+        return readJson(!exists(own) && exists(modern) ? modern : own);
+    }
+
+    private static boolean exists(ResourceLocation location) {
+        try (BufferedReader reader = open(location)) {
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private static JsonObject readJson(ResourceLocation location) {

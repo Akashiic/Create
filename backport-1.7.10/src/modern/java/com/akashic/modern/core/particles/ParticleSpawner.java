@@ -1,16 +1,17 @@
 package com.akashic.modern.core.particles;
 
 import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
 
-/** Quem põe as partículas na tela e as manda pela rede. O cliente e a rede do port registram a implementação. */
+/** Quem põe as partículas na tela. Só o cliente tem uma implementação; no servidor puro nada acontece. */
+@FunctionalInterface
 public interface ParticleSpawner {
 
-    void add(World level, ParticleOptions particle, boolean force, double x, double y, double z, double vx, double vy,
-        double vz);
-
-    int send(WorldServer level, ParticleOptions particle, double x, double y, double z, int count, double dx, double dy,
-        double dz, double speed);
+    /**
+     * @param force         aparece de qualquer distância e com as partículas no mínimo
+     * @param alwaysVisible com as partículas no mínimo, ainda aparece às vezes
+     */
+    void add(World level, ParticleOptions particle, boolean force, boolean alwaysVisible, double x, double y, double z,
+        double xSpeed, double ySpeed, double zSpeed);
 
     static ParticleSpawner get() {
         return Holder.instance;
@@ -22,18 +23,8 @@ public interface ParticleSpawner {
 
     final class Holder {
 
-        private static volatile ParticleSpawner instance = new ParticleSpawner() {
-
-            @Override
-            public void add(World level, ParticleOptions particle, boolean force, double x, double y, double z,
-                double vx, double vy, double vz) {}
-
-            @Override
-            public int send(WorldServer level, ParticleOptions particle, double x, double y, double z, int count,
-                double dx, double dy, double dz, double speed) {
-                return 0;
-            }
-        };
+        private static volatile ParticleSpawner instance = (level, particle, force, alwaysVisible, x, y, z, xSpeed,
+            ySpeed, zSpeed) -> {};
 
         private Holder() {}
     }

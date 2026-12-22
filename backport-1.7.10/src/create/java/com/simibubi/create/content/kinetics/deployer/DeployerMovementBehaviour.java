@@ -222,7 +222,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 
 		cancelStall(context);
 		context.blockEntityData.put("InventoryPlayer", player.getInventory()
-			.save(new NBTTagList()));
+			.writeToNBT(new NBTTagList()));
 		player.discard();
 	}
 
@@ -277,7 +277,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 			DeployerFakePlayer deployerFakePlayer = new DeployerFakePlayer((WorldServer) context.world, owner);
 			deployerFakePlayer.onMinecartContraption = context.contraption instanceof MountedContraption;
 			deployerFakePlayer.getInventory()
-				.load(context.blockEntityData.getList("InventoryPlayer", NBTBase.TAG_COMPOUND));
+				.readFromNBT(context.blockEntityData.getList("InventoryPlayer", NBTBase.TAG_COMPOUND));
 			if (context.data.contains("HeldItem"))
 				deployerFakePlayer.setItemInHand(InteractionHand.MAIN_HAND,
 					ItemStacks.parseOptional(context.data.getCompound("HeldItem")));

@@ -55,6 +55,7 @@ import com.akashic.modern.neoforge.common.CommonHooks;
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.ext.LivingEntityExt;
+import com.akashic.modern.world.entity.EntityCollisions;
 import com.akashic.modern.world.entity.ModernLivingEntity;
 import com.akashic.modern.world.item.ItemStacks;
 
@@ -143,7 +144,7 @@ public class PackageEntity extends ModernLivingEntity implements IEntityWithComp
 		Vec3 motion = getDeltaMovement().scale(.75f);
 		AABB bb = getBoundingBoxAABB();
 		List<VoxelShape> entityStream = level().getEntityCollisions(this, bb.expandTowards(motion));
-		motion = collideBoundingBox(this, motion, bb, level(), entityStream);
+		motion = EntityCollisions.collideBoundingBox(this, motion, bb, level(), entityStream);
 
 		Vec3 clientPos = position().add(motion);
 		if (lerpSteps != 0)

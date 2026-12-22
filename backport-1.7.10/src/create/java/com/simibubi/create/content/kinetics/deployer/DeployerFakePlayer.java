@@ -1,6 +1,7 @@
 package com.simibubi.create.content.kinetics.deployer;
 
 import java.util.Objects;
+import java.util.OptionalInt;
 import java.util.UUID;
 
 import javax.annotation.Nullable;
@@ -58,8 +59,8 @@ public class DeployerFakePlayer extends FakePlayer {
 	}
 
 	@Override
-	public boolean openMenu(MenuProvider menuProvider) {
-		return false;
+	public OptionalInt openMenu(MenuProvider menuProvider) {
+		return OptionalInt.empty();
 	}
 
 	@Override

@@ -81,7 +81,7 @@ public final class ConfigTracker {
         return List.copyOf(byMod.getOrDefault(modId, List.of()));
     }
 
-    synchronized Collection<ModConfig> ofType(ModConfig.Type type) {
+    public synchronized Collection<ModConfig> ofType(ModConfig.Type type) {
         return List.copyOf(byType.get(type));
     }
 
@@ -223,6 +223,15 @@ public final class ConfigTracker {
 
     // Sincronização
 
+    /** @return os valores em uso, como ficariam no arquivo, ou {@code null} se a configuração está fechada */
+    public static String contents(ModConfig config) {
+        LoadedConfig loaded = config.loaded;
+        return loaded == null ? null
+            : TomlFormat.instance()
+                .createWriter()
+                .writeToString(loaded.config());
+    }
+
     /** Troca os valores pelos que o servidor mandou, sem mexer no arquivo do cliente. */
     public static void acceptSyncedConfig(ModConfig config, byte[] toml) {
         CommentedConfig values = empty();
@@ -236,6 +245,12 @@ public final class ConfigTracker {
                 .correct(values);
         }
         config.setConfig(new LoadedConfig(values, null, config), ModConfigEvent.Reloading::new);
+    }
+
+    /** Se as configurações do servidor já têm valores, o que só acontece com um mundo aberto ou em conexão. */
+    public boolean serverConfigsLoaded() {
+        for (ModConfig config : ofType(ModConfig.Type.SERVER)) if (config.loaded == null) return false;
+        return true;
     }
 
     /** Usa os valores padrão nas configurações do servidor que ele não mandou. */

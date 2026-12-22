@@ -39,7 +39,7 @@ public class SoulParticle extends CustomRotationParticle {
 	protected boolean isVisible = true;
 	protected int perimeterFrames = 8;
 
-	public SoulParticle(WorldClient worldIn, double x, double y, double z, double vx, double vy, double vz,
+	public SoulParticle(net.minecraft.world.World worldIn, double x, double y, double z, double vx, double vy, double vz,
 		SpriteSet spriteSet, ParticleOptions data) {
 		super(worldIn, x, y, z, spriteSet, 0);
 		this.animatedSprite = spriteSet;

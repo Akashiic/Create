@@ -15,6 +15,7 @@ import com.akashic.modern.world.level.block.state.properties.BlockSetType;
 import com.akashic.modern.world.level.block.state.properties.Half;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.ext.LevelExt;
 
 public class TrainTrapdoorBlock extends TrapDoorBlock implements IWrenchable {
 	/**
@@ -40,7 +41,7 @@ public class TrainTrapdoorBlock extends TrapDoorBlock implements IWrenchable {
 	@Override
 	public InteractionResult useWithoutItem(BlockState state, World level, BlockPos pos, EntityPlayer player, BlockHitResult hitResult) {
 		state = state.cycle(OPEN);
-		level.setBlock(pos, state, UPDATE_CLIENTS);
+		level.setBlock(pos, state, LevelExt.UPDATE_CLIENTS);
 		if (state.getValue(WATERLOGGED))
 			level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
 		playSound(player, level, pos, state.getValue(OPEN));

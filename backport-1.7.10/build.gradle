@@ -1,3 +1,8 @@
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath 'org.ow2.asm:asm-tree:9.7.1' }
+}
+
 plugins {
     id 'java-library'
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.6'
@@ -105,6 +110,8 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:GTNHLib:${gtnhlibVersion}:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:Angelica:${angelicaVersion}:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:ModularUI2:${modularui2Version}:dev") { transitive = false }
+    // A segunda mão vem dele. O port funciona sem ele, com essa mão sempre vazia.
+    compileOnly('com.github.GTNewHorizons:Backhand:1.9.2:dev') { transitive = false }
     // Só para a dica do item não sair duas vezes; o port funciona sem ele.
     compileOnly('com.github.GTNewHorizons:NotEnoughItems:2.9.17-GTNH:dev') { transitive = false }
 
@@ -176,15 +183,66 @@ def devJar = tasks.register('devJar', Jar) {
     archiveBaseName = 'create-dev'
     archiveClassifier = 'dev'
 }
-tasks.register('reobfDevJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
-    def base = tasks.named('reobfJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar).get()
-    inputJar = devJar.flatMap { it.archiveFile }
-    mcVersion = base.mcVersion
-    srg = base.srg
-    fieldCsv = base.fieldCsv
-    methodCsv = base.methodCsv
-    exceptorCfg = base.exceptorCfg
-    recompMcJar = base.recompMcJar
-    referenceClasspath.from base.referenceClasspath
-    archiveBaseName = 'create-dev'
+// O Forge tira do servidor os métodos marcados com @SideOnly(CLIENT), mas deixa o corpo das lambdas deles, que viram
+// métodos à parte e citam classes que só o cliente tem. Aqui elas ganham a mesma marca, como faz o NeoForge.
+def markClientLambdas = tasks.register('markClientLambdas') {
+    doLast {
+        def sideOnly = 'Lcpw/mods/fml/relauncher/SideOnly;'
+        fileTree('build/create-classes').matching { include '**/*.class' }.each { File f ->
+            def node = new org.objectweb.asm.tree.ClassNode()
+            new org.objectweb.asm.ClassReader(f.bytes).accept(node, 0)
+            def marked = { m -> m.visibleAnnotations?.any { it.desc == sideOnly } }
+            def pending = node.methods.findAll(marked)
+            def changed = false
+            while (pending) {
+                def method = pending.remove(pending.size() - 1)
+                def mark = method.visibleAnnotations.find { it.desc == sideOnly }
+                method.instructions.each { insn ->
+                    if (!(insn instanceof org.objectweb.asm.tree.InvokeDynamicInsnNode)) return
+                    insn.bsmArgs.findAll { it instanceof org.objectweb.asm.Handle && it.owner == node.name }.each { handle ->
+                        def target = node.methods.find { it.name == handle.name && it.desc == handle.desc }
+                        if (target == null || marked(target) || !target.name.startsWith('lambda$')) return
+                        target.visibleAnnotations = (target.visibleAnnotations ?: []) + mark
+                        pending.add(target)
+                        changed = true
+                    }
+                }
+            }
+            if (changed) {
+                def writer = new org.objectweb.asm.ClassWriter(0)
+                node.accept(writer)
+                f.bytes = writer.toByteArray()
+            }
+        }
+    }
 }
+// O jar com o Create de verdade. Enquanto houver erros, as classes vêm do dev/erros.py, que usa o compilador do Eclipse:
+// um método com erro só falha quando é chamado. Depois passa a ser o próprio jar do mod.
+def createJar = tasks.register('createJar', Jar) {
+    dependsOn 'jar', markClientLambdas
+    from { zipTree(tasks.jar.archiveFile) }
+    from 'build/create-classes'
+    from 'src/create/resources'
+    manifest { from({ zipTree(tasks.jar.archiveFile).matching { include 'META-INF/MANIFEST.MF' }.singleFile }) }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveBaseName = 'create-completo'
+    archiveClassifier = 'dev'
+}
+def reobf = { target, source, name ->
+    tasks.register(target, com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+        def base = tasks.named('reobfJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar).get()
+        inputJar = source.flatMap { it.archiveFile }
+        mcVersion = base.mcVersion
+        srg = base.srg
+        fieldCsv = base.fieldCsv
+        methodCsv = base.methodCsv
+        exceptorCfg = base.exceptorCfg
+        recompMcJar = base.recompMcJar
+        referenceClasspath.from base.referenceClasspath
+        // Os nomes que os mixins citam e o jogo tem com outro nome.
+        extraSrgFiles.from base.extraSrgFiles
+        archiveBaseName = name
+    }
+}
+reobf('reobfDevJar', devJar, 'create-dev')
+reobf('reobfCreateJar', createJar, 'create-completo')

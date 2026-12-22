@@ -6,16 +6,11 @@ import java.util.function.Predicate;
 import com.simibubi.create.api.behaviour.spouting.BlockSpoutingBehaviour;
 import com.simibubi.create.api.behaviour.spouting.CauldronSpoutingBehavior;
 import com.simibubi.create.api.behaviour.spouting.StateChangingBehavior;
-import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.tconstruct.SpoutCasting;
 
-import com.akashic.modern.core.registries.BuiltInRegistries;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
 import com.akashic.modern.world.level.block.FarmBlock;
 import com.akashic.modern.world.level.block.LayeredCauldronBlock;
-import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.fluids.Fluid;
 import com.akashic.modern.world.level.material.Fluids;
 
@@ -34,17 +29,5 @@ public class AllBlockSpoutingBehaviours {
 		BlockSpoutingBehaviour.BY_BLOCK.register(Blocks.WATER_CAULDRON, StateChangingBehavior.incrementingState(250, isWater, LayeredCauldronBlock.LEVEL));
 		BlockSpoutingBehaviour.BY_BLOCK.register(Blocks.CAULDRON, CauldronSpoutingBehavior.INSTANCE);
 
-		if (!Mods.TCONSTRUCT.isLoaded())
-			return;
-
-		for (String name : List.of("table", "basin")) {
-			ResourceLocation id = Mods.TCONSTRUCT.rl(name);
-			if (BuiltInRegistries.BLOCK_ENTITY_TYPE.containsKey(id)) {
-				BlockEntityType<?> table = BuiltInRegistries.BLOCK_ENTITY_TYPE.get(id);
-				BlockSpoutingBehaviour.BY_BLOCK_ENTITY.register(table, SpoutCasting.INSTANCE);
-			} else {
-				Create.LOGGER.warn("Block entity {} wasn't found. Outdated compat?", id);
-			}
-		}
 	}
 }

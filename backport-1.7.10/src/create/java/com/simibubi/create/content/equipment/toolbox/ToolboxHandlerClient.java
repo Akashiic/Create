@@ -75,7 +75,7 @@ public class ToolboxHandlerClient {
 
 		} else if (hitResult.getType() == HitResult.Type.ENTITY) {
 			Entity entity = ((EntityHitResult) hitResult).getEntity();
-			result = entity.getPickedResult(hitResult);
+			result = entity.getPickedResult(((EntityHitResult) hitResult).toLegacy());
 		}
 
 		if (result.isEmpty())

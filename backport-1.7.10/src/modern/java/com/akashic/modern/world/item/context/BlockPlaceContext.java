@@ -3,6 +3,7 @@ package com.akashic.modern.world.item.context;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -10,6 +11,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.phys.BlockHitResult;
 import com.akashic.modern.world.phys.Vec3;
 
@@ -35,9 +37,15 @@ public class BlockPlaceContext extends UseOnContext {
         BlockHitResult hit) {
         super(level, player, hand, stack, hit);
         relativePos = hit.getBlockPos().relative(hit.getDirection());
-        BlockPos p = hit.getBlockPos();
-        replaceClicked = level.getBlock(p.getX(), p.getY(), p.getZ())
-            .isReplaceable(level, p.getX(), p.getY(), p.getZ());
+        // Uma laje pergunta se foi nela mesma que se clicou, para só então completar o bloco.
+        replaceClicked = true;
+        replaceClicked = replaceable(hit.getBlockPos());
+    }
+
+    private boolean replaceable(BlockPos p) {
+        Block block = getLevel().getBlock(p.getX(), p.getY(), p.getZ());
+        return block instanceof ModernBlock ? getLevel().getBlockState(p)
+            .canBeReplaced(this) : block.isReplaceable(getLevel(), p.getX(), p.getY(), p.getZ());
     }
 
     /** Contexto para uma posição já resolvida pelo {@code ItemBlock} do 1.7.10. */
@@ -72,9 +80,7 @@ public class BlockPlaceContext extends UseOnContext {
     }
 
     public boolean canPlace() {
-        BlockPos p = getClickedPos();
-        return replaceClicked || getLevel().getBlock(p.getX(), p.getY(), p.getZ())
-            .isReplaceable(getLevel(), p.getX(), p.getY(), p.getZ());
+        return replaceClicked || replaceable(getClickedPos());
     }
 
     public boolean replacingClickedOnBlock() {

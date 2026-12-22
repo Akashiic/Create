@@ -62,7 +62,7 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 		}
 
 		entity.ticksExisted++;
-		entity.yHeadRotO = entity.yHeadRot;
+		entity.prevRotationYawHead = entity.rotationYawHead;
 		entity.oFlapSpeed = entity.flapSpeed;
 		entity.oFlap = entity.flap;
 		entity.setOnGround(true);

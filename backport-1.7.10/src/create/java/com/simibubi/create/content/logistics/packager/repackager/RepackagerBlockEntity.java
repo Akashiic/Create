@@ -13,7 +13,6 @@ import com.simibubi.create.content.logistics.packager.PackagingRequest;
 
 import com.simibubi.create.compat.computercraft.events.RepackageEvent;
 import com.simibubi.create.compat.computercraft.events.PackageEvent;
-import dan200.computercraft.api.peripheral.PeripheralCapability;
 import com.akashic.modern.core.BlockPos;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
@@ -148,13 +147,6 @@ public class RepackagerBlockEntity extends PackagerBlockEntity {
 			(be, context) -> be.inventory
 		);
 
-		if (Mods.COMPUTERCRAFT.isLoaded()) {
-			event.registerBlockEntity(
-				PeripheralCapability.get(),
-				AllBlockEntityTypes.REPACKAGER.get(),
-				(be, context) -> be.computerBehaviour.getPeripheralCapability()
-			);
-		}
 	}
 
 }

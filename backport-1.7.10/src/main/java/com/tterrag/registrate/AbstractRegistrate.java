@@ -62,6 +62,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
         final NonNullSupplier<? extends T> creator;
         final RegistryEntry<R, T> entry;
+        final List<NonNullConsumer<?>> callbacks = new ArrayList<>();
 
         Registration(NonNullSupplier<? extends T> creator, RegistryEntry<R, T> entry) {
             this.creator = creator;
@@ -70,8 +71,10 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
     }
 
     private final String modid;
+    /** Se os eventos de registro do mod já chamam esta declaração. */
+    private boolean listening;
     private final Map<ResourceKey<?>, Map<String, Registration<?, ?>>> registrations = new LinkedHashMap<>();
-    /** Chamadas de objetos ainda não registrados, inclusive os que ainda nem terminaram de ser declarados. */
+    /** Chamadas de objetos que ainda não terminaram de ser declarados; a declaração as leva consigo. */
     private final Map<ResourceKey<?>, Map<String, List<NonNullConsumer<?>>>> callbacks = new LinkedHashMap<>();
     private final Map<ResourceKey<?>, List<Runnable>> afterRegistry = new LinkedHashMap<>();
     private final Set<ResourceKey<?>> finished = new HashSet<>();
@@ -99,9 +102,14 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
             throw new IllegalStateException(modid + ":" + name + " declarado depois do registro de " + type.location());
         RegistryEntry<R, T> entry = entryFactory
             .apply(DeferredHolder.create(type, new ResourceLocation(modid, name)));
-        if (registrations.computeIfAbsent(type, k -> new LinkedHashMap<>())
-            .putIfAbsent(name, new Registration<>(creator, entry)) != null)
-            throw new IllegalStateException("Nome repetido em " + type.location() + ": " + modid + ":" + name);
+        // Declarar de novo troca a declaração anterior; o Create faz isso com o item de uma das janelas.
+        // As chamadas pedidas para a primeira declaração vão embora com ela.
+        Registration<R, T> registration = new Registration<>(creator, entry);
+        Map<String, List<NonNullConsumer<?>>> pending = callbacks.get(type);
+        List<NonNullConsumer<?>> own = pending == null ? null : pending.remove(name);
+        if (own != null) registration.callbacks.addAll(own);
+        registrations.computeIfAbsent(type, k -> new LinkedHashMap<>())
+            .put(name, registration);
         return entry;
     }
 
@@ -129,7 +137,10 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
     public <R, T extends R> void addRegisterCallback(String name, ResourceKey<? extends Registry<R>> type,
         NonNullConsumer<? super T> callback) {
-        callbacks.computeIfAbsent(type, k -> new LinkedHashMap<>())
+        Registration<?, ?> declared = registrations.getOrDefault(type, Map.of())
+            .get(name);
+        if (declared != null) declared.callbacks.add(callback);
+        else callbacks.computeIfAbsent(type, k -> new LinkedHashMap<>())
             .computeIfAbsent(name, k -> new ArrayList<>())
             .add(callback);
     }
@@ -211,13 +222,15 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
     /** Registra cada tipo de objeto quando chegar a vez dele no carregamento. */
     public S registerEventListeners(IEventBus bus) {
+        listening = true;
         bus.addListener(RegisterEvent.class, event -> registerEntries(event.getRegistryKey()));
         bus.addListener(EventPriority.LOWEST, RegisterEvent.class, event -> finish(event.getRegistryKey()));
         return self();
     }
 
-    /** Cria e registra tudo o que foi declarado, sem esperar os eventos. Chame uma vez, no preInit do mod. */
+    /** Cria e registra tudo o que foi declarado, se ninguém ligou os eventos. Chame uma vez, no preInit do mod. */
     public void registerAll() {
+        if (listening) return;
         // Blocos líquidos precisam dos fluidos; itens e entidades de bloco precisam dos blocos.
         Set<ResourceKey<?>> order = new java.util.LinkedHashSet<>(
             List.of(Registries.FLUID, Registries.BLOCK, Registries.ITEM, Registries.BLOCK_ENTITY_TYPE));
@@ -249,11 +262,6 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
         T value = r.creator.get();
         Registrar.register((ResourceKey<? extends Registry<R>>) type, r.entry.getId(), value);
         r.entry.bind(value);
-        Map<String, List<NonNullConsumer<?>>> pending = callbacks.get(type);
-        List<NonNullConsumer<?>> own = pending == null ? null
-            : pending.remove(
-                r.entry.getId()
-                    .getResourcePath());
-        if (own != null) for (NonNullConsumer<?> c : own) ((NonNullConsumer<T>) c).accept(value);
+        for (NonNullConsumer<?> c : r.callbacks) ((NonNullConsumer<T>) c).accept(value);
     }
 }

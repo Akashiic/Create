@@ -27,7 +27,7 @@ import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.context.UseOnContext;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.Explosion;
-import com.akashic.modern.world.level.GrassColor;
+import net.minecraft.world.ColorizerGrass;
 import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import com.akashic.modern.world.level.block.Blocks;
@@ -378,7 +378,7 @@ public abstract class CopycatBlock extends ModernBlock implements IBE<CopycatBlo
 		public int getColor(BlockState pState, IBlockAccess pLevel, BlockPos pPos,
 							int pTintIndex) {
 			if (pLevel == null || pPos == null)
-				return GrassColor.get(0.5D, 1.0D);
+				return ColorizerGrass.getGrassColor(0.5D, 1.0D);
 			return Minecraft.getMinecraft()
 				.getBlockColors()
 				.getColor(getMaterial(pLevel, pPos), pLevel, pPos, pTintIndex);

@@ -49,8 +49,7 @@ public class TreeFertilizerItem extends ModernItem {
 					world.setBlockAndUpdate(pos.above(10), withStage(state, 1));
 			}
 
-			bonemealableBlock.performBonemeal(world, world.rand, BlockPos.ZERO.above(10),
-					withStage(state, 1));
+			bonemealableBlock.func_149853_b(world, world.rand, 0, 10, 0);
 
 			for (BlockPos pos : world.blocksAdded.keySet()) {
 				BlockPos actualPos = pos.offset(saplingPos).below(10);

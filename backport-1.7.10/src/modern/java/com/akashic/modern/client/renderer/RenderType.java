@@ -1,5 +1,6 @@
 package com.akashic.modern.client.renderer;
 
+import java.nio.FloatBuffer;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.ResourceLocation;
 
+import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -46,11 +48,14 @@ public final class RenderType {
     private static final List<RenderType> CHUNK_LAYERS = List.of(SOLID, CUTOUT_MIPPED, CUTOUT, TRANSLUCENT);
     private static final Map<String, RenderType> BY_TEXTURE = new HashMap<>();
 
+    private static FloatBuffer[] keptLights;
+
     private final String name;
     private final Runnable texture;
     private final int mode;
     private final boolean translucent;
-    private final boolean additive;
+    private final int blendSource;
+    private final int blendTarget;
     private final boolean cull;
     private final boolean light;
     private final boolean diffuse;
@@ -68,7 +73,8 @@ public final class RenderType {
         texture = b.texture;
         mode = b.mode;
         translucent = b.translucent;
-        additive = b.additive;
+        blendSource = b.blendSource;
+        blendTarget = b.blendTarget;
         cull = b.cull;
         light = b.light;
         diffuse = b.diffuse;
@@ -178,6 +184,30 @@ public final class RenderType {
         return GLINT;
     }
 
+    /** Rachaduras de um bloco que está quebrando. */
+    public static RenderType crumbling(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "crumbling:" + texture,
+            n -> builder(n).texture(texture)
+                .blend(GL11.GL_DST_COLOR, GL11.GL_SRC_COLOR)
+                .cutout(0.1F)
+                .fullBright()
+                .noDepthWrite()
+                .polygonOffset()
+                .build());
+    }
+
+    /** Transparência dos dois lados e luz sem relevo. */
+    public static RenderType entitySmoothCutout(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "entity_smooth_cutout:" + texture,
+            n -> builder(n).texture(texture)
+                .diffuse()
+                .cutout(0.5F)
+                .noCull()
+                .build());
+    }
+
     public static RenderType entityTranslucent(ResourceLocation texture) {
         return BY_TEXTURE.computeIfAbsent(
             "entity_translucent:" + texture,
@@ -196,6 +226,19 @@ public final class RenderType {
                 .diffuse()
                 .cutout(0.1F)
                 .translucent()
+                .build());
+    }
+
+    /** Transparente e sem escrever a profundidade, para o que fica colado em outra superfície, como as sombras. */
+    public static RenderType entityNoOutline(ResourceLocation texture) {
+        return BY_TEXTURE.computeIfAbsent(
+            "entity_no_outline:" + texture,
+            n -> builder(n).texture(texture)
+                .diffuse()
+                .cutout(0.1F)
+                .translucent()
+                .noCull()
+                .noDepthWrite()
                 .build());
     }
 
@@ -223,6 +266,11 @@ public final class RenderType {
 
     public static Builder builder(String name) {
         return new Builder(name);
+    }
+
+    /** Tamanho inicial da memória de quem junta vértices deste tipo. Ela cresce quando precisa. */
+    public int bufferSize() {
+        return 1536;
     }
 
     public boolean isTranslucent() {
@@ -288,7 +336,7 @@ public final class RenderType {
             GL11.glEnable(GL11.GL_TEXTURE_2D);
             texture.run();
         }
-        if (diffuse) RenderHelper.enableStandardItemLighting();
+        if (diffuse) enableLights();
         else RenderHelper.disableStandardItemLighting();
         GL11.glShadeModel(GL11.GL_SMOOTH);
         if (cull) GL11.glEnable(GL11.GL_CULL_FACE);
@@ -296,7 +344,7 @@ public final class RenderType {
         if (translucent) {
             GL11.glEnable(GL11.GL_BLEND);
             OpenGlHelper
-                .glBlendFunc(GL11.GL_SRC_ALPHA, additive ? GL11.GL_ONE : GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+                .glBlendFunc(blendSource, blendTarget, 1, 0);
         } else GL11.glDisable(GL11.GL_BLEND);
         if (cutout > 0) {
             GL11.glEnable(GL11.GL_ALPHA_TEST);
@@ -330,7 +378,39 @@ public final class RenderType {
         GL11.glEnable(GL11.GL_CULL_FACE);
         GL11.glShadeModel(GL11.GL_FLAT);
         GL11.glColor4f(1, 1, 1, 1);
+        enableLights();
+    }
+
+    /**
+     * Roda {@code draw} com as luzes na direção em que já estão. Sem isto cada tipo as põe de novo com a matriz do momento,
+     * e na mão ou em um inventário elas girariam junto com o item.
+     */
+    public static void keepingLights(Runnable draw) {
+        FloatBuffer[] outer = keptLights;
+        keptLights = new FloatBuffer[] { lightPosition(GL11.GL_LIGHT0), lightPosition(GL11.GL_LIGHT1) };
+        try {
+            draw.run();
+        } finally {
+            keptLights = outer;
+        }
+    }
+
+    private static FloatBuffer lightPosition(int light) {
+        FloatBuffer position = BufferUtils.createFloatBuffer(16);
+        GL11.glGetLight(light, GL11.GL_POSITION, position);
+        position.limit(4);
+        return position;
+    }
+
+    private static void enableLights() {
         RenderHelper.enableStandardItemLighting();
+        if (keptLights == null) return;
+        // As posições lidas já estão no espaço da tela.
+        GL11.glPushMatrix();
+        GL11.glLoadIdentity();
+        GL11.glLight(GL11.GL_LIGHT0, GL11.GL_POSITION, keptLights[0]);
+        GL11.glLight(GL11.GL_LIGHT1, GL11.GL_POSITION, keptLights[1]);
+        GL11.glPopMatrix();
     }
 
     /** O estado em que o jogo moderno deixa as telas depois de desenhar com este tipo: sem mistura e sem profundidade. */
@@ -372,7 +452,8 @@ public final class RenderType {
         private Runnable texture = bind(TextureMap.locationBlocksTexture);
         private int mode = GL11.GL_QUADS;
         private boolean translucent;
-        private boolean additive;
+        private int blendSource = GL11.GL_SRC_ALPHA;
+        private int blendTarget = GL11.GL_ONE_MINUS_SRC_ALPHA;
         private boolean cull = true;
         private boolean light = true;
         private boolean diffuse;
@@ -422,8 +503,14 @@ public final class RenderType {
         }
 
         public Builder additive() {
+            return blend(GL11.GL_SRC_ALPHA, GL11.GL_ONE);
+        }
+
+        /** Mistura com o que já está na tela usando estes pesos do OpenGL. */
+        public Builder blend(int source, int target) {
             translucent = true;
-            additive = true;
+            blendSource = source;
+            blendTarget = target;
             return this;
         }
 

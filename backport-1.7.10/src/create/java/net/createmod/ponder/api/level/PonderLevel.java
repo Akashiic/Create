@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
-import com.google.common.base.Suppliers;
+import com.akashic.modern.util.Suppliers;
 import com.akashic.modern.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -24,8 +24,7 @@ import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.PonderWorldParticles;
 import com.akashic.modern.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.renderer.MultiBufferSource;
 import com.akashic.modern.client.renderer.RenderType;
 import com.akashic.modern.client.renderer.entity.EntityRenderDispatcher;
@@ -58,7 +57,7 @@ public class PonderLevel extends SchematicLevel {
 	protected Map<BlockPos, NBTTagCompound> originalBlockEntities;
 	protected Map<BlockPos, Integer> blockBreakingProgressions;
 	protected List<Entity> originalEntities;
-	private final Supplier<WorldClient> asClientWorld = Suppliers.memoize(() -> WrappedClientLevel.of(this));
+	private final Supplier<WrappedClientLevel> asClientWorld = Suppliers.memoize(() -> WrappedClientLevel.of(this));
 
 	protected PonderWorldParticles particles;
 
@@ -142,7 +141,7 @@ public class PonderLevel extends SchematicLevel {
 	}
 
 	@Override
-	public int getBrightness(LightLayer p_226658_1_, BlockPos p_226658_2_) {
+	public int getBrightness(net.minecraft.world.EnumSkyBlock p_226658_1_, BlockPos p_226658_2_) {
 		return overrideLight == -1 ? 15 : overrideLight;
 	}
 
@@ -161,11 +160,6 @@ public class PonderLevel extends SchematicLevel {
 		if (currentlyTickingEntities && globalPos.getY() < 0)
 			return Blocks.AIR.defaultBlockState();
 		return super.getBlockState(globalPos);
-	}
-
-	@Override // For particle collision
-	public IBlockAccess getChunkForCollisions(int p_225522_1_, int p_225522_2_) {
-		return this;
 	}
 
 	public void renderEntities(PoseStack ms, SuperRenderTypeBuffer buffer, Camera ari, float pt) {
@@ -241,7 +235,7 @@ public class PonderLevel extends SchematicLevel {
 	}
 
 	@Nullable
-	private <T extends ParticleOptions> EntityFX makeParticle(T data, double x, double y, double z, double mx, double my,
+	private <T extends ParticleOptions> Particle makeParticle(T data, double x, double y, double z, double mx, double my,
 															  double mz) {
 		return CatnipClientServices.CLIENT_HOOKS.createParticleFromData(data, asClientWorld.get(), x, y, z, mx, my, mz);
 	}
@@ -251,7 +245,7 @@ public class PonderLevel extends SchematicLevel {
 		return super.setBlock(pos, arg1, arg2);
 	}
 
-	public void addParticle(@Nullable EntityFX p) {
+	public void addParticle(@Nullable Particle p) {
 		if (p != null)
 			particles.addParticle(p);
 	}

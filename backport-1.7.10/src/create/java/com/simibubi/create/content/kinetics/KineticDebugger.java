@@ -66,7 +66,7 @@ public class KineticDebugger {
 	}
 
 	public static boolean isF3DebugModeActive() {
-		return Minecraft.getMinecraft().getDebugOverlay().showDebugScreen();
+		return Minecraft.getMinecraft().gameSettings.showDebugInfo;
 	}
 
 	public static KineticBlockEntity getSelectedBE() {

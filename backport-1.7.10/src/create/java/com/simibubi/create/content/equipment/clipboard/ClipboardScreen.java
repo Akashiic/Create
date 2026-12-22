@@ -356,7 +356,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	}
 
 	private void sendIfEditingBlock() {
-		NetHandlerPlayClient handler = minecraft.thePlayer.connection;
+		NetHandlerPlayClient handler = minecraft.thePlayer.sendQueue;
 		if (handler.playerInfoList
 			.size() > 1 && targetedBlock != null)
 			send();

@@ -22,14 +22,14 @@ public class FluidStackParticle extends TextureSheetParticle {
 	private final FluidStack fluid;
 	private final IClientFluidTypeExtensions clientFluid;
 
-	public static FluidStackParticle create(ParticleType<FluidParticleData> type, WorldClient world, FluidStack fluid,
+	public static FluidStackParticle create(ParticleType<FluidParticleData> type, net.minecraft.world.World world, FluidStack fluid,
 		double x, double y, double z, double vx, double vy, double vz) {
 		if (type == AllParticleTypes.BASIN_FLUID.get())
 			return new BasinFluidParticle(world, fluid, x, y, z, vx, vy, vz);
 		return new FluidStackParticle(world, fluid, x, y, z, vx, vy, vz);
 	}
 
-	public FluidStackParticle(WorldClient world, FluidStack fluid, double x, double y, double z, double vx, double vy,
+	public FluidStackParticle(net.minecraft.world.World world, FluidStack fluid, double x, double y, double z, double vx, double vy,
 		double vz) {
 		super(world, x, y, z, vx, vy, vz);
 

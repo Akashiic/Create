@@ -94,7 +94,7 @@ public class ValueSettingsClient implements LayeredDraw.Layer {
 		}
 
 		if (interactHeldTicks > 3)
-			player.swinging = false;
+			player.isSwingInProgress = false;
 		if (interactHeldTicks++ < 5)
 			return;
 		ScreenOpener.open(new ValueSettingsScreen(interactHeldPos,

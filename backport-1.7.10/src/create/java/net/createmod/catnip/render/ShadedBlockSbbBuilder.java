@@ -10,7 +10,6 @@ import com.akashic.modern.blaze3d.vertex.VertexFormat;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.createmod.ponder.mixin.client.accessor.BufferBuilderAccessor;
 import com.akashic.modern.client.renderer.block.model.BakedQuad;
 
 @Deprecated(forRemoval = true)
@@ -58,7 +57,7 @@ public class ShadedBlockSbbBuilder implements VertexConsumer {
 
 	private void prepareForGeometry(boolean shade) {
 		if (shade != currentShade) {
-			shadeSwapVertices.add(((BufferBuilderAccessor) bufferBuilder).catnip$getVertices());
+			shadeSwapVertices.add(bufferBuilder.vertexCount());
 			currentShade = shade;
 		}
 	}

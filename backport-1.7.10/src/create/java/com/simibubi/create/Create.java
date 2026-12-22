@@ -8,10 +8,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import org.apache.logging.log4j.LogManager;
 import com.simibubi.create.api.registrate.CreateRegistrateRegistrationCallback;
-import com.simibubi.create.compat.Mods;
 import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
-import com.simibubi.create.compat.curios.Curios;
-import com.simibubi.create.compat.inventorySorter.InventorySorterCompat;
 import com.simibubi.create.content.decoration.palettes.AllPaletteBlocks;
 import com.simibubi.create.content.equipment.armor.AllArmorMaterials;
 import com.simibubi.create.content.equipment.potatoCannon.AllPotatoProjectileBlockHitActions;
@@ -33,7 +30,6 @@ import com.simibubi.create.content.trains.bogey.BogeySizes;
 import com.simibubi.create.content.trains.track.AllPortalTracks;
 import com.simibubi.create.foundation.CreateNBTProcessors;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
-import com.simibubi.create.foundation.advancement.AllTriggers;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
@@ -41,7 +37,6 @@ import com.simibubi.create.foundation.item.TooltipModifier;
 import com.simibubi.create.foundation.recipe.AllIngredients;
 import com.simibubi.create.infrastructure.command.ServerLagger;
 import com.simibubi.create.infrastructure.config.AllConfigs;
-import com.simibubi.create.infrastructure.data.CreateDatagen;
 import com.simibubi.create.infrastructure.worldgen.AllFeatures;
 import com.simibubi.create.infrastructure.worldgen.AllPlacementModifiers;
 
@@ -54,7 +49,6 @@ import net.minecraft.entity.Entity;
 import com.akashic.modern.world.item.CreativeModeTab;
 import net.minecraft.world.World;
 
-import com.akashic.modern.neoforged.bus.api.EventPriority;
 import com.akashic.modern.neoforged.bus.api.IEventBus;
 import com.akashic.modern.neoforged.fml.ModContainer;
 import com.akashic.modern.neoforged.fml.ModLoadingContext;
@@ -110,95 +104,90 @@ public class Create {
 		LOGGER.info("{} {} initializing! Commit hash: {}", NAME, CreateBuildInfo.VERSION, CreateBuildInfo.GIT_COMMIT);
 		ModLoadingContext modLoadingContext = ModLoadingContext.get();
 
-		REGISTRATE.registerEventListeners(modEventBus);
+		com.simibubi.create.port.Steps.run("REGISTRATE.registerEventListeners", () -> REGISTRATE.registerEventListeners(modEventBus));
 
-		AllSoundEvents.prepare();
-		AllCreativeModeTabs.register(modEventBus);
-		AllArmorMaterials.register(modEventBus);
-		AllDisplaySources.register();
-		AllDisplayTargets.register();
-		AllBlocks.register();
-		AllItems.register();
-		AllFluids.register();
-		AllPaletteBlocks.register();
-		AllMenuTypes.register();
-		AllEntityTypes.register();
-		AllBlockEntityTypes.register();
-		AllRecipeTypes.register(modEventBus);
-		AllParticleTypes.register(modEventBus);
-		AllStructureProcessorTypes.register(modEventBus);
-		AllEntityDataSerializers.register(modEventBus);
-		AllPackets.register();
-		AllFeatures.register(modEventBus);
-		AllPlacementModifiers.register(modEventBus);
-		AllIngredients.register(modEventBus);
-		AllAttachmentTypes.register(modEventBus);
-		AllDataComponents.register(modEventBus);
-		AllMapDecorationTypes.register(modEventBus);
-		AllMountedStorageTypes.register();
+		com.simibubi.create.port.Steps.run("AllSoundEvents.prepare", () -> AllSoundEvents.prepare());
+		com.simibubi.create.port.Steps.run("AllCreativeModeTabs.register", () -> AllCreativeModeTabs.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllArmorMaterials.register", () -> AllArmorMaterials.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllDisplaySources.register", () -> AllDisplaySources.register());
+		com.simibubi.create.port.Steps.run("AllDisplayTargets.register", () -> AllDisplayTargets.register());
+		com.simibubi.create.port.Steps.run("AllBlocks.register", () -> AllBlocks.register());
+		com.simibubi.create.port.Steps.run("AllItems.register", () -> AllItems.register());
+		com.simibubi.create.port.Steps.run("AllFluids.register", () -> AllFluids.register());
+		com.simibubi.create.port.Steps.run("AllPaletteBlocks.register", () -> AllPaletteBlocks.register());
+		com.simibubi.create.port.Steps.run("AllMenuTypes.register", () -> AllMenuTypes.register());
+		com.simibubi.create.port.Steps.run("AllEntityTypes.register", () -> AllEntityTypes.register());
+		com.simibubi.create.port.Steps.run("AllBlockEntityTypes.register", () -> AllBlockEntityTypes.register());
+		com.simibubi.create.port.Steps.run("AllRecipeTypes.register", () -> AllRecipeTypes.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllParticleTypes.register", () -> AllParticleTypes.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllStructureProcessorTypes.register", () -> AllStructureProcessorTypes.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllEntityDataSerializers.register", () -> AllEntityDataSerializers.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllPackets.register", () -> AllPackets.register());
+		com.simibubi.create.port.Steps.run("AllFeatures.register", () -> AllFeatures.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllPlacementModifiers.register", () -> AllPlacementModifiers.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllIngredients.register", () -> AllIngredients.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllAttachmentTypes.register", () -> AllAttachmentTypes.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllDataComponents.register", () -> AllDataComponents.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllMapDecorationTypes.register", () -> AllMapDecorationTypes.register(modEventBus));
+		com.simibubi.create.port.Steps.run("AllMountedStorageTypes.register", () -> AllMountedStorageTypes.register());
 
-		AllConfigs.register(modLoadingContext, modContainer);
+		com.simibubi.create.port.Steps.run("AllConfigs.register", () -> AllConfigs.register(modLoadingContext, modContainer));
 
 		// TODO - Make these use Registry.register and move them into the RegisterEvent
-		AllPackagePortTargetTypes.register(modEventBus);
+		com.simibubi.create.port.Steps.run("AllPackagePortTargetTypes.register", () -> AllPackagePortTargetTypes.register(modEventBus));
 
-		AllSchematicStateFilters.registerDefaults();
+		com.simibubi.create.port.Steps.run("AllSchematicStateFilters.registerDefaults", () -> AllSchematicStateFilters.registerDefaults());
 
 		// FIXME: some of these registrations are not thread-safe
-		BogeySizes.init();
-		AllBogeyStyles.init();
+		com.simibubi.create.port.Steps.run("BogeySizes.init", () -> BogeySizes.init());
+		com.simibubi.create.port.Steps.run("AllBogeyStyles.init", () -> AllBogeyStyles.init());
 		// ----
 
-		ComputerCraftProxy.register();
+		com.simibubi.create.port.Steps.run("ComputerCraftProxy.register", () -> ComputerCraftProxy.register());
 
-		NeoForgeMod.enableMilkFluid();
+		com.simibubi.create.port.Steps.run("NeoForgeMod.enableMilkFluid", () -> NeoForgeMod.enableMilkFluid());
 
-		modEventBus.addListener(Create::init);
-		modEventBus.addListener(Create::onRegister);
-		modEventBus.addListener(AllEntityTypes::registerEntityAttributes);
-		modEventBus.addListener(EventPriority.HIGHEST, CreateDatagen::gatherDataHighPriority);
-		modEventBus.addListener(EventPriority.LOWEST, CreateDatagen::gatherData);
-		modEventBus.addListener(AllSoundEvents::register);
+		com.simibubi.create.port.Steps.run("Create::init", () -> modEventBus.addListener(Create::init));
+		com.simibubi.create.port.Steps.run("Create::onRegister", () -> modEventBus.addListener(Create::onRegister));
+		com.simibubi.create.port.Steps.run("AllEntityTypes::registerEntityAttributes", () -> modEventBus.addListener(AllEntityTypes::registerEntityAttributes));
+		com.simibubi.create.port.Steps.run("AllSoundEvents::register", () -> modEventBus.addListener(AllSoundEvents::register));
 
 		// FIXME: this is not thread-safe
-		Mods.CURIOS.executeIfInstalled(() -> () -> Curios.init(modEventBus));
-		Mods.INVENTORYSORTER.executeIfInstalled(() -> () -> InventorySorterCompat.init(modEventBus));
 	}
 
 	public static void init(final FMLCommonSetupEvent event) {
-		AllFluids.registerFluidInteractions();
-		CreateNBTProcessors.register();
+		com.simibubi.create.port.Steps.run("AllFluids.registerFluidInteractions", () -> AllFluids.registerFluidInteractions());
+		com.simibubi.create.port.Steps.run("CreateNBTProcessors.register", () -> CreateNBTProcessors.register());
 
 		event.enqueueWork(() -> {
 			// TODO: custom registration should all happen in one place
 			// Most registration happens in the constructor.
 			// These registrations use Create's registered objects directly so they must run after registration has finished.
-			BoilerHeaters.registerDefaults();
-			AllPortalTracks.registerDefaults();
-			AllBlockSpoutingBehaviours.registerDefaults();
-			AllMovementBehaviours.registerDefaults();
-			AllInteractionBehaviours.registerDefaults();
-			AllContraptionMovementSettings.registerDefaults();
-			AllOpenPipeEffectHandlers.registerDefaults();
-			AllMountedDispenseItemBehaviors.registerDefaults();
-			AllUnpackingHandlers.registerDefaults();
-			AllInventoryIdentifiers.registerDefaults();
+			com.simibubi.create.port.Steps.run("BoilerHeaters.registerDefaults", () -> BoilerHeaters.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllPortalTracks.registerDefaults", () -> AllPortalTracks.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllBlockSpoutingBehaviours.registerDefaults", () -> AllBlockSpoutingBehaviours.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllMovementBehaviours.registerDefaults", () -> AllMovementBehaviours.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllInteractionBehaviours.registerDefaults", () -> AllInteractionBehaviours.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllContraptionMovementSettings.registerDefaults", () -> AllContraptionMovementSettings.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllOpenPipeEffectHandlers.registerDefaults", () -> AllOpenPipeEffectHandlers.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllMountedDispenseItemBehaviors.registerDefaults", () -> AllMountedDispenseItemBehaviors.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllUnpackingHandlers.registerDefaults", () -> AllUnpackingHandlers.registerDefaults());
+			com.simibubi.create.port.Steps.run("AllInventoryIdentifiers.registerDefaults", () -> AllInventoryIdentifiers.registerDefaults());
 			// --
 		});
 	}
 
 	public static void onRegister(final RegisterEvent event) {
-		AllArmInteractionPointTypes.init();
-		AllFanProcessingTypes.init();
-		AllItemAttributeTypes.init();
-		AllContraptionTypes.init();
-		AllPotatoProjectileRenderModes.init();
-		AllPotatoProjectileEntityHitActions.init();
-		AllPotatoProjectileBlockHitActions.init();
+		com.simibubi.create.port.Steps.run("AllArmInteractionPointTypes.init", () -> AllArmInteractionPointTypes.init());
+		com.simibubi.create.port.Steps.run("AllFanProcessingTypes.init", () -> AllFanProcessingTypes.init());
+		com.simibubi.create.port.Steps.run("AllItemAttributeTypes.init", () -> AllItemAttributeTypes.init());
+		com.simibubi.create.port.Steps.run("AllContraptionTypes.init", () -> AllContraptionTypes.init());
+		com.simibubi.create.port.Steps.run("AllPotatoProjectileRenderModes.init", () -> AllPotatoProjectileRenderModes.init());
+		com.simibubi.create.port.Steps.run("AllPotatoProjectileEntityHitActions.init", () -> AllPotatoProjectileEntityHitActions.init());
+		com.simibubi.create.port.Steps.run("AllPotatoProjectileBlockHitActions.init", () -> AllPotatoProjectileBlockHitActions.init());
 
 		if (event.getRegistry() == BuiltInRegistries.TRIGGER_TYPES) {
-			AllAdvancements.register();
-			AllTriggers.register();
+			com.simibubi.create.port.Steps.run("AllAdvancements.register", () -> AllAdvancements.register());
 		}
 	}
 

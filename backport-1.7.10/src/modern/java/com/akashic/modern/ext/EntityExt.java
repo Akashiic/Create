@@ -19,6 +19,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
@@ -33,9 +34,9 @@ import com.akashic.modern.neoforge.attachment.AttachmentType;
 import com.akashic.modern.neoforge.attachment.IAttachmentHolder;
 import com.akashic.modern.neoforge.capabilities.EntityCapability;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.sounds.SoundEvent;
 import com.akashic.modern.sounds.SoundSource;
-import com.akashic.modern.neoforge.fluids.FluidType;
 import com.akashic.modern.tags.FluidTags;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
@@ -55,6 +56,7 @@ import com.akashic.modern.world.entity.Riding;
 import com.akashic.modern.world.level.ChunkPos;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.ClipContext;
+import com.akashic.modern.world.level.material.PushReaction;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.HitResult;
 import com.akashic.modern.world.phys.Vec3;
@@ -213,6 +215,16 @@ public interface EntityExt extends IAttachmentHolder {
         return entity().posZ;
     }
 
+    /** Altura dos pés no tick anterior. {@code prevPosY} conta dos olhos no jogador do cliente e do meio nos carrinhos. */
+    default double getPreviousY() {
+        return entity().prevPosY - (entity().posY - getY());
+    }
+
+    /** O mesmo para o {@code lastTickPosY}, que é o que o desenho usa. */
+    default double getLastTickY() {
+        return entity().lastTickPosY - (entity().posY - getY());
+    }
+
     default double getX(double fraction) {
         return entity().posX + entity().width * fraction;
     }
@@ -270,6 +282,13 @@ public interface EntityExt extends IAttachmentHolder {
         absMoveTo(x, y, z);
         setYRot(yaw);
         setXRot(pitch);
+    }
+
+    default void absMoveTo(double x, double y, double z, float yaw, float pitch) {
+        moveTo(x, y, z, yaw, pitch);
+        Entity e = entity();
+        e.prevRotationYaw = e.rotationYaw;
+        e.prevRotationPitch = e.rotationPitch;
     }
 
     default void moveTo(double x, double y, double z) {
@@ -390,12 +409,22 @@ public interface EntityExt extends IAttachmentHolder {
         return false;
     }
 
+    /** Faz esperar antes de atravessar um portal, como quem acabou de sair de um. */
+    default void setPortalCooldown() {
+        entity().timeUntilPortal = entity().getPortalCooldown();
+    }
+
     default boolean isCrouching() {
         return entity().isSneaking();
     }
 
     default boolean isSteppingCarefully() {
         return entity().isSneaking();
+    }
+
+    /** Machuca pela queda, na proporção {@code multiplier}. O começo da queda, que não machuca, não entra na conta. */
+    default boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        throw new AssertionError();
     }
 
     default boolean isSuppressingBounce() {
@@ -621,6 +650,20 @@ public interface EntityExt extends IAttachmentHolder {
     default Iterable<Entity> getSelfAndPassengers() {
         return () -> Stream.concat(Stream.of(entity()), stream(getIndirectPassengers()))
             .iterator();
+    }
+
+    /** O que um pistão faz com a entidade. */
+    default PushReaction getPistonPushReaction() {
+        return PushReaction.NORMAL;
+    }
+
+    /** Passageiros lidos do disco que ainda não voltaram ao mundo, ou {@code null}. Guardado no mixin. */
+    default NBTTagList port$savedPassengers() {
+        throw new AssertionError();
+    }
+
+    default void port$setSavedPassengers(NBTTagList saved) {
+        throw new AssertionError();
     }
 
     /** Ticks até poder montar de novo depois de descer. Guardado no mixin. */

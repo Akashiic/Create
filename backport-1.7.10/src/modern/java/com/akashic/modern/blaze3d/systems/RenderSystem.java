@@ -228,6 +228,17 @@ public final class RenderSystem {
         GL11.glClearColor(r, g, b, a);
     }
 
+    /** No jogo moderno a neblina é sempre uma reta entre duas distâncias. */
+    public static void setShaderFogStart(float distance) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_START, distance);
+    }
+
+    public static void setShaderFogEnd(float distance) {
+        GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_LINEAR);
+        GL11.glFogf(GL11.GL_FOG_END, distance);
+    }
+
     public static void lineWidth(float width) {
         GL11.glLineWidth(width);
     }

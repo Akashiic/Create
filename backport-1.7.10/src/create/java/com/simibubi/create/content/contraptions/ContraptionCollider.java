@@ -1,7 +1,5 @@
 package com.simibubi.create.content.contraptions;
 
-import static net.minecraft.entity.Entity.collideBoundingBox;
-
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.List;
@@ -64,6 +62,7 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import com.akashic.modern.world.entity.EntityCollisions;
 
 public class ContraptionCollider {
 
@@ -344,7 +343,7 @@ public class ContraptionCollider {
 		double motion = contraptionMotion.subtract(entity.getDeltaMovement()).y;
 		double trend = Math.signum(currentDiff - prevDiff);
 
-		NetHandlerPlayClient handler = entity.connection;
+		NetHandlerPlayClient handler = entity.sendQueue;
 		if (handler.playerInfoList
 			.size() > 1) {
 			if (packetCooldown > 0)
@@ -536,19 +535,19 @@ public class ContraptionCollider {
 	static Vec3 collide(Vec3 p_20273_, Entity e) {
 		AABB aabb = e.getBoundingBoxAABB();
 		List<VoxelShape> list = e.level().getEntityCollisions(e, aabb.expandTowards(p_20273_));
-		Vec3 vec3 = p_20273_.lengthSqr() == 0.0D ? p_20273_ : collideBoundingBox(e, p_20273_, aabb, e.level(), list);
+		Vec3 vec3 = p_20273_.lengthSqr() == 0.0D ? p_20273_ : EntityCollisions.collideBoundingBox(e, p_20273_, aabb, e.level(), list);
 		boolean flag = p_20273_.x != vec3.x;
 		boolean flag1 = p_20273_.y != vec3.y;
 		boolean flag2 = p_20273_.z != vec3.z;
 		boolean flag3 = flag1 && p_20273_.y < 0.0D;
 		if (e.maxUpStep() > 0.0F && flag3 && (flag || flag2)) {
-			Vec3 vec31 = collideBoundingBox(e, new Vec3(p_20273_.x, (double) e.maxUpStep(), p_20273_.z), aabb,
+			Vec3 vec31 = EntityCollisions.collideBoundingBox(e, new Vec3(p_20273_.x, (double) e.maxUpStep(), p_20273_.z), aabb,
 				e.level(), list);
-			Vec3 vec32 = collideBoundingBox(e, new Vec3(0.0D, (double) e.maxUpStep(), 0.0D),
+			Vec3 vec32 = EntityCollisions.collideBoundingBox(e, new Vec3(0.0D, (double) e.maxUpStep(), 0.0D),
 				aabb.expandTowards(p_20273_.x, 0.0D, p_20273_.z), e.level(), list);
 			if (vec32.y < (double) e.maxUpStep()) {
 				Vec3 vec33 =
-					collideBoundingBox(e, new Vec3(p_20273_.x, 0.0D, p_20273_.z), aabb.move(vec32), e.level(), list)
+					EntityCollisions.collideBoundingBox(e, new Vec3(p_20273_.x, 0.0D, p_20273_.z), aabb.move(vec32), e.level(), list)
 						.add(vec32);
 				if (vec33.horizontalDistanceSqr() > vec31.horizontalDistanceSqr()) {
 					vec31 = vec33;
@@ -556,7 +555,7 @@ public class ContraptionCollider {
 			}
 
 			if (vec31.horizontalDistanceSqr() > vec3.horizontalDistanceSqr()) {
-				return vec31.add(collideBoundingBox(e, new Vec3(0.0D, -vec31.y + p_20273_.y, 0.0D), aabb.move(vec31),
+				return vec31.add(EntityCollisions.collideBoundingBox(e, new Vec3(0.0D, -vec31.y + p_20273_.y, 0.0D), aabb.move(vec31),
 					e.level(), list));
 			}
 		}

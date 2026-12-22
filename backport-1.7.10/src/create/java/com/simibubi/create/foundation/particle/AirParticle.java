@@ -4,7 +4,7 @@ import com.simibubi.create.Create;
 
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.particle.EntityFX;
+import com.akashic.modern.client.particle.Particle;
 import com.akashic.modern.client.particle.ParticleProvider;
 import com.akashic.modern.client.particle.ParticleRenderType;
 import com.akashic.modern.client.particle.SimpleAnimatedParticle;
@@ -24,7 +24,7 @@ public class AirParticle extends SimpleAnimatedParticle {
 	private float twirlRadius, twirlAngleOffset;
 	private Axis twirlAxis;
 
-	protected AirParticle(WorldClient world, AirParticleData data, double x, double y, double z, double dx, double dy,
+	protected AirParticle(net.minecraft.world.World world, AirParticleData data, double x, double y, double z, double dx, double dy,
 						  double dz, SpriteSet sprite) {
 		super(world, x, y, z, sprite, world.rand.nextFloat() * .5f);
 		quadSize *= 0.75F;
@@ -101,7 +101,7 @@ public class AirParticle extends SimpleAnimatedParticle {
 			this.spriteSet = animatedSprite;
 		}
 
-		public EntityFX createParticle(AirParticleData data, WorldClient worldIn, double x, double y, double z, double xSpeed,
+		public Particle createParticle(AirParticleData data, net.minecraft.world.World worldIn, double x, double y, double z, double xSpeed,
 			double ySpeed, double zSpeed) {
 			return new AirParticle(worldIn, data, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
 		}

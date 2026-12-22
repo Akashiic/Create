@@ -15,6 +15,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.akashic.modern.client.gui.screens.inventory.ContainerScreen;
 import com.akashic.modern.client.gui.screens.inventory.DispenserScreen;
+import com.akashic.modern.client.gui.screens.inventory.LecternScreen;
 import com.akashic.modern.client.gui.screens.inventory.MenuAccess;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
@@ -35,6 +36,7 @@ public final class MenuScreens {
             MenuType.GENERIC_9x5,
             MenuType.GENERIC_9x6)) register(chest, ContainerScreen::new);
         register(MenuType.GENERIC_3x3, DispenserScreen::new);
+        register(MenuType.LECTERN, LecternScreen::new);
     }
 
     private MenuScreens() {}

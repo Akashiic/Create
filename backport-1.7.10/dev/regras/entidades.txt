@@ -60,3 +60,42 @@ net.minecraft.server.level.ServerPlayerGameMode = net.minecraft.server.managemen
 troca \(\(GuiAccessor\) Minecraft\.getMinecraft\(\)\.gui\)\.create\$getSubtitleOverlay\(\) => com.akashic.modern.client.gui.Gui.INSTANCE.getSubtitleOverlay()
 
 troca \bEntityHanging hangingentity\b => com.akashic.modern.world.entity.ModernHangingEntity hangingentity
+
+# Partículas. A do jogo moderno não é uma entidade, como a do 1.7.10; as duas convivem no mesmo EffectRenderer.
+net.minecraft.client.particle.Particle = com.akashic.modern.client.particle.Particle
+troca \bParticleEngine manager\b => net.minecraft.client.particle.EffectRenderer manager
+remove net.createmod.ponder.mixin.client.accessor.ParticleEngineAccessor
+troca \(\(ParticleEngineAccessor\) Minecraft\.getMinecraft\(\)\.effectRenderer\)\.ponder\$getProviders\(\) => com.akashic.modern.client.particle.ParticleEngine.INSTANCE.providers()
+
+# Colisão: o que era método estático da entidade serve também para o que não é entidade.
+remove net.minecraft.world.entity.Entity.collideBoundingBox
+troca (?<![\w.])collideBoundingBox\( => EntityCollisions.collideBoundingBox(
+importa EntityCollisions = com.akashic.modern.world.entity.EntityCollisions
+
+# Uma partícula aceita qualquer mundo: o das cenas do Ponder não é um WorldClient, e criar um avisaria os outros mods.
+troca (createParticle\(\w+ \w+,\s*)WorldClient\b => \1net.minecraft.world.World
+troca (Particle\()WorldClient\b => \1net.minecraft.world.World
+troca (FluidStackParticle create\(ParticleType<FluidParticleData> type, )WorldClient\b => \1net.minecraft.world.World
+troca (createParticleFromData\(T data, )WorldClient\b => \1net.minecraft.world.World
+
+# Campos de criaturas que só mudaram de nome
+troca \.yHeadRotO\b => .prevRotationYawHead
+troca \.yHeadRot\b => .rotationYawHead
+troca \.yBodyRotO\b => .prevRenderYawOffset
+troca \.yBodyRot\b => .renderYawOffset
+troca \.swinging\b => .isSwingInProgress
+troca \bwalkDistO\b => prevDistanceWalkedModified
+troca \bwalkDist\b => distanceWalkedModified
+
+# Carrinhos
+net.minecraft.world.entity.vehicle.AbstractMinecart.Type = com.akashic.modern.ext.MinecartExt.Type
+com.simibubi.create.foundation.mixin.accessor.MinecartFurnaceAccessor = com.akashic.modern.ext.MinecartFurnaceExt
+troca \bMinecartFurnaceAccessor\b => MinecartFurnaceExt
+troca \bEntityMinecart\.createMinecart\( => MinecartExt.createMinecart(
+importa MinecartExt = com.akashic.modern.ext.MinecartExt
+troca \bcart\.getMinecartType\(\) => MinecartExt.Type.of(cart)
+troca \.xPush\b => .pushX
+troca \.zPush\b => .pushZ
+# Nos carrinhos e no jogador do cliente estes campos não contam dos pés; nas entidades do port contam.
+troca \b(riding|player)\.prevPosY\b => \1.getPreviousY()
+troca \bcart\.lastTickPosY\b => cart.getLastTickY()

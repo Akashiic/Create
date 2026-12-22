@@ -15,6 +15,12 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 @IFMLLoadingPlugin.Name("Create")
 public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
+    /** Se a NeoStates está na instalação. É perguntado antes de o jogo carregar, então não pode carregar classe dela. */
+    static boolean hasNeoStates() {
+        return ModernCore.class.getClassLoader()
+            .getResource("com/akashic/neostates/api/NeoStates.class") != null;
+    }
+
     @Override
     public String getMixinConfig() {
         return "mixins.create.early.json";
@@ -24,6 +30,9 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     public List<String> getMixins(Set<String> loadedCoreMods) {
         List<String> mixins = new ArrayList<>(
             List.of(
+                "compat.HopperMixin",
+                "compat.ItemProviderMixin",
+                "compat.FluidProviderMixin",
                 "ext.BlockGetterMixin",
                 "ext.LevelMixin",
                 "ext.EntityMixin",
@@ -35,6 +44,10 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.ResourceLocationMixin",
                 "ext.FluidMixin",
                 "ext.ItemMixin",
+                "ext.MinecartFurnaceMixin",
+                "ext.MinecartMixin",
+                "ext.FallingBlockMixin",
+                "ext.NetherPortalMixin",
                 "ext.PotionEntityMixin",
                 "ext.SignMixin",
                 "ext.DamageSourceMixin",
@@ -64,6 +77,12 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "WorldMixin",
                 "ExplosionMixin",
                 "WorldServerMixin",
+                "fluid.EntityMixin",
+                "fluid.LivingEntityMixin",
+                "fluid.SwimGoalMixin",
+                "fluid.ItemEntityMixin",
+                "fluid.FlowingLiquidMixin",
+                "fluid.LiquidMixin",
                 "event.ChunkMixin",
                 "event.LevelMixin",
                 "event.EntityMixin",
@@ -79,15 +98,73 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "event.PlayerMixin",
                 "event.GameModeMixin",
                 "event.ServerConnectionMixin",
+                "advancement.StatisticsFileMixin",
+                "advancement.StatFileWriterMixin",
+                "advancement.ServerPlayerMixin",
+                "ext.FireworkRocketMixin",
                 "item.EnchantmentMixin",
                 "item.EnchantingTableMixin",
                 "item.EnchantmentHelperMixin",
                 "item.PreviousEquipmentAccessor",
                 "item.UnbreakableMixin",
                 "item.UseEffectsMixin",
-                "item.WornAttributesMixin"));
+                "item.WornAttributesMixin",
+                "entity.EntityMixin",
+                "entity.PlayerMixin",
+                "entity.ServerPlayerMixin",
+                "entity.PlayerListMixin",
+                "entity.LevelMixin",
+                "entity.EntityTrackerEntryMixin",
+                "entity.EntityListMixin",
+                "entity.RailUsersMixin",
+                "entity.RailMixin",
+                "entity.MinecartMixin",
+                "entity.PistonMixin",
+                "neostates.WaterBucketsMixin",
+                "neostates.WaterTicksMixin",
+                "neostates.WaterRangeMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("item.EquipAnimationMixin", "item.DurabilityBarMixin", "client.SoundManagerMixin", "client.SoundHandlerMixin", "ext.TextureManagerMixin", "client.RenderItemMixin", "client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin", "ext.GameModeMixin"));
+            .isClient()) mixins.addAll(
+                List.of(
+                    "accessor.BlockAtlasAccessor",
+                    "accessor.TessellatorAccessor",
+                    "accessor.WorldPassAccessor",
+                    "advancement.AchievementScreenMixin",
+                    "advancement.ClientStatsMixin",
+                    "advancement.ToastMixin",
+                    "client.ModelBipedMixin",
+                    "client.RenderGlobalMixin",
+                    "client.RenderItemMixin",
+                    "client.RenderManagerMixin",
+                    "client.SoundHandlerMixin",
+                    "client.SoundManagerMixin",
+                    "client.TextureAtlasSpriteMixin",
+                    "entity.ClientLevelMixin",
+                    "event.client.ClientConnectionMixin",
+                    "event.client.GameRendererMixin",
+                    "event.client.HandRendererMixin",
+                    "event.client.MinecraftMixin",
+                    "event.client.MultiPlayerGameModeMixin",
+                    "event.client.PlayerRendererMixin",
+                    "event.client.ScreenMixin",
+                    "ext.ContainerScreenMixin",
+                    "ext.FontMixin",
+                    "ext.GameModeMixin",
+                    "ext.GameRendererMixin",
+                    "ext.HandRendererMixin",
+                    "ext.HudMixin",
+                    "ext.KeyMappingMixin",
+                    "ext.LivingRenderMixin",
+                    "ext.MinecraftMixin",
+                    "ext.ModelBoxMixin",
+                    "ext.OptionsMixin",
+                    "ext.ParticleEngineMixin",
+                    "ext.RenderMixin",
+                    "ext.ScreenMixin",
+                    "ext.TextureManagerMixin",
+                    "ext.TextureMapMixin",
+                    "item.DurabilityBarMixin",
+                    "item.EquipAnimationMixin"));
         return mixins;
     }
 

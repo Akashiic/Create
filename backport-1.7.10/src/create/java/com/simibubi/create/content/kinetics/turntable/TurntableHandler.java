@@ -43,7 +43,7 @@ public class TurntableHandler {
 
 		float yRotOffset = speed * deltaTracker.getGameTimeDeltaPartialTick(false);
 		mc.thePlayer.setYRot(mc.thePlayer.getYRot() - yRotOffset);
-		mc.thePlayer.yBodyRot -= yRotOffset;
+		mc.thePlayer.renderYawOffset -= yRotOffset;
 	}
 
 }

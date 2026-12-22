@@ -81,6 +81,6 @@ public class BigOutlines {
 		});
 
 		if (result != null)
-			mc.getHitResult() = result;
+			mc.objectMouseOver = result.toLegacy();
 	}
 }

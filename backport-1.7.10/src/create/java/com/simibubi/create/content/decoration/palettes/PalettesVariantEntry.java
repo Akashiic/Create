@@ -8,12 +8,10 @@ import com.simibubi.create.Create;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
-import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import com.akashic.modern.client.renderer.RenderType;
-import com.akashic.modern.data.recipes.RecipeCategory;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.world.item.BlockItem;
 import net.minecraft.item.Item;
@@ -63,12 +61,6 @@ public class PalettesVariantEntry {
 					.register());
 		}
 
-		REGISTRATE.addDataGenerator(ProviderType.RECIPE,
-			p -> p.stonecutting(DataIngredient.tag(paletteStoneVariants.materialTag), RecipeCategory.BUILDING_BLOCKS,
-				baseBlock));
-		REGISTRATE.addDataGenerator(ProviderType.ITEM_TAGS, p -> p.addTag(paletteStoneVariants.materialTag)
-			.add(baseBlock.get()
-				.asItem()));
 
 		this.registeredBlocks = registeredBlocks.build();
 		this.registeredPartials = registeredPartials.build();
