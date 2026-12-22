@@ -10,6 +10,8 @@ import com.akashic.modern.neoforge.common.NeoForge;
 import com.akashic.modern.neoforge.event.AddReloadListenerEvent;
 import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
 import com.akashic.modern.neoforge.event.entity.EntityAttributeCreationEvent;
+import com.akashic.modern.neoforge.network.ConfigSync;
+import com.akashic.modern.neoforge.network.event.RegisterPayloadHandlersEvent;
 import com.akashic.modern.neoforge.registries.DataPackRegistries;
 import com.akashic.modern.neoforge.registries.NewRegistryEvent;
 import com.akashic.modern.neoforge.registries.RegisterEvent;
@@ -30,6 +32,7 @@ import com.akashic.modern.server.packs.resources.PreparableReloadListener;
 import com.akashic.modern.server.packs.resources.ResourceManager;
 import com.akashic.modern.world.item.crafting.RecipeManager;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.discovery.ASMDataTable;
 
 /**
@@ -66,6 +69,7 @@ public final class CommonModLoader {
         if (client) ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.CLIENT, FMLPaths.CONFIGDIR.get());
         ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
         if (client) ClientBridge.register();
+        PayloadChannel.open();
         ModLoader.dispatchParallelEvent("preparação comum", FMLCommonSetupEvent::new);
         if (client) {
             ClientEvents.registerRenderers();
@@ -73,7 +77,19 @@ public final class CommonModLoader {
         } else ModLoader.dispatchParallelEvent("preparação do servidor", FMLDedicatedServerSetupEvent::new);
         CapabilityHooks.init();
         DataMaps.init();
+        registerPayloads();
         RecipeManager.onReload(CommonModLoader::dataLoaded);
+    }
+
+    private static void registerPayloads() {
+        RegisterPayloadHandlersEvent event = new RegisterPayloadHandlersEvent();
+        ConfigSync.registerPayload(event);
+        EntityClicks.registerPayload(event);
+        ModLoader.postEvent(event);
+        ConfigSync.init();
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new ConfigSync.Listener());
     }
 
     /** As tags, as tabelas e as receitas acabaram de ser lidas. */

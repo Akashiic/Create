@@ -23,6 +23,7 @@ import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.level.GameType;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.Vec3;
 
 /** Perguntas que o jogo faz aos mods, para quem imita uma ação de jogador. */
 public final class CommonHooks {
@@ -37,6 +38,18 @@ public final class CommonHooks {
         ItemStack held = player.getCurrentEquippedItem();
         return held == null || !held.getItem()
             .onLeftClickEntity(held, player, target);
+    }
+
+    /**
+     * @param point a partir da posição da entidade
+     * @return o resultado, se alguém cancelou; {@code null} se é para seguir em frente
+     */
+    @Nullable
+    public static InteractionResult onInteractEntityAt(EntityPlayer player, Entity entity, Vec3 point,
+        InteractionHand hand) {
+        var event = NeoForge.EVENT_BUS
+            .post(new PlayerInteractEvent.EntityInteractSpecific(player, hand, entity, point));
+        return event.isCanceled() ? event.getCancellationResult() : null;
     }
 
     /** @return o resultado, se alguém cancelou; {@code null} se é para seguir em frente */

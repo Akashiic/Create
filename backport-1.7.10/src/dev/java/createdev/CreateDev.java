@@ -13,6 +13,7 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
 public class CreateDev {
 
     private static final boolean EVENTS = Boolean.getBoolean("createdev.events");
+    static final boolean NETWORK = Boolean.getBoolean("createdev.network");
     private static final boolean PROVAS = Boolean.getBoolean("createdev.provas");
 
     @Mod.EventHandler
@@ -36,6 +37,10 @@ public class CreateDev {
             ProvaBlocos.rodar();
             ProvaPocoes.rodar();
         }
+        if (NETWORK && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new NetworkCheck());
         // As cenas só podem ser carregadas no cliente.
         if (Boolean.getBoolean("createdev.scene") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
@@ -61,6 +66,7 @@ public class CreateDev {
 
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
+        if (NETWORK) NetworkProbe.serverStarted();
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (EVENTS && event.getSide()
             .isServer()) EventCheck.run(MinecraftServer.getServer());

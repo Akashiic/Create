@@ -2,6 +2,7 @@ package com.akashic.modern.neoforge.internal;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.play.client.C08PacketPlayerBlockPlacement;
 import net.minecraft.util.MovingObjectPosition;
@@ -12,10 +13,12 @@ import org.jetbrains.annotations.Nullable;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.client.ClientHooks;
 import com.akashic.modern.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered;
+import com.akashic.modern.neoforge.network.PacketDistributor;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.phys.BlockHitResult;
+import com.akashic.modern.world.phys.Vec3;
 
 /**
  * Cliques do jogador deste cliente. O jogo moderno pergunta primeiro se o clique pode acontecer, avisa o servidor mesmo
@@ -82,7 +85,7 @@ public final class ClientClicks {
     }
 
     /** Como {@link #isOver()}, e antes pergunta se a segunda mão pode agir, se for a vez dela. */
-    static boolean isOver(EntityPlayer player) {
+    public static boolean isOver(EntityPlayer player) {
         if (!active || over) return over;
         if (!offhandAsked && Hands.get()
             .usingOffhand(player)) {
@@ -90,6 +93,21 @@ public final class ClientClicks {
             over = !asks(1, Minecraft.getMinecraft().gameSettings.keyBindUseItem, InteractionHand.OFF_HAND);
         }
         return over;
+    }
+
+    /**
+     * O jogo vai clicar numa entidade. Avisa o servidor do ponto exato e tenta resolver o clique com ele.
+     *
+     * @return se o clique acabou aqui
+     */
+    public static boolean entityAt(EntityPlayer player, Entity target) {
+        MovingObjectPosition hit = Minecraft.getMinecraft().objectMouseOver;
+        Vec3 point = hit != null && hit.entityHit == target && hit.hitVec != null
+            ? new Vec3(hit.hitVec.xCoord, hit.hitVec.yCoord, hit.hitVec.zCoord).subtract(target.position())
+            : Vec3.ZERO;
+        PacketDistributor.sendToServer(new EntityClicks.InteractAtPayload(target.getEntityId(), point));
+        return EntityClicks.interactAt(player, target, point)
+            .consumesAction();
     }
 
     /** Onde a mira acertou este bloco, ou {@code null} se ela está em outra coisa. */

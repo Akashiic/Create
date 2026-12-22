@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.neoforge.common.CommonHooks;
@@ -128,6 +129,19 @@ public abstract class MultiPlayerGameModeMixin implements ClientGameMode {
     }
 
     // Clique direito
+
+    /** O jogo moderno faz o clique em duas etapas, e só passa à do 1.7.10 se a do ponto exato não resolver. */
+    @Inject(
+        method = "interactWithEntitySendPacket",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/multiplayer/PlayerControllerMP;syncCurrentPlayItem()V",
+            shift = At.Shift.AFTER),
+        cancellable = true)
+    private void create$interactAt(EntityPlayer player, Entity target, CallbackInfoReturnable<Boolean> cir) {
+        if (ClientClicks.isOver(player)) cir.setReturnValue(false);
+        else if (ClientClicks.entityAt(player, target)) cir.setReturnValue(true);
+    }
 
     @WrapOperation(
         method = "onPlayerRightClick",
