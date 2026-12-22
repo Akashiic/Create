@@ -207,7 +207,7 @@ public class SandPaperItem extends ModernItem implements CustomUseEffectsItem {
 		if (stack.has(AllDataComponents.SAND_PAPER_POLISHING)) {
 			ItemStack polishing = stack.get(AllDataComponents.SAND_PAPER_POLISHING).item();
 			if (!polishing.isEmpty())
-				com.akashic.modern.world.item.UseEffects.spawnItemParticles(entity,polishing, 1);
+				((LivingEntityExt) entity).create$callSpawnItemParticles(polishing, 1);
 		}
 
 		// After 6 ticks play the sound every 7th

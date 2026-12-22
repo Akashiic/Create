@@ -181,13 +181,13 @@ public class DeployerScenes {
 
 		ElementLink<EntityElement> sheep = scene.world().createEntity(w -> {
 			EntitySheep entity = EntityType.SHEEP.create(w);
-			entity.setColor(DyeColor.PINK);
+			entity.setFleeceColor(DyeColor.PINK.getId());
 			Vec3 p = util.vector().topOf(util.grid().at(1, 0, 2));
 			entity.setPos(p.x, p.y, p.z);
 			entity.prevPosX = p.x;
 			entity.prevPosY = p.y;
 			entity.prevPosZ = p.z;
-			WalkAnimationState animation = entity.walkAnimation;
+			WalkAnimationState animation = entity.walkAnimation();
 			animation.update(-animation.position(), 1);
 			animation.setSpeed(1);
 			entity.prevRotationYaw = 210;

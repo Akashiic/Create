@@ -194,7 +194,7 @@ public class PackageEntity extends ModernLivingEntity implements IEntityWithComp
 		if (!(originalEntity instanceof EntityItem itemEntity))
 			return;
 		NBTTagCompound nbt = new NBTTagCompound();
-		itemEntity.addAdditionalSaveData(nbt);
+		nbt.setInteger("PickupDelay", itemEntity.delayBeforeCanPickup);
 		if (nbt.getInt("PickupDelay") != 32767) // See: EntityItem#makeFakeItem
 			return;
 		discard();
@@ -343,7 +343,7 @@ public class PackageEntity extends ModernLivingEntity implements IEntityWithComp
 		}
 
 		boolean wasShot = source.getDirectEntity() instanceof EntityArrow;
-		boolean shotCanPierce = wasShot && ((EntityArrow) source.getDirectEntity()).getPierceLevel() > 0;
+		boolean shotCanPierce = false;
 
 		if (source.getEntity() instanceof EntityPlayer && !((EntityPlayer) source.getEntity()).getAbilities().allowEdit)
 			return false;

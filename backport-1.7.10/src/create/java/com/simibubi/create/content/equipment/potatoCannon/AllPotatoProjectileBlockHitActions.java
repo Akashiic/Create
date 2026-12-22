@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.equipment.potatoCannon.PotatoProjectileBlockHitAction;
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
-import com.simibubi.create.foundation.mixin.accessor.FallingBlockEntityAccessor;
+import com.akashic.modern.ext.FallingBlockExt;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
@@ -105,9 +105,9 @@ public class AllPotatoProjectileBlockHitActions {
 				if (!level.isEmptyBlock(placePos.below()))
 					y = Math.max(y, placePos.getY());
 
-				EntityFallingBlock falling = FallingBlockEntityAccessor.create$callInit(level, placePos.getX() + 0.5, y,
+				EntityFallingBlock falling = FallingBlockExt.create(level, placePos.getX() + 0.5, y,
 					placePos.getZ() + 0.5, block.value().defaultBlockState());
-				falling.time = 1;
+				falling.field_145812_b = 1;
 				level.addFreshEntity(falling);
 			}
 

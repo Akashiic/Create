@@ -15,13 +15,8 @@ import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.passive.EntityOcelot;
-import com.akashic.modern.world.entity.animal.Cod;
 import com.akashic.modern.world.entity.animal.Parrot;
-import com.akashic.modern.world.entity.animal.Pufferfish;
-import com.akashic.modern.world.entity.animal.Salmon;
-import com.akashic.modern.world.entity.animal.TropicalFish;
 import net.minecraft.entity.passive.EntityWolf;
-import com.akashic.modern.world.entity.animal.frog.Frog;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.monster.EntitySpider;
@@ -82,20 +77,13 @@ public class SeatEntity extends ModernEntity implements IEntityWithComplexSpawn 
 			return 1 / 12f;
 		if (entity instanceof EntityWolf)
 			return 1 / 16f;
-		if (entity instanceof Frog)
-			return 1.5 / 16f;
 		if (entity instanceof EntitySpider)
 			return 1 / 8.0;
 		if (entity instanceof PackageEntity)
 			return 3 / 32f;
-		if (entity instanceof Cod)
-			return 1 / 8f;
-		if (entity instanceof TropicalFish)
-			return 1 / 16f;
-		if (entity instanceof Pufferfish)
-			return 1 / 16f;
-		if (entity instanceof Salmon)
-			return 1 / 24f;
+
+
+
 		return 0;
 	}
 
@@ -125,7 +113,7 @@ public class SeatEntity extends ModernEntity implements IEntityWithComplexSpawn 
 	protected void removePassenger(Entity entity) {
 		super.removePassenger(entity);
 		if (entity instanceof EntityTameable ta)
-			ta.setInSittingPose(false);
+			ta.setSitting(false);
 	}
 
 	@Override

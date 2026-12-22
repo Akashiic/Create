@@ -535,7 +535,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 	}
 
 	@Override
-	public Component getDisplayName() {
+	public Component getDisplayComponent() {
 		if (carriage == null)
 			return CreateLang.translateDirect("train");
 		return carriage.train.name;

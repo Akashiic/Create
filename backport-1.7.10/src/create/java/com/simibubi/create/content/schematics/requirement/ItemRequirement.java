@@ -16,7 +16,6 @@ import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement
 import com.simibubi.create.api.schematic.requirement.SpecialEntityItemRequirement;
 import com.simibubi.create.compat.framedblocks.FramedBlocksInSchematics;
 import com.simibubi.create.foundation.data.recipe.Mods;
-import com.simibubi.create.foundation.mixin.accessor.ItemFrameAccessor;
 
 import net.createmod.catnip.components.ComponentProcessors;
 import com.akashic.modern.core.registries.BuiltInRegistries;
@@ -144,8 +143,8 @@ public class ItemRequirement {
 		}
 
 		if (entity instanceof EntityItemFrame itemFrame) {
-			ItemStack frame = ((ItemFrameAccessor) itemFrame).create$getFrameItemStack();
-			ItemStack displayedItem = ComponentProcessors.withUnsafeComponentsDiscarded(itemFrame.getItem());
+			ItemStack frame = ItemStacks.of(net.minecraft.init.Items.item_frame, 1);
+			ItemStack displayedItem = ComponentProcessors.withUnsafeComponentsDiscarded(ItemStacks.wrap(itemFrame.getDisplayedItem()));
 			if (displayedItem.isEmpty())
 				return new ItemRequirement(ItemUseType.CONSUME, frame);
 			return new ItemRequirement(List.of(new ItemRequirement.StackRequirement(frame, ItemUseType.CONSUME),

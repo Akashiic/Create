@@ -10,8 +10,7 @@ public class DeathCounterDisplaySource extends StatTrackingDisplaySource {
 
 	@Override
 	protected int updatedScoreOf(EntityPlayerMP player) {
-		return player.getStats()
-			.getValue(Stats.CUSTOM.get(Stats.DEATHS));
+		return player.func_147099_x().writeStat(Stats.CUSTOM.get(Stats.DEATHS));
 	}
 
 	@Override

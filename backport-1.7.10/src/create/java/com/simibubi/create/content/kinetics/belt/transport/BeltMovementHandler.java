@@ -203,7 +203,7 @@ public class BeltMovementHandler {
 	}
 
 	public static boolean shouldIgnoreBlocking(Entity me, Entity other) {
-		if (other instanceof EntityHanging)
+		if (com.akashic.modern.world.entity.ModernHangingEntity.isHanging(other))
 			return true;
 		if (other.getPistonPushReaction() == PushReaction.IGNORE)
 			return true;

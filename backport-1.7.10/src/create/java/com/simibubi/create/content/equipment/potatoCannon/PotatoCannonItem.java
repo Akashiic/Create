@@ -148,7 +148,7 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 			projectile.setPos(barrelPos.x, barrelPos.y, barrelPos.z);
 			projectile.setDeltaMovement(splitMotion);
 			projectile.setOwner(player);
-			level.addFreshEntity((Entity) projectile);
+			level.addFreshEntity((net.minecraft.entity.Entity) projectile);
 		}
 
 		if (!player.isCreative()) {

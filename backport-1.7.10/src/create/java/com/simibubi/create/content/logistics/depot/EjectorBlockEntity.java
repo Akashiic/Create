@@ -617,8 +617,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 		}
 
 		public static void setElytraFlying(Entity e) {
-			SynchedEntityData data = e.getEntityData();
-			data.set(DATA_SHARED_FLAGS_ID, (byte) (data.get(DATA_SHARED_FLAGS_ID) | 1 << 7));
+			if (e instanceof net.minecraft.entity.EntityLivingBase flyer) flyer.startFallFlying();
 		}
 
 	}

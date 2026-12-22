@@ -53,7 +53,7 @@ public class DivingBootsItem extends BaseArmorItem {
 			return;
 
 		Vec3 motion = entity.getDeltaMovement();
-		boolean isJumping = entity.isJumping();
+		boolean isJumping = entity.port$isJumping();
 		entity.setOnGround(entity.onGround() || entity.isCollidedVertically);
 
 		if (isJumping && entity.onGround()) {
@@ -94,7 +94,7 @@ public class DivingBootsItem extends BaseArmorItem {
 		double vMultiplier = yMotion < 0 ? Math.max(0, 2.5 - Math.abs(yMotion) * 2) : 1;
 
 		if (!entity.onGround()) {
-			if (entity.isJumping() && entity.getPersistentData()
+			if (entity.port$isJumping() && entity.getPersistentData()
 				.contains("LavaGrounded")) {
 				boolean eyeInFluid = entity.isEyeInFluid(FluidTags.LAVA);
 				vMultiplier = yMotion == 0 ? 0 : (eyeInFluid ? 1 : 0.5) / yMotion;

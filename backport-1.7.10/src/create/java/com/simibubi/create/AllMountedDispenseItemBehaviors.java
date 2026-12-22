@@ -79,7 +79,7 @@ public class AllMountedDispenseItemBehaviors {
 			double x = pos.getX() + facing.x * .7 + .5;
 			double y = pos.getY() + facing.y * .7 + .5;
 			double z = pos.getZ() + facing.z * .7 + .5;
-			EntityFireworkRocket firework = com.akashic.modern.ext.FireworkRocketExt.angled(context.world, stack, x, y, z);
+			EntityFireworkRocket firework = com.akashic.modern.ext.FireworkExt.shotAtAngle(context.world, stack, x, y, z);
 			firework.shoot(facing.x, facing.y, facing.z, 0.5F, 1.0F);
 			context.world.addFreshEntity(firework);
 			stack.shrink(1);
@@ -98,9 +98,7 @@ public class AllMountedDispenseItemBehaviors {
 			double x = pos.getX() + facing.x * .7 + .5;
 			double y = pos.getY() + facing.y * .7 + .5;
 			double z = pos.getZ() + facing.z * .7 + .5;
-			EntitySmallFireball fireball = new EntitySmallFireball(
-				context.world,
-				x, y, z,
+			EntitySmallFireball fireball = com.akashic.modern.world.entity.projectile.Projectile.smallFireball(context.world, x, y, z,
 				random.nextGaussian() * 0.05 + facing.x + context.motion.x,
 				random.nextGaussian() * 0.05 + facing.y + context.motion.y,
 				random.nextGaussian() * 0.05 + facing.z + context.motion.z

@@ -50,7 +50,7 @@ public class TrainHatInfoReloadListener {
 
 	public static TrainHatInfo getHatInfoFor(Entity entity) {
 		// Manual override for snow golems, they are a special case when they have a pumpkin on their head
-		if (entity instanceof EntitySnowman snowGolem && snowGolem.hasPumpkin()) {
+		if (entity instanceof EntitySnowman) {
 			return new TrainHatInfo("", 0, new Vec3(0.0F, -3.0F, 0.0F), 1.18F);
 		}
 

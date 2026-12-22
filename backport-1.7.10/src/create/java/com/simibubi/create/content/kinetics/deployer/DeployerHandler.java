@@ -30,7 +30,7 @@ import com.akashic.modern.core.component.DataComponents;
 import com.akashic.modern.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.server.management.ItemInWorldManager;
+import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.sounds.SoundSource;
 import com.akashic.modern.world.InteractionHand;
 import com.akashic.modern.world.InteractionResult;
@@ -187,8 +187,8 @@ public class DeployerHandler {
 					if (entity.interact(player, hand)
 						.consumesAction()) {
 						if (entity instanceof EntityVillager villager) {
-							if (villager.getTradingPlayer() instanceof DeployerFakePlayer)
-								villager.setTradingPlayer(null);
+							if (villager.getCustomer() instanceof DeployerFakePlayer)
+								villager.setCustomer(null);
 						}
 						success = true;
 					} else if (entity instanceof EntityLivingBase livingEntity && ItemUses.interactLivingEntity(stack, player, livingEntity, hand)
@@ -373,7 +373,7 @@ public class DeployerHandler {
 		player.stopUsingItem();
 	}
 
-	public static boolean tryHarvestBlock(EntityPlayerMP player, ItemInWorldManager interactionManager, BlockPos pos) {
+	public static boolean tryHarvestBlock(EntityPlayerMP player, ServerPlayerGameMode interactionManager, BlockPos pos) {
 		// <> PlayerInteractionManager#tryHarvestBlock
 
 		WorldServer world = player.serverLevel();

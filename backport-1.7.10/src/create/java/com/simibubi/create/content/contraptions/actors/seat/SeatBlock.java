@@ -20,7 +20,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.passive.EntityTameable;
-import com.akashic.modern.world.entity.monster.Shulker;
 import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.item.DyeColor;
 import net.minecraft.item.ItemStack;
@@ -170,7 +169,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 	}
 
 	public static boolean canBePickedUp(Entity passenger) {
-		if (passenger instanceof Shulker)
+		if (passenger.getType() == com.akashic.modern.world.entity.EntityType.SHULKER)
 			return false;
 		if (passenger instanceof EntityPlayer)
 			return false;
@@ -191,7 +190,7 @@ public class SeatBlock extends ModernBlock implements ProperWaterloggedBlock {
 		level.addFreshEntity(seat);
 		entity.startRiding(seat, true);
 		if (entity instanceof EntityTameable ta)
-			ta.setInSittingPose(true);
+			ta.setSitting(true);
 	}
 
 	public DyeColor getColor() {

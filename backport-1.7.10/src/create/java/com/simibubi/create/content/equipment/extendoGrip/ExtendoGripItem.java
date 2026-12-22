@@ -170,7 +170,7 @@ public class ExtendoGripItem extends ModernItem {
 			Vec3 Vector3d3 = entityraytraceresult.getLocation();
 			double d2 = Vector3d.distanceToSqr(Vector3d3);
 			if (d2 < d0 * d0 || mc.getHitResult() == null || mc.getHitResult().getType() == Type.MISS) {
-				mc.getHitResult() = entityraytraceresult;
+				mc.setHitResult(entityraytraceresult);
 				if (entity1 instanceof EntityLivingBase || entity1 instanceof EntityItemFrame)
 					mc.pointedEntity = entity1;
 			}

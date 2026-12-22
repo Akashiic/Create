@@ -25,7 +25,7 @@ public class EntityNameDisplaySource extends SingleLineDisplaySource {
 		if (passengers.isEmpty())
 			return EMPTY_LINE;
 
-		return Component.literal(passengers.get(0).getDisplayName().getString());
+		return Component.literal(passengers.get(0).getDisplayComponent().getString());
 	}
 
 	@Override

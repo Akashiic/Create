@@ -39,7 +39,6 @@ import net.minecraft.entity.Entity;
 import com.akashic.modern.world.entity.EntityType;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityHorse;
-import com.akashic.modern.world.entity.animal.horse.SkeletonHorse;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.crafting.AbstractCookingRecipe;
@@ -275,7 +274,7 @@ public class AllFanProcessingTypes {
 				livingEntity.addEffect(MobEffectInstances.of(MobEffects.BLINDNESS, 30, 0, false, false));
 				livingEntity.addEffect(MobEffectInstances.of(MobEffects.MOVEMENT_SLOWDOWN, 20, 1, false, false));
 			}
-			if (entity instanceof EntityHorse horse) {
+			if (entity instanceof EntityHorse horse && horse.isPlainHorse()) {
 				int progress = horse.getPersistentData()
 					.getInt("CreateHaunting");
 				if (progress < 100) {
@@ -291,14 +290,14 @@ public class AllFanProcessingTypes {
 				level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_EXTINGUISH_FIRE,
 					SoundSource.NEUTRAL, 1.25f, 0.65f);
 
-				SkeletonHorse skeletonHorse = EntityType.SKELETON_HORSE.create(level);
+				EntityHorse skeletonHorse = EntityType.SKELETON_HORSE.create(level);
 				NBTTagCompound serializeNBT = horse.saveWithoutId(new NBTTagCompound());
 				serializeNBT.remove("UUID");
 				if (!horse.getBodyArmorItem()
 					.isEmpty())
 					horse.spawnAtLocation(horse.getBodyArmorItem());
 
-				skeletonHorse.deserializeNBT(serializeNBT);
+				skeletonHorse.deserializeNBT(com.akashic.modern.ext.HorseExt.asSkeleton(serializeNBT));
 				skeletonHorse.setPos(horse.getPositionAt(0));
 				level.addFreshEntity(skeletonHorse);
 				horse.discard();

@@ -59,12 +59,12 @@ public class DeployerFakePlayer extends FakePlayer {
 	}
 
 	@Override
-	public OptionalInt openMenu(MenuProvider menuProvider) {
-		return OptionalInt.empty();
+	public java.util.OptionalInt openMenu(MenuProvider menuProvider) {
+		return java.util.OptionalInt.empty();
 	}
 
 	@Override
-	public Component getDisplayName() {
+	public Component getDisplayComponent() {
 		return CreateLang.translateDirect("block.deployer.damage_source_name");
 	}
 

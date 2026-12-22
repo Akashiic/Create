@@ -62,7 +62,7 @@ public class SchematicAndQuillItem extends ModernItem {
 			BlockPos blockpos = BlockPos.containing(vec3);
 
 			NBTTagCompound entityTag = new NBTTagCompound();
-			entityTag.put("pos", newDoubleList(vec3.x, vec3.y, vec3.z));
+			entityTag.put("pos", newDoubleNBTList(vec3.x, vec3.y, vec3.z));
 			entityTag.put("blockPos", newIntegerList(blockpos.getX(), blockpos.getY(), blockpos.getZ()));
 			entityTag.put("nbt", compoundtag.copy());
 			listtag.add(entityTag);
@@ -78,7 +78,7 @@ public class SchematicAndQuillItem extends ModernItem {
 		return listtag;
 	}
 
-	private static NBTTagList newDoubleList(double... pValues) {
+	private static NBTTagList newDoubleNBTList(double... pValues) {
 		NBTTagList listtag = new NBTTagList();
 		for (double d0 : pValues)
 			listtag.add(new NBTTagDouble(d0));

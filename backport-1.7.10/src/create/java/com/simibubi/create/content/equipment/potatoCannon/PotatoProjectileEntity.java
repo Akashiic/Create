@@ -199,7 +199,7 @@ public class PotatoProjectileEntity extends ModernHurtingProjectile implements I
 
 		pop(hit);
 
-		if (target instanceof EntityWither && ((EntityWither) target).isPowered())
+		if (target instanceof EntityWither && ((EntityWither) target).isArmored())
 			return;
 		if (type.preEntityHit(stack, ray))
 			return;
@@ -251,8 +251,7 @@ public class PotatoProjectileEntity extends ModernHurtingProjectile implements I
 
 		if (livingentity != owner && livingentity instanceof EntityPlayer && owner instanceof EntityPlayerMP
 			&& !this.isSilent()) {
-			((EntityPlayerMP) owner).playerNetServerHandler
-				.sendPacket(new S2BPacketChangeGameState(6, 0.0F));
+			((EntityPlayerMP) owner).playerNetServerHandler.sendPacket(new S2BPacketChangeGameState(6, 0));
 		}
 
 		if (onServer && owner instanceof EntityPlayerMP serverplayerentity) {

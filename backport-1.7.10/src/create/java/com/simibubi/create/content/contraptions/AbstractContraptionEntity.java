@@ -32,7 +32,6 @@ import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.collision.Matrix3d;
-import com.simibubi.create.foundation.mixin.accessor.ServerLevelAccessor;
 
 import io.netty.handler.codec.DecoderException;
 import net.createmod.catnip.math.AngleHelper;
@@ -156,7 +155,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 		}
 		passenger.startRiding(this, true);
 		if (passenger instanceof EntityTameable ta)
-			ta.setInSittingPose(true);
+			ta.setSitting(true);
 		if (level().isRemote)
 			return;
 		contraption.getSeatMapping()
@@ -170,7 +169,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 		Vec3 transformedVector = getPassengerPosition(passenger, 1);
 		super.removePassenger(passenger);
 		if (passenger instanceof EntityTameable ta)
-			ta.setInSittingPose(false);
+			ta.setSitting(false);
 		if (level().isRemote)
 			return;
 		if (transformedVector != null)
@@ -387,7 +386,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 		tickContraption();
 		super.tick();
 
-		if (!(level() instanceof ServerLevelAccessor sl))
+		if (!(level() instanceof net.minecraft.world.WorldServer sl))
 			return;
 
 		for (Entity entity : getPassengers()) {
@@ -395,8 +394,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 				continue;
 			if (entity.isAlwaysTicking())
 				continue;
-			if (sl.create$getEntityTickList()
-				.contains(entity))
+			if (entity.isAddedToLevel())
 				continue;
 			positionRider(entity);
 		}
@@ -635,7 +633,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 
 	@Nullable
 	private static NBTTagCompound readAnySizeNbt(RegistryFriendlyByteBuf buf) {
-		NBTBase tag = buf.readNbt(NbtAccounter.unlimitedHeap());
+		NBTBase tag = buf.readNbt();
 		if (tag != null && !(tag instanceof NBTTagCompound)) {
 			throw new DecoderException("Not a compound tag: " + tag);
 		} else {
@@ -776,7 +774,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 
 		for (Entity entity : passengers) {
 			// setPos has world accessing side-effects when removed == null
-			entity.removalReason = RemovalReason.UNLOADED_TO_CHUNK;
+
 
 			// Gather passengers into same chunk when saving
 			Vec3 prevVec = entity.position();
@@ -784,7 +782,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 
 			// Super requires all passengers to not be removed in order to write them to the
 			// tag
-			entity.removalReason = null;
+
 		}
 
 		NBTTagCompound tag = super.saveWithoutId(nbt);
@@ -836,7 +834,7 @@ public abstract class AbstractContraptionEntity extends ModernEntity implements 
 			return false;
 		if (e.noClip)
 			return false;
-		if (e instanceof EntityHanging)
+		if (com.akashic.modern.world.entity.ModernHangingEntity.isHanging(e))
 			return false;
 		if (e instanceof EntityMinecart)
 			return !(contraption instanceof MountedContraption);

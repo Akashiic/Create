@@ -28,8 +28,6 @@ import net.minecraft.potion.PotionEffect;
 import com.akashic.modern.world.effect.MobEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import com.akashic.modern.world.entity.animal.Fox;
-import com.akashic.modern.world.entity.monster.ZombieVillager;
 import com.akashic.modern.world.food.FoodProperties;
 import com.akashic.modern.world.food.FoodProperties.PossibleEffect;
 import com.akashic.modern.world.food.Foods;
@@ -175,7 +173,7 @@ public class AllPotatoProjectileEntityHitActions {
 						livingEntity.stopRiding();
 
 					SoundEvent soundevent =
-						livingEntity instanceof Fox ? SoundEvents.FOX_TELEPORT : SoundEvents.CHORUS_FRUIT_TELEPORT;
+						com.akashic.modern.ext.LivingEntityExt.isFox(livingEntity) ? SoundEvents.FOX_TELEPORT : SoundEvents.CHORUS_FRUIT_TELEPORT;
 					level.playSound(null, entityX, entityY, entityZ, soundevent, SoundSource.PLAYERS, 1.0F, 1.0F);
 					livingEntity.playSound(soundevent, 1.0F, 1.0F);
 					livingEntity.setDeltaMovement(Vec3.ZERO);
@@ -208,14 +206,14 @@ public class AllPotatoProjectileEntityHitActions {
 			Entity entity = ray.getEntity();
 			World world = entity.level();
 
-			if (!(entity instanceof ZombieVillager zombieVillager) || !zombieVillager.hasEffect(MobEffects.WEAKNESS))
+			if (!(entity instanceof net.minecraft.entity.monster.EntityZombie zombieVillager) || !zombieVillager.isVillager() || !zombieVillager.hasEffect(MobEffects.WEAKNESS))
 				return EFFECT.execute(projectile, ray, type);
 			if (world.isRemote)
 				return false;
 
 			FakePlayer dummy = ZOMBIE_CONVERTERS.get(world);
 			dummy.setItemInHand(InteractionHand.MAIN_HAND, ItemStacks.of(Items.GOLDEN_APPLE, 1));
-			zombieVillager.mobInteract(dummy, InteractionHand.MAIN_HAND);
+			zombieVillager.interact(dummy, InteractionHand.MAIN_HAND);
 			return true;
 		}
 

@@ -60,7 +60,7 @@ public class ModelSwapper {
 	public static List<ModelResourceLocation> getAllBlockStateModelLocations(Block block) {
 		List<ModelResourceLocation> models = new ArrayList<>();
 		ResourceLocation blockRl = RegisteredObjectsHelper.getKeyOrThrow(block);
-		block.getStateDefinition()
+		((com.akashic.modern.world.level.block.ModernBlock) block).getStateDefinition()
 			.getPossibleStates()
 			.forEach(state -> {
 				models.add(BlockModelShaper.stateToModelLocation(blockRl, state));
