@@ -7,11 +7,14 @@ import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.client.renderer.RenderType;
 
-/** O que o Create usa da montagem de modelos: as rachaduras, da menor à maior. */
+/** As dez etapas das rachaduras de um bloco sendo quebrado. */
 public final class ModelBakery {
 
-    public static final List<RenderType> DESTROY_TYPES = IntStream.range(0, 10)
-        .mapToObj(i -> RenderType.crumbling(new ResourceLocation("textures/blocks/destroy_stage_" + i + ".png")))
+    public static final List<ResourceLocation> BREAKING_LOCATIONS = IntStream.range(0, 10)
+        .mapToObj(i -> new ResourceLocation("textures/blocks/destroy_stage_" + i + ".png"))
+        .toList();
+    public static final List<RenderType> DESTROY_TYPES = BREAKING_LOCATIONS.stream()
+        .map(RenderType::crumbling)
         .toList();
 
     private ModelBakery() {}

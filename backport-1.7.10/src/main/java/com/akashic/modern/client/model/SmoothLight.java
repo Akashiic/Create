@@ -28,6 +28,15 @@ final class SmoothLight {
         if (AVAILABLE) Angelica.set(t, false, false);
     }
 
+    /** Pede que os próximos vértices venham sem o preparo da Angelica para os chunks. Devolve se havia preparo. */
+    static boolean pauseMeshing(Tessellator t) {
+        return AVAILABLE && Angelica.meshing(t, false);
+    }
+
+    static void resumeMeshing(Tessellator t, boolean before) {
+        if (before) Angelica.meshing(t, true);
+    }
+
     // Classes à parte para só carregarem quando o mod existe.
     private static final class Managed {
 
@@ -37,6 +46,13 @@ final class SmoothLight {
     }
 
     private static final class Angelica {
+
+        static boolean meshing(Tessellator t, boolean on) {
+            if (!(t instanceof StateAwareTessellator aware)) return false;
+            boolean before = aware.angelica$isCeleritasMeshing();
+            aware.angelica$setCeleritasMeshing(on);
+            return before;
+        }
 
         static void set(Tessellator t, boolean ao, boolean noShade) {
             if (!(t instanceof StateAwareTessellator aware)) return;

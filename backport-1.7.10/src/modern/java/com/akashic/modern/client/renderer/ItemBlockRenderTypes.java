@@ -32,6 +32,12 @@ public final class ItemBlockRenderTypes {
         return ChunkRenderTypeSet.of(getChunkRenderType(state));
     }
 
+    public static RenderType getRenderLayer(FluidState state) {
+        Block block = state.createLegacyBlock()
+            .getBlock();
+        return block.getRenderBlockPass() == 1 ? RenderType.translucent() : RenderType.solid();
+    }
+
     /** O tipo para desenhar o bloco como item ou solto em uma tela. */
     public static RenderType getRenderType(BlockState state, boolean cull) {
         return getChunkRenderType(state) == RenderType.translucent() ? Sheets.translucentCullBlockSheet()

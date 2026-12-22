@@ -103,7 +103,12 @@ public final class ModelManager {
         BakedModel found = byState.get(state);
         if (found != null) return found;
         BlockStateModel states = blockStates.get(state.getBlock());
-        if (states == null) return missing();
+        if (states == null) {
+            if (state.getBlock() instanceof ModernBlock || state.isAir()) return missing();
+            BakedModel legacy = new LegacyBlockModel(state);
+            byState.put(state, legacy);
+            return legacy;
+        }
         BakedModel model = states.resolve(state, this::bake, missing());
         // Se alguém trocou o modelo enquanto este era montado em outra thread, vale o dele.
         BakedModel earlier = byState.putIfAbsent(state, model);
@@ -294,6 +299,7 @@ public final class ModelManager {
         byState.clear();
         swappedItems.clear();
         swappedStandalone.clear();
+        LegacyBlockModel.clearCache();
         missing = null;
         generation++;
         CreativeModeTabs.modelsLoaded();

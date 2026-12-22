@@ -102,6 +102,9 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
         if (FMLLaunchHandler.side()
             .isClient()) mixins.addAll(
                 List.of(
+                    "accessor.BlockAtlasAccessor",
+                    "accessor.TessellatorAccessor",
+                    "accessor.WorldPassAccessor",
                     "advancement.AchievementScreenMixin",
                     "advancement.ClientStatsMixin",
                     "advancement.ToastMixin",

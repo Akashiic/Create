@@ -19,10 +19,14 @@ public class CreateDev {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ProvaFluidos.registrar();
+        if (Boolean.getBoolean("createdev.blocosantigos") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new LegacyBlockScene());
+        if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
         if (Boolean.getBoolean("createdev.entities") || Boolean.getBoolean("createdev.riding")) TestEntities.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
-        if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
     }
 
     @Mod.EventHandler
