@@ -91,6 +91,10 @@ public interface Registry<T> extends IdMap<T> {
         return getOptional(name).map(v -> new Holder.Reference<>(ResourceKey.create(key(), name), v));
     }
 
+    default Holder.Reference<T> getHolderOrThrow(ResourceKey<T> key) {
+        return getHolder(key).orElseThrow(() -> new IllegalStateException("Não existe em " + key().location() + ": " + key));
+    }
+
     default Optional<Holder.Reference<T>> getHolder(ResourceKey<T> key) {
         return getHolder(key.location());
     }

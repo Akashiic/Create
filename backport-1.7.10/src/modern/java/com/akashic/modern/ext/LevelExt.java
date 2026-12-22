@@ -320,6 +320,11 @@ public interface LevelExt {
         return RayCast.clip(self(), context);
     }
 
+    default Entity getEntity(UUID id) {
+        for (Object e : self().loadedEntityList) if (((Entity) e).getUniqueID().equals(id)) return (Entity) e;
+        return null;
+    }
+
     default Entity getEntity(int id) {
         return self().getEntityByID(id);
     }

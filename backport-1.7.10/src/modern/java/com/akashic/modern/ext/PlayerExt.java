@@ -3,6 +3,7 @@ package com.akashic.modern.ext;
 import java.util.function.Consumer;
 
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -31,6 +32,11 @@ public interface PlayerExt extends LivingEntityExt {
 
     private EntityPlayer player() {
         return (EntityPlayer) this;
+    }
+
+    /** Se é o jogador desta instalação. No servidor a classe do cliente nem chega a ser procurada. */
+    default boolean isLocalPlayer() {
+        return player().worldObj.isRemote && player() instanceof EntityPlayerSP;
     }
 
     default ItemStack getItemInHand(InteractionHand hand) {

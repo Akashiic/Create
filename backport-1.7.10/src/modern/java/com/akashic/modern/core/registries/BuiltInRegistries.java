@@ -23,7 +23,12 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.WritableRegistry;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.core.particles.ParticleType;
+import com.akashic.modern.world.damagesource.DamageType;
+import com.akashic.modern.world.damagesource.DamageTypes;
 import com.akashic.modern.world.effect.MobEffectRegistry;
+import com.akashic.modern.world.entity.EntityType;
+import com.akashic.modern.world.entity.EntityTypeRegistry;
 import com.akashic.modern.world.entity.ai.attributes.AttributeRegistry;
 import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
@@ -60,6 +65,10 @@ public final class BuiltInRegistries {
 
     public static final Registry<net.minecraft.potion.Potion> MOB_EFFECT = register(new MobEffectRegistry());
     public static final Registry<IAttribute> ATTRIBUTE = register(new AttributeRegistry());
+    public static final Registry<EntityType<?>> ENTITY_TYPE = register(new EntityTypeRegistry());
+    public static final Registry<DamageType> DAMAGE_TYPE = register(DamageTypes.createRegistry());
+    public static final Registry<ParticleType<?>> PARTICLE_TYPE = register(
+        new MappedRegistry<>(Registries.PARTICLE_TYPE));
 
     private BuiltInRegistries() {}
 
