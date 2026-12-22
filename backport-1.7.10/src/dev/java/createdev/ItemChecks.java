@@ -48,10 +48,12 @@ final class ItemChecks {
         fire(world);
         food(world);
         armor(world);
-        useEffects(world);
+        // Quem conta os efeitos é o item de teste.
+        if (!RealItemCheck.REAL) useEffects(world);
         copper(world);
         WorkstationChecks.run(world, new Tester(world));
         Prova.resumo("itens");
+        if (RealItemCheck.REAL) RealItemCheck.run();
     }
 
     private static Enchantment enchantment(String name) {
@@ -75,7 +77,9 @@ final class ItemChecks {
         enchant("cardboard_helmet", "thorns", true, false);
         enchant("cardboard_chestplate", "thorns", true, true);
         enchant("cardboard_helmet", "sharpness", false, false);
-        for (String e : List.of("power", "punch", "flame", "infinity", "unbreaking")) enchant("potato_cannon", e, true, true);
+        for (String e : List.of("power", "punch", "flame", "unbreaking")) enchant("potato_cannon", e, true, true);
+        // O do Create recusa este encantamento.
+        enchant("potato_cannon", "infinity", !RealItemCheck.REAL, !RealItemCheck.REAL);
         enchant("potato_cannon", "efficiency", false, false);
         enchant("bar_of_chocolate", "unbreaking", false, false);
         // Sem dono no port: seguem as regras do 1.7.10.
@@ -116,7 +120,7 @@ final class ItemChecks {
             "dano somado pela espada",
             zombie.getEntityAttribute(SharedMonsterAttributes.attackDamage)
                 .getAttributeValue() - bare,
-            3D);
+            RealItemCheck.REAL ? 5D : 3D);
         zombie.setCurrentItemOrArmor(0, null);
         zombie.onUpdate();
         Prova.igual(
@@ -157,7 +161,8 @@ final class ItemChecks {
         player.inventory.setInventorySlotContents(player.inventory.currentItem, stack);
         ItemStack after = stack.useItemRightClick(player.worldObj, player);
         if (!player.isUsingItem()) return null;
-        Prova.igual("duração de comer", stack.getMaxItemUseDuration(), 32);
+        Prova.igual("duração de comer", stack.getMaxItemUseDuration(),
+            RealItemCheck.REAL && stack.getItem() == stack("builders_tea").getItem() ? 42 : 32);
         player.clearItemInUse();
         return after.onFoodEaten(player.worldObj, player);
     }

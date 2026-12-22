@@ -18,6 +18,8 @@ Preparar uma máquina nova (Ubuntu, com Java 8, 17 e 21 instalados pelo próprio
 | `SEGUNDOS=200 dev/cena.sh -Dcreatedev.models=true` | Troca modelos como o Create faz e compara as fotos de antes e depois; o resultado sai nas linhas `CREATEDEV`. |
 | `FICAR=9 dev/servidor.sh -Dcreatedev.provas=true` | Roda também as provas de `src/dev/java/createdev/Prova*.java`; o resultado sai em `run.log` nas linhas `CREATEDEV`. Rode duas vezes: a segunda confere o que voltou do disco. |
 | `dev/servidor.sh -Dcreatedev.virtuais=true` | Confere os mundos virtuais (esquemas, geringonças, Ponder). Precisa das classes do Create no jar. |
+| `CREATE=1 dev/servidor.sh -Dcreatedev.data=true` | Confere os itens do próprio Create: tanques, caixa de ferramentas, mergulho, armadura e dureza dos blocos. Sem `CREATE=1`, use junto `-Dcreatedev.stubs=true`, e a conferência vale para itens de teste com os mesmos nomes. |
+| `CREATE=1 dev/servidor.sh -Dcreatedev.advancements=true` | Compara as 102 conquistas com os arquivos do jar oficial e as dá a um jogador. Rode duas vezes: a segunda confere o que voltou do disco. |
 | `dev/cena.sh -Dcreatedev.blocosantigos=true -Dcreatedev.scene=false` | Desenha blocos do próprio 1.7.10 pelos modelos do port, ao lado dos de verdade. |
 | `dev/menus.sh` | Entra com um cliente no servidor dedicado e mexe em um baú, conferindo os itens dos dois lados. |
 | `dev/entrar.sh` | Sobe o servidor dedicado e um cliente que entra nele, usa a bancada, veste e bebe; os dois lados conferem. Usa a porta 25565 e não pode rodar junto com os outros. |

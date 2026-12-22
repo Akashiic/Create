@@ -117,6 +117,7 @@ public class CreateDev {
             DataCheck.run();
             ItemChecks.run();
         }
+        if (Boolean.getBoolean("createdev.advancements")) AdvancementCheck.run();
         if (TestMachine.ON) InventoryCheck.run(MinecraftServer.getServer());
         if (EVENTS && event.getSide()
             .isServer()) EventCheck.run(MinecraftServer.getServer());

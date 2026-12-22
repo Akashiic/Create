@@ -50,8 +50,15 @@ final class WorkstationChecks {
         world.setBlock(0, 200, 0, Blocks.air, 0, 2);
         smithing(world, player);
         breaking(world, player);
-        carriedData(world, player);
+        if (!RealItemCheck.REAL) carriedData(world, player);
         player.inventory.clearInventory(null, -1);
+    }
+
+    /** O que conserta a armadura de papelão: no Create, o papelão dele. */
+    private static ItemStack repair(int count) {
+        ItemStack stack = RealItemCheck.REAL ? ItemChecks.stack("cardboard") : new ItemStack(Items.paper);
+        stack.stackSize = count;
+        return stack;
     }
 
     private static ItemStack damaged(String name, int damage) {
@@ -91,7 +98,7 @@ final class WorkstationChecks {
         anvil.getSlot(0)
             .putStack(damaged("cardboard_chestplate", 40));
         anvil.getSlot(1)
-            .putStack(new ItemStack(Items.paper, 5));
+            .putStack(repair(5));
         // Cada folha conserta um quarto: 40, 24, 8, 0.
         Prova.igual(kind + "conserto com o material", describe(anvil.getSlot(2)
             .getStack()), "1 cardboard_chestplate gasto 0");
@@ -99,7 +106,7 @@ final class WorkstationChecks {
             .onPickupFromSlot(player, anvil.getSlot(2)
                 .getStack());
         Prova.igual(kind + "material gasto no conserto", describe(anvil.getSlot(1)
-            .getStack()), "2 paper");
+            .getStack()), describe(repair(2)));
         Prova.igual(kind + "peça consumida", describe(anvil.getSlot(0)
             .getStack()), "nada");
 
@@ -229,7 +236,8 @@ final class WorkstationChecks {
             "engrenagem com pá",
             mine(world, player, "cogwheel", 0, new ItemStack(Items.iron_shovel)),
             "{}");
-        Prova.igual("bloco que não pede ferramenta", mine(world, player, "andesite_casing", 0, null), "{andesite_casing=1}");
+        Prova.igual("bloco que não pede ferramenta", mine(world, player, RealItemCheck.REAL ? "brown_toolbox" : "andesite_casing", 0, null),
+            RealItemCheck.REAL ? "{brown_toolbox=1}" : "{andesite_casing=1}");
         Prova.igual("quebrar minério com a mão", mine(world, player, "zinc_ore", 0, null), "{}");
         Prova.igual(
             "quebrar minério com madeira",
