@@ -114,7 +114,7 @@ public class ContraptionCollider {
 			entity.getSelfAndPassengers()
 				.forEach(e -> {
 					if (e instanceof EntityPlayerMP)
-						((EntityPlayerMP) e).connection.aboveGroundTickCount = 0;
+						((EntityPlayerMP) e).playerNetServerHandler.resetAboveGroundTicks();
 				});
 
 			if (playerType == PlayerType.SERVER)

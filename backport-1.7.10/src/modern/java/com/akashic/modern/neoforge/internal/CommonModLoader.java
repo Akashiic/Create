@@ -6,6 +6,9 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.neoforge.capabilities.CapabilityHooks;
 import com.akashic.modern.neoforge.client.event.EntityRenderersEvent;
+import com.akashic.modern.neoforge.common.NeoForge;
+import com.akashic.modern.neoforge.event.AddReloadListenerEvent;
+import com.akashic.modern.neoforge.event.TagsUpdatedEvent;
 import com.akashic.modern.neoforge.event.entity.EntityAttributeCreationEvent;
 import com.akashic.modern.neoforge.registries.DataPackRegistries;
 import com.akashic.modern.neoforge.registries.NewRegistryEvent;
@@ -22,6 +25,10 @@ import com.akashic.modern.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupE
 import com.akashic.modern.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import com.akashic.modern.neoforged.fml.loading.FMLLoader;
 import com.akashic.modern.neoforged.fml.loading.FMLPaths;
+import com.akashic.modern.server.packs.resources.DataResourceManager;
+import com.akashic.modern.server.packs.resources.PreparableReloadListener;
+import com.akashic.modern.server.packs.resources.ResourceManager;
+import com.akashic.modern.world.item.crafting.RecipeManager;
 
 import cpw.mods.fml.common.discovery.ASMDataTable;
 
@@ -35,6 +42,7 @@ public final class CommonModLoader {
 
     /** Cria os mods e registra tudo. No 1.7.10 blocos e itens têm de ser registrados no preInit. */
     public static void begin(ModScanner scanner, ASMDataTable table) {
+        ForgeBridge.init();
         scanner.construct(table);
         register();
     }
@@ -64,6 +72,15 @@ public final class CommonModLoader {
         } else ModLoader.dispatchParallelEvent("preparação do servidor", FMLDedicatedServerSetupEvent::new);
         CapabilityHooks.init();
         DataMaps.init();
+        RecipeManager.onReload(CommonModLoader::dataLoaded);
+    }
+
+    /** As tags, as tabelas e as receitas acabaram de ser lidas. */
+    private static void dataLoaded() {
+        ResourceManager data = new DataResourceManager();
+        for (PreparableReloadListener listener : NeoForge.EVENT_BUS.post(new AddReloadListenerEvent())
+            .getListeners()) listener.reload(data);
+        NeoForge.EVENT_BUS.post(new TagsUpdatedEvent(TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD, false));
     }
 
     /** Fica separada para o servidor nunca carregar classes do cliente. */

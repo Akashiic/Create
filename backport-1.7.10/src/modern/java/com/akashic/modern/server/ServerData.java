@@ -1,12 +1,15 @@
 package com.akashic.modern.server;
 
 import com.akashic.modern.neoforge.event.AddPackFindersEvent;
+import com.akashic.modern.neoforge.registries.DataPackRegistryLoader;
+import com.akashic.modern.neoforge.registries.datamaps.DataMapLoader;
 import com.akashic.modern.neoforged.fml.ModLoader;
 import com.akashic.modern.server.packs.DataFiles;
 import com.akashic.modern.server.packs.PackType;
 import com.akashic.modern.tags.OreTags;
 import com.akashic.modern.tags.TagLoader;
 import com.akashic.modern.world.item.crafting.RecipeLoader;
+import com.akashic.modern.world.level.storage.loot.LootLoader;
 
 /**
  * Lê os arquivos de dados, na ordem do jogo moderno. Lá isso acontece ao abrir cada mundo e com {@code /reload}; aqui,
@@ -26,7 +29,10 @@ public final class ServerData {
         ModLoader.postEvent(
             new AddPackFindersEvent(PackType.SERVER_DATA, source -> source.loadPacks(DataFiles::add)));
         OreTags.init();
+        DataPackRegistryLoader.load();
         TagLoader.load();
+        DataMapLoader.load();
         RecipeLoader.load();
+        LootLoader.load();
     }
 }

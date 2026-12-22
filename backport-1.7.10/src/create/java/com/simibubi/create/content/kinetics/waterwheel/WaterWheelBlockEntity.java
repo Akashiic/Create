@@ -174,9 +174,7 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 			requestModelDataUpdate();
 		if (hasLevel()) {
 			level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 16);
-			level.getChunkSource()
-				.getLightEngine()
-				.checkBlock(worldPosition);
+			level.checkLight(worldPosition);
 		}
 	}
 
@@ -204,7 +202,7 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 	}
 
 	@Override
-	public void writeSafe(NBTTagCompound tag, Provider registries) {
+	public void writeSafe(NBTTagCompound tag) {
 		super.writeSafe(tag);
 		tag.put("Material", NbtUtils.writeBlockState(material));
 	}

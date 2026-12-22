@@ -77,6 +77,7 @@ import com.akashic.modern.neoforge.event.level.BlockEvent;
 import com.akashic.modern.ext.LevelExt;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.level.block.BlockLogic;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class BlockHelper {
 	private static final List<IntegerProperty> COUNT_STATES = List.of(
@@ -170,7 +171,7 @@ public class BlockHelper {
 
 		// Search inventory
 		for (int i = 0; i < player.getInventory()
-			.getContainerSize(); ++i) {
+			.getSizeInventory(); ++i) {
 			if (amountFound == amount)
 				break;
 
@@ -299,16 +300,15 @@ public class BlockHelper {
 		NBTTagCompound data = null;
 		if (blockEntity == null)
 			return null;
-		RegistryAccess access = level.registryAccess();
 		SafeNbtWriter writer = SafeNbtWriterRegistry.REGISTRY.get(blockEntity.getType());
 		if (AllBlockTags.SAFE_NBT.matches(blockState)) {
-			data = blockEntity.saveWithFullMetadata(access);
+			data = blockEntity.saveWithFullMetadata();
 		} else if (writer != null) {
 			data = new NBTTagCompound();
-			writer.writeSafe(blockEntity, data, access);
+			writer.writeSafe(blockEntity, data);
 		} else if (blockEntity instanceof PartialSafeNBT safeNbtBE) {
 			data = new NBTTagCompound();
-			safeNbtBE.writeSafe(data, access);
+			safeNbtBE.writeSafe(data);
 		} else if (Mods.FRAMEDBLOCKS.contains(blockState.getBlock())) {
 			data = FramedBlocksInSchematics.prepareBlockEntityData(blockState, blockEntity);
 		}
@@ -374,7 +374,7 @@ public class BlockHelper {
 
 		if (data != null) {
 			if (existingBlockEntity instanceof IMergeableBE mergeable) {
-				TileEntity loaded = TileEntity.loadStatic(target, state, data);
+				TileEntity loaded = ModernBlockEntity.loadStatic(target, state, data);
 				if (loaded != null) {
 					if (existingBlockEntity.getType()
 						.equals(loaded.getType())) {

@@ -42,14 +42,14 @@ public interface LayeredArmorItem extends CustomRenderedArmorItem {
 		layer.getParentModel().copyPropertiesTo((HumanoidModel) innerModel);
 		accessor.setPartVisibility(innerModel, slot);
 		String locationStr2 = getArmorTextureLocation(entity, slot, stack, 2);
-		ResourceLocation location2 = locationCache.computeIfAbsent(locationStr2, ResourceLocation::parse);
+		ResourceLocation location2 = locationCache.computeIfAbsent(locationStr2, ResourceLocation::new);
 		renderModel(poseStack, bufferSource, light, item, innerModel, glint, -1, location2);
 
 		HumanoidModel<?> outerModel = accessor.outerModel();
 		layer.getParentModel().copyPropertiesTo((HumanoidModel) outerModel);
 		accessor.setPartVisibility(outerModel, slot);
 		String locationStr1 = getArmorTextureLocation(entity, slot, stack, 1);
-		ResourceLocation location1 = locationCache.computeIfAbsent(locationStr1, ResourceLocation::parse);
+		ResourceLocation location1 = locationCache.computeIfAbsent(locationStr1, ResourceLocation::new);
 		renderModel(poseStack, bufferSource, light, item, outerModel, glint, -1, location1);
 	}
 

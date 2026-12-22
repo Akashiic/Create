@@ -29,7 +29,7 @@ import net.minecraft.world.World;
 import com.akashic.modern.world.level.SpawnData;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
-import com.akashic.modern.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.tileentity.TileEntityMobSpawner;
 import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.world.item.ItemProperties;
 public class BlazeBurnerBlockItem extends BlockItem {
@@ -71,10 +71,10 @@ public class BlazeBurnerBlockItem extends BlockItem {
 		TileEntity be = world.getBlockEntity(pos);
 		EntityPlayer player = context.getPlayer();
 
-		if (!(be instanceof SpawnerBlockEntity))
+		if (!(be instanceof TileEntityMobSpawner))
 			return super.useOn(context);
 
-		BaseSpawner spawner = ((SpawnerBlockEntity) be).getSpawner();
+		BaseSpawner spawner = BaseSpawner.of((TileEntityMobSpawner) be);
 
 		List<SpawnData> possibleSpawns = spawner.spawnPotentials.unwrap()
 			.stream()

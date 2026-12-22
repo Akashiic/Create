@@ -22,6 +22,7 @@ import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.item.ItemProperties;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem {
 
@@ -65,7 +66,7 @@ public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem {
 			bet = new NBTTagCompound();
 			bet.putUUID("Freq", frequency);
 
-			TileEntity.addEntityType(bet, ((IBE<?>) ((BlockItem) stack.getItem()).getBlock()).getBlockEntityType());
+			ModernBlockEntity.addEntityType(bet, ((IBE<?>) ((BlockItem) stack.getItem()).getBlock()).getBlockEntityType());
 			stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(bet));
 		}
 

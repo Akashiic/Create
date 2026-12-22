@@ -96,7 +96,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import com.akashic.modern.nbt.NbtUtils;
 import net.minecraft.nbt.NBTBase;
-import com.akashic.modern.network.protocol.game.DebugPackets;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.Entity;

@@ -77,7 +77,7 @@ public class DestinationInstruction extends TextScheduleInstruction {
 	@Override
 	@SideOnly(Side.CLIENT)
 	protected void modifyEditBox(EditBox box) {
-		box.setFilter(s -> StringUtils.countMatches(s, '*') <= 3);
+		box.setFilter(s -> StringUtils.countMatches(s, "*") <= 3);
 	}
 
 	@Override

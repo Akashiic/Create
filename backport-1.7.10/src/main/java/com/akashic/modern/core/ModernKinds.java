@@ -79,7 +79,6 @@ public class ModernKinds implements IClassTransformer {
         ItemBucket BucketItem
         """, parse("net.minecraft.tileentity.", BLOCK_ENTITIES, """
         TileEntityBeacon BeaconBlockEntity
-        TileEntityMobSpawner SpawnerBlockEntity
         """, parse("net.minecraft.block.", BLOCK_ENTITIES, """
         BlockJukebox$TileEntityJukebox JukeboxBlockEntity
         """, parse("ganymedes01.etfuturum.tileentities.", BLOCK_ENTITIES, """

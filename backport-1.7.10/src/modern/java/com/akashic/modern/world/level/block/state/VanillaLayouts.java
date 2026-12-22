@@ -214,7 +214,45 @@ final class VanillaLayouts {
             b == Blocks.lit_redstone_ore,
             15,
             () -> b == Blocks.lit_redstone_ore ? Blocks.redstone_ore : Blocks.lit_redstone_ore);
-        return null;
+        return name(b).startsWith("etfuturum:") ? etFuturum(name(b).substring(10)) : null;
+    }
+
+    /** Os blocos do Et Futurum que têm direção e não herdam de um bloco do 1.7.10 que tenha. */
+    private static MetaLayout etFuturum(String name) {
+        if (name.endsWith("_glazed_terracotta")) return new MetaLayout(2)
+            .with(BlockStateProperties.HORIZONTAL_FACING, 3, BY_YAW);
+        return switch (name) {
+            case "barrel" -> new MetaLayout(2).with(BlockStateProperties.FACING, 7, BY_INDEX)
+                .flag(BlockStateProperties.OPEN, 8);
+            case "observer" -> new MetaLayout(3).with(BlockStateProperties.FACING, 7, BY_INDEX)
+                .flag(BlockStateProperties.POWERED, 8);
+            case "end_rod" -> new MetaLayout(1).with(BlockStateProperties.FACING, 7, BY_INDEX);
+            case "loom", "stonecutter" -> new MetaLayout(0)
+                .with(BlockStateProperties.HORIZONTAL_FACING, 3, NORTH, SOUTH, WEST, EAST);
+            case "chain" -> new MetaLayout(0)
+                .with(BlockStateProperties.AXIS, 3, Direction.Axis.Y, Direction.Axis.X, Direction.Axis.Z);
+            case "lantern", "soul_lantern" -> new MetaLayout(0).flag(BlockStateProperties.HANGING, 1);
+            case "composter" -> new MetaLayout(0).number(BlockStateProperties.LEVEL_COMPOSTER, 8, 0);
+            // De 6 em diante a colmeia está cheia. A conta do meio fica na entidade de bloco.
+            case "beehive", "bee_nest" -> new MetaLayout(2)
+                .with(
+                    BlockStateProperties.HORIZONTAL_FACING,
+                    15,
+                    null,
+                    null,
+                    NORTH,
+                    SOUTH,
+                    WEST,
+                    EAST,
+                    null,
+                    null,
+                    NORTH,
+                    SOUTH,
+                    WEST,
+                    EAST)
+                .with(BlockStateProperties.LEVEL_HONEY, 15, 0, 0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5);
+            default -> null;
+        };
     }
 
     /** Os blocos que o Et Futurum acrescenta e que não herdam de um parecido do jogo. */

@@ -9,9 +9,10 @@ import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.DataComponentType;
 import com.akashic.modern.core.component.DataComponents;
+import com.akashic.modern.ext.BlockEntityExt;
 
-/** A caixa de shulker do Et Futurum. */
-public interface ShulkerBoxBlockEntity extends IInventory {
+/** A caixa de shulker do Et Futurum. Estende {@link BlockEntityExt} para o seu {@code collectComponents} valer. */
+public interface ShulkerBoxBlockEntity extends BlockEntityExt, IInventory {
 
     /** Já existe no Et Futurum: grava o conteúdo, a cor e o nome na pilha. */
     ItemStack writeToStack(ItemStack stack);
@@ -25,6 +26,7 @@ public interface ShulkerBoxBlockEntity extends IInventory {
     }
 
     /** O que a caixa quebrada levaria com ela. */
+    @Override
     default DataComponentMap collectComponents() {
         ItemStack stack = writeToStack(new ItemStack(((TileEntity) this).getBlockType()));
         DataComponentMap.Builder found = DataComponentMap.builder();

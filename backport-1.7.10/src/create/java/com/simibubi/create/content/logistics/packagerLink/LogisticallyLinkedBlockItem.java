@@ -29,6 +29,7 @@ import net.minecraft.world.World;
 import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.item.ItemProperties;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class LogisticallyLinkedBlockItem extends BlockItem {
 
@@ -128,7 +129,7 @@ public class LogisticallyLinkedBlockItem extends BlockItem {
 
 		player.displayClientMessage(CreateLang.translateDirect("logistically_linked.tuned"), true);
 
-		TileEntity.addEntityType(tag, ((IBE<?>) ((BlockItem) stack.getItem()).getBlock()).getBlockEntityType());
+		ModernBlockEntity.addEntityType(tag, ((IBE<?>) ((BlockItem) stack.getItem()).getBlock()).getBlockEntityType());
 		stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
 	}
 

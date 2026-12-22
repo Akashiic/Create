@@ -34,8 +34,8 @@ public class ChainConveyorRidingHandler {
 		if (mc.theWorld.getBlockEntity(ridingChainConveyor) instanceof ChainConveyorBlockEntity clbe)
 			flipped = clbe.getSpeed() < 0;
 
-		Component component = Component.translatable("mount.onboard", mc.gameSettings.keyShift.getTranslatedKeyMessage());
-		mc.gui.setOverlayMessage(component, false);
+		Component component = Component.translatable("mount.onboard", mc.gameSettings.keyBindSneak.getTranslatedKeyMessage());
+		mc.gui().setOverlayMessage(component, false);
 		mc.getSoundManager()
 			.play(SimpleSoundInstance.forUI(SoundEvents.CHAIN_HIT, 1f, 0.5f));
 	}

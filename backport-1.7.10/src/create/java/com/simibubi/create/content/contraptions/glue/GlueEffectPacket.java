@@ -25,7 +25,7 @@ public record GlueEffectPacket(BlockPos pos, Direction direction, boolean fullBl
 	public void handle(EntityClientPlayerMP player) {
 		if (!player.blockPosition().closerThan(pos, 100))
 			return;
-		SuperGlueItem.spawnParticles(player.clientLevel, pos, direction, fullBlock);
+		SuperGlueItem.spawnParticles(((net.minecraft.client.multiplayer.WorldClient) player.worldObj), pos, direction, fullBlock);
 	}
 
 	@Override

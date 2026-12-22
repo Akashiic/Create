@@ -19,7 +19,7 @@ public class CollisionList {
 	public int size = 0;
 
 	/**
-	 * Helper to populate a CollisionList. Feed this into {@link net.minecraft.world.phys.shapes.VoxelShape#forAllBoxes}.
+	 * Helper to populate a CollisionList. Feed this into {@link com.akashic.modern.world.phys.shapes.VoxelShape#forAllBoxes}.
 	 */
 	public static class Populate implements DoubleLineConsumer {
 		private final CollisionList collisionList;

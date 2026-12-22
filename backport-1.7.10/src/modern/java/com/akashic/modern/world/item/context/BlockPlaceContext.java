@@ -52,7 +52,7 @@ public class BlockPlaceContext extends UseOnContext {
         };
     }
 
-    /** O mesmo clique, como se tivesse sido em {@code pos}. */
+    /** O mesmo uso, mas na posição {@code pos} e pela face {@code face}. */
     public static BlockPlaceContext at(BlockPlaceContext context, BlockPos pos, Direction face) {
         Vec3 location = new Vec3(
             pos.getX() + 0.5 + face.getStepX() * 0.5,

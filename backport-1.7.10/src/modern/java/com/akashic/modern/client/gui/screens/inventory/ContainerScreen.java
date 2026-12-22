@@ -1,22 +1,22 @@
 package com.akashic.modern.client.gui.screens.inventory;
 
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.Container;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.network.chat.Component;
+import com.akashic.modern.world.inventory.ChestMenu;
 
 /** Tela de baú, de uma a seis linhas. */
-public class ContainerScreen extends AbstractContainerScreen<Container> {
+public class ContainerScreen extends AbstractContainerScreen<ChestMenu> {
 
     private static final ResourceLocation BACKGROUND = new ResourceLocation("textures/gui/container/generic_54.png");
 
     private final int rows;
 
-    public ContainerScreen(Container menu, InventoryPlayer inventory, Component title) {
+    public ContainerScreen(ChestMenu menu, InventoryPlayer inventory, Component title) {
         super(menu, inventory, title);
-        rows = (menu.inventorySlots.size() - 36) / 9;
+        rows = menu.getRowCount();
         imageHeight = 114 + rows * 18;
         inventoryLabelY = imageHeight - 94;
     }

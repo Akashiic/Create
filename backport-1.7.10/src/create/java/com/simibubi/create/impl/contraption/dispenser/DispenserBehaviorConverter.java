@@ -9,14 +9,14 @@ import com.simibubi.create.api.contraption.dispenser.MountedDispenseBehavior;
 import com.simibubi.create.api.contraption.dispenser.MountedProjectileDispenseBehavior;
 import com.simibubi.create.api.registry.SimpleRegistry;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
-import com.simibubi.create.foundation.mixin.accessor.DispenserBlockAccessor;
+import com.akashic.modern.world.level.block.DispenserBlock;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Direction;
 import com.akashic.modern.core.dispenser.BlockSource;
 import com.akashic.modern.core.dispenser.DefaultDispenseItemBehavior;
-import com.akashic.modern.core.dispenser.DispenseItemBehavior;
-import com.akashic.modern.core.dispenser.ProjectileDispenseBehavior;
+import net.minecraft.dispenser.IBehaviorDispenseItem;
+import net.minecraft.dispenser.BehaviorProjectileDispense;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -40,19 +40,19 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 	@Override
 	@Nullable
 	public MountedDispenseBehavior get(Item item) {
-		DispenseItemBehavior vanilla = getDispenseMethod(ItemStacks.of(item));
+		IBehaviorDispenseItem vanilla = getDispenseMethod(ItemStacks.of(item));
 		if (vanilla == null)
 			return null;
 
 		// when the default, return null. The default will be used anyway, avoid caching it for no reason.
-		if (vanilla.getClass() == DefaultDispenseItemBehavior.class)
+		if (DefaultDispenseItemBehavior.isPlain(vanilla))
 			return null;
 
 		// if the item is explicitly blocked from having its behavior wrapped, ignore it
 		if (AllItemTags.DISPENSE_BEHAVIOR_WRAP_BLACKLIST.matches(item))
 			return null;
 
-		if (vanilla instanceof ProjectileDispenseBehavior projectile) {
+		if (vanilla instanceof BehaviorProjectileDispense projectile) {
 			return MountedProjectileDispenseBehavior.of(projectile);
 		}
 
@@ -72,20 +72,20 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
 	}
 
 	@Nullable
-	private static DispenseItemBehavior getDispenseMethod(ItemStack stack) {
+	private static IBehaviorDispenseItem getDispenseMethod(ItemStack stack) {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server == null)
 			return null;
 
-		return ((DispenserBlockAccessor) Blocks.DISPENSER).create$callGetDispenseMethod(server.getLevel(World.OVERWORLD), stack);
+		return ((DispenserBlock) Blocks.DISPENSER).getDispenseMethod(server.getLevel(World.OVERWORLD), stack);
 	}
 
 	private static final class FallbackBehavior extends DefaultMountedDispenseBehavior {
 		private final Item item;
-		private final DispenseItemBehavior wrapped;
+		private final IBehaviorDispenseItem wrapped;
 		private boolean hasErrored;
 
-		private FallbackBehavior(Item item, DispenseItemBehavior wrapped) {
+		private FallbackBehavior(Item item, IBehaviorDispenseItem wrapped) {
 			this.item = item;
 			this.wrapped = wrapped;
 		}

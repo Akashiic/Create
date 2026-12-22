@@ -22,6 +22,7 @@ import net.minecraft.client.gui.GuiScreen;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.chat.FormattedText;
 import com.akashic.modern.network.chat.Style;
+import org.lwjgl.opengl.GL11;
 
 public class ConfirmationScreen extends AbstractSimiScreen {
 
@@ -215,7 +216,7 @@ public class ConfirmationScreen extends AbstractSimiScreen {
 	@Override
 	protected void prepareFrame() {
 		UIRenderHelper.swapAndBlitColor(minecraft.getMainRenderTarget(), UIRenderHelper.framebuffer);
-		RenderSystem.clear(GL30.GL_STENCIL_BUFFER_BIT | GL30.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+		RenderSystem.clear(GL11.GL_STENCIL_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
 	}
 
 	@Override

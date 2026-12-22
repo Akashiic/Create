@@ -47,7 +47,7 @@ public class AllMountedDispenseItemBehaviors {
 				return super.execute(stack, context, pos, facing);
 
 			if (context.world instanceof WorldServer serverLevel) {
-				EntityType<?> type = egg.getType(stack);
+				EntityType<?> type = EntityType.ofEgg(stack);
 				BlockPos offset = BlockPos.containing(facing.x + .7, facing.y + .7, facing.z + .7);
 				Entity entity = type.spawn(serverLevel, stack, null, pos.offset(offset), MobSpawnType.DISPENSER, facing.y < .5, false);
 				if (entity != null) {

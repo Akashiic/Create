@@ -9,6 +9,10 @@ public final class StringUtil {
         return c != '§' && c >= ' ' && c != 127;
     }
 
+    public static boolean isAllowedInResourceLocation(char c) {
+        return c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '_' || c == '-' || c == '.' || c == '/' || c == ':';
+    }
+
     public static String filterText(String text) {
         return filterText(text, false);
     }

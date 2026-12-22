@@ -374,7 +374,7 @@ public class PonderUI extends AbstractPonderScreen {
 			addRenderableWidget(new PonderProgressBar(this, pX, pY, pW, 1));
 		}
 
-		addRenderableWidget(scan = new PonderButton(bX, bY).withShortcut(bindings.keyDrop)
+		addRenderableWidget(scan = new PonderButton(bX, bY).withShortcut(bindings.keyBindDrop)
 			.showing(PonderGuiTextures.ICON_PONDER_IDENTIFY)
 			.enableFade(0, 5)
 			.withCallback(() -> {
@@ -400,25 +400,25 @@ public class PonderUI extends AbstractPonderScreen {
 		}
 
 		bX += 50 + spacing;
-		addRenderableWidget(left = new PonderButton(bX, bY).withShortcut(bindings.keyLeft)
+		addRenderableWidget(left = new PonderButton(bX, bY).withShortcut(bindings.keyBindLeft)
 			.showing(PonderGuiTextures.ICON_PONDER_LEFT)
 			.enableFade(0, 5)
 			.withCallback(() -> this.scroll(false)));
 
 		bX += 20 + spacing;
-		addRenderableWidget(close = new PonderButton(bX, bY).withShortcut(bindings.keyInventory)
+		addRenderableWidget(close = new PonderButton(bX, bY).withShortcut(bindings.keyBindInventory)
 			.showing(PonderGuiTextures.ICON_PONDER_CLOSE)
 			.enableFade(0, 5)
 			.withCallback(this::onClose));
 
 		bX += 20 + spacing;
-		addRenderableWidget(right = new PonderButton(bX, bY).withShortcut(bindings.keyRight)
+		addRenderableWidget(right = new PonderButton(bX, bY).withShortcut(bindings.keyBindRight)
 			.showing(PonderGuiTextures.ICON_PONDER_RIGHT)
 			.enableFade(0, 5)
 			.withCallback(() -> this.scroll(true)));
 
 		bX += 50 + spacing;
-		addRenderableWidget(replay = new PonderButton(bX, bY).withShortcut(bindings.keyDown)
+		addRenderableWidget(replay = new PonderButton(bX, bY).withShortcut(bindings.keyBindBack)
 			.showing(PonderGuiTextures.ICON_PONDER_REPLAY)
 			.enableFade(0, 5)
 			.withCallback(this::replay));
@@ -528,8 +528,8 @@ public class PonderUI extends AbstractPonderScreen {
 			return;
 
 		Window w = minecraft.getWindow();
-		double mouseX = minecraft.mouseHandler.xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
+		double mouseX = minecraft.mouseHandler().xpos() * w.getGuiScaledWidth() / w.getScreenWidth();
+		double mouseY = minecraft.mouseHandler().ypos() * w.getGuiScaledHeight() / w.getScreenHeight();
 		SceneTransform t = activeScene.getTransform();
 		Vec3 vec1 = t.screenToScene(mouseX, mouseY, 1000, 0);
 		Vec3 vec2 = t.screenToScene(mouseX, mouseY, -100, 0);
@@ -752,7 +752,7 @@ public class PonderUI extends AbstractPonderScreen {
 
 					MutableComponent text = Ponder.lang()
 						.translate(AbstractPonderScreen.IDENTIFY_MODE,
-							((MutableComponent) minecraft.gameSettings.keyDrop.getTranslatedKeyMessage())
+							((MutableComponent) minecraft.gameSettings.keyBindDrop.getTranslatedKeyMessage())
 								.withStyle(EnumChatFormatting.WHITE))
 						.style(EnumChatFormatting.GRAY)
 						.component();

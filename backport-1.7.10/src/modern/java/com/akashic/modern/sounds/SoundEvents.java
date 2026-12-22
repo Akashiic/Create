@@ -99,12 +99,12 @@ public final class SoundEvents {
     public static final SoundEvent PIG_AMBIENT = of("entity.pig.ambient");
     public static final SoundEvent PLAYER_ATTACK_CRIT = of("entity.player.attack.crit");
     public static final SoundEvent PLAYER_ATTACK_NODAMAGE = of("entity.player.attack.nodamage");
-    public static final SoundEvent RESPAWN_ANCHOR_CHARGE = of("block.respawn_anchor.charge");
     public static final SoundEvent PLAYER_HURT = of("entity.player.hurt");
     public static final SoundEvent PLAYER_HURT_DROWN = of("entity.player.hurt_drown");
     public static final SoundEvent PLAYER_HURT_FREEZE = of("entity.player.hurt_freeze");
     public static final SoundEvent PLAYER_HURT_ON_FIRE = of("entity.player.hurt_on_fire");
     public static final SoundEvent PLAYER_HURT_SWEET_BERRY_BUSH = of("entity.player.hurt_sweet_berry_bush");
+    public static final SoundEvent RESPAWN_ANCHOR_CHARGE = of("block.respawn_anchor.charge");
     public static final SoundEvent SAND_BREAK = of("block.sand.break");
     public static final SoundEvent SHEEP_SHEAR = of("entity.sheep.shear");
     public static final SoundEvent SHULKER_OPEN = of("entity.shulker.open");

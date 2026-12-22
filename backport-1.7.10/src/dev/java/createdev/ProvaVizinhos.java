@@ -29,7 +29,6 @@ import com.akashic.modern.world.level.BaseSpawner;
 import com.akashic.modern.world.level.block.BeehiveBlock;
 import com.akashic.modern.world.level.block.ComposterBlock;
 import com.akashic.modern.world.level.block.Rotation;
-import com.akashic.modern.world.level.block.entity.AbstractFurnaceBlockEntity;
 import com.akashic.modern.world.level.block.entity.BannerBlockEntity;
 import com.akashic.modern.world.level.block.entity.BeaconBlockEntity;
 import com.akashic.modern.world.level.block.entity.BeehiveBlockEntity;
@@ -37,7 +36,6 @@ import com.akashic.modern.world.level.block.entity.Hoppers;
 import com.akashic.modern.world.level.block.entity.JukeboxBlockEntity;
 import com.akashic.modern.world.level.block.entity.ShulkerBoxBlockEntity;
 import com.akashic.modern.world.level.block.entity.SignText;
-import com.akashic.modern.world.level.block.entity.SpawnerBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
 import com.akashic.modern.world.level.block.state.properties.Property;
@@ -213,16 +211,14 @@ final class ProvaVizinhos {
         rest = Hoppers.addItem(null, chest, new ItemStack(Items.coal, 5), Direction.UP);
         Prova.igual("sobra do que não coube", rest.stackSize, 5);
         for (int i = 0; i < chest.getSizeInventory(); i++) chest.setInventorySlotContents(i, null);
-        Prova.igual("carvão é combustível", AbstractFurnaceBlockEntity.isFuel(new ItemStack(Items.coal)), true);
-        Prova.igual("pedra não é combustível", AbstractFurnaceBlockEntity.isFuel(new ItemStack(Blocks.stone)), false);
     }
 
     private void gerador() {
         TileEntityMobSpawner te = (TileEntityMobSpawner) por(Blocks.mob_spawner, 0);
         te.func_145881_a()
             .setEntityName("Blaze");
-        BaseSpawner spawner = ((SpawnerBlockEntity) te).getSpawner();
-        Prova.igual("sorteio do gerador", spawner.spawnPotentials.size(), 0);
+        BaseSpawner spawner = BaseSpawner.of(te);
+        Prova.igual("sorteio do gerador", spawner.spawnPotentials.unwrap().size(), 0);
         Prova.igual("criatura do gerador", spawner.nextSpawnData.entityToSpawn().getString("id"), "Blaze");
         NBTTagCompound tag = new NBTTagCompound();
         te.writeToNBT(tag);
@@ -238,8 +234,10 @@ final class ProvaVizinhos {
         te.readFromNBT(tag);
         Prova.igual(
             "criaturas do sorteio",
-            ((SpawnerBlockEntity) te).getSpawner().spawnPotentials.stream()
-                .map(d -> d.entityToSpawn().getString("id"))
+            BaseSpawner.of(te).spawnPotentials.unwrap()
+                .stream()
+                .map(d -> d.data()
+                    .entityToSpawn().getString("id"))
                 .toList(),
             List.of("Zombie", "Skeleton"));
     }

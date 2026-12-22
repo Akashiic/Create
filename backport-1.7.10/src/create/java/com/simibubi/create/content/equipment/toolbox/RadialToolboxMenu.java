@@ -356,7 +356,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 
 	@Override
 	public boolean keyPressed(int code, int scanCode, int modifiers) {
-		KeyBinding[] hotbarBinds = minecraft.gameSettings.keyHotbarSlots;
+		KeyBinding[] hotbarBinds = minecraft.gameSettings.keyBindsHotbar;
 		for (int i = 0; i < hotbarBinds.length && i < 8; i++) {
 			if (hotbarBinds[i].matches(code, scanCode)) {
 
