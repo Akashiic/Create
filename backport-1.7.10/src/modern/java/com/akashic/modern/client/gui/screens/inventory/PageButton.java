@@ -1,12 +1,13 @@
 package com.akashic.modern.client.gui.screens.inventory;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.client.gui.GuiGraphics;
 import com.akashic.modern.client.gui.components.Button;
+import com.akashic.modern.client.resources.sounds.SimpleSoundInstance;
+import com.akashic.modern.client.sounds.SoundManager;
 import com.akashic.modern.network.chat.CommonComponents;
+import com.akashic.modern.sounds.SoundEvents;
 
 /** Seta de virar página, tirada do livro do 1.7.10. */
 public class PageButton extends Button {
@@ -31,10 +32,8 @@ public class PageButton extends Button {
         graphics.blit(BOOK, getX(), getY(), u, isForward ? TEXTURE_Y : TEXTURE_Y + HEIGHT, WIDTH, HEIGHT);
     }
 
-    /** O 1.7.10 não tem som de página; usa o de botão, como o livro dele. */
     @Override
-    public void playDownSound(Minecraft minecraft) {
-        if (playTurnSound) minecraft.getSoundHandler()
-            .playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1));
+    public void playDownSound(SoundManager sounds) {
+        if (playTurnSound) sounds.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1));
     }
 }

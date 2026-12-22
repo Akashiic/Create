@@ -69,7 +69,7 @@ troca "gui\.advancements" => "gui.achievements"
 troca \.thePlayer\.connection\.sendCommand\(command\.substring\(1\)\) => .thePlayer.sendChatMessage(command)
 troca \bResourceLocation\.isAllowedInResourceLocation\( => StringUtil.isAllowedInResourceLocation(
 importa StringUtil = com.akashic.modern.util.StringUtil
-troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) => Locale.forLanguageTag(Minecraft.getMinecraft().getLanguageManager().getCurrentLanguage().getLanguageCode().replace('_', '-'))
+troca \bMinecraft\.getMinecraft\(\)\.getLanguageManager\(\)\.getJavaLocale\(\) => Locale.forLanguageTag(Minecraft.getMinecraft().gameSettings.language.replace('_', '-'))
 
 # A DataFixerUpper que o GTNHLib carrega é mais nova e não tem mais este método.
 troca (?<![A-Za-z])Codec\.unit\(([^()]*)\) => MapCodec.unit(\1).codec()
@@ -93,3 +93,35 @@ troca \bentry\.clone\(minecraft\.theWorld\.registryAccess\(\)\) => entry.clone()
 troca = mutableint\.getAndIncrement\(\); => = mutableint.intValue(); mutableint.increment();
 troca \bClientPacketListener handler = minecraft\.thePlayer\.connection; => net.minecraft.client.network.NetHandlerPlayClient handler = minecraft.thePlayer.sendQueue;
 troca \bhandler\.getOnlinePlayers\(\) => handler.playerInfoList
+
+# Catnip e Ponder: grafo, texturas avulsas, relógio e o balanço de andar
+troca \bMutableGraph<PonderScene> graph = GraphBuilder\.[^;]*; => Graph<PonderScene> graph = new Graph<>();
+troca \bMutableGraph<PonderScene> => Graph<PonderScene>
+remove com.google.common.graph.ElementOrder
+remove com.google.common.graph.GraphBuilder
+remove com.google.common.graph.MutableGraph
+importa Graph = com.akashic.modern.util.Graph
+dev.engine_room.flywheel.lib.math.MatrixMath = com.akashic.modern.math.MatrixMath
+com.google.common.base.Predicates = com.akashic.modern.util.Predicates
+com.google.common.base.Predicate = java.util.function.Predicate
+net.createmod.ponder.mixin.accessor.TimerAccessor = com.akashic.modern.client.DeltaTracker
+troca \bcatnip\$getDeltaTickResidual\b => getDeltaTickResidual
+troca \bplayerEntity\.walkDist\b => playerEntity.distanceWalkedModified
+troca \bplayerEntity\.walkDistO\b => playerEntity.prevDistanceWalkedModified
+troca \bplayerEntity\.oBob\b => playerEntity.prevCameraYaw
+troca \bplayerEntity\.bob\b => playerEntity.cameraYaw
+troca \(\(GameRendererAccessor\) mc\.getGameRenderer\(\)\)\.catnip\$callGetFov\( => mc.getGameRenderer().getFov(
+remove net.createmod.ponder.mixin.client.accessor.GameRendererAccessor
+troca \(\(BufferBuilderAccessor\) bufferBuilder\)\.catnip\$getVertices\(\) => bufferBuilder.vertexCount()
+remove net.createmod.ponder.mixin.client.accessor.BufferBuilderAccessor
+troca \bImmutableSet\.toImmutableSet\(\) => Collectors.collectingAndThen(Collectors.toCollection(java.util.LinkedHashSet::new), ImmutableSet::copyOf)
+# As texturas conectadas não aparecem em nenhum modelo, então cada uma se pede ao atlas.
+troca (ALL\.computeIfAbsent\(atlasLocation, [^;]*;) => \1\n\t\tModelManager.INSTANCE.requireSprite(location.toString());
+importa ModelManager = com.akashic.modern.client.model.ModelManager
+# Um estado que não é igual a nenhum outro, só para servir de marca.
+troca \bnew BlockState\(Blocks\.AIR, null, null\) => BlockState.of(Blocks.AIR, 16)
+# Sem o registro no parâmetro, a segunda forma de cada método fica igual à primeira.
+troca \n\tstatic <T> [^\n]*\n\t\treturn \w+\(codec, RegistryOps\.create\(NbtOps\.INSTANCE\), \w+\);\n\t\}\n => 
+troca \bbuffer\.readCollection\(size -> new NBTTagList\(\), COMPOUND_AS_TAG\) => ListTagExt.of(buffer.readList(COMPOUND_AS_TAG))
+troca \bbuffer\.writeCollection\(value, COMPOUND_AS_TAG\) => buffer.writeCollection(value.asList(), COMPOUND_AS_TAG)
+importa ListTagExt = com.akashic.modern.ext.ListTagExt

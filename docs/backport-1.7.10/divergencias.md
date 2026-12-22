@@ -49,3 +49,12 @@ Toda diferença de comportamento entre o port e o Create 6.0.11, com o motivo. O
 | Braço ao atacar | Balança depois da ação | Balança antes | Ordem do 1.7.10 |
 | Desenho das partículas do jogo base | Arquivos do 1.21.1 em `textures/particle` | Recortes da folha de partículas do 1.7.10; as almas vêm do Et Futurum e, sem ele, são recoloridas da chama; a fumaça de fogueira e a bolha estourando têm desenho próprio | O 1.7.10 não tem esses arquivos, e os do Minecraft não podem ir no port. Movimento, cor, tamanho e duração são os do 1.21.1 |
 | Partículas criadas pelo jogo 1.7.10 ou por outros mods | Seguem o motor do 1.21.1 | Continuam no motor antigo, ao lado do novo | Trocar o motor quebraria os outros mods; só as que o Create cria usam o comportamento novo |
+| Fundo das telas | O mundo aparece borrado atrás | Só escurecido | O 1.7.10 não tem o desfoque |
+| Botões e barras das telas do jogo | Aparência do jogo moderno | Aparência do 1.7.10, inclusive nas telas do Create que usam os botões do jogo | Mesma aparência do resto do jogo; as texturas modernas são da Mojang |
+| Botão do Create no menu e na pausa | Ao lado de uma linha de botões que o jogador escolhe na configuração | Igual, com as linhas que existem nos menus do 1.7.10 | Os menus têm botões diferentes |
+| Cores de texto no chat | Qualquer cor | As 16 cores do 1.7.10, a mais próxima. Nas telas, dicas e no HUD vale qualquer cor | O chat do 1.7.10 guarda a cor como um código |
+| Clicar em um texto para copiar | Copia | Põe o texto na linha de digitar do chat | O chat do 1.7.10 não tem essa ação |
+| Teclas combinadas com Shift, Ctrl ou Alt | Podem ser escolhidas nos controles | Uma tecla só | Os controles do 1.7.10 não têm combinações |
+| Textos em árabe e hebraico nas telas | Reordenados da direita para a esquerda | Na ordem em que foram escritos | O 1.7.10 só reordena no desenho próprio dele |
+| Narrador e mão principal esquerda | Existem | Não existem; a mão é sempre a direita | O 1.7.10 não tem |
+| Dicas de tecla do NEI | Não existem | Não aparecem nos espaços das telas do Create; o resto do NEI funciona | A dica é desenhada por nós, com o texto que o NEI entrega |

@@ -52,6 +52,7 @@ public final class ModelManager {
     private record Key(String id, ModelRotation rotation) {}
 
     private final Set<String> extraModels = new HashSet<>();
+    private final Set<String> extraSprites = ConcurrentHashMap.newKeySet();
     private final Map<Block, UnaryOperator<BakedModel>> blockWrappers = new HashMap<>();
 
     private Map<String, UnbakedModel> unbaked = Map.of();
@@ -67,6 +68,11 @@ public final class ModelManager {
     /** Pede um modelo que nenhum bloco ou item cita, como as peças móveis. Precisa vir antes da primeira carga. */
     public void require(String id) {
         extraModels.add(ModelIds.normalize(id));
+    }
+
+    /** Pede uma textura que nenhum modelo cita, como as conectadas. Precisa vir antes de o atlas ser montado. */
+    public void requireSprite(String texture) {
+        extraSprites.add(ModelIds.sprite(texture));
     }
 
     /** Envolve o modelo de todos os estados de um bloco, por exemplo para texturas conectadas. */
@@ -207,7 +213,7 @@ public final class ModelManager {
                     o.get("model")
                         .getAsString()));
         }
-        Set<String> textures = new HashSet<>();
+        Set<String> textures = new HashSet<>(extraSprites);
         for (UnbakedModel m : unbaked.values()) m.collectTextures(textures);
         Map<String, TextureAtlasSprite> found = new HashMap<>();
         for (String t : textures) found.put(t, (TextureAtlasSprite) event.map.registerIcon(t));

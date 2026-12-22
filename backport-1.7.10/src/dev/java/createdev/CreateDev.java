@@ -20,6 +20,7 @@ public class CreateDev {
         ProvaFluidos.registrar();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
+        if (Boolean.getBoolean("createdev.telasdocreate")) CreateScreens.registerConfigs();
     }
 
     @Mod.EventHandler
@@ -48,6 +49,10 @@ public class CreateDev {
             .isClient()) FMLCommonHandler.instance()
                 .bus()
                 .register(new ParticleScene());
+        if (Boolean.getBoolean("createdev.telasdocreate") && event.getSide()
+            .isClient()) FMLCommonHandler.instance()
+                .bus()
+                .register(new CreateScreens());
         if (Boolean.getBoolean("createdev.sounds") && event.getSide()
             .isClient()) FMLCommonHandler.instance()
                 .bus()

@@ -25,6 +25,13 @@ public interface TextureAtlasSpriteExt {
         return sprite().getMaxV();
     }
 
+    /** Quanto encolher uma face, na medida do atlas, para ela não pegar um pedaço da textura vizinha. */
+    default float uvShrinkRatio() {
+        float width = sprite().getIconWidth() / (getU1() - getU0());
+        float height = sprite().getIconHeight() / (getV1() - getV0());
+        return 4 / Math.max(width, height);
+    }
+
     default float getU(float u) {
         return getU0() + (getU1() - getU0()) * u;
     }
