@@ -32,7 +32,7 @@ import net.minecraft.entity.EntityLivingBase;
 import com.akashic.modern.world.entity.MobCategory;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.projectile.EntityFireball;
+import com.akashic.modern.world.entity.projectile.ModernHurtingProjectile;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.enchantment.Enchantment;
 import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
@@ -44,7 +44,7 @@ import com.akashic.modern.world.phys.Vec3;
 import com.akashic.modern.neoforge.entity.IEntityWithComplexSpawn;
 import com.akashic.modern.world.item.ItemStacks;
 
-public class PotatoProjectileEntity extends EntityFireball implements IEntityWithComplexSpawn {
+public class PotatoProjectileEntity extends ModernHurtingProjectile implements IEntityWithComplexSpawn {
 
 	protected PotatoCannonProjectileType type;
 	protected ItemStack stack = ItemStacks.EMPTY;
@@ -58,7 +58,7 @@ public class PotatoProjectileEntity extends EntityFireball implements IEntityWit
 	protected float additionalKnockback = 0;
 	protected float recoveryChance = 0;
 
-	public PotatoProjectileEntity(EntityType<? extends EntityFireball> type, World level) {
+	public PotatoProjectileEntity(EntityType<? extends ModernHurtingProjectile> type, World level) {
 		super(type, level);
 	}
 

@@ -42,7 +42,7 @@ public class FluidTankMountedStorage extends WrapperMountedFluidStorage<Handler>
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		if (be instanceof FluidTankBlockEntity tank && tank.isController()) {
 			FluidTank inventory = tank.getTankInventory();
 			// capacity shouldn't change, leave it

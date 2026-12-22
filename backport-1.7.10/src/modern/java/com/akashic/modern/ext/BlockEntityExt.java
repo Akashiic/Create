@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.component.DataComponentMap;
+import com.akashic.modern.neoforge.client.model.data.ModelData;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;
 
@@ -101,9 +102,34 @@ public interface BlockEntityExt {
 
     default void applyComponentsFromItemStack(ItemStack stack) {}
 
+    /** Dados livres que mods penduram na entidade. */
+    default NBTTagCompound getPersistentData() {
+        return new NBTTagCompound();
+    }
+
+    /** O que o cliente precisa para desenhar a entidade. As do 1.7.10 não separam isso do resto. */
+    default NBTTagCompound getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    default void handleUpdateTag(NBTTagCompound tag) {
+        loadWithComponents(tag);
+    }
+
     /** Se só operadores podem mudar o NBT, como nos blocos que executam comandos. */
     default boolean onlyOpCanSetNbt() {
         return be() instanceof TileEntityCommandBlock || be() instanceof TileEntitySign
             || be() instanceof TileEntityMobSpawner;
+    }
+
+    /** Dados que o modelo do bloco usa além do estado. */
+    default ModelData getModelData() {
+        return ModelData.EMPTY;
+    }
+
+    /** Pede que o bloco seja redesenhado com os dados novos. */
+    default void requestModelDataUpdate() {
+        if (hasLevel() && getLevel().isRemote)
+            getLevel().markBlockForUpdate(be().xCoord, be().yCoord, be().zCoord);
     }
 }

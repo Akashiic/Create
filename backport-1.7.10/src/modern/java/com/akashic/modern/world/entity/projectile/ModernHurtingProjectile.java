@@ -51,7 +51,7 @@ public abstract class ModernHurtingProjectile extends ModernProjectile {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {}
 
     @Override
-    public boolean isInRangeToRenderDist(double distance) {
+    public boolean shouldRenderAtSqrDistance(double distance) {
         double range = getBoundingBoxAABB().getSize() * 4 * 64;
         return distance < range * range;
     }

@@ -13,7 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import com.akashic.modern.neoforge.server.ServerLifecycleHooks;
 
 public final class GlobalRegistryAccess {
-	private static Supplier<@Nullable RegistryAccess> supplier;
+	private static Supplier<RegistryAccess> supplier;
 
 	static {
 		CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> supplier = () -> {

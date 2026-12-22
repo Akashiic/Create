@@ -669,6 +669,40 @@ public interface EntityExt extends IAttachmentHolder {
         return getEyePosition(partialTicks);
     }
 
+    // Desenho
+
+    /** @param x de onde se olha */
+    default boolean shouldRender(double x, double y, double z) {
+        return entity().isInRangeToRender3d(x, y, z);
+    }
+
+    default boolean shouldRenderAtSqrDistance(double distanceSquared) {
+        return entity().isInRangeToRenderDist(distanceSquared);
+    }
+
+    default AABB getBoundingBoxForCulling() {
+        return entity().getBoundingBoxAABB();
+    }
+
+    /** Se aparece mesmo fora da tela. */
+    default boolean isCullingDisabled() {
+        return entity().ignoreFrustumCheck;
+    }
+
+    /** Se o nome aparece sem ninguém olhar para a entidade. */
+    default boolean shouldShowName() {
+        return entity() instanceof EntityLiving mob && mob.getAlwaysRenderNameTag();
+    }
+
+    /** Quem se esconde só mostra o nome a quem o vê. */
+    default boolean isDiscrete() {
+        return entity().isSneaking();
+    }
+
+    default boolean displayFireAnimation() {
+        return entity().canRenderOnFire();
+    }
+
     // Tick e giro
 
     default void tick() {

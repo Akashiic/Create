@@ -88,7 +88,7 @@ public class LinearChassisBlock extends AbstractChassisBlock {
 	public static class ChassisCTBehaviour extends ConnectedTextureBehaviour.Base {
 
 		@Override
-		public CTSpriteShiftEntry getShift(BlockState state, Direction direction, @Nullable TextureAtlasSprite sprite) {
+		public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
 			Block block = state.getBlock();
 			BooleanProperty glueableSide = ((LinearChassisBlock) block).getGlueableSide(state, direction);
 			if (glueableSide == null)

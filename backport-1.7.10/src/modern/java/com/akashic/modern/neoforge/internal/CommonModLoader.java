@@ -5,6 +5,8 @@ import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.neoforge.capabilities.CapabilityHooks;
+import com.akashic.modern.neoforge.client.event.EntityRenderersEvent;
+import com.akashic.modern.neoforge.event.entity.EntityAttributeCreationEvent;
 import com.akashic.modern.neoforge.registries.DataPackRegistries;
 import com.akashic.modern.neoforge.registries.NewRegistryEvent;
 import com.akashic.modern.neoforge.registries.RegisterEvent;
@@ -46,6 +48,7 @@ public final class CommonModLoader {
             ModLoader.postEvent(new RegisterEvent(registry.key(), registry));
         }
         RegistryHooks.bake();
+        ModLoader.postEvent(new EntityAttributeCreationEvent());
     }
 
     /** Lê a configuração e prepara os mods, já com os blocos e itens dos outros mods registrados. */
@@ -55,10 +58,20 @@ public final class CommonModLoader {
         if (client) ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.CLIENT, FMLPaths.CONFIGDIR.get());
         ConfigTracker.INSTANCE.loadConfigs(ModConfig.Type.COMMON, FMLPaths.CONFIGDIR.get());
         ModLoader.dispatchParallelEvent("preparação comum", FMLCommonSetupEvent::new);
-        if (client) ModLoader.dispatchParallelEvent("preparação do cliente", FMLClientSetupEvent::new);
-        else ModLoader.dispatchParallelEvent("preparação do servidor", FMLDedicatedServerSetupEvent::new);
+        if (client) {
+            ClientEvents.registerRenderers();
+            ModLoader.dispatchParallelEvent("preparação do cliente", FMLClientSetupEvent::new);
+        } else ModLoader.dispatchParallelEvent("preparação do servidor", FMLDedicatedServerSetupEvent::new);
         CapabilityHooks.init();
         DataMaps.init();
+    }
+
+    /** Fica separada para o servidor nunca carregar classes do cliente. */
+    private static final class ClientEvents {
+
+        static void registerRenderers() {
+            ModLoader.postEvent(new EntityRenderersEvent.RegisterRenderers());
+        }
     }
 
     public static void complete() {

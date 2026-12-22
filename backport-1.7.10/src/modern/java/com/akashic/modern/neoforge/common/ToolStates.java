@@ -20,6 +20,10 @@ public final class ToolStates {
 
     /** @return {@code null} se a ferramenta não muda o bloco */
     public static BlockState modified(BlockState state, UseOnContext context, ItemAbility ability, boolean simulate) {
+        if (state.getBlock() instanceof ModernBlock block) {
+            BlockState own = block.getToolModifiedState(state, context, ability, simulate);
+            if (own != null) return own;
+        }
         BlockState next = null;
         if (ability == ItemAbilities.AXE_SCRAPE) next = scraped(state);
         else if (ability == ItemAbilities.AXE_WAX_OFF) next = waxOff(state);

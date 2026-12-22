@@ -3,6 +3,7 @@ package com.akashic.modern.ext;
 import java.util.function.Consumer;
 
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -12,6 +13,7 @@ import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S0BPacketAnimation;
+import net.minecraft.util.FoodStats;
 import net.minecraft.world.WorldServer;
 
 import com.akashic.modern.core.BlockPos;
@@ -20,6 +22,7 @@ import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.server.level.PlayerTeleporter;
 import com.akashic.modern.server.level.ServerPlayerGameMode;
 import com.akashic.modern.world.InteractionHand;
+import com.akashic.modern.world.InteractionResult;
 import com.akashic.modern.world.MenuProvider;
 import com.akashic.modern.world.PlayerActions;
 import com.akashic.modern.world.entity.HumanoidArm;
@@ -27,6 +30,7 @@ import com.akashic.modern.world.item.Hands;
 import com.akashic.modern.world.item.ItemCooldowns;
 import com.akashic.modern.world.item.ItemStacks;
 import com.akashic.modern.world.item.ProjectileWeapon;
+import com.akashic.modern.world.phys.AABB;
 
 /** Métodos do jogo moderno acrescentados a {@link EntityPlayer}. Pilhas vazias são {@link ItemStacks#EMPTY}. */
 public interface PlayerExt extends LivingEntityExt {
@@ -222,9 +226,38 @@ public interface PlayerExt extends LivingEntityExt {
         return isCreative() ? new ItemStack(net.minecraft.init.Items.arrow) : ItemStacks.EMPTY;
     }
 
-    /** Se pode mexer nos blocos que só operadores no criativo mexem. */
+    default boolean hasPermissions(int level) {
+        return ((EntityPlayer) this).canCommandSenderUseCommand(level, "");
+    }
+
+    /** Operador no criativo, o único que pode mexer em blocos de comando. */
     default boolean canUseGameMasterBlocks() {
-        EntityPlayer player = (EntityPlayer) this;
-        return player.capabilities.isCreativeMode && player.canCommandSenderUseCommand(2, "");
+        return isCreative() && hasPermissions(2);
+    }
+
+    default boolean canInteractWithEntity(Entity entity, double extra) {
+        return entity.isEntityAlive() && canInteractWithEntity(AABB.of(entity.boundingBox), extra);
+    }
+
+    default boolean canInteractWithEntity(AABB box, double extra) {
+        double reach = entityInteractionRange() + extra;
+        return box.distanceToSqr(((EntityPlayer) this).getEyePosition()) < reach * reach;
+    }
+
+    /** Alcance para bater e interagir com criaturas: 3 blocos, e 5 no criativo. */
+    default double entityInteractionRange() {
+        return isCreative() ? 5 : 3;
+    }
+
+    default FoodStats getFoodData() {
+        return ((EntityPlayer) this).getFoodStats();
+    }
+
+    default void attack(Entity target) {
+        ((EntityPlayer) this).attackTargetEntityWithCurrentItem(target);
+    }
+
+    default InteractionResult interactOn(Entity target, InteractionHand hand) {
+        return ((EntityPlayer) this).interactWith(target) ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 }

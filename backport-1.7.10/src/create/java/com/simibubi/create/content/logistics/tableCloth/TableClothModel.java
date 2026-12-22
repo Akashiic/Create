@@ -51,7 +51,7 @@ public class TableClothModel extends BakedModelWrapperWithData {
 	}
 
 	private List<BakedQuad> getCorner(TableClothBlock block, int corner, Random rand,
-		@Nullable RenderType renderType) {
+		RenderType renderType) {
 		if (!CORNERS.containsKey(block)) {
 			TextureAtlasSprite targetSprite = getParticleIcon(ModelData.EMPTY);
 			List<List<BakedQuad>> list = new ArrayList<>();
@@ -101,8 +101,8 @@ public class TableClothModel extends BakedModelWrapperWithData {
 	}
 
 	@Override
-	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side,
-											 Random rand, ModelData extraData, @Nullable RenderType renderType) {
+	public List<BakedQuad> getQuads(@Nullable BlockState state, Direction side,
+											 Random rand, ModelData extraData, RenderType renderType) {
 		List<BakedQuad> mainQuads = super.getQuads(state, side, rand, extraData, renderType);
 		if (side == null || side.getAxis() == Axis.Y)
 			return mainQuads;

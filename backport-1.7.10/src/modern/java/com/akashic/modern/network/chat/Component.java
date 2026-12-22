@@ -104,17 +104,6 @@ public interface Component extends FormattedText, Message {
 
         private Serializer() {}
 
-        public static String toJson(Component text, HolderLookup.Provider registries) {
-            return ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, text)
-                .getOrThrow(JsonParseException::new)
-                .toString();
-        }
-
-        /** @return {@code null} se o JSON for {@code null} */
-        public static MutableComponent fromJson(String json, HolderLookup.Provider registries) {
-            return fromJson(new JsonParser().parse(json), registries);
-        }
-
         public static String toJson(Component text) {
             return toJson(text, null);
         }
@@ -125,6 +114,21 @@ public interface Component extends FormattedText, Message {
 
         public static MutableComponent fromJson(JsonElement json) {
             return fromJson(json, null);
+        }
+
+        public static MutableComponent fromJsonLenient(String json) {
+            return fromJsonLenient(json, null);
+        }
+
+        public static String toJson(Component text, HolderLookup.Provider registries) {
+            return ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, text)
+                .getOrThrow(JsonParseException::new)
+                .toString();
+        }
+
+        /** @return {@code null} se o JSON for {@code null} */
+        public static MutableComponent fromJson(String json, HolderLookup.Provider registries) {
+            return fromJson(new JsonParser().parse(json), registries);
         }
 
         public static MutableComponent fromJson(JsonElement json, HolderLookup.Provider registries) {

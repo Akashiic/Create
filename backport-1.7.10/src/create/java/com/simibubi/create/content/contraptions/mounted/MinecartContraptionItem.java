@@ -182,7 +182,7 @@ public class MinecartContraptionItem extends ModernItem {
 	}
 
 	public static void addContraptionToMinecart(World world, ItemStack itemstack, EntityMinecart cart,
-												@Nullable Direction newFacing) {
+												Direction newFacing) {
 		if (itemstack.has(AllDataComponents.MINECRAFT_CONTRAPTION_DATA)) {
 			NBTTagCompound contraptionTag = itemstack.get(AllDataComponents.MINECRAFT_CONTRAPTION_DATA);
 

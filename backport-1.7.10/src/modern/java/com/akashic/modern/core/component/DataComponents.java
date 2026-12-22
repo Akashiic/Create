@@ -28,7 +28,6 @@ import com.akashic.modern.world.item.component.WrittenBookContent;
 import com.akashic.modern.world.item.enchantment.ItemEnchantments;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 
 /**
  * Os dados de item do próprio jogo. Os que o 1.7.10 já guardava de outro jeito são lidos e gravados no lugar antigo, por
@@ -75,9 +74,7 @@ public final class DataComponents {
     public static final DataComponentType<FoodProperties> FOOD = register("food", null, null);
     public static final DataComponentType<Unit> FIRE_RESISTANT = register(
         "fire_resistant",
-        // Codec.unit não existe na versão desta biblioteca que o FalsePatternLib carrega.
-        MapCodec.unit(Unit.INSTANCE)
-            .codec(),
+        Unit.CODEC,
         StreamCodec.unit(Unit.INSTANCE));
     public static final DataComponentType<DyedItemColor> DYED_COLOR = register(
         "dyed_color",

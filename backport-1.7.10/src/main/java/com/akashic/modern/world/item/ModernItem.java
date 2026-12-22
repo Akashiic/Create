@@ -54,6 +54,15 @@ public class ModernItem extends Item implements ItemLogic {
         return raw.startsWith("item.item.") ? raw.substring(5) : raw;
     }
 
+    /** O que está na mira do jogador, até onde o braço alcança. */
+    public static BlockHitResult getPlayerPOVHitResult(World level, EntityPlayer player, ClipContext.Fluid fluids) {
+        Vec3 from = player.getEyePosition();
+        Vec3 to = from.add(
+            player.getLookAngle()
+                .scale(player.blockInteractionRange()));
+        return level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, fluids, player));
+    }
+
     // Encaminhamento do 1.7.10. Precisa ser igual em ArmorItem, BlockItem, ModernItem e SwordItem; há um teste disso.
 
     @Override
@@ -245,14 +254,5 @@ public class ModernItem extends Item implements ItemLogic {
         Vec3 at = new Vec3(x + hitX, y + hitY, z + hitZ);
         BlockHitResult hit = new BlockHitResult(at, Direction.from3DDataValue(side), new BlockPos(x, y, z), false);
         return new UseOnContext(level, player, Hands.using(player, stack), stack, hit);
-    }
-
-    /** Bloco ou fluido para onde o jogador olha, até onde o braço dele alcança. */
-    public static BlockHitResult getPlayerPOVHitResult(World level, EntityPlayer player, ClipContext.Fluid fluid) {
-        Vec3 from = player.getEyePosition();
-        Vec3 to = from.add(
-            player.getViewVector(1)
-                .scale(player.blockInteractionRange()));
-        return level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, fluid, player));
     }
 }

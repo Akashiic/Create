@@ -268,7 +268,7 @@ public abstract class ConnectedTextureBehaviour {
 		@Override
 		@Nullable
 		public abstract CTSpriteShiftEntry getShift(BlockState state, Direction direction,
-			@Nullable TextureAtlasSprite sprite);
+			TextureAtlasSprite sprite);
 
 		@Override
 		@Nullable

@@ -69,7 +69,7 @@ public class LogisticsManager {
 		return summaryOfLinks;
 	}
 
-	public static int getStockOf(UUID freqId, ItemStack stack, @Nullable IdentifiedInventory ignoredHandler) {
+	public static int getStockOf(UUID freqId, ItemStack stack, IdentifiedInventory ignoredHandler) {
 		int sum = 0;
 		for (LogisticallyLinkedBehaviour link : LogisticallyLinkedBehaviour.getAllPresent(freqId, false))
 			sum += link.getSummary(ignoredHandler)
@@ -78,7 +78,7 @@ public class LogisticsManager {
 	}
 
 	public static boolean broadcastPackageRequest(UUID freqId, RequestType type, PackageOrderWithCrafts order,
-												  @Nullable IdentifiedInventory ignoredHandler, String address) {
+												  IdentifiedInventory ignoredHandler, String address) {
 		if (order.isEmpty())
 			return false;
 
@@ -96,7 +96,7 @@ public class LogisticsManager {
 	}
 
 	public static Multimap<PackagerBlockEntity, PackagingRequest> findPackagersForRequest(UUID freqId,
-																						  PackageOrderWithCrafts order, @Nullable IdentifiedInventory ignoredHandler, String address) {
+																						  PackageOrderWithCrafts order, IdentifiedInventory ignoredHandler, String address) {
 		List<BigItemStack> stacks = new ArrayList<>();
 
 		for (BigItemStack stack : order.stacks())

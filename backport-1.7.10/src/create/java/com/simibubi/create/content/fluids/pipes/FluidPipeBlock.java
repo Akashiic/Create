@@ -259,7 +259,7 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 		return updateBlockState(state, direction, direction.getOpposite(), world, pos);
 	}
 
-	public BlockState updateBlockState(BlockState state, Direction preferredDirection, @Nullable Direction ignore,
+	public BlockState updateBlockState(BlockState state, Direction preferredDirection, Direction ignore,
 		IBlockAccess world, BlockPos pos) {
 
 		BracketedBlockEntityBehaviour bracket = BlockEntityBehaviour.get(world, pos, BracketedBlockEntityBehaviour.TYPE);

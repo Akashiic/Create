@@ -3,15 +3,12 @@ package com.simibubi.create.content.kinetics.fan.processing;
 import java.util.Collections;
 import java.util.List;
 
-import org.jetbrains.annotations.UnmodifiableView;
-
 import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 
 public class FanProcessingTypeRegistry {
 	private static final List<FanProcessingType> SORTED_TYPES = new ReferenceArrayList<>();
-	@UnmodifiableView
 	public static final List<FanProcessingType> SORTED_TYPES_VIEW = Collections.unmodifiableList(SORTED_TYPES);
 	public static void init() {
 		SORTED_TYPES.clear();

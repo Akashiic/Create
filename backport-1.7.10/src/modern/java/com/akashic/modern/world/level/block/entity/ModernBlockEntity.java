@@ -1,6 +1,7 @@
 package com.akashic.modern.world.level.block.entity;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.ToIntFunction;
@@ -43,6 +44,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public abstract class ModernBlockEntity extends TileEntity implements ModernBlock.BlockChangeListener {
 
+    private static final String PERSISTENT = "NeoForgeData";
+
     /** Até que distância, em blocos, cada entidade é desenhada. Definido pelo cliente. */
     public static ToIntFunction<ModernBlockEntity> renderDistance = be -> 64;
     /** Caixa do desenho de cada entidade. Definido pelo cliente, porque o renderizador pode querer outra. */
@@ -61,6 +64,7 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
     private Block tickerBlock;
     private boolean loaded;
     private AABB renderBoundingBox;
+    private NBTTagCompound persistentData;
     private DataComponentMap components = DataComponentMap.EMPTY;
 
     protected ModernBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -128,9 +132,13 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
 
     // Leitura e gravação
 
-    protected void loadAdditional(NBTTagCompound tag) {}
+    protected void loadAdditional(NBTTagCompound tag) {
+        if (tag.hasKey(PERSISTENT, 10)) persistentData = tag.getCompoundTag(PERSISTENT);
+    }
 
-    protected void saveAdditional(NBTTagCompound tag) {}
+    protected void saveAdditional(NBTTagCompound tag) {
+        if (persistentData != null) tag.setTag(PERSISTENT, persistentData.copy());
+    }
 
     public final void loadWithComponents(NBTTagCompound tag) {
         loadAdditional(tag);
@@ -158,6 +166,13 @@ public abstract class ModernBlockEntity extends TileEntity implements ModernBloc
         NBTTagCompound tag = new NBTTagCompound();
         saveAdditional(tag);
         return tag;
+    }
+
+    /** Dados livres que outros mods penduram nesta entidade. */
+    @Override
+    public NBTTagCompound getPersistentData() {
+        if (persistentData == null) persistentData = new NBTTagCompound();
+        return persistentData;
     }
 
     public final NBTTagCompound saveWithId() {

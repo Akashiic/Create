@@ -154,7 +154,7 @@ public class ClientContraption {
 		return be;
 	}
 
-	protected static void postprocessReadBlockEntity(World level, @Nullable TileEntity be, BlockState blockState) {
+	protected static void postprocessReadBlockEntity(World level, TileEntity be, BlockState blockState) {
 		if (be != null) {
 			be.setLevel(level);
 			be.setBlockState(blockState);

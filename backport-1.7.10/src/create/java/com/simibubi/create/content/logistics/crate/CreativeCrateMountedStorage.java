@@ -33,7 +33,7 @@ public class CreativeCrateMountedStorage extends MountedItemStorage {
 	}
 
 	@Override
-	public void unmount(World level, BlockState state, BlockPos pos, @Nullable TileEntity be) {
+	public void unmount(World level, BlockState state, BlockPos pos, TileEntity be) {
 		// no need to do anything here, the supplied item can't change while mounted
 	}
 

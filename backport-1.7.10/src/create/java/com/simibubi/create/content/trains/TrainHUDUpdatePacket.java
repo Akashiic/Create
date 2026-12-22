@@ -31,7 +31,7 @@ public abstract class TrainHUDUpdatePacket implements CustomPacketPayload {
 	protected final double speed;
 	protected final int fuelTicks;
 
-	private TrainHUDUpdatePacket(UUID trainId, @Nullable Double throttle, double speed, int fuelTicks) {
+	private TrainHUDUpdatePacket(UUID trainId, Double throttle, double speed, int fuelTicks) {
 		this.trainId = trainId;
 		this.throttle = throttle;
 		this.speed = speed;
@@ -55,7 +55,7 @@ public abstract class TrainHUDUpdatePacket implements CustomPacketPayload {
 			this(train.id, train.throttle, nonStalledSpeed(train), train.fuelTicks);
 		}
 
-		private Clientbound(UUID trainId, @Nullable Double throttle, double speed, int fuelTicks) {
+		private Clientbound(UUID trainId, Double throttle, double speed, int fuelTicks) {
 			super(trainId, throttle, speed, fuelTicks);
 		}
 
@@ -91,7 +91,7 @@ public abstract class TrainHUDUpdatePacket implements CustomPacketPayload {
 			this(train.id, sendThrottle, 0, 0);
 		}
 
-		private Serverbound(UUID trainId, @Nullable Double throttle, double speed, int fuelTicks) {
+		private Serverbound(UUID trainId, Double throttle, double speed, int fuelTicks) {
 			super(trainId, throttle, speed, fuelTicks);
 		}
 

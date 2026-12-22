@@ -77,8 +77,8 @@ public class PackagerLinkBlockEntity extends LinkWithBulbBlockEntity {
 	}
 
 	public Pair<PackagerBlockEntity, PackagingRequest> processRequest(ItemStack stack, int amount, String address,
-		int linkIndex, MutableBoolean finalLink, int orderId, @Nullable PackageOrderWithCrafts context,
-		@Nullable IdentifiedInventory ignoredHandler) {
+		int linkIndex, MutableBoolean finalLink, int orderId, PackageOrderWithCrafts context,
+		IdentifiedInventory ignoredHandler) {
 		PackagerBlockEntity packager = getPackager();
 		if (packager == null)
 			return null;

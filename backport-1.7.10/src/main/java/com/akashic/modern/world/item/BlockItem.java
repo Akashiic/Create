@@ -30,6 +30,8 @@ import com.akashic.modern.world.item.component.CustomData;
 import com.akashic.modern.world.item.context.BlockPlaceContext;
 import com.akashic.modern.world.item.context.UseOnContext;
 import com.akashic.modern.world.level.block.ModernBlock;
+import com.akashic.modern.world.level.block.SoundType;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.phys.AABB;
 import com.akashic.modern.world.phys.BlockHitResult;
@@ -111,7 +113,7 @@ public class BlockItem extends ItemBlock implements ItemLogic, BlockItems.Placer
             }
             if (placed.getBlock() instanceof ModernBlock m) m.setPlacedBy(level, pos, placed, player, stack);
         }
-        Block.SoundType sound = placed.getBlock().stepSound;
+        SoundType sound = placed.getSoundType(level, pos, player);
         level.playSoundEffect(
             pos.getX() + 0.5,
             pos.getY() + 0.5,

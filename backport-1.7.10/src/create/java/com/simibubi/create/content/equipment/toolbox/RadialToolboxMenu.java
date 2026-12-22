@@ -44,7 +44,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 	private static final int DEPOSIT = -7;
 	private static final int UNEQUIP = -5;
 
-	public RadialToolboxMenu(List<ToolboxBlockEntity> toolboxes, State state, @Nullable ToolboxBlockEntity selectedBox) {
+	public RadialToolboxMenu(List<ToolboxBlockEntity> toolboxes, State state, ToolboxBlockEntity selectedBox) {
 		this.toolboxes = toolboxes;
 		this.state = state;
 		hoveredSlot = -1;

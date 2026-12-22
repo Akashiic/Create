@@ -40,6 +40,7 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "ext.FireballMixin",
                 "ext.ArrowMixin",
                 "ext.ThrowableMixin",
+                "ext.ProjectileDispenseMixin",
                 "ext.LivingEntityMixin",
                 "ext.AttributeInstanceMixin",
                 "ext.AttributeMixin",
@@ -57,13 +58,13 @@ public class ModernCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
                 "WorldMixin",
                 "WorldServerMixin"));
         if (FMLLaunchHandler.side()
-            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin"));
+            .isClient()) mixins.addAll(List.of("client.TextureAtlasSpriteMixin", "client.ModelBipedMixin", "client.RenderManagerMixin", "ext.HandRendererMixin", "ext.LivingRenderMixin", "ext.RenderMixin", "ext.ModelBoxMixin", "client.RenderGlobalMixin", "ext.OptionsMixin", "ext.GameRendererMixin", "ext.HudMixin", "ext.ContainerScreenMixin", "ext.ScreenMixin", "ext.KeyMappingMixin", "ext.FontMixin", "ext.MinecraftMixin"));
         return mixins;
     }
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] { "com.akashic.modern.core.BlockKinds" };
+        return new String[] { "com.akashic.modern.core.ModernKinds" };
     }
 
     @Override

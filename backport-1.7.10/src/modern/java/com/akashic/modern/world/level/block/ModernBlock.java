@@ -73,6 +73,12 @@ import com.akashic.modern.world.phys.shapes.VoxelShape;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.world.Explosion;
+import net.minecraft.entity.EntityLiving;
+import com.akashic.modern.world.item.context.UseOnContext;
+import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.world.level.pathfinder.PathType;
+import java.util.function.Supplier;
 
 /**
  * Bloco com a interface do jogo moderno sobre o {@link Block} do 1.7.10. As subclasses sobrescrevem os métodos que
@@ -87,6 +93,8 @@ public class ModernBlock extends Block {
     private static final ThreadLocal<BlockState> REPLACED = new ThreadLocal<>();
     /** Entidade do bloco que um jogador acabou de quebrar, que já saiu do mundo quando os itens são pedidos. */
     private static final ThreadLocal<TileEntity> BROKEN = new ThreadLocal<>();
+    /** Posição do bloco que um jogador está quebrando. */
+    private static final ThreadLocal<BlockPos> HARVESTED = new ThreadLocal<>();
 
     // Ordem em que o jogo moderno avisa os vizinhos sobre mudança de forma.
     static final Direction[] SHAPE_ORDER = { Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH,
@@ -433,7 +441,7 @@ public class ModernBlock extends Block {
 
     public ItemStack getCloneItemStack(BlockState state, HitResult target, World level, BlockPos pos,
         EntityPlayer player) {
-        return new ItemStack(this);
+        return getCloneItemStack(level, pos, state);
     }
 
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
@@ -444,6 +452,84 @@ public class ModernBlock extends Block {
 
     public PushReaction getPistonPushReaction(BlockState state) {
         return properties.pushReaction;
+    }
+
+    /** O que acontece com a velocidade de quem acabou de cair neste bloco. */
+    public void updateEntityAfterFallOn(IBlockAccess level, Entity entity) {
+        entity.motionY = 0;
+    }
+
+    public ItemStack getCloneItemStack(World level, BlockPos pos, BlockState state) {
+        return new ItemStack(this);
+    }
+
+    /** Depois que o bloco saiu do mundo pelas mãos de um jogador. */
+    public void destroy(World level, BlockPos pos, BlockState state) {}
+
+    public boolean canStickTo(BlockState state, BlockState other) {
+        return isStickyBlock(state) || other.isStickyBlock();
+    }
+
+    public boolean isStickyBlock(BlockState state) {
+        return false;
+    }
+
+    /** O que este bloco aparenta ser para as texturas conectadas dos vizinhos. */
+    public BlockState getAppearance(BlockState state, IBlockAccess level, BlockPos pos, Direction side,
+        BlockState queryState, BlockPos queryPos) {
+        return state;
+    }
+
+    public boolean canHarvestBlock(BlockState state, IBlockAccess level, BlockPos pos, EntityPlayer player) {
+        return isHarvestTool(player, state.getMeta());
+    }
+
+    public float getExplosionResistance(BlockState state, IBlockAccess level, BlockPos pos, Explosion explosion) {
+        return getExplosionResistance();
+    }
+
+    /** @return verdadeiro se o bloco fez as próprias partículas de queda */
+    public boolean addLandingEffects(BlockState state, WorldServer level, BlockPos pos, BlockState state2,
+        EntityLivingBase entity, int particles) {
+        return false;
+    }
+
+    /** @return verdadeiro se o bloco fez as próprias partículas de corrida */
+    public boolean addRunningEffects(BlockState state, World level, BlockPos pos, Entity entity) {
+        return false;
+    }
+
+    public float getEnchantPowerBonus(BlockState state, World level, BlockPos pos) {
+        return state.is(BlockTags.ENCHANTMENT_POWER_PROVIDER) ? 1 : 0;
+    }
+
+    public boolean canEntityDestroy(BlockState state, IBlockAccess level, BlockPos pos, Entity entity) {
+        return super.canEntityDestroy(level, pos.getX(), pos.getY(), pos.getZ(), entity);
+    }
+
+    public float getDestroyProgress(BlockState state, EntityPlayer player, IBlockAccess level, BlockPos pos) {
+        return super.getPlayerRelativeBlockHardness(player, (World) level, pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** O que uma ferramenta faz deste bloco, ou {@code null} para o comportamento comum. */
+    public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility ability,
+        boolean simulate) {
+        return null;
+    }
+
+    /** Verdadeiro se a luz do bloco depende da entidade dele, e não só do estado. */
+    public boolean hasDynamicLightEmission(BlockState state) {
+        return false;
+    }
+
+    /** Verdadeiro para desenhar o fluido encostado neste bloco como visto através de vidro. */
+    public boolean shouldDisplayFluidOverlay(BlockState state, IBlockAccess level, BlockPos pos, FluidState fluid) {
+        return this instanceof TransparentBlock;
+    }
+
+    /** Como as criaturas tratam este bloco ao procurar caminho, ou {@code null} para o que a forma dele disser. */
+    public PathType getBlockPathType(BlockState state, IBlockAccess level, BlockPos pos, EntityLiving mob) {
+        return null;
     }
 
     /** Falso para blocos desenhados só pelo renderizador da entidade de bloco. */
@@ -973,6 +1059,24 @@ public class ModernBlock extends Block {
 
     @Override
     public final boolean canHarvestBlock(EntityPlayer player, int meta) {
+        BlockPos pos = HARVESTED.get();
+        if (pos == null) return isHarvestTool(player, meta);
+        BlockState state = player.worldObj.getBlockState(pos);
+        return canHarvestBlock(state.is(this) ? state : stateOf(meta), player.worldObj, pos, player);
+    }
+
+    /** Roda {@code action} sabendo em que posição está o bloco, que o 1.7.10 não informa ao perguntar da ferramenta. */
+    public static <T> T harvesting(BlockPos pos, Supplier<T> action) {
+        BlockPos before = HARVESTED.get();
+        HARVESTED.set(pos);
+        try {
+            return action.get();
+        } finally {
+            HARVESTED.set(before);
+        }
+    }
+
+    private boolean isHarvestTool(EntityPlayer player, int meta) {
         if (!properties.requiresCorrectTool) return true;
         ItemStack held = player.getCurrentEquippedItem();
         if (held == null) return false;
@@ -981,6 +1085,36 @@ public class ModernBlock extends Block {
                 && held.getItem().getHarvestLevel(held, (String) tool) >= getHarvestLevel(meta)) return true;
         }
         return false;
+    }
+
+    @Override
+    public final float getPlayerRelativeBlockHardness(EntityPlayer player, World level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return harvesting(pos, () -> getDestroyProgress(level.getBlockState(pos), player, level, pos));
+    }
+
+    @Override
+    public final float getExplosionResistance(Entity entity, World level, int x, int y, int z, double ex, double ey,
+        double ez) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return getExplosionResistance(level.getBlockState(pos), level, pos, new Explosion(level, entity, ex, ey, ez, 0));
+    }
+
+    @Override
+    public final float getEnchantPowerBonus(World level, int x, int y, int z) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return getEnchantPowerBonus(level.getBlockState(pos), level, pos);
+    }
+
+    @Override
+    public final boolean canEntityDestroy(IBlockAccess level, int x, int y, int z, Entity entity) {
+        BlockPos pos = new BlockPos(x, y, z);
+        return canEntityDestroy(level.getBlockState(pos), level, pos, entity);
+    }
+
+    @Override
+    public final void onBlockDestroyedByPlayer(World level, int x, int y, int z, int meta) {
+        destroy(level, new BlockPos(x, y, z), stateOf(meta));
     }
 
     @Override
@@ -1083,6 +1217,7 @@ public class ModernBlock extends Block {
         StatePredicate redstoneConductor = (s, l, p) -> s.isCollisionShapeFullBlock(l, p);
         StatePredicate suffocating = (s, l, p) -> s.blocksMotion() && s.isCollisionShapeFullBlock(l, p);
         StatePredicate viewBlocking;
+        StatePredicate emissive = (s, l, p) -> false;
         StateArgumentPredicate<EntityType<?>> validSpawn = (s, l, p, type) -> s.isFaceSturdy(l, p, Direction.UP)
             && s.getLightEmission(l, p) < 14;
         boolean air;
@@ -1265,6 +1400,16 @@ public class ModernBlock extends Block {
             return this;
         }
 
+        /** Desenha o bloco com a luz no máximo. */
+        public Properties emissiveRendering(StatePredicate v) {
+            emissive = v;
+            return this;
+        }
+
+        public boolean isEmissive(BlockState state, IBlockAccess level, BlockPos pos) {
+            return emissive.test(state, level, pos);
+        }
+
         public Properties isViewBlocking(StatePredicate v) {
             viewBlocking = v;
             return this;
@@ -1295,15 +1440,5 @@ public class ModernBlock extends Block {
             || block == Blocks.melon_block
             || state.is(com.akashic.modern.world.level.block.Blocks.BARRIER)
             || state.is(BlockTags.SHULKER_BOXES);
-    }
-
-    public float getEnchantPowerBonus(BlockState state, World level, BlockPos pos) {
-        return 0;
-    }
-
-    @Override
-    public final float getEnchantPowerBonus(World level, int x, int y, int z) {
-        BlockPos pos = new BlockPos(x, y, z);
-        return getEnchantPowerBonus(level.getBlockState(pos), level, pos);
     }
 }

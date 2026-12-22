@@ -13,12 +13,7 @@ import com.akashic.modern.core.Vec3i;
 import com.akashic.modern.world.level.levelgen.structure.BoundingBox;
 
 /** Atualizações agendadas de um mundo. */
-public interface LevelTicks<T> {
-
-    boolean hasScheduledTick(BlockPos pos, T target);
-
-    /** Verdadeiro só durante o tick em que a atualização está sendo feita. */
-    boolean willTickThisTick(BlockPos pos, T target);
+public interface LevelTicks<T> extends LevelTickAccess<T> {
 
     /** Repete as atualizações agendadas de uma área em outra, com a mesma espera. */
     void copyArea(BoundingBox area, Vec3i offset);

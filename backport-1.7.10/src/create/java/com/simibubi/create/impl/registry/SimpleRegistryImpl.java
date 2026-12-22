@@ -10,7 +10,6 @@ import java.util.Objects;
 import javax.annotation.Nullable;
 
 import com.simibubi.create.api.registry.SimpleRegistry;
-import com.simibubi.create.foundation.mixin.accessor.StateHolderAccessor;
 import com.simibubi.create.impl.registry.SimpleRegistryImpl.MultiImpl;
 import com.simibubi.create.impl.registry.SimpleRegistryImpl.SingleImpl;
 

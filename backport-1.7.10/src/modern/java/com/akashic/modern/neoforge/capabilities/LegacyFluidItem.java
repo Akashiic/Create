@@ -9,7 +9,7 @@ import com.akashic.modern.neoforge.fluids.capability.IFluidHandlerItem;
 import com.akashic.modern.world.item.ItemStacks;
 
 /** Recipiente de fluido do Forge 1.7.10 visto pela interface moderna. */
-abstract class LegacyFluidItem implements IFluidHandlerItem {
+public abstract class LegacyFluidItem implements IFluidHandlerItem {
 
     protected ItemStack container;
 
@@ -74,9 +74,9 @@ abstract class LegacyFluidItem implements IFluidHandlerItem {
     }
 
     /** Recipiente que troca de item ao encher e esvaziar, como o balde. Só aceita a quantidade inteira. */
-    static final class Swapped extends LegacyFluidItem {
+    public static class Swapped extends LegacyFluidItem {
 
-        Swapped(ItemStack container) {
+        protected Swapped(ItemStack container) {
             super(container);
         }
 

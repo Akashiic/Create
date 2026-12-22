@@ -90,7 +90,7 @@ public class TravellingPoint {
 		return follow(other, null);
 	}
 
-	public ITrackSelector follow(TravellingPoint other, @Nullable Consumer<Boolean> success) {
+	public ITrackSelector follow(TravellingPoint other, Consumer<Boolean> success) {
 		return (graph, pair) -> {
 			List<Entry<TrackNode, TrackEdge>> validTargets = pair.getSecond();
 			boolean forward = pair.getFirst();

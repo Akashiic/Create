@@ -84,7 +84,7 @@ public class EncasedCogCTBehaviour extends EncasedCTBehaviour {
 	}
 
 	@Override
-	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, @Nullable TextureAtlasSprite sprite) {
+	public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
 		Axis axis = state.getValue(AXIS);
 		if (large || axis == direction.getAxis()) {
 			if (axis == direction.getAxis() && state

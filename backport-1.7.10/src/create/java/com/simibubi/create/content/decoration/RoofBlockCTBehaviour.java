@@ -32,7 +32,7 @@ public class RoofBlockCTBehaviour extends ConnectedTextureBehaviour.Base {
 
 	@Override
 	public @Nullable CTSpriteShiftEntry getShift(BlockState state, Direction direction,
-		@Nullable TextureAtlasSprite sprite) {
+		TextureAtlasSprite sprite) {
 		if (direction == Direction.UP)
 			return shift;
 		return null;

@@ -15,6 +15,9 @@ import com.akashic.modern.world.level.block.ModernBlock;
 import com.akashic.modern.world.level.block.NeighborUpdates;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.entity.player.EntityPlayer;
+import com.akashic.modern.world.level.block.BlockLogic;
+import com.akashic.modern.world.level.block.LevelEvent;
 
 /** Depois de cada mudança de bloco, avisa os vizinhos sobre a forma nova, como faz o jogo moderno. */
 @Mixin(World.class)
@@ -51,5 +54,21 @@ public abstract class WorldMixin {
         } finally {
             NeighborUpdates.swap(before);
         }
+    }
+
+    /** O evento de quebra do 1.7.10 perde parte do metadata, então o de um bloco nosso vira um que leva o estado todo. */
+    @WrapMethod(method = "playAuxSFXAtEntity")
+    private void create$keepWholeState(EntityPlayer except, int event, int x, int y, int z, int data,
+        Operation<Void> original) {
+        if (event == LevelEvent.PARTICLES_DESTROY_BLOCK) {
+            World level = (World) (Object) this;
+            Block block = level.getBlock(x, y, z);
+            // Com o EndlessIDs os 24 bits de baixo são o número do bloco.
+            if (block instanceof ModernBlock && Block.getIdFromBlock(block) == (data & 0xFFFFFF)) {
+                event = LevelEvent.DESTROY_BLOCK_STATE;
+                data = BlockLogic.getId(level.getBlockState(new BlockPos(x, y, z)));
+            }
+        }
+        original.call(except, event, x, y, z, data);
     }
 }

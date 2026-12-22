@@ -1,7 +1,7 @@
 package com.akashic.modern.world.level.block;
 
-import java.util.Map;
 import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.block.Block;

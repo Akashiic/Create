@@ -93,7 +93,7 @@ public class NixieTubePeripheral extends SyncedPeripheral<NixieTubeBlockEntity> 
 		setTextColour(color);
 	}
 
-	private void changeTextNixie(@Nullable String tagElement, @Nullable BlockState state, @Nullable DyeColor dye) {
+	private void changeTextNixie(@Nullable String tagElement, BlockState state, DyeColor dye) {
 		World world = blockEntity.getLevel();
 		if (world == null)
 			return;
