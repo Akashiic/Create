@@ -17,6 +17,7 @@ public class CreateDev {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ProvaFluidos.registrar();
+        if (Boolean.getBoolean("createdev.entities")) TestEntities.register();
         if (Boolean.getBoolean("createdev.particles") && event.getSide()
             .isClient()) ParticleScene.registerCreateSprites();
     }
@@ -55,6 +56,8 @@ public class CreateDev {
 
     @Mod.EventHandler
     public void started(FMLServerStartedEvent event) {
+        if (Boolean.getBoolean("createdev.entities") && event.getSide()
+            .isServer()) EntityCheck.run(MinecraftServer.getServer().worldServers[0]);
         if (Boolean.getBoolean("createdev.data")) DataCheck.run();
         if (Boolean.getBoolean("createdev.events")) EventCheck.run(MinecraftServer.getServer());
     }
