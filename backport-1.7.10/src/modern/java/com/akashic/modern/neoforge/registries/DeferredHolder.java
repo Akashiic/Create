@@ -7,6 +7,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.akashic.modern.core.Holder;
 import com.akashic.modern.core.Registry;
+import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.resources.ResourceKey;
 
 /** Referência a um objeto que pode ainda não ter sido registrado. */
@@ -21,7 +22,15 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T> {
 
     public static <R, T extends R> DeferredHolder<R, T> create(ResourceKey<? extends Registry<R>> registry,
         ResourceLocation name) {
-        return new DeferredHolder<>(ResourceKey.create(registry, name));
+        return create(ResourceKey.create(registry, name));
+    }
+
+    public static <R, T extends R> DeferredHolder<R, T> create(ResourceLocation registry, ResourceLocation name) {
+        return create(ResourceKey.createRegistryKey(registry), name);
+    }
+
+    public static <R, T extends R> DeferredHolder<R, T> create(ResourceKey<R> key) {
+        return new DeferredHolder<>(key);
     }
 
     /** Liga a referência ao objeto. Chamado por quem o registra. */
@@ -29,10 +38,21 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T> {
         this.value = value;
     }
 
+    /** Quem criou a referência só pelo nome não é avisado do registro, então ela procura o objeto quando precisa. */
+    @SuppressWarnings("unchecked")
+    private T find() {
+        if (value == null) {
+            Registry<?> registry = BuiltInRegistries.REGISTRY.get(key.registry());
+            if (registry != null) value = (T) registry.get(key.location());
+        }
+        return value;
+    }
+
     @Override
     public T get() {
-        if (value == null) throw new NullPointerException(getId() + " ainda não foi registrado");
-        return value;
+        T found = find();
+        if (found == null) throw new NullPointerException(getId() + " ainda não foi registrado");
+        return found;
     }
 
     @Override
@@ -42,11 +62,11 @@ public class DeferredHolder<R, T extends R> implements Holder<R>, Supplier<T> {
 
     @Override
     public boolean isBound() {
-        return value != null;
+        return find() != null;
     }
 
     public Optional<T> asOptional() {
-        return Optional.ofNullable(value);
+        return Optional.ofNullable(find());
     }
 
     public ResourceLocation getId() {

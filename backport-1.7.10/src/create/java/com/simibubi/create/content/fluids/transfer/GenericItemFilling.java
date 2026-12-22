@@ -9,7 +9,7 @@ import com.akashic.modern.world.item.BucketItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
-import com.akashic.modern.world.item.MilkBucketItem;
+import net.minecraft.item.ItemBucketMilk;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.alchemy.Potions;
 import net.minecraft.world.World;
@@ -27,7 +27,7 @@ public class GenericItemFilling {
 	/**
 	 * Checks if an ItemStack's IFluidHandlerItem is valid. Ideally, this check would
 	 * not be necessary. Unfortunately, some mods that copy the functionality of the
-	 * MilkBucketItem copy the FluidBucketWrapper capability that is patched in by
+	 * ItemBucketMilk copy the FluidBucketWrapper capability that is patched in by
 	 * Forge without looking into what it actually does. In all cases this is
 	 * incorrect because having a non-bucket item turn into a bucket item does not
 	 * make sense.
@@ -44,7 +44,7 @@ public class GenericItemFilling {
 		if (fluidHandler.getClass() == FluidBucketWrapper.class) {
 			Item item = stack.getItem();
 			// Forge does not patch the FluidBucketWrapper onto subclasses of BucketItem
-			if (item.getClass() != BucketItem.class && !(item instanceof MilkBucketItem)) {
+			if (!BucketItem.isPlain(item) && !(item instanceof ItemBucketMilk)) {
 				return false;
 			}
 		}

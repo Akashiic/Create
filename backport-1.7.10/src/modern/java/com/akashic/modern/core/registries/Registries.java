@@ -3,7 +3,6 @@ package com.akashic.modern.core.registries;
 import net.minecraft.block.Block;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.item.Item;
-import net.minecraft.potion.Potion;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
 
@@ -34,7 +33,7 @@ public final class Registries {
     public static final ResourceKey<Registry<World>> DIMENSION = key("dimension");
     public static final ResourceKey<Registry<SoundEvent>> SOUND_EVENT = key("sound_event");
 
-    public static final ResourceKey<Registry<Potion>> MOB_EFFECT = key("mob_effect");
+    public static final ResourceKey<Registry<net.minecraft.potion.Potion>> MOB_EFFECT = key("mob_effect");
     public static final ResourceKey<Registry<IAttribute>> ATTRIBUTE = key("attribute");
     public static final ResourceKey<Registry<BiomeGenBase>> BIOME = key("worldgen/biome");
     public static final ResourceKey<Registry<Feature<?>>> FEATURE = key("worldgen/feature");

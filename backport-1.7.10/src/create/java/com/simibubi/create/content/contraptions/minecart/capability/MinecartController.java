@@ -565,7 +565,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 
 		@Override
 		public void deserializeNBT(NBTTagCompound nbt) {
-			super.deserializeNBT(provider, nbt);
+			super.deserializeNBT(nbt);
 		}
 
 		@Override

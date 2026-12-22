@@ -11,7 +11,7 @@ import com.simibubi.create.foundation.ICapabilityProvider;
 import com.simibubi.create.foundation.advancement.AdvancementBehaviour;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.fluid.FluidHelper;
-import com.simibubi.create.foundation.mixin.accessor.FlowingFluidAccessor;
+import com.akashic.modern.world.level.material.FlowingFluid;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.createmod.catnip.math.BlockFace;
@@ -28,7 +28,6 @@ import com.akashic.modern.world.level.block.LiquidBlock;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.state.BlockState;
 import com.akashic.modern.world.level.block.state.properties.BlockStateProperties;
-import com.akashic.modern.world.level.material.FlowingFluid;
 import com.akashic.modern.world.level.material.FluidState;
 import com.akashic.modern.world.level.material.Fluids;
 import com.akashic.modern.world.phys.AABB;
@@ -150,7 +149,7 @@ public class OpenEndedPipe extends FlowSource {
 
 			var newFluidState = newState.getFluidState();
 
-			if (newFluidState.getType() instanceof FlowingFluidAccessor flowing) {
+			if (newFluidState.getType() instanceof FlowingFluid flowing) {
 				var potentiallyFilled = flowing.create$getNewLiquid(world, outputPos, newState);
 
 				// Check if we'd immediately become the same fluid again.

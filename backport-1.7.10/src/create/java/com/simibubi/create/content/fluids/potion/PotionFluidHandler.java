@@ -26,7 +26,7 @@ import com.akashic.modern.world.item.BucketItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
-import com.akashic.modern.world.item.PotionItem;
+import net.minecraft.item.ItemPotion;
 import com.akashic.modern.world.item.alchemy.Potion;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.alchemy.Potions;
@@ -40,12 +40,13 @@ import com.akashic.modern.neoforge.fluids.FluidStack;
 import com.akashic.modern.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import com.akashic.modern.neoforge.fluids.crafting.SizedFluidIngredient;
 import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.alchemy.PotionItems;
 
 public class PotionFluidHandler {
 	private static final Component NO_EFFECT = Component.translatable("effect.none").withStyle(EnumChatFormatting.GRAY);
 
 	public static boolean isPotionItem(ItemStack stack) {
-		return stack.getItem() instanceof PotionItem
+		return stack.getItem() instanceof ItemPotion
 			&& !(stack.getCraftingRemainingItem().getItem() instanceof BucketItem)
 			&& !AllItemTags.NOT_POTION.matches(stack);
 	}
@@ -65,7 +66,7 @@ public class PotionFluidHandler {
 
 	public static FluidStack getFluidFromPotionItem(ItemStack stack) {
 		PotionContents potion = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-		BottleType bottleTypeFromItem = bottleTypeFromItem(stack.getItem());
+		BottleType bottleTypeFromItem = bottleTypeFromItem(PotionItems.kind(stack));
 		if (potion.is(Potions.WATER) && potion.customEffects().isEmpty() && bottleTypeFromItem == BottleType.REGULAR)
 			return new FluidStack(Fluids.WATER, 250);
 		FluidStack fluid = getFluidFromPotion(potion, bottleTypeFromItem, 250);

@@ -7,7 +7,7 @@ import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.tags.FluidTags;
 import com.akashic.modern.world.InteractionResult;
 import net.minecraft.entity.player.EntityPlayer;
-import com.akashic.modern.world.item.BottleItem;
+import net.minecraft.item.ItemGlassBottle;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.level.ClipContext;
@@ -33,7 +33,7 @@ public class FluidBottleItemHook extends ModernItem {
 		ItemStack itemStack = event.getItemStack();
 		if (itemStack.isEmpty())
 			return;
-		if (!(itemStack.getItem() instanceof BottleItem))
+		if (!(itemStack.getItem() instanceof ItemGlassBottle))
 			return;
 
 		World world = event.getLevel();
