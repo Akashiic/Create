@@ -73,7 +73,7 @@ O `AGENTS.md` do upstream recusa contribuições e uso de ferramentas de IA. Est
 
 ## Confiança e limites deste estudo
 
-- **Testado:** compilação em Java 21, inicialização de um servidor dedicado com oito mods do pack e do teste, metadata estendida.
+- **Testado:** compilação em Java 21, inicialização de um servidor dedicado com sete mods do pack e o mod de teste, metadata estendida.
 - **Conferido por amostragem:** valores de stress, licença, contagens e alguns defeitos citados foram comparados ao código uma segunda vez.
 - **Lido, não executado:** as fórmulas e regras dos documentos 02 a 07.
 - **Correção aos documentos 02 a 05:** onde dizem que a metadata estendida do EndlessIDs "não foi testada", vale o teste do documento 01 para o servidor. A parte do cliente continua sem teste.
