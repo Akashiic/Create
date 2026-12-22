@@ -53,7 +53,9 @@ import com.akashic.modern.world.level.levelgen.structure.templatesystem.Structur
 import com.akashic.modern.neoforge.items.IItemHandlerModifiable;
 import com.akashic.modern.neoforge.items.ItemStackHandler;
 import com.akashic.modern.neoforge.items.wrapper.CombinedInvWrapper;
+import com.akashic.modern.core.RegistryAccess;
 import com.akashic.modern.world.item.ItemStacks;
+import com.mojang.serialization.DynamicOps;
 
 public class MountedStorageManager {
 	// builders used during assembly, null afterward
@@ -252,7 +254,7 @@ public class MountedStorageManager {
 
 	// contraption is provided on the client for initial afterSync storage callbacks
 	public void read(NBTTagCompound nbt, boolean clientPacket, Contraption contraption) {
-		final RegistryOps<NBTBase> registryOps = registries.createSerializationContext(NbtOps.INSTANCE);
+		final DynamicOps<NBTBase> registryOps = RegistryAccess.GLOBAL.createSerializationContext(NbtOps.INSTANCE);
 		this.reset();
 
 		try {
@@ -309,7 +311,7 @@ public class MountedStorageManager {
 	}
 
 	public void write(NBTTagCompound nbt, boolean clientPacket) {
-		final RegistryOps<NBTBase> registryOps = registries.createSerializationContext(NbtOps.INSTANCE);
+		final DynamicOps<NBTBase> registryOps = RegistryAccess.GLOBAL.createSerializationContext(NbtOps.INSTANCE);
 		NBTTagList items = new NBTTagList();
 		this.getAllItemStorages().forEach((pos, storage) -> {
 				if (!clientPacket || storage instanceof SyncedMountedStorage) {

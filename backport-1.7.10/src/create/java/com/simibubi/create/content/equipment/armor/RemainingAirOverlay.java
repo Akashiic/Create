@@ -27,7 +27,7 @@ public class RemainingAirOverlay implements LayeredDraw.Layer {
 	@Override
 	public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 		Minecraft mc = Minecraft.getMinecraft();
-		if (mc.gameSettings.hideGui || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
+		if (mc.gameSettings.hideGUI || mc.playerController.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		EntityClientPlayerMP player = mc.thePlayer;

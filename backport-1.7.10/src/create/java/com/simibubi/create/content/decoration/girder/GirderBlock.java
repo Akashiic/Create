@@ -146,7 +146,7 @@ public class GirderBlock extends ModernBlock implements SimpleWaterloggedBlock, 
 
 	@Override
 	public void tick(BlockState p_60462_, WorldServer p_60463_, BlockPos p_60464_, Random p_60465_) {
-		Block.updateOrDestroy(p_60462_, BlockLogic.updateFromNeighbourShapes(p_60462_, p_60463_, p_60464_), p_60463_,
+		BlockLogic.updateOrDestroy(p_60462_, BlockLogic.updateFromNeighbourShapes(p_60462_, p_60463_, p_60464_), p_60463_,
 			p_60464_, 3);
 	}
 

@@ -132,7 +132,7 @@ public class ScheduleItem extends ModernItem implements MenuProvider, SupportsIt
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-		Schedule schedule = getSchedule(context.registries(), stack);
+		Schedule schedule = getSchedule(stack);
 		if (schedule == null || schedule.entries.isEmpty())
 			return;
 

@@ -316,7 +316,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 
 		if (getWorld() == null || getWorld().isRemote)
 			return;
-		CatnipServices.NETWORK.sendToClientsTrackingEntity(this.cart(), new MinecartControllerUpdatePacket(this, getWorld().registryAccess()));
+		CatnipServices.NETWORK.sendToClientsTrackingEntity(this.cart(), new MinecartControllerUpdatePacket(this));
 	}
 
 	@Override
@@ -560,7 +560,7 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 
 		@Override
 		public NBTTagCompound serializeNBT() {
-			return super.serializeNBT(provider);
+			return super.serializeNBT();
 		}
 
 		@Override
@@ -588,20 +588,20 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 
 			@Override
 			public NBTTagCompound write(MinecartController attachment) {
-				return attachment.serializeNBT(provider);
+				return attachment.serializeNBT();
 			}
 		}),
 		NORMAL(new IAttachmentSerializer<>() {
 			@Override
 			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag) {
 				MinecartController controller = new MinecartController(null);
-				controller.deserializeNBT(provider, tag);
+				controller.deserializeNBT(tag);
 				return controller;
 			}
 
 			@Override
 			public @Nullable NBTTagCompound write(MinecartController attachment) {
-				return attachment.serializeNBT(provider);
+				return attachment.serializeNBT();
 			}
 		});
 
@@ -612,12 +612,12 @@ public class MinecartController implements INBTSerializable<NBTTagCompound> {
 		private static final IAttachmentSerializer<NBTTagCompound, MinecartController> SERIALIZER = new IAttachmentSerializer<>() {
 			@Override
 			public MinecartController read(IAttachmentHolder holder, NBTTagCompound tag) {
-				return Type.valueOf(tag.getString("Type")).getSerializer().read(holder, tag, provider);
+				return Type.valueOf(tag.getString("Type")).getSerializer().read(holder, tag);
 			}
 
 			@Override
 			public @Nullable NBTTagCompound write(MinecartController attachment) {
-				NBTTagCompound tag = attachment.serializeNBT(provider);
+				NBTTagCompound tag = attachment.serializeNBT();
 				if (tag != null) {
 					tag.putString("Type", attachment.getType().name());
 				}

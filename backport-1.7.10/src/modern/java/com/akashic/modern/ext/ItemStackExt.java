@@ -1,27 +1,31 @@
 package com.akashic.modern.ext;
 
-import com.akashic.modern.core.HolderLookup;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-
-import com.akashic.modern.tags.TagKey;
-import com.akashic.modern.tags.TagManager;
-import com.akashic.modern.world.item.ItemStacks;
-import com.akashic.modern.world.item.enchantment.Enchantment;
-import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
-import com.akashic.modern.world.item.enchantment.ItemEnchantments;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntityFurnace;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+
+import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.Flattening.FlatBlock;
 import com.akashic.modern.core.Flattening.FlatItem;
 import com.akashic.modern.core.Holder;
+import com.akashic.modern.core.HolderLookup;
 import com.akashic.modern.core.component.DataComponentMap;
 import com.akashic.modern.core.component.DataComponentPatch;
 import com.akashic.modern.core.component.DataComponentType;
@@ -31,22 +35,29 @@ import com.akashic.modern.core.component.TypedDataComponent;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.nbt.NbtCodec;
 import com.akashic.modern.nbt.NbtOps;
+import com.akashic.modern.neoforge.capabilities.ItemCapability;
+import com.akashic.modern.neoforge.common.ItemAbility;
 import com.akashic.modern.network.RegistryFriendlyByteBuf;
 import com.akashic.modern.network.chat.Component;
 import com.akashic.modern.network.codec.ByteBufCodecs;
 import com.akashic.modern.network.codec.StreamCodec;
-import com.akashic.modern.neoforge.capabilities.ItemCapability;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import java.util.function.Consumer;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
-import com.akashic.modern.core.BlockPos;
-import com.akashic.modern.neoforge.common.ItemAbility;
+import com.akashic.modern.sounds.SoundEvent;
+import com.akashic.modern.sounds.SoundEvents;
+import com.akashic.modern.tags.TagKey;
+import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.world.entity.EquipmentSlot;
 import com.akashic.modern.world.food.FoodProperties;
+import com.akashic.modern.world.item.ItemStacks;
+import com.akashic.modern.world.item.ItemTooltipContext;
+import com.akashic.modern.world.item.TooltipFlag;
+import com.akashic.modern.world.item.crafting.RecipeType;
+import com.akashic.modern.world.item.enchantment.Enchantment;
+import com.akashic.modern.world.item.enchantment.EnchantmentHelper;
+import com.akashic.modern.world.item.enchantment.ItemEnchantments;
+import com.akashic.modern.world.level.block.state.BlockState;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.akashic.modern.world.inventory.tooltip.TooltipComponent;
 
 /** Métodos do jogo moderno acrescentados a {@link ItemStack}. */
@@ -388,8 +399,50 @@ public interface ItemStackExt {
         if (!(owner instanceof EntityPlayer p && p.capabilities.isCreativeMode)) stack().shrink(amount);
     }
 
+    /** Conta a criação do item nas estatísticas de quem o fez. */
+    default void onCraftedBy(World level, EntityPlayer player, int amount) {
+        stack().onCrafting(level, player, amount);
+    }
+
+    /** Avisa a ferramenta de que ela quebrou um bloco. */
+    default void mineBlock(World level, BlockState state, BlockPos pos, EntityPlayer player) {
+        stack().func_150999_a(level, state.getBlock(), pos.getX(), pos.getY(), pos.getZ(), player);
+    }
+
+    default ItemStack finishUsingItem(World level, EntityLivingBase entity) {
+        return isEmpty() ? stack()
+            : stack().getItem()
+                .finishUsingItem(stack(), level, entity);
+    }
+
+    default int getUseDuration(EntityLivingBase entity) {
+        return isEmpty() ? 0
+            : stack().getItem()
+                .getUseDuration(stack(), entity);
+    }
+
+    /** Quantos ticks o item queima. No 1.7.10 o tempo é igual em todas as fornalhas. */
+    default int getBurnTime(RecipeType<?> type) {
+        return isEmpty() ? 0 : TileEntityFurnace.getItemBurnTime(stack());
+    }
+
+    default SoundEvent getEatingSound() {
+        return isEmpty() ? SoundEvents.GENERIC_EAT
+            : stack().getItem()
+                .getEatingSound();
+    }
+
     /** O desenho que o item põe na dica dele. Nenhum item do 1.7.10 tem um. */
     default Optional<TooltipComponent> getTooltipImage() {
         return Optional.empty();
+    }
+
+    /** Linhas da dica do item, com o que os outros mods acrescentam. */
+    default List<Component> getTooltipLines(ItemTooltipContext context, EntityPlayer player, TooltipFlag flag) {
+        List<Component> lines = new ArrayList<>();
+        for (Object line : stack().getTooltip(player, flag.isAdvanced())) lines.add(
+            Component.literal((String) line)
+                .withStyle(lines.isEmpty() ? stack().getRarity().rarityColor : EnumChatFormatting.GRAY));
+        return lines;
     }
 }

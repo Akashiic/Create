@@ -1,7 +1,6 @@
 package com.simibubi.create.content.kinetics.deployer;
 
 import java.util.Objects;
-import java.util.OptionalInt;
 import java.util.UUID;
 
 import javax.annotation.Nullable;
@@ -36,7 +35,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.neoforged.bus.api.EventPriority;
 import com.akashic.modern.neoforged.bus.api.SubscribeEvent;
 import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
-import com.akashic.modern.neoforge.common.UsernameCache;
+import net.minecraftforge.common.UsernameCache;
 import com.akashic.modern.neoforge.common.util.FakePlayer;
 import com.akashic.modern.neoforge.event.entity.EntityEvent;
 import com.akashic.modern.neoforge.event.entity.living.LivingChangeTargetEvent;
@@ -59,8 +58,8 @@ public class DeployerFakePlayer extends FakePlayer {
 	}
 
 	@Override
-	public OptionalInt openMenu(MenuProvider menuProvider) {
-		return OptionalInt.empty();
+	public boolean openMenu(MenuProvider menuProvider) {
+		return false;
 	}
 
 	@Override

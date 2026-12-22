@@ -48,6 +48,7 @@ import com.akashic.modern.world.phys.Vec3;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import com.akashic.modern.world.item.ItemProperties;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 public class TrackTargetingBlockItem extends BlockItem {
 
@@ -144,7 +145,7 @@ public class TrackTargetingBlockItem extends BlockItem {
 
 		blockEntityData.put("TargetTrack", NbtUtils.writeBlockPos(selectedPos.subtract(placedPos)));
 		blockEntityData.putString("id", BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
-		TileEntity.addEntityType(blockEntityData, ((IBE<?>) this.getBlock()).getBlockEntityType());
+		ModernBlockEntity.addEntityType(blockEntityData, ((IBE<?>) this.getBlock()).getBlockEntityType());
 
 		stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(blockEntityData));
 		stack.remove(AllDataComponents.TRACK_TARGETING_ITEM_SELECTED_POS);

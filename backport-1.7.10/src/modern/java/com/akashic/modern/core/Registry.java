@@ -14,6 +14,7 @@ import com.akashic.modern.resources.ResourceKey;
 import com.akashic.modern.tags.TagKey;
 import com.akashic.modern.tags.TagManager;
 import com.akashic.modern.util.ExtraCodecs;
+
 import com.mojang.serialization.Codec;
 
 /** Conjunto de objetos com nome e número. Os de blocos e itens são uma vista dos registros do 1.7.10. */
@@ -172,5 +173,9 @@ public interface Registry<T> extends IdMap<T> {
 
     default boolean containsValue(T value) {
         return getKey(value) != null;
+    }
+
+    default T getOrThrow(ResourceKey<T> key) {
+        return getOptional(key).orElseThrow(() -> new IllegalStateException("Não existe " + key + " em " + key()));
     }
 }

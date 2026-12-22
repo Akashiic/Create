@@ -56,7 +56,7 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity> exte
 		ThreadLocalObjects objects = THREAD_LOCAL_OBJECTS.get();
 
 		PoseStack poseStack = objects.poseStack;
-		Random random = objects.rand;
+		Random random = objects.random;
 		var clientContraption = contraption.getOrCreateClientContraptionLazy();
 		RenderedBlocks blocks = clientContraption.getRenderedBlocks();
 
@@ -170,7 +170,7 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity> exte
 
 	private static class ThreadLocalObjects {
 		public final PoseStack poseStack = new PoseStack();
-		public final Random random = Random.createNewThreadLocalInstance();
+		public final Random random = new Random();
 		public final ShadedBlockSbbBuilder sbbBuilder = ShadedBlockSbbBuilder.create();
 	}
 }

@@ -10,6 +10,7 @@ import com.akashic.modern.core.Registry;
 import com.akashic.modern.core.registries.BuiltInRegistries;
 import com.akashic.modern.core.registries.Registries;
 import com.akashic.modern.resources.ResourceKey;
+import com.akashic.modern.world.item.BlockItems;
 import com.akashic.modern.world.level.material.FluidState;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -35,6 +36,7 @@ public final class Registrar {
         } else if (key == Registries.ITEM) {
             Item item = (Item) value;
             item.setUnlocalizedName(descriptionId("item", name));
+            BlockItems.claim(item, path);
             GameRegistry.registerItem(item, path);
         } else if (key == Registries.FLUID) {
             // O 1.7.10 só conhece a fonte. O fluido correndo é achado através dela.

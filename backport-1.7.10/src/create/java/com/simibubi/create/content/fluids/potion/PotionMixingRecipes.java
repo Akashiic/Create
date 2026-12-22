@@ -12,7 +12,7 @@ import com.simibubi.create.content.fluids.potion.PotionFluid.BottleType;
 import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Builder;
-import com.simibubi.create.foundation.mixin.accessor.PotionBrewingAccessor;
+import com.akashic.modern.world.item.alchemy.PotionBrewing;
 
 import com.akashic.modern.core.Holder.Reference;
 import com.akashic.modern.core.registries.Registries;
@@ -21,7 +21,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import com.akashic.modern.world.item.Items;
 import com.akashic.modern.world.item.alchemy.Potion;
-import com.akashic.modern.world.item.alchemy.PotionBrewing;
 import com.akashic.modern.world.item.alchemy.PotionContents;
 import com.akashic.modern.world.item.crafting.Ingredient;
 import com.akashic.modern.world.item.crafting.RecipeHolder;
@@ -75,14 +74,14 @@ public class PotionMixingRecipes {
 		for (Item container : SUPPORTED_CONTAINERS) {
 			ItemStack stack = ItemStacks.of(container);
 			supportedContainerStacks.add(stack);
-			if (((PotionBrewingAccessor) potionBrewing).create$isContainer(stack)) {
+			if (potionBrewing.isContainer(stack)) {
 				allowedSupportedContainers.add(container);
 			}
 		}
 
 		for (Item container : allowedSupportedContainers) {
 			BottleType bottleType = PotionFluidHandler.bottleTypeFromItem(container);
-			for (PotionBrewing.Mix<Potion> mix : ((PotionBrewingAccessor) potionBrewing).create$getPotionMixes()) {
+			for (PotionBrewing.Mix<Potion> mix : potionBrewing.getPotionMixes()) {
 				FluidStack fromFluid = PotionFluidHandler.getFluidFromPotion(new PotionContents(mix.from()), bottleType, 1000);
 				FluidStack toFluid = PotionFluidHandler.getFluidFromPotion(new PotionContents(mix.to()), bottleType, 1000);
 
@@ -90,7 +89,7 @@ public class PotionMixingRecipes {
 			}
 		}
 
-		for (PotionBrewing.Mix<Item> mix : ((PotionBrewingAccessor) potionBrewing).create$getContainerMixes()) {
+		for (PotionBrewing.Mix<Item> mix : potionBrewing.getContainerMixes()) {
 			Item from = mix.from().value();
 			if (!allowedSupportedContainers.contains(from)) {
 				continue;

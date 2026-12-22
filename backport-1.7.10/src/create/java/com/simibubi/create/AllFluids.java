@@ -26,7 +26,7 @@ import com.akashic.modern.client.renderer.FogRenderer.FogMode;
 import com.akashic.modern.core.BlockPos;
 import com.akashic.modern.core.dispenser.BlockSource;
 import com.akashic.modern.core.dispenser.DefaultDispenseItemBehavior;
-import com.akashic.modern.core.dispenser.DispenseItemBehavior;
+import net.minecraft.dispenser.IBehaviorDispenseItem;
 import net.minecraft.util.ResourceLocation;
 import com.akashic.modern.world.item.BucketItem;
 import com.akashic.modern.world.item.DispensibleContainerItem;
@@ -159,8 +159,8 @@ public class AllFluids {
 		return null;
 	}
 
-	private static final DispenseItemBehavior DEFAULT = new DefaultDispenseItemBehavior();
-	private static final DispenseItemBehavior DISPENSE_FLUID = new DefaultDispenseItemBehavior(){
+	private static final IBehaviorDispenseItem DEFAULT = new DefaultDispenseItemBehavior();
+	private static final IBehaviorDispenseItem DISPENSE_FLUID = new DefaultDispenseItemBehavior(){
 			@Override
 			protected ItemStack execute(BlockSource pSource, ItemStack pStack) {
 				DispensibleContainerItem dispensibleContainerItem = (DispensibleContainerItem) pStack.getItem();

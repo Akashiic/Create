@@ -365,7 +365,7 @@ public class FilteringBehaviour extends BlockEntityBehaviour implements ValueSet
 	}
 
 	@Override
-	public boolean writeToClipboard(NBTTagCompound tag, Direction side) {
+	public boolean writeToClipboard(HolderLookup.Provider registries, NBTTagCompound tag, Direction side) {
 		ValueSettingsBehaviour.super.writeToClipboard(tag, side);
 		ItemStack filter = getFilter(side);
 		tag.put("Filter", filter.saveOptional());
@@ -373,7 +373,7 @@ public class FilteringBehaviour extends BlockEntityBehaviour implements ValueSet
 	}
 
 	@Override
-	public boolean readFromClipboard(NBTTagCompound tag, EntityPlayer player, Direction side, boolean simulate) {
+	public boolean readFromClipboard(HolderLookup.Provider registries, NBTTagCompound tag, EntityPlayer player, Direction side, boolean simulate) {
 		if (!mayInteract(player))
 			return false;
 		boolean upstreamResult = ValueSettingsBehaviour.super.readFromClipboard(tag, player, side, simulate);

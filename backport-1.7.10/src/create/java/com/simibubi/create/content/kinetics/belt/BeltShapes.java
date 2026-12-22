@@ -1,7 +1,5 @@
 package com.simibubi.create.content.kinetics.belt;
 
-import static net.minecraft.block.Block.box;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -76,8 +74,8 @@ public class BeltShapes {
 			FLAT_FULL_PART = makeFlatFull(),
 			FLAT_END_PART = makeFlatEnding();
 
-	private static final VoxelShape SOUTH_MASK = box(0,-5,8,16,16+5,16);
-	private static final VoxelShape NORTH_MASK = box(0,-5,0,16,16+5,8);
+	private static final VoxelShape SOUTH_MASK = Shapes.box16(0,-5,8,16,16+5,16);
+	private static final VoxelShape NORTH_MASK = Shapes.box16(0,-5,0,16,16+5,8);
 
 	//Vertical Shapes
 	private static final VoxelShaper
@@ -107,7 +105,7 @@ public class BeltShapes {
 			SLOPE_ASC_START = VoxelShaper.forHorizontal(compose(SLOPE_ASC_PART, FLAT_END_PART), Direction.SOUTH);
 
 	private static final VoxelShaper
-			PARTIAL_CASING = VoxelShaper.forHorizontal(box(0, 0, 5, 16, 11, 16), Direction.SOUTH);
+			PARTIAL_CASING = VoxelShaper.forHorizontal(Shapes.box16(0, 0, 5, 16, 11, 16), Direction.SOUTH);
 
 	static Map<BlockState, VoxelShape> cache = new HashMap<>();
 	static Map<BlockState, VoxelShape> collisionCache = new HashMap<>();
@@ -120,7 +118,7 @@ public class BeltShapes {
 	}
 
 	private static VoxelShape makeSlopePart(boolean ascendingInstead) {
-		VoxelShape slice = box(1, 0, 15, 15, 11, 16);
+		VoxelShape slice = Shapes.box16(1, 0, 15, 15, 11, 16);
 		VoxelShape result = Shapes.empty();
 
 		for (int i = 0; i < 16; i++) {
@@ -137,24 +135,24 @@ public class BeltShapes {
 
 	private static VoxelShape makeFlatEnding(){
 		return Shapes.or(
-			box(1,4,0,15,12,16),
-			box(1,3,1,15,13,15)
+			Shapes.box16(1,4,0,15,12,16),
+			Shapes.box16(1,3,1,15,13,15)
 		);
 	}
 
 	private static VoxelShape makeFlatFull(){
-		return box(1,3,0,15,13,16);
+		return Shapes.box16(1,3,0,15,13,16);
 	}
 
 	private static VoxelShape makeSidewaysEnding(){
 		return Shapes.or(
-			box(4,1,0,12,15,16),
-			box(3,1,1,13,15,15)
+			Shapes.box16(4,1,0,12,15,16),
+			Shapes.box16(3,1,1,13,15,15)
 		);
 	}
 
 	private static VoxelShape makeSidewaysFull(){
-		return box(3,1,0,13,15,16);
+		return Shapes.box16(3,1,0,13,15,16);
 	}
 
 	public static VoxelShape getShape(BlockState state) {

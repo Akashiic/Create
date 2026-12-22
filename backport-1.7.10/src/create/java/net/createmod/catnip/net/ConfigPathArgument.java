@@ -19,6 +19,7 @@ import com.akashic.modern.commands.CommandSourceStack;
 import com.akashic.modern.commands.SharedSuggestionProvider;
 import com.akashic.modern.network.chat.Component;
 import net.minecraft.util.ResourceLocation;
+import com.akashic.modern.util.StringUtil;
 
 public class ConfigPathArgument implements ArgumentType<ConfigHelper.ConfigPath> {
 
@@ -72,7 +73,7 @@ public class ConfigPathArgument implements ArgumentType<ConfigHelper.ConfigPath>
 	public ConfigHelper.ConfigPath parse(StringReader reader) throws CommandSyntaxException {
 		int i = reader.getCursor();
 
-		while (reader.canRead() && ResourceLocation.isAllowedInResourceLocation(Character.toLowerCase(reader.peek()))) {
+		while (reader.canRead() && StringUtil.isAllowedInResourceLocation(Character.toLowerCase(reader.peek()))) {
 			reader.skip();
 		}
 

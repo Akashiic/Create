@@ -80,7 +80,7 @@ public class MinecartSim2020 {
 		Vec3 actualVec = cart.getPos(actualX, actualY, actualZ);
 		actualY = cartPos.getY() + 1;
 
-		BaseRailBlock abstractrailblock = (BaseRailBlock) trackState.getBlock();
+		com.akashic.modern.world.level.block.kind.BaseRailBlock abstractrailblock = (com.akashic.modern.world.level.block.kind.BaseRailBlock) trackState.getBlock();
 		RailShape railshape = abstractrailblock.getRailDirection(trackState, cart.level(), cartPos, cart);
 		switch (railshape) {
 		case ASCENDING_EAST:

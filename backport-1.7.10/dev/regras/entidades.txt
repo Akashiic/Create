@@ -41,3 +41,6 @@ troca accessor\.create\$getOuterModel\(\) => accessor.outerModel()
 troca accessor\.create\$callSetPartVisibility\( => accessor.setPartVisibility(
 troca getItemInHandRenderer\(\)\.mainHandItem => getItemInHandRenderer().getMainHandItem()
 troca getItemInHandRenderer\(\)\.offHandItem => getItemInHandRenderer().getOffHandItem()
+
+# Quem carrega a DataFixerUpper no jogo é o GTNHLib, na versão 10, que não tem mais este atalho.
+troca \bCodec\.unit\(attribute\) => com.mojang.serialization.MapCodec.unit(attribute).codec()

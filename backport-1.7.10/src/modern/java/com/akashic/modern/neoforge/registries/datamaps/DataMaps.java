@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.akashic.modern.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import com.akashic.modern.neoforged.fml.ModLoader;
 import com.akashic.modern.resources.ResourceKey;
 
@@ -18,7 +19,10 @@ public final class DataMaps {
 
     /** Pergunta aos mods quais tabelas existem. */
     public static void init() {
-        ModLoader.postEvent(new RegisterDataMapTypesEvent());
+        RegisterDataMapTypesEvent event = new RegisterDataMapTypesEvent();
+        NeoForgeDataMaps.register(event);
+        ModLoader.postEvent(event);
+        NeoForgeDataMaps.useInFurnaces();
     }
 
     static void register(DataMapType<?, ?> type) {
@@ -35,6 +39,12 @@ public final class DataMaps {
     /** Troca todos os valores de uma vez, para ninguém ver metade dos novos. */
     public static void accept(Map<DataMapType<?, ?>, Map<ResourceKey<?>, ?>> loaded) {
         values = Map.copyOf(loaded);
+    }
+
+    /** Tudo o que uma tabela tem. */
+    @SuppressWarnings("unchecked")
+    public static <R, T> Map<ResourceKey<R>, T> all(DataMapType<R, T> type) {
+        return (Map<ResourceKey<R>, T>) (Map<?, ?>) values.getOrDefault(type, Map.of());
     }
 
     /** @return {@code null} se a tabela não tem o objeto */

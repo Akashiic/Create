@@ -74,7 +74,7 @@ public class CreateMainMenuScreen extends AbstractSimiScreen {
 		if (parent instanceof GuiMainMenu)
 			vanillaPanorama = ModernScreen.PANORAMA;
 		else
-			vanillaPanorama = new PanoramaRenderer(GuiMainMenu.CUBE_MAP);
+			vanillaPanorama = new PanoramaRenderer(ModernScreen.CUBE_MAP);
 	}
 
 	@Override

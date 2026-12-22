@@ -1,7 +1,6 @@
 package com.simibubi.create.content.equipment.armor;
 
 import com.simibubi.create.Create;
-import com.simibubi.create.foundation.mixin.accessor.GuiAccessor;
 
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.animation.LerpedFloat.Chaser;
@@ -42,7 +41,7 @@ public class CardboardArmorStealthOverlay extends Gui implements IClientItemExte
 		float value = opacity.getValue(partialTick);
 		if (value == 0)
 			return;
-		((GuiAccessor) this).create$renderTextureOverlay(new GuiGraphics(mc, mc.renderBuffers()
+		renderTextureOverlay(new GuiGraphics(mc, mc.renderBuffers()
 			.bufferSource()), PACKAGE_BLUR_LOCATION, value);
 	}
 

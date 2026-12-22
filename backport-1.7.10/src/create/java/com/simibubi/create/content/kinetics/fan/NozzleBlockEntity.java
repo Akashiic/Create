@@ -20,7 +20,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import com.akashic.modern.world.level.ClipContext;
 import com.akashic.modern.world.level.ClipContext.Block;
 import com.akashic.modern.world.level.ClipContext.Fluid;
-import net.minecraft.world.level.Level.ExplosionInteraction;
+import com.akashic.modern.world.level.ExplosionInteraction;
 import net.minecraft.tileentity.TileEntity;
 import com.akashic.modern.world.level.block.entity.BlockEntityType;
 import com.akashic.modern.world.level.block.state.BlockState;

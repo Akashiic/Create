@@ -38,6 +38,7 @@ import com.akashic.modern.neoforged.fml.common.EventBusSubscriber;
 import com.akashic.modern.neoforge.common.util.TriState;
 import com.akashic.modern.neoforge.event.entity.player.PlayerInteractEvent;
 import com.akashic.modern.world.item.ItemProperties;
+import com.akashic.modern.world.level.block.entity.ModernBlockEntity;
 
 @EventBusSubscriber
 public abstract class ClickToLinkBlockItem extends BlockItem {
@@ -126,7 +127,7 @@ public abstract class ClickToLinkBlockItem extends BlockItem {
 		NBTTagCompound beTag = new NBTTagCompound();
 		beTag.put("TargetOffset", NbtUtils.writeBlockPos(selectedPos.subtract(placedPos)));
 		NBTHelper.writeResourceLocation(beTag, "TargetDimension", selectedDim);
-		TileEntity.addEntityType(beTag, ((IBE<?>) this.getBlock()).getBlockEntityType());
+		ModernBlockEntity.addEntityType(beTag, ((IBE<?>) this.getBlock()).getBlockEntityType());
 		stack.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(beTag));
 
 		InteractionResult useOn = super.useOn(pContext);
